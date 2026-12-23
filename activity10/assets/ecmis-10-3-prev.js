@@ -130,11 +130,11 @@
     /* 2026-11-03 sheet D 4.1-4.4 — คำสั่งศาลเรื่องทุเลา + ร่างคำอุทธรณ์ + ผลตรวจ */
     stayCourtOrder: function (c) {
       return card(
-        "คำสั่งศาลเรื่องทุเลาการบังคับคดี (ธุรการบันทึก)",
+        "คำสั่งศาลเรื่องทุเลาคำบังคับคดี (ธุรการบันทึก)",
         '<div class="form-grid-2">' +
           box("เลขที่คำสั่งศาล", c.l3CourtStayOrderNo, "font-monospace") +
           box("วันที่มีคำสั่ง", thaiDate(c.l3CourtStayOrderDate)) +
-          box("ผลคำสั่งศาล", c.l3CourtStayResult === "GRANTED" ? "ศาลมีคำสั่งให้ทุเลาการบังคับคดี" : c.l3CourtStayResult === "DENIED" ? "ศาลยกคำขอทุเลา" : "") +
+          box("ผลคำสั่งศาล", c.l3CourtStayResult === "GRANTED" ? "ศาลมีคำสั่งให้ทุเลาคำบังคับคดี" : c.l3CourtStayResult === "DENIED" ? "ศาลยกคำขอทุเลา" : "") +
           slot("คำวินิจฉัย/คำสั่งศาล", "pv_courtOrderFiles") +
           "</div>" + box("หมายเหตุ", c.l3CourtStayIntakeNotes, "read-box-textarea"),
       );
@@ -195,7 +195,7 @@
     files("pv_appealSupportingFiles", c.l3CourtStayAppealSupportingAttachments);
     const signed = document.getElementById("pv_staySigned");
     if (signed && global.ECMISWetSign && c.l3WetSign && c.l3WetSign.stayObjection) {
-      ECMISWetSign.renderSignedView("pv_staySigned", c, "stayObjection", "คำชี้แจงคัดค้านคำขอทุเลาการบังคับ");
+      ECMISWetSign.renderSignedView("pv_staySigned", c, "stayObjection", "คำชี้แจงคัดค้านคำขอทุเลาคำบังคับ");
     } else if (signed && c.l3StayObjectionSignedAttachments) {
       files("pv_staySigned", c.l3StayObjectionSignedAttachments);
     }

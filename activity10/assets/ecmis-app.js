@@ -2161,7 +2161,7 @@
           cls: "bg-primary text-white",
         },
         {
-          title: "คำร้องขอเปิดเผยข้อมูล",
+          title: "คำขอเปิดเผยข้อมูล",
           body: "คำร้อง-10.2-2569/014 เข้าสู่ระบบแล้ว",
           time: "1 ชม. ที่แล้ว",
           icon: "fa-envelope-open-text",

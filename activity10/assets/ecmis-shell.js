@@ -51,13 +51,13 @@
   const NOTIF_BY_ROLE = {
     admin_legal: [
       { title: 'ผลมติจากผู้บริหารลงนามแล้ว', text: 'สำนวน 0038/2568 ผู้บริหารลงนามแล้ว รอธุรการส่งหนังสือถึงอัยการสูงสุด', icon: 'fa-circle-exclamation', urgent: true },
-      { title: 'คำร้องขอเปิดเผยข้อมูลข่าวสาร', text: 'คำร้อง 100101/2569 เข้าสู่ระบบแล้ว ส่งกอง/สำนักที่รับผิดชอบ', icon: 'fa-envelope', urgent: false },
+      { title: 'คำขอเปิดเผยข้อมูลข่าวสาร', text: 'คำร้อง 100101/2569 เข้าสู่ระบบแล้ว ส่งกอง/สำนักที่รับผิดชอบ', icon: 'fa-envelope', urgent: false },
       { title: 'คดีปกครอง', text: 'คดีปกครอง 100207/2569 รอส่งพนักงานอัยการดำเนินคดีแทน', icon: 'fa-scale-balanced', urgent: false }
     ],
     legal_officer: [
       { title: 'เตือนกรอบเวลาเร่งด่วน (เหลือ 2 วัน)', text: 'สำนวน คดี-100001/2569 ครบกำหนดยกร่างความเห็น', icon: 'fa-circle-exclamation', urgent: true },
       { title: 'ได้รับมอบหมายสำนวนใหม่', text: 'สำนวน คดี-100003/2569 รอนิติกรจัดทำความเห็นแย้ง', icon: 'fa-clipboard-list', urgent: false },
-      { title: 'คำร้องขอเปิดเผยข้อมูลข่าวสาร', text: 'คำร้อง 100103/2569 รอนิติกรทำความเห็นเสนอ', icon: 'fa-envelope', urgent: false }
+      { title: 'คำขอเปิดเผยข้อมูลข่าวสาร', text: 'คำร้อง 100103/2569 รอนิติกรทำความเห็นเสนอ', icon: 'fa-envelope', urgent: false }
     ],
     dir_legal: [
       { title: 'มอบหมายสำนวนคดีใหม่', text: 'สำนวน คดี-100003/2569 รอมอบหมายกลุ่มงาน', icon: 'fa-circle-exclamation', urgent: true },
@@ -71,7 +71,7 @@
     ],
     deputy_sg: [
       { title: 'รอลงนามความเห็นแย้ง', text: 'สำนวน คดี-100006/2569 เสนอผู้บริหารลงนาม', icon: 'fa-circle-exclamation', urgent: true },
-      { title: 'คำร้องขอเปิดเผยข้อมูล', text: 'คำร้อง-100105/2569 เสนอผู้บริหารเห็นชอบมติ', icon: 'fa-envelope', urgent: false },
+      { title: 'คำขอเปิดเผยข้อมูล', text: 'คำร้อง-100105/2569 เสนอผู้บริหารเห็นชอบมติ', icon: 'fa-envelope', urgent: false },
       { title: 'คดีปกครอง', text: 'คดีปกครอง-100206/2569 เสนอผู้บริหารลงนามคำให้การ', icon: 'fa-landmark', urgent: false }
     ],
     sub_secretariat: [

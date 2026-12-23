@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>คู่มือเดินตามขั้นตอน 10.x | E-CMIS</title>
+<link rel="icon" type="image/png" href="pacc_logo.png" />
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<style>
+  :root { --bg:#f1f5f9; --card:#fff; --line:#e2e8f0; --text:#0f172a; --muted:#64748b; --pri:#1e3a8a; --a1:#0e7490; --a2:#7c3aed; --a3:#1e3a8a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Sarabun",sans-serif; background:var(--bg); color:var(--text); font-size:14px; }
+  header { background:var(--pri); color:#fff; padding:14px 20px; position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  header h1 { font-size:18px; margin:0; font-weight:600; flex:1; }
+  header .hbtn { background:#fff; color:var(--pri); border:0; border-radius:6px; padding:6px 12px; font:inherit; cursor:pointer; }
+  header input { border:0; border-radius:6px; padding:6px 10px; font:inherit; min-width:220px; }
+  nav.tabs { display:flex; gap:6px; flex-wrap:wrap; padding:12px 16px 0; max-width:1200px; margin:0 auto; }
+  nav.tabs button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 14px; font:inherit; cursor:pointer; }
+  nav.tabs button.on { background:var(--pri); color:#fff; border-color:var(--pri); }
+  main { max-width:1200px; margin:0 auto; padding:12px 16px 40px; }
+  .help { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin-bottom:14px; color:var(--muted); line-height:1.7; }
+  .help b { color:var(--text); }
+  .legend { display:flex; flex-wrap:wrap; gap:14px; font-size:12px; margin-top:6px; }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+  .legend i.box { width:16px; height:12px; border:2px solid var(--pri); border-radius:3px; background:#eef2ff; display:inline-block; }
+  .legend i.dia { width:12px; height:12px; border:2px solid #b45309; background:#fef3c7; transform:rotate(45deg); display:inline-block; }
+  .legend i.ext { width:18px; height:12px; border:2px dashed #94a3b8; border-radius:8px; display:inline-block; }
+  .act { margin-bottom:26px; }
+  .act > h2 { font-size:17px; margin:6px 0 10px; display:flex; align-items:center; gap:8px; }
+  .act > h2 .dot { width:12px; height:12px; border-radius:50%; display:inline-block; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:10px; margin-bottom:12px; overflow:hidden; }
+  .box > summary { padding:10px 14px; cursor:pointer; font-weight:600; display:flex; gap:8px; align-items:center; list-style:none; }
+  .box > summary::-webkit-details-marker { display:none; }
+  .box.flash { box-shadow:0 0 0 3px #f59e0b; transition:box-shadow .3s; }
+  .box > summary .n { font-weight:400; font-size:12px; color:var(--muted); margin-left:auto; }
+  .box[open] > summary { border-bottom:1px solid var(--line); }
+  .graph { padding:10px; overflow:auto; text-align:center; max-height:780px; }
+  .graph svg { max-width:none !important; height:auto; }
+  .graph .node.clickable { cursor:pointer; }
+  /* ---- ภาพรวม: แถบช่องทาง (swimlane) แบบ drawio — ชื่อช่องทางแนวตั้งด้านซ้าย ---- */
+  .ov-lanes { margin:10px; border:1px solid #334155; }
+  .ov-lane { display:grid; grid-template-columns:44px minmax(0,1fr); background:var(--lane-bg); }
+  .ov-lane + .ov-lane { border-top:1px solid #334155; }
+  .ov-name { background:var(--lane-bar); border-right:1px solid #334155; display:flex; align-items:center; justify-content:center; }
+  .ov-name span { writing-mode:vertical-rl; transform:rotate(180deg); font-weight:700; color:var(--lane-ink); white-space:nowrap; }
+  .ov-body { min-width:0; padding:4px 0; }
+  .ov-title { font-weight:700; margin:8px 14px 0; }
+  .graph.ov { max-height:none; text-align:left; padding:6px 14px; }
+  .graph.ov svg { max-width:100% !important; }
+  .graph.ov .node.clickable:hover rect, .graph.ov .node.clickable:hover polygon { stroke:#f59e0b !important; stroke-width:3px !important; }
+  @media (max-width:640px) { .ov-lane { grid-template-columns:30px minmax(0,1fr); } .ov-lanes { margin:6px 0; } .graph.ov svg { max-width:none !important; } }
+  ol { margin:0; padding:6px 14px 10px 14px; list-style:none; counter-reset:s; }
+  ol li { counter-increment:s; display:grid; grid-template-columns:30px 1fr auto; gap:10px; align-items:center; padding:7px 0; border-bottom:1px dashed var(--line); }
+  ol li:last-child { border-bottom:0; }
+  ol li::before { content:counter(s); width:26px; height:26px; border-radius:50%; background:#eef2ff; color:var(--pri); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; }
+  ol li.ext::before { background:#f1f5f9; color:#94a3b8; }
+  ol li.ext .step-t { color:var(--muted); font-style:italic; }
+  .step-t { font-weight:500; }
+  .step-r { font-size:12px; color:var(--muted); margin-top:2px; }
+  .step-r i { color:var(--pri); margin-right:4px; }
+  .step-p { font-family:ui-monospace,monospace; font-size:11px; color:#94a3b8; }
+  .go { border:1px solid var(--pri); background:#fff; color:var(--pri); border-radius:6px; padding:5px 12px; font:inherit; font-size:12px; cursor:pointer; white-space:nowrap; }
+  .go:hover { background:var(--pri); color:#fff; }
+  .sub { font-size:13px; font-weight:600; color:var(--muted); margin:10px 14px 0; }
+  /* hover: ไฮไลต์เส้นทางที่ผ่านมาจนถึงกล่องที่ชี้ (สีส้ม) + ขั้นถัดไปโดยตรง (สีเหลืองอ่อน) ที่เหลือจางลง */
+  .graph.hovering .node { transition:opacity .12s; }
+  .graph.hovering .node:not(.hl):not(.nx) { opacity:.2; }
+  .graph.hovering .node.hl rect, .graph.hovering .node.hl polygon, .graph.hovering .node.hl path, .graph.hovering .node.hl circle, .graph.hovering .node.hl ellipse { stroke:#f59e0b !important; stroke-width:3px !important; }
+  .graph.hovering .node.nx rect, .graph.hovering .node.nx polygon, .graph.hovering .node.nx path, .graph.hovering .node.nx circle, .graph.hovering .node.nx ellipse { stroke:#fcd34d !important; stroke-width:2.5px !important; }
+  .graph.hovering .node.self rect, .graph.hovering .node.self polygon, .graph.hovering .node.self path, .graph.hovering .node.self circle, .graph.hovering .node.self ellipse { stroke:#d97706 !important; stroke-width:4.5px !important; }
+  .graph.hovering .flowchart-link { opacity:.1; }
+  .graph.hovering .flowchart-link.hl { opacity:1; stroke:#f59e0b !important; stroke-width:3px !important; }
+  .graph.hovering .flowchart-link.nx { opacity:1; stroke:#fcd34d !important; stroke-width:2.5px !important; }
+  .graph.hovering .edgeLabels > .edgeLabel { opacity:.12; }
+  .graph.hovering .edgeLabels > .edgeLabel.hl { opacity:1; }
+  .lane.hovering li:not(.hl):not(.nx) { opacity:.3; }
+  .lane.hovering li.hl { background:#fffbeb; box-shadow:inset 3px 0 0 #f59e0b; }
+  .lane.hovering li.nx { background:#fffdf5; box-shadow:inset 3px 0 0 #fcd34d; }
+  .hide { display:none !important; }
+  /* ---- ภาพหน้าจอต่อขั้น (screenshots/manifest.js) ---- */
+  .row-r { display:flex; align-items:center; gap:8px; }
+  .shot-thumb { display:block; width:120px; aspect-ratio:16/9; padding:0; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#f8fafc; cursor:zoom-in; transition:transform .15s, box-shadow .15s, border-color .15s; }
+  .shot-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+  .shot-thumb:hover, .shot-thumb:focus-visible { transform:translateY(-1px); border-color:var(--pri); box-shadow:0 4px 12px rgba(30,58,138,.18); outline:none; }
+  .shot-btn { border:1px solid var(--line); background:#f8fafc; color:var(--text); border-radius:6px; padding:5px 10px; font:inherit; font-size:12px; cursor:pointer; white-space:nowrap; }
+  .shot-btn:hover, .shot-btn:focus-visible { border-color:var(--pri); color:var(--pri); outline:none; }
+  .shot-btn .c { display:inline-block; min-width:18px; margin-left:4px; padding:0 5px; border-radius:999px; background:#e0e7ff; color:var(--pri); font-size:11px; font-weight:700; text-align:center; }
+  .shot-hover { position:fixed; z-index:20; width:340px; background:#fff; border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(15,23,42,.22); padding:6px; pointer-events:none; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s; }
+  .shot-hover.on { opacity:1; transform:none; }
+  .shot-hover img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; border-radius:6px; }
+  .shot-hover .cap { font-size:12px; color:var(--muted); padding:5px 2px 1px; display:flex; justify-content:space-between; gap:8px; }
+  .shot-hover .cap b { color:var(--text); font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  dialog.shot-box { width:min(1500px, 96vw); max-height:96vh; padding:0; border:0; border-radius:12px; overflow:hidden; box-shadow:0 24px 64px rgba(0,0,0,.4); }
+  dialog.shot-box::backdrop { background:rgba(15,23,42,.72); }
+  .sb-head { display:flex; align-items:flex-start; gap:12px; padding:10px 14px; background:var(--pri); color:#fff; }
+  .sb-head .t { flex:1; min-width:0; }
+  .sb-head .t b { display:block; font-size:15px; font-weight:600; }
+  .sb-head .t span { font-size:12px; opacity:.85; }
+  .sb-head a, .sb-head button { color:#fff; background:rgba(255,255,255,.14); border:0; border-radius:6px; padding:6px 10px; font:inherit; font-size:12px; cursor:pointer; text-decoration:none; white-space:nowrap; }
+  .sb-head a:hover, .sb-head button:hover, .sb-head a:focus-visible, .sb-head button:focus-visible { background:rgba(255,255,255,.28); outline:none; }
+  .sb-tabs { display:flex; flex-wrap:wrap; gap:6px; padding:8px 14px; border-bottom:1px solid var(--line); background:#f8fafc; }
+  .sb-tabs button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:4px 12px; font:inherit; font-size:12px; cursor:pointer; max-width:360px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .sb-tabs button.on { background:var(--pri); border-color:var(--pri); color:#fff; }
+  .sb-tabs button:focus-visible { outline:2px solid #f59e0b; outline-offset:1px; }
+  .sb-stage { position:relative; background:#0f172a; }
+  .sb-stage img { display:block; width:100%; max-height:calc(96vh - 150px); object-fit:contain; }
+  .sb-nav { position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:50%; border:0; background:rgba(255,255,255,.88); color:var(--pri); font-size:16px; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,.3); }
+  .sb-nav:hover, .sb-nav:focus-visible { background:#fff; outline:2px solid #f59e0b; }
+  .sb-nav:disabled { opacity:.3; cursor:default; }
+  .sb-nav.prev { left:12px; } .sb-nav.next { right:12px; }
+  .sb-foot { display:flex; justify-content:space-between; gap:10px; padding:7px 14px; font-size:12px; color:var(--muted); }
+  @media (max-width:640px) {
+    ol li { grid-template-columns:30px 1fr; } ol li .row-r { grid-column:2; justify-self:start; } .shot-thumb { width:96px; }
+    .sb-head { flex-wrap:wrap; } .sb-head .t { flex-basis:100%; } .sb-head .t span { word-break:break-all; }
+    .sb-nav { width:34px; height:34px; } .sb-foot span:last-child { display:none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1><i class="fa-solid fa-route"></i> คู่มือเดินตามขั้นตอน กิจกรรม 10.1 / 10.2 / 10.3</h1>
+  <input type="search" id="q" placeholder="ค้นหาชื่อขั้น / หน้า / บทบาท" oninput="filter()" />
+  <button type="button" class="hbtn" onclick="resetSamples()"><i class="fa-solid fa-rotate"></i> รีเซ็ตข้อมูลตัวอย่าง</button>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main>
+  <div class="help">
+    <b>วิธีใช้:</b> ดู <b>แผนผัง</b> ว่าแยกทางที่ไหน แล้วเดินตามลำดับ · คลิกกล่องในแผนผัง หรือกด <b>เปิดหน้า</b> ในรายการ
+    = สลับเป็นบทบาทของขั้นนั้น เตรียมเคสตัวอย่างที่อยู่ขั้นนั้น แล้วเปิดหน้าในแท็บใหม่
+    (ใช้เคสตัวอย่างที่อยู่ขั้นนั้นอยู่แล้ว ถ้าไม่มีจะสร้างเคสสาธิต DEMO- ที่ย้ายมาอยู่ขั้นนั้นให้) ·
+    เคสที่ต้องทำอยู่ในเมนู <b>รายการงาน</b> ของบทบาทนั้น ·
+    <b>ภาพหน้าจอ</b>: ชี้กล่องในแผนผังเพื่อดูภาพตัวอย่าง หรือกดภาพเล็ก / <b>ดูภาพ</b> ในรายการขั้น (มีภาพแยกตามทางเลือกในฟอร์ม)
+    <div style="margin-top:8px;font-size:.92em">
+      <b>ปรับล่าสุด (พ.ย. 2569):</b>
+      แท็บ <b>ภาพรวม</b> — แผนผังภาพรวมกิจกรรม 10 ตามผังกระบวนงานภาพรวม (เล่ม 4) คลิกกล่องเพื่อไปแผนผังละเอียดและไฮไลต์ขั้นในข้อนั้น ·
+      10.1 — ตัดหน้า 10/11/12, ผลมติบอร์ดเป็นช่องกรอกที่ค่าตั้งต้นมาให้ในหน้า 13 (แก้ได้ มีประวัติ) หลังผู้บริหารลงนามเข้าคิวนิติกรโดยตรง ·
+      10.2 — 10-2-03 เลือกบรรจุวาระ/ไม่บรรจุวาระ (ไม่บรรจุ = ไปสาขาเลย และลงนามแล้วเปิดหน้าถัดไปทันที 15/22/25), ตัดหน้า 10-2-35/36 (ธุรการรับมติบอร์ดแล้วไป 10-2-11 → 37 → 13 → 14, หนังสือแจ้งส่งถึงกอง/สำนักที่ส่งคำร้อง), 10-3-04 เลือกเสนอบอร์ด/ไม่เสนอบอร์ด (ไม่เสนอ = ข้าม 07/08/09 และ B3 ไป 10-3-13, กด "เปลี่ยนเป็นเสนอบอร์ด" กลับ 04 ได้), รับเรื่องเพิ่มเติมเลือกคำขอทุเลามีลิงก์ไป 10-3b-01 และมีปุ่มเปิดเคสลูก -B, 10-2-06 ให้เลขาฯ บันทึกมติรวมบันทึกผลมติเลขา, ตัด 04/05/07/33 ·
+      ทุกกิจกรรม — ผู้รับงานคนแรก (นิติกร / เลขาฯ) แก้ข้อมูลที่ธุรการกรอกตอนรับเรื่องได้ · ลิงก์หน้านี้อยู่ในเมนูสลับบทบาท
+    </div>
+    <div class="legend">
+      <span><i class="box"></i> ขั้นในระบบ (คลิกได้)</span>
+      <span><i class="dia"></i> จุดแยกทาง / ส่งกลับ (คลิกได้)</span>
+      <span><i class="ext"></i> นอกระบบ (บอร์ด / ศาล / อัยการ)</span>
+    </div>
+  </div>
+  <div id="acts"></div>
+</main>
+<div class="shot-hover" id="shotHover" aria-hidden="true"><img alt="" /><div class="cap"><b></b><span></span></div></div>
+<dialog class="shot-box" id="shotBox" aria-labelledby="sbTitle">
+  <div class="sb-head">
+    <div class="t"><b id="sbTitle"></b><span id="sbSub"></span></div>
+    <a id="sbOpenPage" target="_blank" href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i> เปิดหน้า</a>
+    <a id="sbFull" target="_blank" href="#"><i class="fa-solid fa-image"></i> เปิด PNG เต็ม</a>
+    <button type="button" data-sb="close" aria-label="ปิด"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="sb-tabs" id="sbTabs" role="tablist" aria-label="ทางเลือกในฟอร์ม"></div>
+  <div class="sb-stage">
+    <img id="sbImg" alt="" />
+    <button type="button" class="sb-nav prev" data-sb="prev" aria-label="ภาพก่อนหน้า"><i class="fa-solid fa-chevron-left"></i></button>
+    <button type="button" class="sb-nav next" data-sb="next" aria-label="ภาพถัดไป"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+  <div class="sb-foot"><span id="sbPos"></span><span>← → เลื่อนภาพ · Esc ปิด</span></div>
+</dialog>
+<script src="assets/ecmis-app.js?v=20261101_1"></script>
+<script src="assets/ecmis-activity10.js?v=20261101_1"></script>
+<script src="assets/ecmis-10-2.js"></script>
+<script src="assets/ecmis-10-3.js?v=20261027_causes"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<!-- ภาพหน้าจอต่อขั้น (สร้างด้วย video/tools/capture-screens.js) — ไม่มีไฟล์ = ไม่แสดงภาพ -->
+<script>window.SHOT_MANIFEST = {};</script>
+<script src="screenshots/manifest.js"></script>
+<script>
+  /* คู่มือเดินตามขั้นตอน 10.x — แผนผังและรายการขั้นเขียนตาม docs/activity10-simple-flow.md
+     + การเปลี่ยนแปลงล่าสุด (ชื่อผลคำพิพากษาใหม่, 10-3v-00 โหมดศาลปกครองสูงสุด, 10.1 ตัดหน้า 10-12, 10.2 รวม 03/05 และ 06/07)
+     node: t = s (ขั้นในระบบ) | j (จุดแยก) | x (นอกระบบ) | e (จบ) · r = บทบาท · p = หน้า */
+  const ACTS = [
+    {
+      id: "101", name: "กิจกรรม 10.1 ความเห็นแย้งอัยการ", color: "var(--a1)",
+      graphs: [{
+        title: "10.1 ทั้งสาย",
+        nodes: {
+          a02: { t: "s", l: "02 ธุรการ รับเรื่อง ลงทะเบียน (บังคับเฉพาะเลขที่เอกสาร ไม่มีการ์ดคำพิพากษา)", r: "admin_legal", p: "02-board-intake.html", sc: "PENDING_BOARD_INTAKE" },
+          a03: { t: "s", l: "03 ผอ.กอง ดูเอกสารอัยการ", r: "dir_legal", p: "03-prosecutor-doc.html", sc: "PENDING_DIRECTOR" },
+          a04: { t: "s", l: "04 ผอ.กอง มอบหมาย ผอ.กลุ่ม", r: "dir_legal", p: "04-legal-director-review.html", sc: "PENDING_DIRECTOR" },
+          a05: { t: "s", l: "05 ผอ.กลุ่ม มอบหมายนิติกร", r: "group_director", p: "05-group-director-review.html", sc: "PENDING_GROUP_DIRECTOR" },
+          a06: { t: "s", l: "06 นิติกร บันทึกความเห็น (แก้ข้อมูลรับเรื่องจาก 02 ได้)", r: "legal_officer", p: "06-officer-opinion.html", sc: "DRAFTING_OPINION" },
+          a07: { t: "j", l: "07 ผอ.กลุ่ม ตรวจร่าง", r: "group_director", p: "07-group-director-approval.html", sc: "PENDING_GROUP_REVIEW" },
+          a08: { t: "j", l: "08 ผอ.กอง ตรวจพิจารณา", r: "dir_legal", p: "08-legal-director-approval.html", sc: "PENDING_DIRECTOR_APPROVAL" },
+          a09: { t: "s", l: "09 ธุรการ ออกเลขส่ง เสนอผู้บริหาร", r: "admin_legal", p: "09-legal-admin-dispatch.html", sc: "PENDING_DISPATCH" },
+          r1: { t: "s", l: "รองเลขาฯ ลงนามรอบ 1 (ปุ่มในรายการงาน)", r: "deputy_sg", p: "01-work-inbox.html" },
+          a13: { t: "s", l: "13 นิติกร ตรวจ/แก้ผลมติ + ร่างหนังสือตามมติ", r: "legal_officer", p: "13-officer-final-doc.html", sc: "PENDING_OFFICER_FINAL_DOC" },
+          a14: { t: "s", l: "14 ผอ.กลุ่ม ตรวจร่าง", r: "group_director", p: "14-group-director-final-review.html", sc: "PENDING_GROUP_FINAL_REVIEW" },
+          a15: { t: "s", l: "15 ผอ.กอง ตรวจหนังสือ", r: "dir_legal", p: "15-legal-director-final-review.html", sc: "PENDING_DIRECTOR_FINAL_REVIEW" },
+          a16: { t: "s", l: "16 ธุรการ ออกเลขส่ง", r: "admin_legal", p: "16-legal-admin-final-dispatch.html", sc: "PENDING_FINAL_DISPATCH_ROUND2" },
+          r2: { t: "s", l: "รองเลขาฯ ลงนามรอบ 2 (ปุ่มในรายการงาน)", r: "deputy_sg", p: "01-work-inbox.html" },
+          a17: { t: "s", l: "17 ธุรการ รับหนังสือที่ลงนาม ส่งนิติกร", r: "admin_legal", p: "17-legal-admin-external-dispatch-receive.html", sc: "PENDING_ADMIN_SIGNED_RECEIVE|SUBMITTED_TO_EXEC_ROUND2" },
+          a18: { t: "s", l: "18 นิติกร ส่งหนังสือถึงอัยการ/อสส.", r: "legal_officer", p: "18-officer-external-dispatch.html", sc: "PENDING_OFFICER_EXTERNAL_DISPATCH|PENDING_OFFICER_FINAL_ACTION" },
+          x1: { t: "x", l: "อสส. วินิจฉัยชี้ขาด" },
+          a19: { t: "s", l: "19 ธุรการ รับผลคำวินิจฉัย อสส.", r: "admin_legal", p: "19-legal-admin-oag-verdict-intake.html", sc: "PENDING_ADMIN_OAG_VERDICT_INTAKE" },
+          a20: { t: "s", l: "20 ผอ.กอง ตรวจสอบ สั่งการ", r: "dir_legal", p: "20-legal-director-oag-verdict-review.html", sc: "PENDING_DIRECTOR_OAG_VERDICT_REVIEW" },
+          a21: { t: "s", l: "21 ผอ.กลุ่ม มอบหมายนิติกร", r: "group_director", p: "21-group-director-oag-verdict-review.html", sc: "PENDING_GROUP_OAG_VERDICT_REVIEW" },
+          a22: { t: "s", l: "22 นิติกร บันทึกผล แจ้ง ปิดเรื่อง", r: "legal_officer", p: "22-officer-case-closed-notify.html", sc: "PENDING_OFFICER_FINAL_NOTIFICATION" },
+          end: { t: "e", l: "จบ" },
+        },
+        edges: [
+          "a02-->a03", "a03-->a04", "a04-->a05", "a05-->a06", "a06-->a07",
+          "a07-- เห็นชอบ -->a08", "a07-. ส่งกลับ .->a06", "a08-- เห็นชอบ -->a09", "a08-. ไม่เห็นชอบ .->a06",
+          "a09-->r1", "r1-->a13", "a13-->a14", "a14-->a15", "a15-->a16",
+          "a16-->r2", "r2-->a17", "a17-->a18", "a18-->x1", "x1-->a19", "a19-->a20", "a20-->a21", "a21-->a22", "a22-->end",
+        ],
+      }],
+    },
+    {
+      id: "102", name: "กิจกรรม 10.2 คำขอเปิดเผยข้อมูลข่าวสาร", color: "var(--a2)",
+      graphs: [{
+        title: "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
+        nodes: {
+          c02: { t: "s", l: "02 ธุรการ รับคำขอ", r: "admin_legal", p: "02-board-intake.html" },
+          c01: { t: "s", l: "10-2-01 ผอ.กอง มอบหมาย", r: "dir_legal", p: "10-2-01-legal-director-assign.html" },
+          c02b: { t: "s", l: "10-2-02 ผอ.กลุ่ม มอบหมาย", r: "group_director", p: "10-2-02-group-director-assign.html" },
+          c03: { t: "s", l: "10-2-03 ฝ่ายเลขาฯ รายงานความเห็น + เลือกบรรจุวาระ (แก้ข้อมูลรับเรื่องได้) · ไม่บรรจุ+ลงนาม = เปิดหน้าถัดไปทันที (15/22/25) ไม่กลับกล่องงาน", r: "sub_secretariat", p: "10-2-03-secretariat-opinion.html" },
+          c06: { t: "s", l: "10-2-06 ฝ่ายเลขาฯ บันทึกมติ + บันทึกผลมติเลขา", r: "sub_secretariat", p: "10-2-06-subcommittee-resolution.html" },
+          c08: { t: "s", l: "10-2-08 ผอ.กอง ความเห็น (๕)", r: "dir_legal", p: "10-2-08-legal-director-propose.html" },
+          c09: { t: "j", l: "10-2-09 ธุรการ ออกเลขส่ง เลือกผู้บริหาร", r: "admin_legal", p: "10-2-09-legal-admin-dispatch.html" },
+          c32: { t: "s", l: "10-2-32 รองเลขาฯ ความเห็น (๖)", r: "deputy_sg", p: "10-2-32-deputy-sg-opinion-sign.html" },
+          c31: { t: "s", l: "10-2-31 เลขาฯ ความเห็น (๗)", r: "secgen", p: "10-2-31-secgen-opinion-sign.html" },
+          c10: { t: "j", l: "10-2-10 ธุรการ รับทราบมติ แยกทาง", r: "admin_legal", p: "10-2-10-legal-admin-receive-outcome.html" },
+          d15: { t: "s", l: "10-2-15 ฝ่ายเลขาฯ บันทึกไม่อนุญาต", r: "sub_secretariat", p: "10-2-15-secretariat-deny-memo.html" },
+          d16: { t: "s", l: "10-2-16 ผอ.กอง ลงนาม", r: "dir_legal", p: "10-2-16-legal-director-deny-propose.html" },
+          d17: { t: "s", l: "10-2-17 ธุรการ ออกเลขส่ง แจ้งผล", r: "admin_legal", p: "10-2-17-legal-admin-deny-dispatch-committee.html" },
+          e22: { t: "s", l: "10-2-22 ฝ่ายเลขาฯ บันทึกเปิดเผย", r: "sub_secretariat", p: "10-2-22-secretariat-close-memo.html" },
+          e23: { t: "s", l: "10-2-23 ผอ.กอง ลงนาม", r: "dir_legal", p: "10-2-23-legal-director-close-propose.html" },
+          e24: { t: "s", l: "10-2-24 ธุรการ ออกเลขส่ง แจ้งผล", r: "admin_legal", p: "10-2-24-legal-admin-close-dispatch.html" },
+          f25: { t: "s", l: "10-2-25 ฝ่ายเลขาฯ บันทึกเสนอเลขาธิการ", r: "sub_secretariat", p: "10-2-25-secretariat-committee-memo-draft.html" },
+          f27: { t: "s", l: "10-2-27 ผอ.กลุ่ม อนุมัติ", r: "group_director", p: "10-2-27-group-director-committee-approve.html" },
+          f26: { t: "s", l: "10-2-26 ผอ.กอง ความเห็น", r: "dir_legal", p: "10-2-26-legal-director-committee-opinion.html" },
+          f29: { t: "s", l: "10-2-29 ธุรการ ออกเลขส่ง เสนอรองเลขาฯ", r: "admin_legal", p: "10-2-29-legal-admin-committee-dispatch.html" },
+          b2: { t: "x", l: "บอร์ดมีมติรอบ 2 (ป๊อปอัป B2)" },
+          f30: { t: "s", l: "10-2-30 ธุรการ รับมติบอร์ด", r: "admin_legal", p: "10-2-30-legal-admin-receive-board-round2.html" },
+          g11: { t: "s", l: "10-2-11 ฝ่ายเลขาฯ ร่างหนังสือแจ้งมติ", r: "sub_secretariat", p: "10-2-11-secretariat-disclose-partial-notice-draft.html" },
+          g37: { t: "s", l: "10-2-37 ผอ.กลุ่ม ความเห็น ลงนาม", r: "group_director", p: "10-2-37-group-director-notice-review.html" },
+          g13: { t: "s", l: "10-2-13 ผอ.กอง ตรวจ ลงนาม", r: "dir_legal", p: "10-2-13-legal-director-disclose-partial-notice-sign.html" },
+          g14: { t: "s", l: "10-2-14 ธุรการ ออกเลขส่ง แจ้งกอง/สำนักที่ส่งคำร้อง", r: "admin_legal", p: "10-2-14-legal-admin-disclose-partial-notice-dispatch.html" },
+          end: { t: "e", l: "จบ (อุทธรณ์ได้ ดูแผนผังอุทธรณ์)" },
+        },
+        edges: [
+          "c02-->c01", "c01-->c02b", "c02b-->c03", "c03-- บรรจุวาระ -->c06", "c06-->c08", "c03-- ไม่บรรจุวาระ (ไม่อนุญาต) -->d15", "c03-- ไม่บรรจุวาระ (เสร็จสิ้นแล้ว) -->e22", "c03-- ไม่บรรจุวาระ (ไต่สวน) -->f25", "c08-->c09",
+          "c09-- รองเลขาฯ -->c32", "c09-- เลขาธิการ -->c31", "c32-->c10", "c31-->c10",
+          "c10-- ไม่อนุญาต -->d15", "d15-->d16", "d16-->d17", "d17-->end",
+          "c10-- เปิดเผย และคดีเสร็จสิ้น -->e22", "e22-->e23", "e23-->e24", "e24-->end",
+          "c10-- เปิดเผย และอยู่ระหว่างไต่สวน -->f25", "f25-->f27", "f27-->f26", "f26-->f29", "f29-->b2", "b2-->f30", "f30-->g11", "g11-->g37", "g37-->g13", "g13-->g14", "g14-->end",
+        ],
+      }, {
+        title: "10.2 อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล",
+        nodes: {
+          h0: { t: "j", l: "รับเรื่องอุทธรณ์ (เลือก 1 สาย)" },
+          h01: { t: "s", l: "appeal-01 ธุรการกองบริหารคดี (ส่วนกลาง)", r: "case_bureau_admin", p: "10-2-appeal-01-legal-admin-intake.html", sc: "L2_PENDING_APPEAL_INTAKE" },
+          h01b: { t: "s", l: "appeal-01b เจ้าหน้าที่เขต (สายเขต)", r: "district_admin", p: "10-2-appeal-01b-district-intake.html" },
+          h04: { t: "s", l: "appeal-04 นิติกรเจ้าของสำนวน ทำความเห็น (แก้ข้อมูลรับอุทธรณ์ได้)", r: "original_officer", p: "10-2-appeal-04-case-owner-opinion.html" },
+          h06: { t: "s", l: "appeal-06 คณะอนุฯ วินิจฉัยอุทธรณ์", r: "appeal_ruling_subcommittee", p: "10-2-appeal-06-subcommittee-ruling.html" },
+          h07: { t: "s", l: "appeal-07 ฝ่ายเลขาคณะอนุฯ บันทึกเสนอ", r: "appeal_subcommittee_secretariat", p: "10-2-appeal-07-secretariat-memo.html" },
+          h09: { t: "s", l: "appeal-09 ผอ.กองบริหารคดี เสนอบอร์ด", r: "case_bureau_director", p: "10-2-appeal-09-case-bureau-director-board-propose.html" },
+          b4: { t: "x", l: "บอร์ดมีมติต่อคำอุทธรณ์ (ป๊อปอัป B4)" },
+          h12: { t: "s", l: "appeal-12 เลขาฯ ติดตามคดี ทำหนังสือแจ้งผล", r: "case_tracking_secretary", p: "10-2-appeal-12-tracking-secretary-notice-draft.html", sc: "L2_PENDING_APPEAL_NOTICE_DRAFT" },
+          h13: { t: "s", l: "appeal-13 นิติกรเจ้าของสำนวน แจ้งผู้อุทธรณ์", r: "original_officer", p: "10-2-appeal-13-case-owner-notify-appellant.html" },
+          end: { t: "e", l: "จบ" },
+        },
+        edges: ["h0-- ส่วนกลาง -->h01", "h0-- เขต -->h01b", "h01-->h04", "h01b-->h04", "h04-->h06", "h06-->h07", "h07-->h09", "h09-->b4", "b4-->h12", "h12-->h13", "h13-->end"],
+      }],
+    },
+    {
+      id: "103", name: "กิจกรรม 10.3 คดีปกครอง", color: "var(--a3)",
+      graphs: [{
+        key: "103main",
+        title: "10.3 รับคำฟ้อง และคำให้การ (สายหลัก)",
+        nodes: {
+          m02: { t: "s", l: "02 ธุรการ รับคดีปกครอง", r: "admin_legal", p: "02-board-intake.html" },
+          m3a: { t: "s", l: "10-3-02 ผอ.กอง ลงนามมอบหมาย", r: "dir_legal", p: "10-3-02-legal-director-assign.html" },
+          m3b: { t: "s", l: "10-3-03 ผอ.กลุ่มงานคดี มอบหมายนิติกร", r: "case_group_director", p: "10-3-03-group-director-assign.html" },
+          m04: { t: "j", l: "10-3-04 นิติกร ตรวจคำฟ้อง ทำความเห็น", r: "case_legal_officer", p: "10-3-04-lawyer-review-complaint.html" },
+          m07: { t: "s", l: "10-3-07 ผอ.กลุ่มงานคดี เห็นชอบ", r: "case_group_director", p: "10-3-07-group-director-approve.html" },
+          m08: { t: "s", l: "10-3-08 ผอ.กอง ลงนามผ่าน", r: "dir_legal", p: "10-3-08-legal-director-sign.html" },
+          m09: { t: "s", l: "10-3-09 ธุรการ เสนอมติตามลำดับชั้น", r: "admin_legal", p: "10-3-09-legal-admin-dispatch.html" },
+          b3: { t: "x", l: "บอร์ดมีมติมอบอำนาจ (ป๊อปอัป B3)" },
+          m13: { t: "s", l: "10-3-13 นิติกร ขยายเวลา ร่างคำให้การ", r: "case_legal_officer", p: "10-3-13-lawyer-request-extension.html" },
+          m15: { t: "s", l: "10-3-15 ผอ.กลุ่มงานคดี ตรวจร่าง", r: "case_group_director", p: "10-3-15-group-director-review-answer.html" },
+          m16: { t: "s", l: "10-3-16 ผอ.กอง ตรวจร่าง", r: "dir_legal", p: "10-3-16-legal-director-review-answer.html" },
+          m17: { t: "s", l: "10-3-17 ธุรการ ออกเลข", r: "admin_legal", p: "10-3-17-legal-admin-internal-dispatch-answer.html" },
+          m23: { t: "s", l: "10-3-23 นิติกร ส่งเอกสารถึงสำนักงานคดีปกครอง", r: "case_legal_officer", p: "10-3-23-lawyer-collect-documents.html" },
+          x6: { t: "x", l: "ศาลปกครองชั้นต้นพิพากษา" },
+          tov: { t: "e", l: "ไปแผนผังคำพิพากษา (10-3v-00)" },
+          tst: { t: "e", l: "ไปแผนผัง ทุเลา (เคสลูก -B) — คลิก", go: "103stay" },
+          tad: { t: "e", l: "ไปแผนผัง รับเรื่องเพิ่มเติม — คลิก", go: "103add" },
+        },
+        edges: [
+          "m02-->m3a", "m3a-->m3b", "m3b-->m04", "m04-- เสนอบอร์ด -->m07", "m07-->m08", "m08-->m09", "m09-->b3", "b3-->m13",
+          "m13-->m15", "m15-->m16", "m16-->m17", "m17-->m23", "m23-->x6", "x6-->tov",
+          "m04-. มีคำขอทุเลา สร้างเคสลูก .->tst", "m04-. ไม่เสนอบอร์ด (ข้าม 07-09 + B3) .->m13", "m13-. เปลี่ยนเป็นเสนอบอร์ด .->m04",
+          "m04-. รับเรื่องเพิ่มเติมได้ทุกขั้นก่อนพิพากษา .->tad",
+        ],
+      }, {
+        key: "103stay",
+        title: "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (เคสลูก -B)",
+        nodes: {
+          sfrom: { t: "e", l: "กลับแผนผังสายหลัก (จาก 10-3-04 มีคำขอทุเลา → สร้างเคสลูก) — คลิก", go: "103main" },
+          s01: { t: "s", l: "10-3b-01 นิติกร ร่างคำชี้แจงคัดค้าน", r: "case_legal_officer", p: "10-3b-01-lawyer-draft-stay-objection.html" },
+          s1a: { t: "j", l: "10-3b-01a ผอ.กลุ่มงานคดี ตรวจร่าง", r: "case_group_director", p: "10-3b-01a-group-director-review-stay-objection.html" },
+          s1b: { t: "j", l: "10-3b-01b ผอ.กอง ตรวจร่าง", r: "dir_legal", p: "10-3b-01b-legal-director-review-stay-objection.html" },
+          s02: { t: "s", l: "10-3b-02 ธุรการ ออกเลข (ส่งออก ปป0001 + บันทึกเสนอ ปป0002) พิมพ์ฉบับจริง", r: "admin_legal", p: "10-3b-02-legal-admin-number-stay-objection.html" },
+          s2a: { t: "j", l: "10-3b-02a เลขาธิการ ตรวจร่าง (ไม่มอบรองเลขาธิการ)", r: "secgen", p: "10-3b-02a-secgen-review-stay-objection.html" },
+          xc: { t: "x", l: "ประธาน ป.ป.ท. ลงนามจริงบนกระดาษ (นอกระบบ)" },
+          s03: { t: "j", l: "10-3b-03 นิติกร ส่งคำชี้แจงต่อศาล", r: "case_legal_officer", p: "10-3b-03-lawyer-dispatch-stay-objection.html" },
+          xs: { t: "x", l: "ศาลมีคำสั่งเรื่องทุเลา" },
+          s04: { t: "s", l: "10-3b-04 ธุรการ รับคำสั่งศาล (ศาลให้ทุเลา/ยกคำขอ)", r: "admin_legal", p: "10-3b-04-legal-admin-court-order-intake.html" },
+          s05: { t: "s", l: "10-3b-05 นิติกร ร่างคำอุทธรณ์คำสั่งทุเลา", r: "case_legal_officer", p: "10-3b-05-lawyer-draft-stay-appeal.html" },
+          s06: { t: "j", l: "10-3b-06 ผอ.กลุ่ม ตรวจร่าง เสนอ ผอ.กอง (ไม่ลงนาม)", r: "case_group_director", p: "10-3b-06-group-director-review-stay-appeal.html" },
+          s07: { t: "j", l: "10-3b-07 ผอ.กอง ลงนาม", r: "dir_legal", p: "10-3b-07-legal-director-sign-stay-appeal.html" },
+          s08: { t: "s", l: "10-3b-08 นิติกร ส่งคำอุทธรณ์ต่อศาลปกครอง", r: "case_legal_officer", p: "10-3b-08-lawyer-file-stay-appeal.html" },
+          send: { t: "e", l: "จบ (เคสลูก)" },
+        },
+        edges: [
+          "sfrom-->s01", "s01-->s1a", "s1a-. ส่งกลับ .->s01", "s1a-->s1b", "s1b-. ส่งกลับ .->s1a",
+          "s1b-->s02", "s02-. ส่งกลับ .->s1b", "s02-->s2a", "s2a-. ส่งกลับ .->s1b", "s2a-->xc", "xc-->s03", "s03-. ประธานฯ ไม่ลงนาม .->s01", "s03-->xs", "xs-->s04",
+          "s04-->s05", "s04-. ศาลยกคำขอ .->send", "s05-->s06", "s06-. ส่งกลับ .->s05", "s06-->s07", "s07-. ส่งกลับ .->s06", "s07-->s08", "s08-->send",
+        ],
+      }, {
+        key: "103add",
+        title: "10.3 รับเรื่องเพิ่มเติม (ศาลสั่งให้ทำเอกสารเพิ่มเติม)",
+        nodes: {
+          afrom: { t: "e", l: "กลับแผนผังสายหลัก (รับได้ทุกขั้นก่อนพิพากษา สถานะ L3_*) — คลิก", go: "103main" },
+          ai: { t: "s", l: "10-3-add-intake ธุรการ / นิติกร รับเรื่องเพิ่มเติม", r: "admin_legal", p: "10-3-add-intake.html", sc: "L3_AWAITING_JUDGMENT" },
+          aa: { t: "s", l: "10-3-add-additional นิติกร จัดทำ บันทึกเสนอ + หนังสือนำส่ง ลงนามจริง แนบสแกน ออกเลข ส่ง", r: "case_legal_officer", p: "10-3-add-additional.html", sc: "L3_AWAITING_JUDGMENT", item: true },
+          aend: { t: "e", l: "จบ กลับเคสหลัก" },
+        },
+        edges: [
+          "afrom-->ai", "ai-->aa", "aa-->aend",
+        ],
+      }, {
+        key: "103verdict",
+        title: "10.3 คำพิพากษา และทางอุทธรณ์",
+        nodes: {
+          v00: { t: "j", l: "10-3v-00 ธุรการ รับคำพิพากษา (เลือกชั้นศาล)", r: "admin_legal", p: "10-3v-00-legal-admin-verdict-intake.html" },
+          v02: { t: "s", l: "10-3v-02 ผอ.กอง มอบหมาย", r: "dir_legal", p: "10-3v-02-legal-director-assign.html" },
+          v03: { t: "s", l: "10-3v-03 ผอ.กลุ่มงานคดี มอบหมายนิติกร", r: "case_group_director", p: "10-3v-03-group-director-assign.html" },
+          v04: { t: "s", l: "10-3v-04 นิติกร วิเคราะห์ผล (บันทึกร่างได้)", r: "case_legal_officer", p: "10-3v-04-lawyer-verdict-analysis.html" },
+          v05: { t: "j", l: "10-3v-05 ผอ.กลุ่มงานคดี เห็นชอบ", r: "case_group_director", p: "10-3v-05-group-director-approve.html" },
+          v06: { t: "j", l: "10-3v-06 ผอ.กอง กำหนดแนวทาง", r: "dir_legal", p: "10-3v-06-legal-director-decide.html" },
+          v07: { t: "s", l: "10-3v-07 นิติกร ปิดสำนวน", r: "case_legal_officer", p: "10-3v-07-lawyer-close-case.html" },
+          v08: { t: "s", l: "10-3v-08 ธุรการ รับหนังสือคำแก้อุทธรณ์", r: "admin_legal", p: "10-3v-08-legal-admin-appeal-intake.html" },
+          v10: { t: "s", l: "10-3v-10 ผอ.กลุ่มงานคดี มอบหมาย", r: "case_group_director", p: "10-3v-10-group-director-assign.html" },
+          v11: { t: "s", l: "10-3v-11 นิติกร ร่างคำแก้อุทธรณ์", r: "case_legal_officer", p: "10-3v-11-lawyer-draft-appeal-reply.html" },
+          v12: { t: "s", l: "10-3v-12 ผอ.กลุ่มงานคดี เห็นชอบ", r: "case_group_director", p: "10-3v-12-group-director-approve.html" },
+          v13: { t: "s", l: "10-3v-13 ผอ.กอง ลงนาม", r: "dir_legal", p: "10-3v-13-legal-director-sign.html" },
+          v14: { t: "s", l: "10-3v-14 ธุรการ ออกเลขส่ง", r: "admin_legal", p: "10-3v-14-legal-admin-dispatch.html" },
+          v15: { t: "s", l: "10-3v-15 นิติกร ส่งคำแก้อุทธรณ์ (บันทึกผลศาลสูงสุดได้)", r: "case_legal_officer", p: "10-3v-15-lawyer-send-appeal-reply.html" },
+          v18: { t: "s", l: "10-3v-18 ผอ.กลุ่มงานคดี มอบหมาย", r: "case_group_director", p: "10-3v-18-group-director-assign1.html" },
+          v19: { t: "s", l: "10-3v-19 นิติกร ลงทะเบียน เสนอความเห็น", r: "case_legal_officer", p: "10-3v-19-lawyer-register.html" },
+          v20: { t: "j", l: "10-3v-20 ผอ.กลุ่มงานคดี ยืนยันความเห็น", r: "case_group_director", p: "10-3v-20-group-director-approve1.html" },
+          v22: { t: "s", l: "10-3v-22 ผอ.กลุ่มงานคดี ตรวจร่างคำอุทธรณ์", r: "case_group_director", p: "10-3v-22-group-director-review-appeal.html" },
+          v23: { t: "s", l: "10-3v-23 ผอ.กอง ลงนาม", r: "dir_legal", p: "10-3v-23-legal-director-sign-appeal.html" },
+          v24: { t: "s", l: "10-3v-24 ธุรการ ออกเลขส่ง", r: "admin_legal", p: "10-3v-24-legal-admin-dispatch.html" },
+          v25: { t: "s", l: "10-3v-25 นิติกร ส่งคำอุทธรณ์ (บันทึกผลศาลสูงสุดได้)", r: "case_legal_officer", p: "10-3v-25-lawyer-send-appeal.html" },
+          v26: { t: "s", l: "10-3v-26 ผอ.กลุ่มงานคดี เห็นชอบเสนอบอร์ด", r: "case_group_director", p: "10-3v-26-group-director-board-approve.html" },
+          v27: { t: "s", l: "10-3v-27 ผอ.กอง เห็นชอบ", r: "dir_legal", p: "10-3v-27-legal-director-board-approve.html" },
+          v28: { t: "s", l: "10-3v-28 ธุรการ เสนอมติตามลำดับชั้น", r: "admin_legal", p: "10-3v-28-legal-admin-board-propose.html" },
+          b5: { t: "x", l: "บอร์ดมีมติ (ป๊อปอัป B5)" },
+          v29: { t: "s", l: "10-3v-29 ธุรการ รับมติให้อุทธรณ์", r: "admin_legal", p: "10-3v-29-legal-admin-board-appeal-intake.html" },
+          v32: { t: "s", l: "10-3v-32 นิติกร ร่างคำอุทธรณ์", r: "case_legal_officer", p: "10-3v-32-lawyer-draft-appeal2.html" },
+          v33: { t: "s", l: "10-3v-33 ผอ.กลุ่มงานคดี เห็นชอบ (ไม่ลงนาม)", r: "case_group_director", p: "10-3v-33-group-director-review-appeal2.html" },
+          v34: { t: "s", l: "10-3v-34 ผอ.กอง ลงนาม", r: "dir_legal", p: "10-3v-34-legal-director-sign-appeal2.html" },
+          v35: { t: "s", l: "10-3v-35 ธุรการ ออกเลขส่ง", r: "admin_legal", p: "10-3v-35-legal-admin-dispatch2.html" },
+          v36: { t: "s", l: "10-3v-36 นิติกร ส่งคำอุทธรณ์ ดาวน์โหลดเอกสาร", r: "case_legal_officer", p: "10-3v-36-lawyer-send-appeal2.html" },
+          v37: { t: "s", l: "10-3v-37 ธุรการ รับมติไม่อุทธรณ์", r: "admin_legal", p: "10-3v-37-legal-admin-no-appeal-intake.html" },
+          v40: { t: "s", l: "10-3v-40 นิติกร จัดทำหนังสือ", r: "case_legal_officer", p: "10-3v-40-lawyer-no-appeal-intake.html" },
+          v45: { t: "s", l: "10-3v-45 ผอ.กลุ่มงานคดี ตรวจหนังสือ", r: "case_group_director", p: "10-3v-45-group-director-review3.html" },
+          v46: { t: "s", l: "10-3v-46 ผอ.กอง ลงนาม", r: "dir_legal", p: "10-3v-46-legal-director-sign3.html" },
+          v47: { t: "s", l: "10-3v-47 ธุรการ ออกเลข", r: "admin_legal", p: "10-3v-47-legal-admin-dispatch3.html" },
+          v48: { t: "s", l: "10-3v-48 นิติกร ส่งหนังสือ ปิดสำนวน", r: "case_legal_officer", p: "10-3v-48-lawyer-send-close.html" },
+          xsup: { t: "x", l: "ศาลปกครองสูงสุดพิพากษา" },
+          fin: { t: "e", l: "คดีถึงที่สุด" },
+          end: { t: "e", l: "จบ ปิดสำนวน" },
+        },
+        edges: [
+          "v00-- ศาลปกครองสูงสุด -->fin",
+          "v00-- ชั้นต้น -->v02", "v02-->v03", "v03-->v04", "v04-->v05", "v05-. ส่งกลับ .->v04", "v05-->v06", "v06-. ส่งกลับ .->v05",
+          "v06-- ยกฟ้อง ไม่มีผู้อุทธรณ์ -->v07", "v07-->end",
+          "v06-- ยกฟ้อง ผู้ฟ้องอุทธรณ์ -->v08", "v08-->v10", "v10-->v11", "v11-->v12", "v12-->v13", "v13-->v14", "v14-->v15", "v15-->xsup",
+          "v06-- เพิกถอนคำสั่ง หรือคำพิพากษาอื่น -->v18", "v18-->v19", "v19-->v20",
+          "v20-- เห็นควรอุทธรณ์ -->v22", "v22-->v23", "v23-->v24", "v24-->v25", "v25-->xsup",
+          "v20-- เห็นควรไม่อุทธรณ์ -->v26", "v26-->v27", "v27-->v28", "v28-->b5",
+          "b5-- ให้อุทธรณ์ -->v29", "v29-->v32", "v32-->v33", "v33-->v34", "v34-->v35", "v35-->v36", "v36-->xsup",
+          "b5-- ไม่อุทธรณ์ -->v37", "v37-->v40", "v40-->v45", "v45-->v46", "v46-->v47", "v47-->v48", "v48-->end",
+          "xsup-->fin",
+        ],
+      }],
+    },
+  ];
+
+  /* ---- ภาพรวมกิจกรรม 10 — ตาม docs/main-doc/เล่ม 4 …/01 ผังกระบวนงานภาพรวม/กิจกรรมที่ 10 ผังกระบวนงานภาพรวม.drawio
+     (3 ช่องทาง: กองกฎหมาย / กลุ่มงานความเห็นแย้ง / กลุ่มงานคดี) · คลิกกล่อง = ไปแผนผังละเอียด + ไฮไลต์ขั้นที่อยู่ในข้อนั้น ---- */
+  /* แต่ละช่องทาง = แถบแนวนอน (เรียงตาม drawio) · แต่ละส่วนในแถบ = แผนผัง mermaid ของตัวเอง (ไม่มีเส้นข้ามแถบ ใช้กล่อง "ไป/จาก เรื่องใด?" แทน) */
+  const OV_LANES = [
+    {
+      name: "กองกฎหมาย", bg: "#f5f3ff", bar: "#e9e3fb", ink: "#4c1d95",
+      parts: [{
+        title: "",
+        lines: [
+          'ov_s((" เริ่ม ")) --> ov_t0["ธุรการกองกฎหมายรับเรื่อง<br/>ผอ.กองกฎหมาย มอบหมาย"] --> ov_g0{{"เรื่องใด?"}}',
+          'ov_g0 -->|"10.1 ความเห็นอัยการ"| ov_to1>"ไป 10.1 (กลุ่มงานความเห็นแย้ง)"]',
+          'ov_g0 -->|"10.2 เปิดเผยข้อมูล"| ov_to2>"ไป 10.2 (กลุ่มงานความเห็นแย้ง)"]',
+          'ov_g0 -->|"10.3 คดีปกครอง"| ov_to3>"ไป 10.3 (กลุ่มงานคดี)"]',
+          "class ov_to1,ov_to2,ov_to3 lk",
+        ],
+      }],
+    },
+    {
+      name: "กลุ่มงานความเห็นแย้ง", bg: "#f0fdf4", bar: "#d5f2dc", ink: "#14532d",
+      parts: [{
+        title: "10.1 สำนวนคดีในชั้นอัยการและชั้นศาล",
+        lines: [
+          'ov_in1>"เรื่องใด? = 10.1"] --> ov_101_1["1. รับเรื่องจากอัยการ เสนอเลขาธิการ/<br/>คณะกรรมการ ป.ป.ท."] --> ov_101_2["2. รับผลมติร่าง และส่งหนังสือ<br/>ถึงอัยการ/อสส."] --> ov_101_3["3. รับคำวินิจฉัย<br/>อัยการสูงสุดคดีถึงที่สุด"] --> ov_101_e((" สิ้นสุด "))',
+          "class ov_in1 lk",
+        ],
+      }, {
+        title: "10.2 คำขอเปิดเผยข้อมูลข่าวสาร",
+        lines: [
+          'ov_in2>"เรื่องใด? = 10.2"] --> ov_102_1["1. รับคำขอพิจารณามีมติ<br/>เสนอผู้บริหาร"] --> ov_102_j1{{"ผลการพิจารณา?"}}',
+          'ov_102_j1 -->|"ไม่บรรจุวาระ / ไม่เปิดเผย /<br/>เปิดเผย คดีแล้วเสร็จ"| ov_102_3["3. แจ้งผลกอง/<br/>สำนักที่ส่งคำร้อง"]',
+          'ov_102_j1 -->|"เปิดเผยอยู่<br/>ระหว่างไต่สวน"| ov_102_2["2. เสนอคณะกรรมการ ป.ป.ท.<br/>กรณีเปิดเผยอยู่ระหว่างไต่สวน"] --> ov_102_3',
+          'ov_102_3 --> ov_102_j2{{"ผู้ยื่นอุทธรณ์?"}}',
+          'ov_102_j2 -->|"อุทธรณ์"| ov_102_4["4. รับอุทธรณ์<br/>แจ้งผลอุทธรณ์"] --> ov_102_e((" สิ้นสุด "))',
+          'ov_102_j2 -->|"ไม่อุทธรณ์"| ov_102_e',
+          "class ov_in2 lk",
+        ],
+      }],
+    },
+    {
+      name: "กลุ่มงานคดี", bg: "#fdf2f8", bar: "#f7dcea", ink: "#831843",
+      parts: [{
+        title: "10.3 คดีปกครอง",
+        lines: [
+          'ov_in3>"เรื่องใด? = 10.3"] --> ov_103_1["1. รับหมายเรียกทำ<br/>คำให้การ/ คำชี้แจง"] -->|"รอคำพิพากษา"| ov_103_3["3. รับคำพิพากษากำหนด<br/>แนวทางและคำแก้อุทธรณ์"] --> ov_103_j{{"ผลคดี?"}}',
+          'ov_103_j -->|"เพิกถอนคำสั่ง<br/>หรือคำพิพากษาอื่น"| ov_103_4["4. พิจารณาและยื่นอุทธรณ์<br/>/ แจ้งไม่อุทธรณ์"] --> ov_103_e2((" สิ้นสุด "))',
+          'ov_103_j -->|"ยกฟ้อง (ปิดสำนวน /<br/>คำแก้อุทธรณ์ในข้อ 3)"| ov_103_e1((" สิ้นสุด "))',
+          "class ov_in3 lk",
+        ],
+      }, {
+        title: "กระบวนงานย่อย - ก่อนมีคำพิพากษา (เริ่มได้ระหว่างข้อ 1–3)",
+        lines: [
+          'ov_sub_s((" เริ่ม ")) --> ov_103_2["2. เรื่องระหว่างคดี<br/>(ทุเลา / เพิ่มเติม)"] --> ov_sub_e((" สิ้นสุด "))',
+        ],
+      }],
+    },
+  ];
+  /* ชนิดกล่องตาม id: ov_*_e / ov_s = จุดเริ่ม/จบ · j = จุดแยก · ที่เหลือที่คลิกได้ = ขั้น */
+  const OV_DEFS = [
+    "classDef st fill:#eef2ff,stroke:#1e3a8a,stroke-width:1.5px,color:#0f172a",
+    "classDef jn fill:#fef3c7,stroke:#b45309,stroke-width:1.5px,color:#0f172a",
+    "classDef en fill:#dcfce7,stroke:#16a34a,color:#166534",
+    "classDef lk fill:#fff,stroke:#94a3b8,stroke-dasharray:4 3,color:#475569",
+  ];
+  function ovPartMermaid(part) {
+    const text = part.lines.join("\n");
+    const ids = Array.from(new Set(text.match(/\bov_\w+/g) || []));
+    const out = ["flowchart LR"].concat(part.lines.map((l) => "  " + l), OV_DEFS.map((l) => "  " + l));
+    ids.forEach((id) => {
+      if (/^ov_(s|sub_s)$|_e\d?$/.test(id)) out.push("  class " + id + " en");
+      else if (/_j\d?$|^ov_g0$/.test(id)) out.push("  class " + id + " jn");
+      else if (!/^ov_(in|to)\d$/.test(id)) out.push("  class " + id + " st");
+      if (OV_TARGETS[id]) out.push("  click " + id + " ovGo");
+    });
+    return out.join("\n");
+  }
+  /* กล่องภาพรวม → แผนผังละเอียด: act = แท็บที่เปิด ("" = ทั้งหมด) · on = [[skey แผนผัง, [กล่อง] | "*" ทั้งแผนผัง]] */
+  const OV_TARGETS = {
+    ov_t0: { act: "", on: [["101.0", ["a02", "a03", "a04"]], ["102.0", ["c02", "c01"]], ["103.103main", ["m02", "m3a"]]] },
+    ov_101_1: { act: "101", on: [["101.0", ["a02", "a03", "a04", "a05", "a06", "a07", "a08", "a09", "r1"]]] },
+    ov_101_2: { act: "101", on: [["101.0", ["a13", "a14", "a15", "a16", "r2", "a17", "a18"]]] },
+    ov_101_3: { act: "101", on: [["101.0", ["x1", "a19", "a20", "a21", "a22", "end"]]] },
+    ov_102_1: { act: "102", on: [["102.0", ["c02", "c01", "c02b", "c03", "c06", "c08", "c09", "c32", "c31", "c10"]]] },
+    ov_102_j1: { act: "102", on: [["102.0", ["c03", "c10"]]] },
+    ov_102_2: { act: "102", on: [["102.0", ["f25", "f27", "f26", "f29", "b2", "f30"]]] },
+    ov_102_3: { act: "102", on: [["102.0", ["d15", "d16", "d17", "e22", "e23", "e24", "g11", "g37", "g13", "g14", "end"]]] },
+    ov_102_j2: { act: "102", on: [["102.0", ["end"]], ["102.1", ["h0"]]] },
+    ov_102_4: { act: "102", on: [["102.1", "*"]] },
+    ov_103_1: { act: "103", on: [["103.103main", ["m02", "m3a", "m3b", "m04", "m07", "m08", "m09", "b3", "m13", "m15", "m16", "m17", "m23", "x6"]]] },
+    ov_103_2: { act: "103", on: [["103.103stay", "*"], ["103.103add", "*"]] },
+    ov_103_3: { act: "103", on: [["103.103verdict", ["v00", "v02", "v03", "v04", "v05", "v06", "v07", "v08", "v10", "v11", "v12", "v13", "v14", "v15", "xsup", "fin"]]] },
+    ov_103_j: { act: "103", on: [["103.103verdict", ["v06"]]] },
+    ov_103_4: { act: "103", on: [["103.103verdict", ["v18", "v19", "v20", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "b5", "v29", "v32", "v33", "v34", "v35", "v36", "v37", "v40", "v45", "v46", "v47", "v48", "end"]]] },
+  };
+
+  const ROLES = (window.ECMIS && window.ECMIS.ROLES) || [];
+  const roleText = (id) => {
+    const r = ROLES.find((x) => x.id === id);
+    return r ? r.title + (r.name ? " (" + r.name + ")" : "") : id || "";
+  };
+  const roleShort = (id) => {
+    const r = ROLES.find((x) => x.id === id);
+    return r ? r.title : id || "";
+  };
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[m]);
+  /* ข้อความในกล่อง mermaid — ตัดอักขระที่ทำให้ไวยากรณ์พัง */
+  const mm = (s) => String(s || "").replace(/["<>]/g, "");
+
+  /* node id ของ mermaid ต้องไม่ซ้ำข้ามแผนผัง — เติม prefix ตามลำดับแผนผัง */
+  const NODE_INDEX = {};
+  const JUMP_INDEX = {};
+  window.jumpTo = function (nid) {
+    const el = document.getElementById("gr-" + JUMP_INDEX[nid]);
+    if (!el) return;
+    el.open = true;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    el.classList.add("flash");
+    setTimeout(() => el.classList.remove("flash"), 1600);
+  };
+  function mermaidText(g, gi) {
+    const pre = "g" + gi + "_";
+    const lines = ["flowchart TD"];
+    Object.keys(g.nodes).forEach((id) => {
+      const n = g.nodes[id];
+      const label = mm(n.l) + (n.r ? "<br/><small>" + mm(roleShort(n.r)) + "</small>" : "");
+      const nid = pre + id;
+      if (n.t === "j") lines.push("  " + nid + '{{"' + label + '"}}');
+      else if (n.t === "x") lines.push("  " + nid + '(["' + label + '"])');
+      else if (n.t === "e") lines.push("  " + nid + '((" ' + mm(n.l) + ' "))');
+      else lines.push("  " + nid + '["' + label + '"]');
+      lines.push("  class " + nid + " " + ({ s: "st", j: "jn", x: "ex", e: "en" })[n.t]);
+      if (n.p) {
+        NODE_INDEX[nid] = Object.assign({ act: g.act, key: g.skey + "." + id }, n);
+        lines.push("  click " + nid + " goNode");
+      } else if (n.go) {
+        /* กล่องลิงก์ข้ามแผนผัง (main ↔ sub) — คลิกแล้วเลื่อนไปการ์ดแผนผังปลายทาง */
+        JUMP_INDEX[nid] = n.go;
+        lines.push("  click " + nid + " jumpTo");
+      }
+    });
+    g.edges.forEach((e) => {
+      lines.push("  " + e.replace(/^(\w+)/, pre + "$1").replace(/(-->|\.->)(\w+)$/, "$1" + pre + "$2"));
+    });
+    lines.push("  classDef st fill:#eef2ff,stroke:#1e3a8a,stroke-width:1.5px,color:#0f172a");
+    lines.push("  classDef jn fill:#fef3c7,stroke:#b45309,stroke-width:1.5px,color:#0f172a");
+    lines.push("  classDef ex fill:#fff,stroke:#94a3b8,stroke-dasharray:4 3,color:#64748b");
+    lines.push("  classDef en fill:#dcfce7,stroke:#16a34a,color:#166534");
+    return lines.join("\n");
+  }
+
+  /* ---- เตรียมเคสตัวอย่างให้อยู่ขั้นของกล่องที่คลิก ---- */
+  const A = window.Activity10;
+  const STEP_APIS = { "102": window.Activity102, "103": window.Activity103 };
+  const isStepList = (v) => Array.isArray(v) && v.length && v.every((s) => s && typeof s === "object" && s.page);
+  /* สถานะที่ "รอ" หน้านี้ (สถานะของขั้นก่อนหน้า หรือ entryStatus) จากตารางขั้นของ Activity102/103 */
+  function entriesFor(page, actId) {
+    const api = STEP_APIS[actId];
+    const out = [];
+    if (!api) return out;
+    const scan = (arr) => arr.forEach((s, i) => {
+      if (s.page !== page) return;
+      if (s.entryStatus) out.push(s.entryStatus);
+      else if (i > 0 && arr[i - 1].statusCode) out.push(arr[i - 1].statusCode);
+    });
+    Object.keys(api).forEach((k) => {
+      const v = api[k];
+      if (isStepList(v)) scan(v);
+      else if (v && typeof v === "object" && !Array.isArray(v)) Object.values(v).forEach((x) => { if (isStepList(x)) scan(x); });
+    });
+    if (api.ROUTES) Object.keys(api.ROUTES).forEach((code) => { if (api.ROUTES[code] === page) out.push(code); });
+    return out.filter((c, i, all) => c && all.indexOf(c) === i);
+  }
+  /* เคสประเภทไหนใช้กับหน้านี้ */
+  function kindOf(page, actId) {
+    const cat = (c) => String(c.category || "");
+    if (actId === "101") return (c) => (A.isCase101 ? A.isCase101(c) : cat(c).indexOf("10.1") === 0);
+    if (actId === "102") return (c) => cat(c).indexOf("10.2") === 0;
+    if (/^10-3b-/.test(page)) return (c) => !!c.l3ParentCaseId;
+    if (/^10-3v-/.test(page)) return (c) => c.l3CaseType === "verdict";
+    return (c) => cat(c).indexOf("10.3") === 0 && c.l3CaseType !== "verdict" && !c.l3ParentCaseId;
+  }
+  /* หน้ารับเรื่อง / หน้ารายการงาน ไม่ต้องมีเคส */
+  const NO_CASE = /^(01-work-inbox|02-board-intake|10-3v-00-legal-admin-verdict-intake)\.html$/;
+
+  function prepareCase(n) {
+    if (!A || NO_CASE.test(n.p)) return null;
+    const entries = n.sc ? n.sc.split("|") : entriesFor(n.p, n.act);
+    if (!entries.length) return null;
+    const ok = kindOf(n.p, n.act);
+    const all = A.getCases();
+    const found = all.find((c) => entries.indexOf(c.statusCode) !== -1 && ok(c));
+    if (found) return found.id;
+    /* ไม่มีเคสที่ขั้นนี้ → สร้างเคสสาธิตจากเคสตัวอย่างประเภทเดียวกัน แล้วย้ายมาขั้นนี้ */
+    const tpl = all.find((c) => ok(c) && !/^DEMO-/.test(c.id));
+    if (!tpl) return null;
+    const id = "DEMO-" + n.p.replace(/\.html$/, "") + "/2569";
+    const demo = Object.assign({}, tpl, {
+      id: id,
+      statusCode: entries[0],
+      status: "สาธิต: " + n.l,
+      assignedRole: n.r,
+      l3DocDraft: undefined,
+    });
+    A.saveCases(all.filter((c) => c.id !== id).concat([demo]));
+    return id;
+  }
+
+  /* หน้า 10-3-add-additional ต้องมีรายการรับเรื่องเพิ่มเติม (?item=) — ไม่มีก็เพิ่มรายการตัวอย่าง 1 รายการให้เคสนั้น */
+  function ensureAdditionalItem(caseId) {
+    const c = A.getCases().find((x) => x.id === caseId) || {};
+    const items = c.l3AdditionalItems || [];
+    if (items.length) return items[0].id;
+    const now = new Date();
+    const day = (d) => new Date(now.getTime() + d * 864e5).toISOString().slice(0, 10);
+    const item = {
+      id: "ADD-DEMO-1", type: "EXPLAIN_MORE", typeOther: "", orderNo: "คส. 123/2569", orderDate: day(0), dueDate: day(15),
+      files: [], note: "ศาลสั่งให้ทำคำชี้แจงเพิ่มเติม (ข้อมูลตัวอย่าง)", recordedBy: "ธุรการกองกฎหมาย", recordedRole: "admin_legal",
+      recordedAt: now.toISOString(), status: "RECEIVED",
+    };
+    A.updateCase(caseId, { l3AdditionalItems: items.concat([item]) });
+    return item.id;
+  }
+
+  /* ลิงก์แบบ relative (./หน้า.html?id=…&role=…) — ใช้ได้ทั้ง localhost และ GitHub Pages
+     หน้าปลายทางตั้งบทบาทจาก ?role= เอง (ecmis-app.js) ไม่ต้องพึ่ง sessionStorage ข้ามแท็บ */
+  function stepUrl(n) {
+    const id = prepareCase(n);
+    const q = [];
+    if (id) q.push("id=" + encodeURIComponent(id));
+    if (n.r) q.push("role=" + encodeURIComponent(n.r));
+    if (id && n.item) q.push("item=" + encodeURIComponent(ensureAdditionalItem(id)));
+    return "./" + n.p + (q.length ? "?" + q.join("&") : "");
+  }
+  function openStep(n) {
+    window.open(stepUrl(n), "_blank");
+  }
+
+  /* ---- key ภาพหน้าจอต่อกล่อง: <กิจกรรม>.<key แผนผัง | ลำดับในกิจกรรม>.<กล่อง> (ไม่ขึ้นกับลำดับรวมของแผนผัง) ---- */
+  const STEP_BY_KEY = {};
+  ACTS.forEach((a) => a.graphs.forEach((g, i) => {
+    g.skey = a.id + "." + (g.key || i);
+    Object.keys(g.nodes).forEach((id) => {
+      const n = g.nodes[id];
+      if (n.p) STEP_BY_KEY[g.skey + "." + id] = Object.assign({ act: a.id, key: g.skey + "." + id, nid: id, graph: g.title }, n);
+    });
+  }));
+  const shotsOf = (key) => (window.SHOT_MANIFEST || {})[key] || null;
+  /* ให้ capture-screens.js อ่านรายการขั้น และเตรียมเคส/ลิงก์แบบเดียวกับปุ่ม «เปิดหน้า» */
+  window.PLAYTHROUGH = {
+    steps: () => Object.values(STEP_BY_KEY).map((n) => ({ key: n.key, act: n.act, nid: n.nid, graph: n.graph, label: n.l, role: n.r || "", page: n.p })),
+    stepUrl: (key) => (STEP_BY_KEY[key] ? stepUrl(STEP_BY_KEY[key]) : null),
+  };
+
+  /* ---- ภาพหน้าจอ: thumb ในรายการขั้น · ปุ่ม «ดูภาพ» · ป๊อปอัปดูภาพ · ภาพตัวอย่างตอนชี้กล่องในแผนผัง ---- */
+  const shotSrc = (f) => "screenshots/" + String(f).split("/").map(encodeURIComponent).join("/");
+  function shotControls(key, label) {
+    const e = shotsOf(key);
+    if (!e || !e.shots || !e.shots.length) return "";
+    const first = e.shots[0];
+    return '<button type="button" class="shot-thumb" data-shot="' + esc(key) + '" aria-label="ดูภาพหน้าจอ: ' + esc(label) + '">' +
+      '<img loading="lazy" src="' + esc(shotSrc(first.thumb)) + '" alt="" /></button>' +
+      '<button type="button" class="shot-btn" data-shot="' + esc(key) + '"><i class="fa-regular fa-images"></i> ดูภาพ<span class="c">' + e.shots.length + "</span></button>";
+  }
+  /* กลุ่มภาพตามทางเลือก: ค่าเริ่มต้นก่อน แล้วตามลำดับที่ถ่าย */
+  function shotGroups(e) {
+    const order = [];
+    const map = {};
+    e.shots.forEach((s, i) => {
+      const b = s.branch || "";
+      if (!map[b]) { map[b] = { branch: b, label: b ? s.label || b : "ค่าเริ่มต้น", first: i }; order.push(map[b]); }
+    });
+    return order;
+  }
+  const SB = { key: null, e: null, i: 0, groups: [] };
+  const $ = (id) => document.getElementById(id);
+  function sbShow(i) {
+    const e = SB.e;
+    SB.i = Math.max(0, Math.min(e.shots.length - 1, i));
+    const s = e.shots[SB.i];
+    const parts = e.shots.filter((x) => (x.branch || "") === (s.branch || ""));
+    $("sbImg").src = shotSrc(s.file);
+    $("sbImg").alt = (e.label || "") + " — " + (s.branch ? s.label : "ค่าเริ่มต้น") + " ส่วนที่ " + s.part;
+    $("sbFull").href = shotSrc(s.file);
+    $("sbPos").textContent = "ภาพ " + (SB.i + 1) + "/" + e.shots.length + " · " + (s.branch ? s.label : "ค่าเริ่มต้น") +
+      (parts.length > 1 ? " · ส่วน " + s.part + "/" + parts.length : "");
+    $("sbTabs").querySelectorAll("button").forEach((b) => {
+      const on = b.dataset.branch === (s.branch || "");
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    document.querySelector(".sb-nav.prev").disabled = SB.i === 0;
+    document.querySelector(".sb-nav.next").disabled = SB.i === e.shots.length - 1;
+  }
+  function openShots(key) {
+    const e = shotsOf(key);
+    const n = STEP_BY_KEY[key];
+    if (!e || !e.shots.length) return;
+    Object.assign(SB, { key, e, groups: shotGroups(e) });
+    $("sbTitle").textContent = e.label || (n && n.l) || key;
+    $("sbSub").textContent = [roleText(e.role), e.page, e.caseId ? "เคส " + e.caseId : "", e.capturedAt ? "ถ่าย " + new Date(e.capturedAt).toLocaleString("th-TH") : ""].filter(Boolean).join(" · ");
+    $("sbOpenPage").dataset.key = key;
+    $("sbOpenPage").href = "./" + e.page + (e.role ? "?role=" + encodeURIComponent(e.role) : "");
+    $("sbTabs").innerHTML = SB.groups.map((g) =>
+      '<button type="button" role="tab" data-branch="' + esc(g.branch) + '" data-sb-go="' + g.first + '" title="' + esc(g.label) + '">' + esc(g.label) + "</button>").join("");
+    $("sbTabs").classList.toggle("hide", SB.groups.length < 2);
+    const box = $("shotBox");
+    if (!box.open) box.showModal();
+    sbShow(0);
+  }
+  document.addEventListener("keydown", (ev) => {
+    if (!$("shotBox").open) return;
+    if (ev.key === "ArrowLeft") { ev.preventDefault(); sbShow(SB.i - 1); }
+    if (ev.key === "ArrowRight") { ev.preventDefault(); sbShow(SB.i + 1); }
+  });
+  $("shotBox").addEventListener("click", (ev) => {
+    const box = $("shotBox");
+    if (ev.target === box) { box.close(); return; } /* คลิกพื้นหลัง = ปิด */
+    const go = ev.target.closest("[data-sb-go]");
+    if (go) { sbShow(Number(go.dataset.sbGo)); return; }
+    const act = ev.target.closest("[data-sb]");
+    if (!act) return;
+    if (act.dataset.sb === "close") box.close();
+    if (act.dataset.sb === "prev") sbShow(SB.i - 1);
+    if (act.dataset.sb === "next") sbShow(SB.i + 1);
+  });
+  $("sbOpenPage").addEventListener("click", (ev) => {
+    /* เปิดหน้าแบบเดียวกับปุ่ม «เปิดหน้า» (เตรียมเคส + ?id=) */
+    const n = STEP_BY_KEY[ev.currentTarget.dataset.key];
+    if (n) ev.currentTarget.href = stepUrl(n);
+  });
+  /* ภาพตัวอย่างลอยตอนชี้กล่องในแผนผัง */
+  let hoverTimer = null;
+  function hoverShot(key, x, y) {
+    const tip = $("shotHover");
+    const e = key && shotsOf(key);
+    clearTimeout(hoverTimer);
+    if (!e || !e.shots.length) { tip.classList.remove("on"); return; }
+    const place = () => {
+      const w = 352;
+      const h = 230;
+      const left = x + 18 + w > innerWidth ? x - 18 - w : x + 18;
+      const top = Math.min(Math.max(8, y - h / 2), innerHeight - h - 8);
+      tip.style.left = Math.max(8, left) + "px";
+      tip.style.top = top + "px";
+    };
+    if (tip.dataset.key === key && tip.classList.contains("on")) { place(); return; }
+    hoverTimer = setTimeout(() => {
+      tip.dataset.key = key;
+      tip.querySelector("img").src = shotSrc(e.shots[0].thumb);
+      tip.querySelector("b").textContent = e.label || key;
+      tip.querySelector(".cap span").textContent = e.shots.length + " ภาพ · คลิกเปิดหน้า";
+      place();
+      tip.classList.add("on");
+    }, 250);
+  }
+  window.goNode = function (nid) {
+    const n = NODE_INDEX[nid];
+    if (n) openStep(n);
+  };
+  window.resetSamples = function () {
+    if (!confirm("คืนข้อมูลเคสทั้งหมดเป็นข้อมูลตัวอย่างตั้งต้น และลบเคสสาธิต DEMO- ?")) return;
+    if (A && A.resetData) A.resetData();
+    alert("รีเซ็ตแล้ว");
+  };
+
+  function listHtml(g, gi) {
+    return "<ol>" + Object.keys(g.nodes).map((id) => {
+      const n = g.nodes[id];
+      if (n.t === "e") return "";
+      const q = esc([n.l, n.p, roleText(n.r)].join(" ").toLowerCase());
+      if (!n.p) return '<li class="ext" data-nid="g' + gi + "_" + id + '" data-q="' + q + '"><div><div class="step-t">' + esc(n.l) + '</div><div class="step-r">นอกระบบ</div></div><span></span></li>';
+      return '<li data-nid="g' + gi + "_" + id + '" data-q="' + q + '"><div><div class="step-t">' + esc(n.l) + '</div>' +
+        '<div class="step-r"><i class="fa-solid fa-user"></i>' + esc(roleText(n.r)) + ' <span class="step-p">' + esc(n.p) + "</span></div></div>" +
+        '<div class="row-r">' + shotControls(g.skey + "." + id, n.l) +
+        '<a class="go" target="_blank" href="./' + esc(n.p) + (n.r ? "?role=" + esc(n.r) : "") + '" data-nid="g' + gi + "_" + id + '"><i class="fa-solid fa-arrow-up-right-from-square"></i> เปิดหน้า</a></div></li>';
+    }).join("") + "</ol>";
+  }
+
+  /* หน้าที่ไม่อยู่ใน flow (รายการงาน/รายงาน/ค้นหา ฯลฯ) — มาจาก screenshots/manifest.js key "pages.<ชื่อหน้า>" */
+  const PAGE_KEYS = Object.keys(window.SHOT_MANIFEST || {}).filter((k) => k.indexOf("pages.") === 0).sort();
+  function pagesSectionHtml() {
+    if (!PAGE_KEYS.length) return "";
+    const rows = PAGE_KEYS.map((key) => {
+      const e = shotsOf(key);
+      const label = String(e.label || e.page).replace(/^E-CMIS\s*-\s*/, "") || e.page;
+      const q = esc([label, e.page].join(" ").toLowerCase());
+      return '<li data-q="' + q + '"><div><div class="step-t">' + esc(label) + '</div><div class="step-r"><span class="step-p">' + esc(e.page) + "</span></div></div>" +
+        '<div class="row-r">' + shotControls(key, label) +
+        '<a class="go" target="_blank" href="./' + esc(e.page) + '"><i class="fa-solid fa-arrow-up-right-from-square"></i> เปิดหน้า</a></div></li>';
+    }).join("");
+    return '<section class="act" data-act="pages"><h2><span class="dot" style="background:#64748b"></span>หน้าอื่นๆ (นอก flow)</h2>' +
+      '<details class="box lane" open><summary><i class="fa-solid fa-table-list"></i> หน้าจอที่ไม่ใช่ขั้นในแผนผัง (ภาพทั้งหน้า)' +
+      '<span class="n">' + PAGE_KEYS.length + " หน้า</span></summary><ol>" + rows + "</ol></details></section>";
+  }
+
+  function overviewHtml() {
+    return '<section class="act" data-act="overview"><h2><span class="dot" style="background:var(--pri)"></span>ภาพรวมกระบวนงาน กิจกรรมที่ 10</h2>' +
+      '<details class="box" open><summary><i class="fa-solid fa-sitemap"></i> แผนผัง: ภาพรวมกิจกรรม 10 (ตามผังกระบวนงานภาพรวม เล่ม 4)' +
+      '<span class="n">คลิกกล่อง = ไปแผนผังละเอียด + ไฮไลต์ขั้นในข้อนั้น</span></summary>' +
+      '<div class="ov-lanes">' + OV_LANES.map((lane) =>
+        '<div class="ov-lane" style="--lane-bg:' + lane.bg + ";--lane-bar:" + lane.bar + ";--lane-ink:" + lane.ink + '">' +
+        '<div class="ov-name"><span>' + esc(lane.name) + "</span></div><div class=\"ov-body\">" +
+        lane.parts.map((part) => (part.title ? '<div class="ov-title">' + esc(part.title) + "</div>" : "") +
+          '<div class="graph ov"><pre class="mermaid">' + esc(ovPartMermaid(part)) + "</pre></div>").join("") +
+        "</div></div>").join("") + "</div></details></section>";
+  }
+  /* คลิกกล่องภาพรวม → สลับแท็บ เปิดแผนผังละเอียด ไฮไลต์กล่อง/เส้นของข้อนั้น (ค้างไว้จนกว่าจะชี้แผนผังนั้น) */
+  function clearFocus() {
+    document.querySelectorAll(".graph[data-gi].hovering").forEach((box) => {
+      box.classList.remove("hovering");
+      box.querySelectorAll(".hl, .nx, .self").forEach((el) => el.classList.remove("hl", "nx", "self"));
+    });
+  }
+  function focusGraph(skey, ids) {
+    const idx = GRAPHS.findIndex((g) => g && g.skey === skey);
+    const box = idx < 0 ? null : document.querySelector('.graph[data-gi="' + idx + '"]');
+    if (!box) return null;
+    const g = GRAPHS[idx];
+    const set = new Set((ids === "*" ? Object.keys(g.nodes) : ids).map((id) => "g" + idx + "_" + id));
+    box.classList.add("hovering");
+    box.querySelectorAll(".node").forEach((el) => { if (set.has(nodeIdOf(el))) el.classList.add("hl"); });
+    const labelEls = box.querySelectorAll(".edgeLabels > .edgeLabel");
+    box.querySelectorAll("path.flowchart-link").forEach((el, i) => {
+      const cls = Array.from(el.classList);
+      const s = (cls.find((c) => c.indexOf("LS-") === 0) || "").slice(3);
+      const t = (cls.find((c) => c.indexOf("LE-") === 0) || "").slice(3);
+      if (set.has(s) && set.has(t)) {
+        el.classList.add("hl");
+        if (labelEls[i]) labelEls[i].classList.add("hl");
+      }
+    });
+    const det = box.closest("details");
+    det.open = true;
+    /* แผนผังยาวเลื่อนในกรอบ — เลื่อนกรอบไปให้เห็นกล่องแรกที่ไฮไลต์ */
+    const lit = box.querySelector(".node.hl");
+    if (lit) {
+      const br = box.getBoundingClientRect();
+      const nr = lit.getBoundingClientRect();
+      box.scrollTop += nr.top - br.top - 40;
+      box.scrollLeft += nr.left - br.left - (box.clientWidth - nr.width) / 2;
+    }
+    det.classList.add("flash");
+    setTimeout(() => det.classList.remove("flash"), 1600);
+    return det;
+  }
+  window.ovGo = function (nid) {
+    const t = OV_TARGETS[nid];
+    if (!t) return;
+    const tab = document.querySelector('#tabs [data-act="' + t.act + '"]');
+    if (tab) tab.click();
+    clearFocus();
+    const first = t.on.map(([skey, ids]) => focusGraph(skey, ids)).filter(Boolean)[0];
+    if (first) first.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  let gi = 0;
+  const GRAPHS = [];
+  function render() {
+    document.getElementById("tabs").innerHTML =
+      '<button type="button" data-act="overview">ภาพรวม</button>' +
+      '<button type="button" class="on" data-act="">ทั้งหมด</button>' +
+      ACTS.map((a) => '<button type="button" data-act="' + a.id + '">' + esc(a.name.split(" ")[0] + " " + a.name.split(" ")[1]) + "</button>").join("");
+    document.getElementById("acts").innerHTML = overviewHtml() + ACTS.map((a) =>
+      '<section class="act" data-act="' + a.id + '"><h2><span class="dot" style="background:' + a.color + '"></span>' + esc(a.name) + "</h2>" +
+      a.graphs.map((g) => {
+        const idx = gi++;
+        g.act = a.id;
+        GRAPHS[idx] = g;
+        const steps = Object.values(g.nodes).filter((n) => n.p).length;
+        return '<details class="box"' + (g.key ? ' id="gr-' + g.key + '"' : "") + ' open><summary><i class="fa-solid fa-diagram-project"></i> แผนผัง: ' + esc(g.title) +
+          '<span class="n">' + steps + ' ขั้นในระบบ</span></summary><div class="graph" data-gi="' + idx + '"><pre class="mermaid">' + esc(mermaidText(g, idx)) + "</pre></div></details>" +
+          '<details class="box lane"><summary><i class="fa-solid fa-list-ol"></i> รายการขั้น: ' + esc(g.title) +
+          '<span class="n">' + steps + " ขั้น</span></summary>" + listHtml(g, idx) + "</details>";
+      }).join("") + "</section>").join("") + pagesSectionHtml();
+    if (PAGE_KEYS.length) document.getElementById("tabs").insertAdjacentHTML("beforeend", '<button type="button" data-act="pages">หน้าอื่นๆ</button>');
+    if (window.mermaid) {
+      mermaid.initialize({ startOnLoad: false, securityLevel: "loose", theme: "base", flowchart: { htmlLabels: true, curve: "basis" },
+        themeVariables: { fontFamily: "Sarabun, sans-serif", fontSize: "13px" } });
+      /* ใช้ขนาดจริงของแผนผัง (ไม่ยืดเต็มความกว้าง) — สายยาวเลื่อนดูได้ในกรอบ */
+      mermaid.run({ querySelector: "pre.mermaid" }).then(() => {
+        document.querySelectorAll(".graph svg").forEach((svg) => {
+          const vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+          if (vb.length === 4 && vb[2]) {
+            svg.style.width = vb[2] + "px";
+            svg.style.maxWidth = "none";
+            svg.removeAttribute("height");
+          }
+        });
+        bindHover();
+      });
+    }
+  }
+  /* ---- hover: ไฮไลต์เส้นทางที่ผ่านมาจนถึงกล่องที่ชี้ + ขั้นถัดไปโดยตรง ที่เหลือจางลง ---- */
+  function graphModel(g, idx) {
+    const pre = "g" + idx + "_";
+    const out = {};
+    const hasIn = {};
+    const pairs = [];
+    g.edges.forEach((e) => {
+      const from = (e.match(/^(\w+)/) || [])[1];
+      const to = (e.match(/(\w+)$/) || [])[1];
+      if (!from || !to) return;
+      pairs.push([pre + from, pre + to]);
+      (out[pre + from] = out[pre + from] || []).push(pre + to);
+      hasIn[pre + to] = true;
+    });
+    /* ลูกศรย้อนกลับ (ส่งกลับ/วนซ้ำ) = ปลายทางยังอยู่บนสแตก DFS — ไม่นับเป็น "เส้นทางที่ผ่านมา" เพราะจะวนทั้งแผนผัง */
+    const back = new Set();
+    const state = {};
+    const visit = (u) => {
+      state[u] = 1;
+      (out[u] || []).forEach((v) => {
+        if (state[v] === 1) back.add(u + "|" + v);
+        else if (!state[v]) visit(v);
+      });
+      state[u] = 2;
+    };
+    Object.keys(g.nodes).map((k) => pre + k).filter((id) => !hasIn[id]).forEach((id) => { if (!state[id]) visit(id); });
+    Object.keys(g.nodes).map((k) => pre + k).forEach((id) => { if (!state[id]) visit(id); });
+    const fwd = {};
+    const rev = {};
+    pairs.forEach(([u, v]) => {
+      if (back.has(u + "|" + v)) return;
+      (fwd[u] = fwd[u] || []).push(v);
+      (rev[v] = rev[v] || []).push(u);
+    });
+    return { fwd, rev, back, out };
+  }
+  function reach(start, adj) {
+    const seen = new Set([start]);
+    const queue = [start];
+    while (queue.length) {
+      (adj[queue.shift()] || []).forEach((v) => {
+        if (!seen.has(v)) { seen.add(v); queue.push(v); }
+      });
+    }
+    return seen;
+  }
+  const nodeIdOf = (el) => { const m = /^flowchart-(.+)-\d+$/.exec(el.id || ""); return m ? m[1] : null; };
+  function bindHover() {
+    document.querySelectorAll(".graph[data-gi]").forEach((box) => {
+      const idx = Number(box.dataset.gi);
+      const g = GRAPHS[idx];
+      if (!g) return;
+      const model = graphModel(g, idx);
+      const lane = box.closest("details").nextElementSibling;
+      const clear = () => {
+        box.classList.remove("hovering");
+        box.querySelectorAll(".hl, .nx, .self").forEach((el) => el.classList.remove("hl", "nx", "self"));
+        if (lane) {
+          lane.classList.remove("hovering");
+          lane.querySelectorAll("li.hl, li.nx").forEach((li) => li.classList.remove("hl", "nx"));
+        }
+      };
+      const light = (nid) => {
+        clear();
+        const up = reach(nid, model.rev); /* เส้นทางที่ผ่านมา: ต้นทางทั้งหมดที่ไปถึงกล่องนี้ (ไม่นับลูกศรย้อนกลับ) */
+        const next = new Set(model.out[nid] || []); /* ขั้นถัดไปโดยตรง รวมลูกศรส่งกลับที่ออกจากกล่องนี้ */
+        next.delete(nid);
+        box.classList.add("hovering");
+        box.querySelectorAll(".node").forEach((el) => {
+          const id = nodeIdOf(el);
+          if (id === nid) el.classList.add("hl", "self");
+          else if (up.has(id)) el.classList.add("hl");
+          else if (next.has(id)) el.classList.add("nx");
+        });
+        /* ป้ายบนลูกศรเรียงตามลำดับเดียวกับเส้น (ไม่มี id ผูกกัน) */
+        const labelEls = box.querySelectorAll(".edgeLabels > .edgeLabel");
+        box.querySelectorAll("path.flowchart-link").forEach((el, i) => {
+          const cls = Array.from(el.classList);
+          const s = (cls.find((c) => c.indexOf("LS-") === 0) || "").slice(3);
+          const t = (cls.find((c) => c.indexOf("LE-") === 0) || "").slice(3);
+          const isBack = model.back.has(s + "|" + t);
+          const onPath = !isBack && up.has(s) && up.has(t);
+          const goesNext = s === nid && t !== nid;
+          if (onPath || goesNext) {
+            el.classList.add(onPath ? "hl" : "nx");
+            if (labelEls[i]) labelEls[i].classList.add("hl");
+          }
+        });
+        if (lane) {
+          lane.classList.add("hovering");
+          lane.querySelectorAll("li[data-nid]").forEach((li) => {
+            const id = li.dataset.nid;
+            if (up.has(id)) li.classList.add("hl");
+            else if (next.has(id)) li.classList.add("nx");
+          });
+        }
+      };
+      box.addEventListener("mouseover", (e) => {
+        const node = e.target.closest(".node");
+        const nid = node && nodeIdOf(node);
+        if (nid) light(nid); else clear();
+      });
+      box.addEventListener("mousemove", (e) => {
+        const node = e.target.closest(".node");
+        const nid = node && nodeIdOf(node);
+        hoverShot(nid && NODE_INDEX[nid] ? NODE_INDEX[nid].key : null, e.clientX, e.clientY);
+      });
+      box.addEventListener("mouseleave", () => { clear(); hoverShot(null); });
+      if (lane) {
+        lane.addEventListener("mouseover", (e) => {
+          const li = e.target.closest("li[data-nid]");
+          if (li) light(li.dataset.nid); else clear();
+        });
+        lane.addEventListener("mouseleave", clear);
+      }
+    });
+  }
+  function filter() {
+    const q = document.getElementById("q").value.trim().toLowerCase();
+    document.querySelectorAll(".lane").forEach((lane) => {
+      let any = false;
+      lane.querySelectorAll("li").forEach((li) => {
+        const hit = !q || li.dataset.q.includes(q);
+        li.classList.toggle("hide", !hit);
+        any = any || hit;
+      });
+      lane.classList.toggle("hide", !!q && !any);
+      if (q && any) lane.open = true;
+    });
+  }
+  document.addEventListener("click", (e) => {
+    const shot = e.target.closest("[data-shot]");
+    if (shot) { openShots(shot.dataset.shot); return; }
+    const go = e.target.closest(".go");
+    if (go) {
+      /* เตรียมเคสแล้วใส่ ?id= ในลิงก์ก่อนเบราว์เซอร์เปิด (เปิดแท็บใหม่ตาม target ของ <a>) */
+      const n = NODE_INDEX[go.dataset.nid];
+      if (n) go.href = stepUrl(n);
+      return;
+    }
+    const tab = e.target.closest("#tabs [data-act]");
+    if (tab) {
+      document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b === tab));
+      document.querySelectorAll("section.act").forEach((s) => s.classList.toggle("hide", !!tab.dataset.act && s.dataset.act !== tab.dataset.act));
+    }
+  });
+  render();
+</script>
+</body>
+</html>

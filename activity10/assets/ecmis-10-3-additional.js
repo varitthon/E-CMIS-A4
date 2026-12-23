@@ -19,7 +19,7 @@
     { value: "ANSWER_MORE", label: "ให้ทำคำให้การเพิ่มเติม", draft: "คำให้การเพิ่มเติม" },
     { value: "EXPLAIN_MORE", label: "ให้ทำคำชี้แจงเพิ่มเติม", draft: "คำชี้แจงเพิ่มเติม" },
     { value: "OTHER", label: "อื่น ๆ (ตามคำสั่งศาล)", draft: "คำชี้แจง" },
-    { value: "STAY", label: "คำขอทุเลาการบังคับคดี (แยกเป็นเคสลูก -B ตามสายเดิม)", draft: "" },
+    { value: "STAY", label: "คำขอทุเลาคำบังคับคดี (แยกเป็นเคสลูก -B ตามสายเดิม)", draft: "" },
   ];
   const STATUS = {
     RECEIVED: { label: "รับเรื่องแล้ว — รอนิติกรจัดทำ", cls: "bg-warning text-dark" },
@@ -103,7 +103,7 @@
       '<div class="form-group"><label for="ad_type">ประเภทเรื่อง <span style="color:#dc2626">*</span></label>' +
       '<select id="ad_type" class="form-control">' + opts + "</select>" +
       '<div id="ad_stayHint" class="l3-note l3-note-info" style="margin-top:8px" hidden>' +
-      '<i class="fa-solid fa-circle-info"></i><div><strong>คำขอทุเลาการบังคับคดี — เดินสายเคสลูก (-B)</strong><br />' +
+      '<i class="fa-solid fa-circle-info"></i><div><strong>คำขอทุเลาคำบังคับคดี — เดินสายเคสลูก (-B)</strong><br />' +
       "ระบบจะสร้างเคสลูกแยกต่างหาก ส่งนิติกรจัดทำคำชี้แจงคัดค้านที่ 10-3b-01 → ผอ.กลุ่มงานคดีตรวจ (01a) → ผอ.กองตรวจและพิมพ์เสนอประธานฯ (01b) → ประธานฯ ลงนามนอกระบบ → นิติกรส่งศาล (03) → รับคำสั่งศาล (04) · คดีหลักไม่ถูกหยุด<br />" +
       '<a href="10-3b-01-lawyer-draft-stay-objection.html" target="_blank" rel="noopener" style="font-weight:600">ดูหน้าเริ่มสายทุเลา (10-3b-01)</a></div></div></div>' +
       '<div class="form-group" id="ad_otherGroup" hidden><label for="ad_typeOther">ระบุ <span style="color:#dc2626">*</span></label>' +

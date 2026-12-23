@@ -770,7 +770,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:01:35.667Z"
+  "capturedAt": "2026-12-19T11:09:30.013Z"
  },
  "102.0.c02b": {
   "act": "102",
@@ -789,7 +789,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:01:38.118Z"
+  "capturedAt": "2026-12-19T11:09:31.444Z"
  },
  "102.0.c03": {
   "act": "102",
@@ -846,7 +846,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:01:45.479Z"
+  "capturedAt": "2026-12-19T11:09:36.278Z"
  },
  "102.0.c06": {
   "act": "102",
@@ -1013,12 +1013,8 @@ window.SHOT_MANIFEST = {
     "group": "#"
    }
   ],
-  "errors": [
-   "pageerror: Failed to fetch dynamically imported module: https://esm.sh/@tiptap/core@2.9.1",
-   "pageerror: Failed to fetch dynamically imported module: https://esm.sh/@tiptap/extension-placeholder@2.9.1",
-   "pageerror: Failed to fetch dynamically imported module: https://esm.sh/@tiptap/starter-kit@2.9.1"
-  ],
-  "capturedAt": "2026-11-05T07:02:06.789Z"
+  "errors": [],
+  "capturedAt": "2026-12-19T11:09:51.414Z"
  },
  "102.0.c08": {
   "act": "102",
@@ -1053,7 +1049,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:02:15.906Z"
+  "capturedAt": "2026-12-19T11:09:57.262Z"
  },
  "102.0.c09": {
   "act": "102",
@@ -1072,7 +1068,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:02:17.400Z"
+  "capturedAt": "2026-12-19T11:09:59.004Z"
  },
  "102.0.c32": {
   "act": "102",
@@ -1301,7 +1297,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:02:52.178Z"
+  "capturedAt": "2026-12-19T11:10:00.476Z"
  },
  "102.0.d15": {
   "act": "102",
@@ -1442,7 +1438,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:03:22.368Z"
+  "capturedAt": "2026-12-19T11:10:05.776Z"
  },
  "102.0.e24": {
   "act": "102",
@@ -1468,7 +1464,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:03:25.071Z"
+  "capturedAt": "2026-12-19T11:10:07.570Z"
  },
  "102.0.f25": {
   "act": "102",
@@ -1501,7 +1497,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:03:28.200Z"
+  "capturedAt": "2026-12-19T11:10:10.005Z"
  },
  "102.0.f27": {
   "act": "102",
@@ -1536,7 +1532,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:03:38.360Z"
+  "capturedAt": "2026-12-19T11:10:15.334Z"
  },
  "102.0.f26": {
   "act": "102",
@@ -1571,7 +1567,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:03:49.447Z"
+  "capturedAt": "2026-12-19T11:10:20.544Z"
  },
  "102.0.f29": {
   "act": "102",
@@ -1590,7 +1586,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:03:51.832Z"
+  "capturedAt": "2026-12-19T11:10:21.951Z"
  },
  "102.0.f30": {
   "act": "102",
@@ -1609,7 +1605,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:03:54.206Z"
+  "capturedAt": "2026-12-19T11:10:23.425Z"
  },
  "102.0.g11": {
   "act": "102",
@@ -1628,7 +1624,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:03:56.646Z"
+  "capturedAt": "2026-12-19T11:10:25.004Z"
  },
  "102.0.g37": {
   "act": "102",
@@ -1663,7 +1659,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:04:07.881Z"
+  "capturedAt": "2026-12-19T11:10:30.191Z"
  },
  "102.0.g13": {
   "act": "102",
@@ -1721,7 +1717,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:04:23.506Z"
+  "capturedAt": "2026-12-19T11:10:36.641Z"
  },
  "102.0.g14": {
   "act": "102",
@@ -1740,7 +1736,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:04:25.975Z"
+  "capturedAt": "2026-12-19T11:10:38.149Z"
  },
  "102.1.h01": {
   "act": "102",
@@ -1773,7 +1769,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:34:44.548Z"
+  "capturedAt": "2026-12-19T11:10:40.304Z"
  },
  "102.1.h01b": {
   "act": "102",
@@ -1799,7 +1795,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:04:32.074Z"
+  "capturedAt": "2026-12-19T11:10:42.045Z"
  },
  "102.1.h04": {
   "act": "102",
@@ -1832,7 +1828,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:04:35.105Z"
+  "capturedAt": "2026-12-19T11:10:44.195Z"
  },
  "102.1.h06": {
   "act": "102",
@@ -1867,7 +1863,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:04:47.302Z"
+  "capturedAt": "2026-12-19T11:10:48.990Z"
  },
  "102.1.h07": {
   "act": "102",
@@ -1886,7 +1882,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:04:50.729Z"
+  "capturedAt": "2026-12-19T11:10:50.150Z"
  },
  "102.1.h09": {
   "act": "102",
@@ -1905,7 +1901,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:04:52.631Z"
+  "capturedAt": "2026-12-19T11:10:51.268Z"
  },
  "102.1.h12": {
   "act": "102",
@@ -1931,7 +1927,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:34:46.005Z"
+  "capturedAt": "2026-12-19T11:10:52.771Z"
  },
  "102.1.h13": {
   "act": "102",
@@ -1950,7 +1946,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:04:59.429Z"
+  "capturedAt": "2026-12-19T11:10:53.950Z"
  },
  "103.103main.m02": {
   "act": "103",
@@ -2136,7 +2132,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:05:33.293Z"
+  "capturedAt": "2026-12-19T11:10:58.216Z"
  },
  "103.103main.m3b": {
   "act": "103",
@@ -2155,7 +2151,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:05:36.697Z"
+  "capturedAt": "2026-12-19T11:10:59.364Z"
  },
  "103.103main.m04": {
   "act": "103",
@@ -2218,7 +2214,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:05:46.496Z"
+  "capturedAt": "2026-12-19T11:11:04.628Z"
  },
  "103.103main.m07": {
   "act": "103",
@@ -2261,7 +2257,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:05:56.702Z"
+  "capturedAt": "2026-12-19T11:11:09.674Z"
  },
  "103.103main.m08": {
   "act": "103",
@@ -2319,7 +2315,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:06:09.307Z"
+  "capturedAt": "2026-12-19T11:11:15.251Z"
  },
  "103.103main.m09": {
   "act": "103",
@@ -2338,7 +2334,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:06:11.756Z"
+  "capturedAt": "2026-12-19T11:11:16.431Z"
  },
  "103.103main.m13": {
   "act": "103",
@@ -2371,7 +2367,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:06:15.047Z"
+  "capturedAt": "2026-12-19T11:11:18.462Z"
  },
  "103.103main.m15": {
   "act": "103",
@@ -2429,7 +2425,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:06:28.826Z"
+  "capturedAt": "2026-12-19T11:11:24.188Z"
  },
  "103.103main.m16": {
   "act": "103",
@@ -2487,7 +2483,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:06:42.617Z"
+  "capturedAt": "2026-12-19T11:11:30.133Z"
  },
  "103.103main.m17": {
   "act": "103",
@@ -2545,7 +2541,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:06:55.671Z"
+  "capturedAt": "2026-12-19T11:11:36.378Z"
  },
  "103.103main.m23": {
   "act": "103",
@@ -2571,7 +2567,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:06:59.442Z"
+  "capturedAt": "2026-12-19T11:11:37.874Z"
  },
  "103.103stay.s01": {
   "act": "103",
@@ -2604,7 +2600,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:07:02.603Z"
+  "capturedAt": "2026-12-19T11:11:39.855Z"
  },
  "103.103stay.s1a": {
   "act": "103",
@@ -2646,7 +2642,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:07:12.808Z"
+  "capturedAt": "2026-12-19T11:11:43.501Z"
  },
  "103.103stay.s1b": {
   "act": "103",
@@ -2688,7 +2684,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:07:21.000Z"
+  "capturedAt": "2026-12-19T11:11:47.128Z"
  },
  "103.103stay.s02": {
   "act": "103",
@@ -2730,7 +2726,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-17T03:32:19.843Z"
+  "capturedAt": "2026-12-19T11:11:50.699Z"
  },
  "103.103stay.s2a": {
   "act": "103",
@@ -2772,7 +2768,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-17T03:32:26.787Z"
+  "capturedAt": "2026-12-19T11:11:54.303Z"
  },
  "103.103stay.s03": {
   "act": "103",
@@ -2798,7 +2794,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:07:42.090Z"
+  "capturedAt": "2026-12-19T11:11:55.820Z"
  },
  "103.103stay.s04": {
   "act": "103",
@@ -2827,7 +2823,7 @@ window.SHOT_MANIFEST = {
     "file": "103/s04_10-3b-04-legal-admin-court-order-intake__GRANTED_01.png",
     "thumb": "103/s04_10-3b-04-legal-admin-court-order-intake__GRANTED_01.thumb.jpg",
     "branch": "GRANTED",
-    "label": "ศาลมีคำสั่งให้ทุเลาการบังคับคดี → ส่งนิติกรร่างคำอุทธรณ์คำสั่งทุเลา",
+    "label": "ศาลมีคำสั่งให้ทุเลาคำบังคับคดี → ส่งนิติกรร่างคำอุทธรณ์คำสั่งทุเลา",
     "group": "in_branch"
    },
    {
@@ -2835,7 +2831,7 @@ window.SHOT_MANIFEST = {
     "file": "103/s04_10-3b-04-legal-admin-court-order-intake__GRANTED_02.png",
     "thumb": "103/s04_10-3b-04-legal-admin-court-order-intake__GRANTED_02.thumb.jpg",
     "branch": "GRANTED",
-    "label": "ศาลมีคำสั่งให้ทุเลาการบังคับคดี → ส่งนิติกรร่างคำอุทธรณ์คำสั่งทุเลา",
+    "label": "ศาลมีคำสั่งให้ทุเลาคำบังคับคดี → ส่งนิติกรร่างคำอุทธรณ์คำสั่งทุเลา",
     "group": "in_branch"
    },
    {
@@ -2843,7 +2839,7 @@ window.SHOT_MANIFEST = {
     "file": "103/s04_10-3b-04-legal-admin-court-order-intake__DENIED_01.png",
     "thumb": "103/s04_10-3b-04-legal-admin-court-order-intake__DENIED_01.thumb.jpg",
     "branch": "DENIED",
-    "label": "ศาลยกคำขอทุเลาการบังคับคดี → ยุติส่วนคำขอทุเลา (รอผลคดีหลัก)",
+    "label": "ศาลยกคำขอทุเลาคำบังคับคดี → ยุติส่วนคำขอทุเลา (รอผลคดีหลัก)",
     "group": "in_branch"
    },
    {
@@ -2851,12 +2847,12 @@ window.SHOT_MANIFEST = {
     "file": "103/s04_10-3b-04-legal-admin-court-order-intake__DENIED_02.png",
     "thumb": "103/s04_10-3b-04-legal-admin-court-order-intake__DENIED_02.thumb.jpg",
     "branch": "DENIED",
-    "label": "ศาลยกคำขอทุเลาการบังคับคดี → ยุติส่วนคำขอทุเลา (รอผลคดีหลัก)",
+    "label": "ศาลยกคำขอทุเลาคำบังคับคดี → ยุติส่วนคำขอทุเลา (รอผลคดีหลัก)",
     "group": "in_branch"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:07:54.982Z"
+  "capturedAt": "2026-12-19T11:12:01.562Z"
  },
  "103.103stay.s05": {
   "act": "103",
@@ -2875,7 +2871,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:07:57.395Z"
+  "capturedAt": "2026-12-19T11:12:02.691Z"
  },
  "103.103stay.s06": {
   "act": "103",
@@ -2902,7 +2898,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:08:05.245Z"
+  "capturedAt": "2026-12-19T11:12:05.619Z"
  },
  "103.103stay.s07": {
   "act": "103",
@@ -2944,7 +2940,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:08:14.505Z"
+  "capturedAt": "2026-12-19T11:12:09.206Z"
  },
  "103.103stay.s08": {
   "act": "103",
@@ -2970,7 +2966,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:08:17.244Z"
+  "capturedAt": "2026-12-19T11:12:10.657Z"
  },
  "103.103add.ai": {
   "act": "103",
@@ -2989,7 +2985,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:34:47.148Z"
+  "capturedAt": "2026-12-19T11:12:11.753Z"
  },
  "103.103add.aa": {
   "act": "103",
@@ -3606,7 +3602,7 @@ window.SHOT_MANIFEST = {
  "103.103verdict.v20": {
   "act": "103",
   "graph": "10.3 คำพิพากษา และทางอุทธรณ์",
-  "label": "10-3v-20 ผอ.กลุ่มงานคดี ยืนยันความเห็น",
+  "label": "10-3v-20 ผอ.กลุ่มงานคดี พิจารณาความเห็น",
   "page": "10-3v-20-group-director-approve1.html",
   "role": "case_group_director",
   "caseId": "DEMO-10-3v-20-group-director-approve1/2569",
@@ -3623,7 +3619,7 @@ window.SHOT_MANIFEST = {
     "file": "103/v20_10-3v-20-group-director-approve1__b1-1_01.png",
     "thumb": "103/v20_10-3v-20-group-director-approve1__b1-1_01.thumb.jpg",
     "branch": "b1-1",
-    "label": "เห็นชอบตามที่นิติกรเสนอ (ยืนยันความเห็นและส่งต่อขั้นถัดไป)",
+    "label": "เห็นชอบตามที่นิติกรเสนอ (พิจารณาความเห็นและส่งต่อขั้นถัดไป)",
     "group": "in_decision"
    },
    {
@@ -3636,7 +3632,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:11:27.600Z"
+  "capturedAt": "2026-12-19T11:12:16.440Z"
  },
  "103.103verdict.v22": {
   "act": "103",
@@ -3671,7 +3667,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:11:31.868Z"
+  "capturedAt": "2026-12-19T11:12:21.124Z"
  },
  "103.103verdict.v23": {
   "act": "103",
@@ -3779,7 +3775,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:11:42.892Z"
+  "capturedAt": "2026-12-19T11:12:25.811Z"
  },
  "103.103verdict.v27": {
   "act": "103",

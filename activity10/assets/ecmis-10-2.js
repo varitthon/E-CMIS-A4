@@ -1929,7 +1929,7 @@
      l2OtherBoardResolutions ที่ hardcode ไว้เฉพาะคำร้องตัวอย่าง — สร้างข้อมูลจำลองที่
      สมเหตุสมผลให้ทุกคำร้องแทนที่จะโชว์ "-" เปล่า ๆ */
   function fallbackAttachments() {
-    return ["คำร้องขอเปิดเผยข้อมูล.pdf", "หนังสืออุทธรณ์.pdf"];
+    return ["คำขอเปิดเผยข้อมูล.pdf", "หนังสืออุทธรณ์.pdf"];
   }
 
   function fallbackOtherBoardResolutions(kase) {

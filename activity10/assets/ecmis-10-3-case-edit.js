@@ -257,7 +257,7 @@
         orderedTo: d.orderedTo,
         plaintiffs: d.plaintiffs,
         defendants: d.defendants,
-        title: "คำขอทุเลาการบังคับคดี — " + d.courtName + " (เกี่ยวข้องกับ " + d.blackCaseNo + ")",
+        title: "คำขอทุเลาคำบังคับคดี — " + d.courtName + " (เกี่ยวข้องกับ " + d.blackCaseNo + ")",
       });
     }
     return A.getCaseById(cur.id);

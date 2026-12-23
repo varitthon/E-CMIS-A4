@@ -336,7 +336,7 @@
   }
 
   /* ------------------------------------------------------- T4 STAY OBJECTION
-     คำชี้แจงคัดค้านคำขอทุเลาการบังคับตามคำพิพากษา/คำสั่ง — คำคู่ความยื่นต่อศาลปกครอง
+     คำชี้แจงคัดค้านคำขอทุเลาคำบังคับตามคำพิพากษา/คำสั่ง — คำคู่ความยื่นต่อศาลปกครอง
      (โครงเดียวกับคำให้การ ค.๓: หัวคดี / ศาล / วันที่ / คู่ความ / ข้าพเจ้า / เนื้อความ / ลงชื่อ)
      ช่องลงนามเว้นว่างเสมอ (waitText "") — ประธานกรรมการ ป.ป.ท. ลงนามด้วยหมึก (docs/wet-sign/plan.md)
      d = { isCopy, formCode, title, respondentNo, blackNo, redNo, court, day, month, year,
@@ -374,7 +374,7 @@
       '<div class="l3p-hang"><span class="l3p-key">เรื่อง</span><div>' + txt(d.subject) + "</div></div>" +
       '<div class="l3p-line" style="padding-left:var(--l3p-indent)">' + k("ข้าพเจ้า") + dot(me.name) + k(txt(me.role || "")) + "</div>" +
       '<div class="l3p-line">' + k("อยู่ที่") + dot(me.address) + k("โทรศัพท์") + dot(me.phone) + "</div>" +
-      "<div>ขอยื่นคำชี้แจงคัดค้านคำขอทุเลาการบังคับ ดังมีข้อความที่จะกล่าวต่อไปนี้</div>",
+      "<div>ขอยื่นคำชี้แจงคัดค้านคำขอทุเลาคำบังคับ ดังมีข้อความที่จะกล่าวต่อไปนี้</div>",
     );
     blocks.push('<div class="l3p-gap"></div>');
     editorBlocks(d.html, { placeholder: "……" }).forEach(function (b) { blocks.push(b); });

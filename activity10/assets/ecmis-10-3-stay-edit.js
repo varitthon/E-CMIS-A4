@@ -1,6 +1,6 @@
-/* ECMIS 10.3 — คำขอทุเลาการบังคับคดี เพิ่ม/แก้ไขได้ทุกขั้นของคดีหลัก (2026-10-22)
+/* ECMIS 10.3 — คำขอทุเลาคำบังคับคดี เพิ่ม/แก้ไขได้ทุกขั้นของคดีหลัก (2026-10-22)
    ก่อนหน้านี้สร้างเคสลูก (-B) ได้เฉพาะตอนติ๊กที่ 10-3-04 — ตอนนี้ทุกหน้าคดีหลัก 10-3-xx (ก่อนเข้าคำพิพากษา 10-3v)
-   มีการ์ด "คำขอทุเลาการบังคับคดี": ติ๊ก + แนบหมายศาล + วันครบกำหนด → สร้างเคสลูกทันที (สายคู่ขนาน ไม่กระทบคดีหลัก)
+   มีการ์ด "คำขอทุเลาคำบังคับคดี": ติ๊ก + แนบหมายศาล + วันครบกำหนด → สร้างเคสลูกทันที (สายคู่ขนาน ไม่กระทบคดีหลัก)
    สร้างแล้วยังแก้ไฟล์หมายศาล/วันครบกำหนดได้ และแสดงสถานะปัจจุบันของเคสลูก
    ทำงานเองเมื่อโหลดหน้า — ข้ามหน้า 10-3-04 (มีช่องติ๊กของตัวเอง), เคสลูก, เคสคำพิพากษา และโหมดดูอย่างเดียว */
 (function (global) {
@@ -75,12 +75,12 @@
       childStatusHTML(child) +
       '<div class="form-group"><div class="l3-checkbox-row">' +
       '<input type="checkbox" id="stay_has"' + (checked ? " checked" : "") + (child || !editable ? " disabled" : "") + " />" +
-      '<label for="stay_has">ผู้ฟ้องคดียื่นคำขอทุเลาการบังคับคดี (ต้องจัดทำคำชี้แจงคัดค้าน)</label></div></div>' +
+      '<label for="stay_has">ผู้ฟ้องคดียื่นคำขอทุเลาคำบังคับคดี (ต้องจัดทำคำชี้แจงคัดค้าน)</label></div></div>' +
       '<div id="stay_fields"' + (checked ? "" : " hidden") + ">" +
       '<div class="form-grid-2">' +
       '<div class="form-group"><label for="stay_due">ครบกำหนดยื่นคำชี้แจงคัดค้าน</label>' +
       '<input type="date" id="stay_due" class="form-control font-monospace" lang="th-TH-u-ca-buddhist" value="' + esc(due) + '"' + (editable ? "" : " disabled") + " /></div>" +
-      '<div class="form-group"><label for="stay_files">หมายศาล / คำขอทุเลาการบังคับคดี</label>' +
+      '<div class="form-group"><label for="stay_files">หมายศาล / คำขอทุเลาคำบังคับคดี</label>' +
       (editable
         ? '<input type="file" id="stay_files" class="form-control" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" />'
         : "") +
@@ -186,7 +186,7 @@
     const card = document.createElement("div");
     card.className = "form-card";
     card.id = HOST_ID;
-    card.setAttribute("data-prev-step", "คำขอทุเลาการบังคับคดี");
+    card.setAttribute("data-prev-step", "คำขอทุเลาคำบังคับคดี");
     card.setAttribute("data-prev-step-hide-head", "");
     card.setAttribute("data-prev-step-hint", child ? "สร้างเคสลูกแล้ว · แก้ไขได้" : editable ? "เพิ่มได้ทุกขั้นตอน" : "ดูอย่างเดียว");
     card.innerHTML = '<div class="form-card-body">' + bodyHTML(parent, child, editable) + "</div>";
