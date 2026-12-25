@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ธุรการ รับผลคำพิพากษาศาลปกครอง (เลือกชั้นศาล) | E-CMIS กิจกรรมที่ 10.3</title>
+    <title>ธุรการ รับผลคำพิพากษาศาลปกครอง (เลือกชั้นศาล) | E-CMIS</title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,12 +23,12 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261022_m2325" />
+    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261225_16" />
 
     <style>
       h1,
@@ -340,32 +340,9 @@
         color: #64748b;
         margin-top: 4px;
       }
-      /* ค้นหาคดีรับคำฟ้องเดิม — ตารางผลค้นหาแบบเดียวกับ 02-board-intake.html */
-      .search-results-table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 10px;
-        font-size: 0.88em;
-      }
-      .search-results-table th,
-      .search-results-table td {
-        padding: 10px 12px;
-        border: 1px solid var(--border-color);
-        text-align: left;
-      }
-      .search-results-table th {
-        background: var(--bg-body);
-        color: var(--text-title);
-        font-weight: 600;
-      }
-      .search-results-table tr:hover {
-        background: rgba(37, 99, 235, 0.05);
-        cursor: pointer;
-      }
-      .search-results-table tr.table-primary {
-        background: rgba(37, 99, 235, 0.12) !important;
-      }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-case-search.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -471,7 +448,7 @@
                   >
                   <input
                     type="text"
-                    id="in_centralSarabanNo"
+                    data-doc-file="receive" data-doc-file-folder="แฟ้มทะเบียนรับ (สำนวนคดี) กกม. ทะเบียนรับ" data-doc-file-name="หนังสือแจ้งผลคำพิพากษาศาลปกครอง" id="in_centralSarabanNo"
                     class="form-control font-monospace"
                     style="font-weight: 700"
                     placeholder="เช่น 2569/4410"
@@ -597,7 +574,7 @@
               <div id="firstSearchHelp" class="helper-text" style="margin-bottom: 16px">
                 * ค้นหาได้จาก: <strong>หมายเลขคดีดำ</strong> (เช่น อ.
                 104/2569), <strong>ชื่อผู้ฟ้อง</strong> หรือ
-                <strong>ชื่อผู้ถูกฟ้อง</strong> — ต้องเลือกคดีเดิมก่อน ระบบดึงศาล/เลขคดีดำ
+                <strong>ชื่อผู้ถูกฟ้อง</strong> — ต้องเลือกคดีเดิมก่อน ระบบจะแสดงศาล/เลขคดีดำ
                 (แก้ไขไม่ได้) และคู่ความ (แก้ไขได้) มาให้
               </div>
               <div id="originCaseResults" class="d-none" style="margin-bottom: 20px"></div>
@@ -611,7 +588,7 @@
                   <label
                     >ศาล <span style="color: #dc2626">*</span>
                     <span class="locked-tag"
-                      ><i class="fa-solid fa-lock"></i><span id="courtLockedTagText">ดึงจากสำนวนเดิม — แก้ไขไม่ได้</span></span
+                      ><i class="fa-solid fa-lock"></i><span id="courtLockedTagText">ข้อมูลจากสำนวนเดิม ไม่สามารถแก้ไขได้</span></span
                     ></label
                   >
                   <input
@@ -627,7 +604,7 @@
                   <label
                     >หมายเลขคดีดำ <span style="color: #dc2626">*</span>
                     <span class="locked-tag"
-                      ><i class="fa-solid fa-lock"></i>ดึงจากสำนวนเดิม — แก้ไขไม่ได้</span
+                      ><i class="fa-solid fa-lock"></i>ข้อมูลจากสำนวนเดิม ไม่สามารถแก้ไขได้</span
                     ></label
                   >
                   <input
@@ -690,7 +667,7 @@
                 <i class="fa-solid fa-circle-info"></i>
                 <div>
                   สำนวนเดียวมีได้หลายคำพิพากษา — เพิ่ม 1 ชุดต่อคำพิพากษา แล้วเลือก<strong>ผู้ถูกฟ้อง</strong>ที่คำพิพากษานั้นครอบคลุม
-                  (ผู้ถูกฟ้อง 1 คนอยู่ได้เพียง 1 คำพิพากษา · ผู้ที่ยังไม่มีคำพิพากษาเว้นไว้ได้) ·
+                  (ผู้ถูกฟ้อง 1 คน ระบุได้เพียง 1 คำพิพากษา · ผู้ที่ยังไม่มีคำพิพากษาเว้นไว้ได้) ·
                   ผลคำพิพากษาบันทึกลง <a href="registry.html">สารบบคำวินิจฉัย/คำพิพากษา</a> แยกรายผู้ถูกฟ้อง (ไม่บังคับกรอก)
                 </div>
               </div>
@@ -722,7 +699,7 @@
                 class="btn btn-primary"
                 onclick="submitForm()"
               >
-                <span id="submitBtnText"><i class="fa-solid fa-paper-plane me-1"></i>ยืนยัน และ เสนอ
+                <span id="submitBtnText"><i class="fa-solid fa-paper-plane me-1"></i>ยืนยันและเสนอ
                 ผอ.กองกฎหมาย</span>
               </button>
             </div>
@@ -733,16 +710,22 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-3.js?v=20261027_causes"></script>
-    <script src="assets/ecmis-10-3-prev.js?v=20261022_7"></script>
-    <script src="assets/ecmis-court-prosecutor-lists.js?v=20261022_1"></script>
-    <script src="assets/ecmis-verdict-lists.js?v=20261027_causes"></script>
-    <script src="assets/ecmis-verdict-record.js?v=20261027_causes"></script>
-    <script src="assets/ecmis-10-3-verdict-link.js?v=20261027_causes"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-th-datepicker.js?v=20261225_16"></script>
+    <script src="assets/ecmis-doc-file.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-file-preview.js?v=20261225_16"></script>
+    <script src="assets/ecmis-original-doc.js?v=20261225_16"></script>
+    <script src="assets/ecmis-case-search.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-prev.js?v=20261225_16"></script>
+    <script src="assets/ecmis-court-prosecutor-lists.js?v=20261225_16"></script>
+    <script src="assets/ecmis-verdict-lists.js?v=20261225_16"></script>
+    <script src="assets/ecmis-verdict-record.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-verdict-link.js?v=20261225_16"></script>
 
     <script>
       /* LAW0119 — ธุรการกองกฎหมาย รับหนังสือแจ้งผลคำพิพากษาศาลปกครองชั้นต้น
@@ -1120,7 +1103,7 @@
          สำนวนที่รอศาลปกครองสูงสุดอาจเป็นเคสคำพิพากษาเอง (l3CaseType "verdict") จึงใช้ตัวกรองแยก */
       const SUPREME_WAITING_STATUSES = [
         "L7_SENT_TO_PROSECUTOR",
-        "L10_SENT_TO_PROSECUTOR",
+        
         "L9A_SENT_TO_PROSECUTOR",
       ];
       const SUPREME_COURT_NAME = "ศาลปกครองสูงสุด";
@@ -1214,7 +1197,7 @@
         );
         setText(
           "courtLockedTagText",
-          supreme ? "ชั้นศาลที่เลือก แก้ไขไม่ได้" : "ดึงจากสำนวนเดิม — แก้ไขไม่ได้",
+          supreme ? "ชั้นศาลที่เลือก แก้ไขไม่ได้" : "ข้อมูลจากสำนวนเดิม ไม่สามารถแก้ไขได้",
         );
         ["in_courtName", "in_blackCaseNo"].forEach((id) => {
           document.getElementById(id).placeholder = supreme
@@ -1229,7 +1212,7 @@
         if (btn) {
           btn.innerHTML = supreme
             ? '<i class="fa-solid fa-floppy-disk me-1"></i>บันทึกคำพิพากษา และปิดสำนวน (คดีถึงที่สุด)'
-            : '<i class="fa-solid fa-paper-plane me-1"></i>ยืนยัน และ เสนอ ผอ.กองกฎหมาย';
+            : '<i class="fa-solid fa-paper-plane me-1"></i>ยืนยันและเสนอ ผอ.กองกฎหมาย';
         }
         syncStageOptions();
       }
@@ -1289,38 +1272,28 @@
           return;
         }
 
-        let html = `
- <div style="padding: 12px; background: var(--bg-body); border-radius: 8px; border: 1px solid var(--border-color);">
- <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
- <div style="font-weight: 700; color: var(--text-title); font-size: 0.9em;"><i class="fa-solid fa-list-check me-1"></i>พบคดีที่ตรงกัน (${matched.length} รายการ):</div>
- <button type="button" class="btn btn-secondary" style="padding: 2px 8px; font-size: 0.75rem; height: 26px;" onclick="document.getElementById('originCaseResults').classList.add('d-none')"><i class="fa-solid fa-xmark me-1"></i>ปิด</button>
- </div>
- <div style="overflow-x: auto;">
- <table class="search-results-table">
- <thead>
- <tr>
- <th>เลขคดี</th>
- <th>ศาล</th>
- <th>หมายเลขคดีดำ</th>
- <th>เรื่อง</th>
- </tr>
- </thead>
- <tbody>`;
-        matched.forEach((c) => {
-          html += `
- <tr onclick="selectOriginCourtCase('${escapeHtml(c.id)}')" title="คลิกเพื่อเลือกคดีนี้">
+        const rows = matched
+          .map(
+            (c) => `
+ <tr onclick="selectOriginCourtCase('${escapeHtml(c.id)}')" title="เลือกคดีนี้">
  <td><strong class="font-monospace" style="color:var(--text-title);">${escapeHtml(c.id)}</strong></td>
  <td>${escapeHtml(c.courtName || "-")}</td>
  <td class="font-monospace">${escapeHtml(c.blackCaseNo || "-")}</td>
  <td>${escapeHtml(c.title || "-")}</td>
- </tr>`;
-        });
-        html += `
- </tbody>
+ </tr>`,
+          )
+          .join("");
+        const table = `
+ <div style="overflow-x: auto;">
+ <table class="search-results-table">
+ <thead><tr><th>เลขคดี</th><th>ศาล</th><th>หมายเลขคดีดำ</th><th>เรื่อง</th></tr></thead>
+ <tbody>${rows}</tbody>
  </table>
- </div>
  </div>`;
-        resultsEl.innerHTML = html;
+        resultsEl.innerHTML =
+          '<div class="cs-results">' +
+          ECMISCaseSearch.foldHtml({ icon: "fa-list-check", title: "ผลการค้นหา", count: matched.length, body: table }) +
+          "</div>";
       }
 
       function selectOriginCourtCase(caseId) {
@@ -1401,7 +1374,7 @@
           if (!v.verdictDate) return { msg: `คำพิพากษาที่ ${v.no}: กรุณาระบุวันที่ศาลมีคำพิพากษา`, id: p + "verdictDate" };
           if (!v.defendants.length) return { msg: `คำพิพากษาที่ ${v.no}: กรุณาเลือกผู้ถูกฟ้องอย่างน้อย 1 รายการ` };
           for (const d of v.defendants) {
-            if (seen[d]) return { msg: `${d} อยู่ในคำพิพากษาที่ ${seen[d]} และ ${v.no} — ผู้ถูกฟ้อง 1 คนอยู่ได้เพียง 1 คำพิพากษา` };
+            if (seen[d]) return { msg: `${d} อยู่ในคำพิพากษาที่ ${seen[d]} และ ${v.no} — ผู้ถูกฟ้อง 1 คน ระบุได้เพียง 1 คำพิพากษา` };
             seen[d] = v.no;
           }
         }
@@ -1425,7 +1398,7 @@
           return warn("กรุณาค้นหาและเลือกสำนวนที่รอผลศาลปกครองสูงสุด", document.getElementById("in_originBlackNo"));
         }
         if (!selectedOriginCourtCase || !val("in_courtName") || !val("in_blackCaseNo")) {
-          return warn("กรุณาค้นหาและเลือกคดีรับคำฟ้องเดิม (ศาล/เลขคดีดำดึงจากคดีเดิม)", document.getElementById("in_originBlackNo"));
+          return warn("กรุณาค้นหาและเลือกคดีรับคำฟ้องเดิม (ศาลและเลขคดีดำใช้ข้อมูลจากคดีเดิม)", document.getElementById("in_originBlackNo"));
         }
         const plaintiffs = courtPlaintiffs.map((p) => p.trim()).filter(Boolean);
         if (!plaintiffs.length) return warn("กรุณาระบุชื่อผู้ฟ้องอย่างน้อย 1 รายการ");
@@ -1440,7 +1413,7 @@
         const pending = defendants.length - covered;
         Swal.fire({
           icon: "question",
-          title: "ยืนยัน และ เสนอ ผอ.กองกฎหมาย",
+          title: "ยืนยันและเสนอ ผอ.กองกฎหมาย",
           text:
             `บันทึกรับคำพิพากษา ${verdicts.length} รายการ (ผู้ถูกฟ้อง ${covered} คน` +
             (pending > 0 ? ` · ยังไม่มีคำพิพากษา ${pending} คน` : "") +
@@ -1498,6 +1471,7 @@
             l3StepSeq: STEP.seq,
           });
 
+          ECMISDocFile.commit("in_centralSarabanNo", newCase.id);
           Activity10.savePhysicalDocIntake(newCase.id, {
             centralSarabanNo: val("in_centralSarabanNo"),
             physicalDocDate: val("in_physicalDocDate"),
@@ -1638,6 +1612,7 @@
           },
           ...intake,
         });
+        ECMISDocFile.commit("in_centralSarabanNo", caseId);
         Activity10.savePhysicalDocIntake(caseId, {
           centralSarabanNo: intake.centralSarabanNo,
           physicalDocDate: intake.physicalDocDate,
@@ -1699,6 +1674,6 @@
           dropdown.classList.remove("show");
       });
     </script>
-    <script src="assets/ecmis-doc-no.js?v=20261022_1"></script>
+    <script src="assets/ecmis-doc-no.js?v=20261225_16"></script>
   </body>
 </html>

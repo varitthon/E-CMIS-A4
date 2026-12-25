@@ -34,7 +34,7 @@ const t = (name, fn) => {
 };
 
 console.log("สายคำให้การ — ธุรการบันทึกผลการลงนามจริง");
-t("2026-10-22 ไม่มี 3-18 / 3-19 / 3-22 — 3-17 (ธุรการ) ส่งนิติกรรวบรวมเอกสาร 3-23 ตรง", () => {
+t("3-17 (ธุรการกอง) → 3-18 (ธุรการผู้บริหาร สองสายลงนาม) → 3-23 นิติกร", () => {
   const removed = ["10-3-18-secgen-sign-cover-letter.html", "10-3-19-deputy-sg-sign-cover-letter.html", "10-3-22-legal-admin-collect-originals.html", "10-3-21-chairman-sign-answer.html"];
   removed.forEach((page) => {
     assert.ok(!A3.ANSWER_STEPS.some((s) => s.page === page), page);
@@ -42,51 +42,47 @@ t("2026-10-22 ไม่มี 3-18 / 3-19 / 3-22 — 3-17 (ธุรการ) �
   });
   const s = A3.ANSWER_STEPS.find((x) => x.code === "L3-26");
   assert.equal(s.role, "admin_legal");
-  assert.equal(s.statusCode, "L3_PENDING_LAWYER_COLLECT_DOCS");
-  assert.equal(A3.ROUTES[s.statusCode], "10-3-23-lawyer-collect-documents.html");
+  assert.equal(A3.ROUTES[s.statusCode], "10-3-18-exec-admin-sign-tracks.html");
+  assert.equal(A3.ROUTES.L3_PENDING_LAWYER_COLLECT_DOCS, "10-3-23-lawyer-collect-documents.html");
 });
-t("ประธาน/รองเลขาธิการไม่ใช่ผู้ทำงานในระบบของสายคำให้การ/คัดค้านทุเลา (เลขาธิการตรวจที่ 3b-02a ได้ — 2026-11-03 sheet D)", () => {
-  const exec = ["chairman", "deputy_sg"];
+t("ธุรการผู้บริหารเป็นผู้ถือขั้นลงนาม ประธานไม่เข้าระบบเอง", () => {
+  const exec = ["chairman", "deputy_sg", "secgen"];
   A3.ANSWER_STEPS.concat(A3.STAY_STEPS, A3.COURT_ORDER_STEPS).forEach((s) =>
     assert.ok(!exec.includes(s.role), s.code + " " + s.role),
   );
-  assert.ok(!A3.ANSWER_STEPS.some((s) => s.role === "secgen"));
-  assert.deepEqual(A3.STAY_STEPS.filter((s) => s.role === "secgen").map((s) => s.code), ["LAW0097D"]);
+  assert.deepEqual(A3.STAY_STEPS.filter((s) => s.role === "exec_admin").map((s) => s.code), ["LAW0097D"]);
 });
 
 console.log("สายคัดค้านทุเลา (แบบ B)");
-t("3b-01 → 01a → 01b → 02 (ธุรการออกเลข) → 02a (เลขาธิการ) → 03 (นิติกรแนบฉบับลงนามจริง)", () => {
+t("3b-01 → 01a → 01b → 02 (ธุรการออกเลขบันทึก) → 3-18 (สายลงนาม) → 03 (นิติกรส่งศาล)", () => {
   const pages = A3.STAY_STEPS.map((s) => s.page);
   assert.deepEqual(pages, [
     "10-3b-01-lawyer-draft-stay-objection.html",
     "10-3b-01a-group-director-review-stay-objection.html",
     "10-3b-01b-legal-director-review-stay-objection.html",
     "10-3b-02-legal-admin-number-stay-objection.html",
-    "10-3b-02a-secgen-review-stay-objection.html",
+    "10-3-18-exec-admin-sign-tracks.html",
     "10-3b-03-lawyer-dispatch-stay-objection.html",
   ]);
   assert.equal(A3.ROUTES.L3B_PENDING_LAWYER_DRAFT, pages[0]);
   assert.equal(A3.ROUTES.L3B_PENDING_GROUP_REVIEW, pages[1]);
   assert.equal(A3.ROUTES.L3B_PENDING_DIRECTOR_REVIEW, pages[2]);
   assert.equal(A3.ROUTES.L3B_PENDING_ADMIN_NUMBER, pages[3]);
-  assert.equal(A3.ROUTES.L3B_PENDING_SECGEN_REVIEW, pages[4]);
+  assert.equal(A3.ROUTES.L3B_PENDING_STATEMENT_SIGN, pages[4]);
   assert.equal(A3.ROUTES.L3B_PENDING_LAWYER_DISPATCH, pages[5]);
   assert.equal(A3.STAY_STEPS[2].nextRole, "admin_legal");
   assert.equal(A3.STAY_STEPS[3].role, "admin_legal");
-  assert.equal(A3.STAY_STEPS[3].nextRole, "secgen");
-  assert.equal(A3.STAY_STEPS[4].role, "secgen");
+  assert.equal(A3.STAY_STEPS[3].nextRole, "exec_admin");
+  assert.equal(A3.STAY_STEPS[4].role, "exec_admin");
   assert.equal(A3.STAY_STEPS[4].nextRole, "case_legal_officer");
   assert.equal(A3.STAY_STEPS[5].statusCode, "L3B_CLOSED");
   assert.ok(!A3.stepByCode("LAW0098"), "ตัด LAW0098 (3b-02 เดิม ธุรการบันทึกผลลงนามจริง) แล้ว");
 });
-t("ส่งกลับ 1 ขั้น: LAWYER → 3b-01, GROUP → 3b-01a, DIRECTOR → 3b-01b", () => {
+t("ส่งกลับทุกหน้า → ผู้ร่าง 3b-01", () => {
   const sb = A3.STAY_SENDBACK;
+  assert.deepEqual(Object.keys(sb), ["LAWYER"]);
   assert.equal(A3.ROUTES[sb.LAWYER.statusCode], "10-3b-01-lawyer-draft-stay-objection.html");
   assert.equal(sb.LAWYER.assignedRole, "case_legal_officer");
-  assert.equal(A3.ROUTES[sb.GROUP.statusCode], "10-3b-01a-group-director-review-stay-objection.html");
-  assert.equal(sb.GROUP.assignedRole, "case_group_director");
-  assert.equal(A3.ROUTES[sb.DIRECTOR.statusCode], "10-3b-01b-legal-director-review-stay-objection.html");
-  assert.equal(sb.DIRECTOR.assignedRole, "dir_legal");
 });
 t("อุทธรณ์คำสั่งทุเลา: 3b-04 (ธุรการ) → 05 → 06 → 07 → 08 จบที่ L3B2_APPEAL_FILED", () => {
   const steps = A3.COURT_ORDER_STEPS;
@@ -110,7 +106,7 @@ t("อุทธรณ์คำสั่งทุเลา: 3b-04 (ธุรก�
   assert.equal(A3.ROUTES.L3B2_CLOSED, undefined);
   const sb = A3.COURT_ORDER_SENDBACK;
   assert.equal(A3.ROUTES[sb.LAWYER.statusCode], steps[1].page);
-  assert.equal(A3.ROUTES[sb.GROUP.statusCode], steps[2].page);
+  assert.deepEqual(Object.keys(sb), ["LAWYER"]);
 });
 
 console.log("advance — ไม่ทับชื่อนิติกรเจ้าของสำนวน");

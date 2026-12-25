@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
-      ธุรการกองบริหารคดี รับเรื่องอุทธรณ์ | E-CMIS กิจกรรมที่ 10.2
+      ธุรการกองบริหารคดี รับเรื่องอุทธรณ์ | E-CMIS
     </title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,12 +25,12 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-2.css?v=20260904_1" />
+    <link rel="stylesheet" href="assets/ecmis-10-2.css?v=20261225_memo" />
 
     <style>
       h1, h2, h3, h4, h5, h6, .brand, .topbar { font-family: 'Prompt', sans-serif; }
@@ -74,6 +74,7 @@
       .badge { padding: 4px 10px; border-radius: 12px; font-size: 0.8em; font-weight: 600; display: inline-block; white-space: nowrap; }
       .d-none { display: none !important; }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -122,15 +123,15 @@
       <div class="content">
         <div id="statusBadges" style="display: flex; gap: 6px; margin-bottom: 14px"></div>
         <div class="stepper-card">
-          <div class="stepper-row-label"><i class="fa-solid fa-gavel"></i> Flow อุทธรณ์ (ขั้นตอนหลัก)</div>
+          <div class="stepper-row-label"><i class="fa-solid fa-gavel"></i> กระบวนงานอุทธรณ์ (ขั้นตอนหลัก)</div>
           <div class="stepper" id="stepperAppeal"></div>
           <button type="button" class="btn btn-secondary" id="stepperAccordionToggle" onclick="ECMIS102.toggleStepperAccordion()" style="margin-top: 14px; height: 32px; font-size: 0.85em">
-            <i class="fa-solid fa-chevron-down me-1" id="stepperAccordionIcon"></i>แสดงขั้นตอนก่อนยื่นอุทธรณ์ (สายเดิมที่ปิดสำนวนแล้ว)
+            <i class="fa-solid fa-chevron-down me-1" id="stepperAccordionIcon"></i>แสดงขั้นตอนก่อนยื่นอุทธรณ์
           </button>
           <div id="stepperAccordionBody" class="d-none" style="margin-top: 14px">
-            <div class="stepper-row-label"><i class="fa-solid fa-paper-plane"></i> ส่งเสนอคณะกรรมการ ป.ป.ท.</div>
+            <div class="stepper-row-label"><i class="fa-solid fa-paper-plane"></i> รับและพิจารณาคำขอ</div>
             <div class="stepper" id="stepperPart1"></div>
-            <div class="stepper-row-label"><i class="fa-solid fa-gavel"></i> หลังบอร์ดมีมติ (ก่อนยื่นอุทธรณ์)</div>
+            <div class="stepper-row-label"><i class="fa-solid fa-gavel"></i> เสนอผู้บริหารและแจ้งผล (ก่อนยื่นอุทธรณ์)</div>
             <div class="stepper" id="stepperPart2"></div>
           </div>
         </div>
@@ -139,9 +140,7 @@
           <i class="fa-solid fa-triangle-exclamation"></i>
           <div>
             <strong>ยังไม่มีคำร้องในขั้นตอนนี้</strong><br />
-            คำร้องจะมาถึงขั้นตอนนี้เมื่อผู้ยื่นคำขอที่ได้รับแจ้งมติไม่อนุญาตเปิดเผยข้อมูล หรืออนุญาตให้เปิดเผยบางส่วน แล้วใช้สิทธิ์ยื่นอุทธรณ์ (ต่อจากหน้า
-            <a href="10-2-17-legal-admin-deny-dispatch-committee.html">ธุรการกองกฎหมาย ออกเลขส่งและมอบหมายกอง/สำนักเจ้าของสำนวน</a> หรือ
-            <a href="10-2-14-legal-admin-disclose-partial-notice-dispatch.html">ธุรการกองกฎหมาย ส่งแจ้งผล (เปิดเผย/บางส่วน)</a>)
+            คำร้องจะมาถึงขั้นตอนนี้เมื่อผู้ยื่นคำขอที่ได้รับแจ้งคำสั่งไม่อนุญาตหรืออนุญาตบางส่วน ยื่นอุทธรณ์ภายใน 30 วันนับแต่วันที่ได้รับแจ้ง
           </div>
         </div>
 
@@ -150,7 +149,7 @@
             <i class="fa-solid fa-circle-info"></i>
             <div>
               คำร้องนี้ถูกปิดสำนวนด้วยมติ<strong id="f_closedResolution">ไม่อนุญาตเปิดเผยข้อมูล</strong>แล้ว และผู้ยื่นคำขอได้รับแจ้งสิทธิ์ในการยื่นอุทธรณ์
-              ธุรการกองบริหารคดีบันทึกรับหนังสืออุทธรณ์ที่ยื่นเข้ามา (ส่วนกลางหรือเขต) ที่หน้านี้เพื่อเริ่มกระบวนการพิจารณาอุทธรณ์
+              ธุรการกองบริหารคดีออกเลขรับและรับอุทธรณ์ที่ยื่นต่อส่วนกลางหรือที่หน่วยงานในสังกัดส่งต่อมา แล้วส่งผู้รับผิดชอบสำนวนแจ้งรับอุทธรณ์และตรวจอุทธรณ์
             </div>
           </div>
 
@@ -193,21 +192,34 @@
                 <div class="read-box" id="f_resolutionScreening">-</div>
               </div>
               <div class="form-group">
-                <label>มติร่างเสนอบอร์ด (ก่อนเสนอบอร์ด)</label>
+                <label>มติร่างเสนอคณะกรรมการ ป.ป.ท.</label>
                 <div class="read-box" id="f_resolutionBoardDraft">-</div>
               </div>
               <div class="form-group">
-                <label>มติที่บอร์ดตอบกลับ (ใช้ปิดสำนวนเดิม)</label>
+                <label>มติที่คณะกรรมการ ป.ป.ท. ตอบกลับ (ใช้ปิดสำนวนเดิม)</label>
                 <div class="read-box" id="f_resolutionBoardReply">-</div>
               </div>
               <div class="form-group" id="otherBoardResolutionsGroup" style="border-top: 1px dashed var(--border-color); padding-top: 16px">
-                <label>มติบอร์ด ครั้งอื่นบนสำนวนเดียวกัน <span class="l2-optional">(ข้อมูลอ้างอิง)</span></label>
+                <label>มติคณะกรรมการ ป.ป.ท. ครั้งอื่นบนสำนวนเดียวกัน <span class="l2-optional">(ข้อมูลอ้างอิง)</span></label>
                 <div id="f_otherBoardResolutions"></div>
               </div>
               <div class="form-group" style="border-top: 1px dashed var(--border-color); padding-top: 16px">
                 <label>เอกสารแนบทั้งหมดของคำร้อง</label>
                 <div id="f_origAttachments"></div>
               </div>
+            </div>
+          </div>
+
+          <div class="form-card d-none" id="forwardedCard" data-prev-step="ข้อมูลที่หน่วยงานในสังกัดส่งต่อ">
+            <div class="form-card-header">
+              <span><i class="fa-solid fa-share-from-square text-primary me-2"></i>ข้อมูลที่หน่วยงานในสังกัดส่งต่อ</span>
+            </div>
+            <div class="form-card-body">
+              <div class="form-grid-2">
+                <div class="form-group"><label>เลขรับของหน่วยงานในสังกัด</label><div class="read-box font-monospace" id="f_districtReceiveNo">-</div></div>
+                <div class="form-group"><label>วันที่รับ</label><div class="read-box" id="f_districtReceiveDate">-</div></div>
+              </div>
+              <div class="form-group"><label>เอกสารที่ส่งต่อ</label><div id="f_districtAttachments"></div></div>
             </div>
           </div>
 
@@ -220,7 +232,7 @@
               <div class="form-grid-2">
                 <div class="form-group">
                   <label>เลขที่หนังสือรับ (เลขสารบัญ) <span style="color: #dc2626">*</span></label>
-                  <input type="text" id="in_receiveNo" class="form-control font-monospace" style="font-weight: 600" data-doc-no="{BE}/" data-doc-no-kind="receive" />
+                  <input type="text" data-doc-file="receive" data-doc-file-folder="แฟ้มทะเบียนรับ (ลับ) กกม. ทะเบียนรับ" data-doc-file-name="คำอุทธรณ์" id="in_receiveNo" class="form-control font-monospace" style="font-weight: 600" data-doc-no="{BE}/" data-doc-no-kind="receive" />
                 </div>
                 <div class="form-group">
                   <label>วันที่ลงรับ <span style="color: #dc2626">*</span></label>
@@ -231,24 +243,24 @@
                 <div class="form-group">
                   <label>ช่องทางยื่นอุทธรณ์ <span style="color: #dc2626">*</span></label>
                   <select id="in_channel" class="form-control" onchange="toggleChannelDetail()">
-                    <option value="เขต">ยื่นที่เขต</option>
+                    <option value="เขต">ยื่นที่หน่วยงานในสังกัด</option>
                     <option value="walkin">ยื่นด้วยตนเอง (Walk-in)</option>
                     <option value="mail">ยื่นทางไปรษณีย์</option>
                     <option value="email">ยื่นทางอิเล็กทรอนิกส์</option>
                   </select>
                 </div>
                 <div class="form-group" id="channelDetailGroup" style="display: none">
-                  <label>ระบุเขต</label>
+                  <label>ระบุหน่วยงานในสังกัด</label>
                   <select id="in_channelDetail" class="form-control">
-                    <option value="เขต 1">เขต 1</option>
-                    <option value="เขต 2">เขต 2</option>
-                    <option value="เขต 3">เขต 3</option>
-                    <option value="เขต 4">เขต 4</option>
-                    <option value="เขต 5">เขต 5</option>
-                    <option value="เขต 6">เขต 6</option>
-                    <option value="เขต 7">เขต 7</option>
-                    <option value="เขต 8">เขต 8</option>
-                    <option value="เขต 9">เขต 9</option>
+                    <option value="เขต 1">สำนักงาน ป.ป.ท. เขต 1</option>
+                    <option value="เขต 2">สำนักงาน ป.ป.ท. เขต 2</option>
+                    <option value="เขต 3">สำนักงาน ป.ป.ท. เขต 3</option>
+                    <option value="เขต 4">สำนักงาน ป.ป.ท. เขต 4</option>
+                    <option value="เขต 5">สำนักงาน ป.ป.ท. เขต 5</option>
+                    <option value="เขต 6">สำนักงาน ป.ป.ท. เขต 6</option>
+                    <option value="เขต 7">สำนักงาน ป.ป.ท. เขต 7</option>
+                    <option value="เขต 8">สำนักงาน ป.ป.ท. เขต 8</option>
+                    <option value="เขต 9">สำนักงาน ป.ป.ท. เขต 9</option>
                   </select>
                 </div>
               </div>
@@ -275,9 +287,9 @@
                 <textarea id="in_notes" class="form-control" rows="3" placeholder="ระบุหมายเหตุ..."></textarea>
               </div>
               <div class="form-group" style="border-top: 1px dashed var(--border-color); padding-top: 16px">
-                <label>นิติกรเจ้าของเรื่อง <span style="color: #dc2626">*</span></label>
-                <select id="in_assignedOfficer" class="form-control"></select>
-                <div class="l2-optional" style="margin-top: 4px">ระบบเลือกเจ้าของสำนวนเดิมให้อัตโนมัติจากข้อมูลสำนวน — เปลี่ยนได้ถ้าต้องการมอบหมายนิติกรอื่น (แทนขั้นตอน ผอ.กองบริหารคดี/ผอ.กลุ่มงานติดตามคดีมอบหมายที่ตัดออกแล้ว)</div>
+                <label>ผู้รับผิดชอบสำนวน <span style="color: #dc2626">*</span></label>
+                <select data-workload id="in_assignedOfficer" class="form-control"></select>
+                <div class="l2-optional" style="margin-top: 4px">ระบบเลือกผู้รับผิดชอบสำนวนเดิมให้อัตโนมัติจากข้อมูลสำนวน — เปลี่ยนได้เมื่อต้องการระบุผู้อื่น</div>
               </div>
               <div class="form-group">
                 <label><span>เอกสารแนบ (สำเนาหนังสืออุทธรณ์) <span class="l2-optional">(ไม่บังคับ — แนบได้หลายไฟล์ ไฟล์ขนาดใหญ่ได้)</span></span></label>
@@ -300,11 +312,18 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-2.js?v=20261022_docno"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-th-datepicker.js?v=20261225_16"></script>
+    <script src="assets/ecmis-doc-file.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-file-preview.js?v=20261225_16"></script>
+    <script src="assets/ecmis-original-doc.js?v=20261225_16"></script>
+    <script src="assets/ecmis-workload.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-2.js?v=20261225_memo"></script>
+    <script src="assets/ecmis-10-2-appeal.js?v=20261225_16"></script>
 
     <script>
       const STEP_CODE = "L2-APPEAL-INTAKE";
@@ -442,9 +461,6 @@
           channel === "mail" || channel === "email" ? "flex" : "none";
       }
 
-      /* ตัดขั้นตอน ผอ.กองบริหารคดี/ผอ.กลุ่มงานติดตามคดี มอบหมายนิติกร (appeal-02/03)
-         ออกจากสายส่วนกลางเหมือนสายเขต (appeal-01b) — ธุรการเลือกนิติกรเองที่นี่ โดย
-         default เป็นเจ้าของสำนวนเดิม (l2OriginalCaseOfficer จากคดีไต่สวนต้นทาง) */
       function populateAssignedOfficerOptions(c) {
         const officerRole = (ECMIS.ROLES || []).find(function (r) { return r.id === "original_officer"; });
         const standardOfficer = officerRole ? officerRole.name : "-";
@@ -454,7 +470,7 @@
         const select = document.getElementById("in_assignedOfficer");
         select.innerHTML = names
           .map(function (n) {
-            return '<option value="' + n + '">' + n + (n === c.l2OriginalCaseOfficer ? " (เจ้าของสำนวนเดิม)" : "") + "</option>";
+            return '<option value="' + n + '">' + n + (n === c.l2OriginalCaseOfficer ? " (ผู้รับผิดชอบสำนวนเดิม)" : "") + "</option>";
           })
           .join("");
         select.value = names[0] || "";
@@ -483,8 +499,23 @@
         toggleChannelDetail();
         document.getElementById("in_notes").value = "-";
         populateAssignedOfficerOptions(c);
+        renderForwarded(c);
         document.getElementById("in_appealFile").value = "";
         document.getElementById("f_pickedFile").innerHTML = "";
+      }
+
+      /* อุทธรณ์ที่ยื่นผ่านหน่วยงานในสังกัด — แสดงข้อมูลที่รับไว้และตั้งช่องทางให้ */
+      function renderForwarded(c) {
+        const isForwarded = !!c.l2AppealDistrictReceiveNo;
+        document.getElementById("forwardedCard").classList.toggle("d-none", !isForwarded);
+        if (!isForwarded) return;
+        ECMIS102.setText("f_districtReceiveNo", c.l2AppealDistrictReceiveNo);
+        ECMIS102.setText("f_districtReceiveDate", ECMISAppeal.showDate(c.l2AppealDistrictReceiveDate));
+        ECMIS102.renderAttachments("f_districtAttachments", c.l2AppealAttachmentFileNames);
+        document.getElementById("in_channel").value = "เขต";
+        document.getElementById("in_channelDetail").value = c.l2AppealDistrictUnit || "เขต 1";
+        document.getElementById("in_channelReceiveDate").value = c.l2AppealDistrictReceiveDate || "";
+        toggleChannelDetail();
       }
 
       function submitForm() {
@@ -532,7 +563,7 @@
 
         const channelLabel =
           channel === "walkin" ? "ยื่นด้วยตนเอง (Walk-in)" :
-          channel === "เขต" ? "เขต (" + channelDetail + ")" :
+          channel === "เขต" ? "หน่วยงานในสังกัด (" + channelDetail + ")" :
           channel === "mail" ? "ไปรษณีย์ (EMS " + channelEms + ")" :
           "อิเล็กทรอนิกส์ (" + channelEmail + ")";
 
@@ -548,8 +579,9 @@
           l2AppealChannelReceiveDate: needsChannelReceiveDate ? channelReceiveDate : "",
           l2AppealChannelSendDate: needsSendDate ? channelSendDate : "",
           l2AppealReceiveNotes: notes || "-",
-          l2AppealAttachmentFileNames: attachmentNames,
-          l2AppealIntakeChannel: "CENTRAL",
+          l2AppealAttachmentFileNames: (currentCase.l2AppealAttachmentFileNames || []).concat(attachmentNames),
+          l2AppealIntakeChannel: currentCase.l2AppealIntakeChannel || "CENTRAL",
+          l2AppealCaseOwner: assignedOfficer,
           assignedRole: "original_officer",
           officer: assignedOfficer,
         });
@@ -559,10 +591,10 @@
           title: "บันทึกรับเรื่องอุทธรณ์และเข้าสู่ระบบเรียบร้อย",
           html:
             '<div class="emd-summary">' +
-            "<p>บันทึกรับหนังสืออุทธรณ์เลขที่ " + receiveNo + " และมอบหมายให้ " + assignedOfficer + " เรียบร้อยแล้ว</p>" +
-            "<p><strong>ขั้นตอนต่อไป:</strong> นิติกรเจ้าของสำนวนแจ้งผู้อุทธรณ์และทำความเห็น</p></div>",
+            "<p>บันทึกรับหนังสืออุทธรณ์เลขที่ " + receiveNo + " และส่งให้ " + assignedOfficer + " เรียบร้อยแล้ว</p>" +
+            "<p><strong>ขั้นตอนต่อไป:</strong> ผู้รับผิดชอบสำนวนแจ้งรับอุทธรณ์และตรวจอุทธรณ์</p></div>",
           confirmButtonColor: "#1e3a8a",
-          confirmButtonText: "กลับหน้าคิวงาน",
+          confirmButtonText: "กลับหน้ารายการงาน",
         }).then(ECMIS102.goInbox);
       }
 
@@ -583,6 +615,6 @@
         if (dropdown && !dropdown.contains(e.target)) dropdown.classList.remove("show");
       });
     </script>
-    <script src="assets/ecmis-doc-no.js?v=20261022_1"></script>
+    <script src="assets/ecmis-doc-no.js?v=20261225_16"></script>
   </body>
 </html>

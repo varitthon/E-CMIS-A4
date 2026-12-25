@@ -293,9 +293,9 @@
         field(p, "resultDetail", "หมายเหตุ", "AI", '<textarea id="' + p + 'resultDetail" data-vr="resultDetail" rows="3">' + esc(f.resultDetail) + "</textarea>", "vr-wide") +
         /* ประเด็นอุทธรณ์ — เฉพาะชั้นศาลอุทธรณ์ */
         (level === "APPEAL"
-          ? field(p, "appealIssue", "ประเด็นอุทธรณ์", "", suggestArea(p, "appealIssue", f.appealIssue, LS().APPEAL_ISSUE_SUGGESTIONS, "กดปุ่มแนะนำด้านล่าง หรือพิมพ์เอง"), "vr-wide")
+          ? field(p, "appealIssue", "ประเด็นอุทธรณ์", "", suggestArea(p, "appealIssue", f.appealIssue, LS().APPEAL_ISSUE_SUGGESTIONS, "เลือกข้อความแนะนำด้านล่าง หรือระบุข้อมูล"), "vr-wide")
           : "") +
-        field(p, "offenseBasis", "ฐานความผิด", "", suggestArea(p, "offenseBasis", f.offenseBasis, offenseBasisSuggestions(), "กดปุ่มแนะนำด้านล่าง หรือพิมพ์เอง"), "vr-wide") +
+        field(p, "offenseBasis", "ฐานความผิด", "", suggestArea(p, "offenseBasis", f.offenseBasis, offenseBasisSuggestions(), "เลือกข้อความแนะนำด้านล่าง หรือระบุข้อมูล"), "vr-wide") +
         field(p, "offenseLaw", "ความผิดตามกฎหมาย/ระเบียบ", "AJ", select(p, "offenseLaw", LS().OFFENSE_LAWS, f.offenseLaw)) +
         field(p, "offenseLawOther", "ระบุ (อื่นๆ)", "", text(p, "offenseLawOther", f.offenseLawOther, "โปรดระบุกฎหมาย/มาตรา"), /^อื่นๆ/.test(f.offenseLaw || "") ? "" : "vr-hide") +
         field(p, "jailYears", "จำคุก (ปี)", "AL", number(p, "jailYears", f.jailYears)) +
@@ -325,7 +325,7 @@
         field(p, "probationYears", "รายงานตัวผู้คุมประพฤติ (ปี)", "AT", number(p, "probationYears", f.probationYears)) +
         field(p, "communityHours", "ทำสาธารณประโยชน์ (ชม.)", "AU", number(p, "communityHours", f.communityHours)) +
         field(p, "damageValue", "มูลค่าความเสียหาย (บาท)", "AW", number(p, "damageValue", f.damageValue, "0.01")) +
-        field(p, "actualOther", "รายละเอียดการลงโทษ", "AV", suggestArea(p, "actualOther", f.actualOther, LS().PUNISH_DETAIL_SUGGESTIONS, "กดปุ่มแนะนำด้านล่าง หรือพิมพ์เอง"), "vr-wide") +
+        field(p, "actualOther", "รายละเอียดการลงโทษ", "AV", suggestArea(p, "actualOther", f.actualOther, LS().PUNISH_DETAIL_SUGGESTIONS, "เลือกข้อความแนะนำด้านล่าง หรือระบุข้อมูล"), "vr-wide") +
         "</div>",
     );
   }
@@ -528,7 +528,7 @@
       })
       .catch((err) => {
         if (global.Swal)
-          global.Swal.fire({ icon: "error", title: "ส่งออก Excel ไม่สำเร็จ", text: "ไม่สามารถโหลดไลบรารีส่งออก กรุณาลองใหม่", confirmButtonColor: "#1e3a8a" });
+          global.Swal.fire({ icon: "error", title: "ส่งออก Excel ไม่สำเร็จ", text: "ไม่สามารถโหลดไลบรารีส่งออก กรุณาดำเนินการอีกครั้ง", confirmButtonColor: "#1e3a8a" });
         if (global.console) console.error("downloadExcel", err);
         return false;
       });

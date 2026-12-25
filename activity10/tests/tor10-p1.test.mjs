@@ -80,7 +80,7 @@ t("มีนิติกรมากกว่า 1 ราย และคนแ�
 });
 
 console.log("\nActivity103.defaultStatusPatch");
-t("เสนอบอร์ด (L3_READY_FOR_BOARD) → เสนอคณะกรรมการเพื่อพิจารณามอบอำนาจ", () => {
+t("เสนอคณะกรรมการ ป.ป.ท. (L3_READY_FOR_BOARD) → เสนอคณะกรรมการเพื่อพิจารณามอบอำนาจ", () => {
   const p = Activity103.defaultStatusPatch("L3_READY_FOR_BOARD", {});
   assert.equal(p.opStatusType, "BOARD_AUTHORIZE");
 });
@@ -89,7 +89,7 @@ t("ส่งคำให้การแล้ว (L3_AWAITING_JUDGMENT) → จ�
   assert.equal(p.opStatusType, "SENT_TO_PROSECUTOR");
 });
 t("ส่งคำอุทธรณ์แล้ว → ระหว่างพิจารณาของศาลปกครองสูงสุด", () => {
-  const p = Activity103.defaultStatusPatch("L10_SENT_TO_PROSECUTOR", {});
+  const p = Activity103.defaultStatusPatch("L9A_SENT_TO_PROSECUTOR", {});
   assert.equal(p.caseStatus, "SUPREME_PENDING");
 });
 t("ปิดสำนวน (L3V_CLOSED) → คดีถึงที่สุด", () => {
@@ -168,7 +168,7 @@ t("ต่อท้ายประวัติเดิม ไม่แก้ arr
 console.log("\nActivity103.buildSupremeJudgmentPatch");
 t("บันทึกผลศาลปกครองสูงสุด → คดีถึงที่สุด + สถานะปิดของสายงาน", () => {
   const patch = Activity103.buildSupremeJudgmentPatch(
-    { statusCode: "L10_SENT_TO_PROSECUTOR", caseStatus: "SUPREME_PENDING" },
+    { statusCode: "L9A_SENT_TO_PROSECUTOR", caseStatus: "SUPREME_PENDING" },
     {
       date: "2026-09-01",
       blackNo: "อ. 1/2569",
@@ -180,13 +180,13 @@ t("บันทึกผลศาลปกครองสูงสุด → ค
     "นิติกร",
     "t",
   );
-  assert.equal(patch.statusCode, "L10_SUPREME_JUDGED");
+  assert.equal(patch.statusCode, "L9A_SUPREME_JUDGED");
   assert.equal(patch.caseStatus, "FINAL");
   assert.equal(patch.l3SupremeJudgment.result, "WIN");
   assert.equal(patch.l3SupremeJudgment.resultName, "ศาลพิพากษายกฟ้อง");
   assert.equal(patch.l3StatusHistory.length, 1);
 });
-t("สายมติบอร์ด (L9A) ได้สถานะปิดของตัวเอง", () => {
+t("สายมติคณะกรรมการ ป.ป.ท. (L9A) ได้สถานะปิดของตัวเอง", () => {
   const patch = Activity103.buildSupremeJudgmentPatch(
     { statusCode: "L9A_SENT_TO_PROSECUTOR" },
     { date: "2026-09-01", result: "LOSE", fileNames: [] },

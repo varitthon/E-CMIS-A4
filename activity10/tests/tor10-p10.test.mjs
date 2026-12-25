@@ -82,12 +82,12 @@ console.log("ACT7_LINKS config");
 t("มี B1–B7 ครบ", () => {
   assert.deepEqual(Object.keys(ACT7_LINKS), ["B1", "B2", "B3", "B4", "B5", "B6", "B7"]);
 });
-t("B1: ตัวเลือก AGREE/DISAGREE/OTHER, ฟิลด์บังคับ, ผู้ส่ง admin_legal, ไม่ผูกสวิตช์", () => {
+t("B1: ตัวเลือก AGREE/DISAGREE/OTHER, ฟิลด์บังคับ, ผู้บันทึก legal_officer (หน้า 13), ไม่ผูกสวิตช์", () => {
   const l = ACT7_LINKS.B1;
   assert.deepEqual(l.options.map((o) => o.value), ["AGREE", "DISAGREE", "OTHER"]);
   assert.deepEqual(l.required, ["decision", "meetingNo", "meetingDate"]);
-  assert.deepEqual(l.waitingStatuses, ["RETURNED_FROM_EXEC", "PENDING_FINAL_DISPATCH"]);
-  assert.deepEqual(l.senderRoles, ["admin_legal"]);
+  assert.deepEqual(l.waitingStatuses, ["PENDING_OFFICER_FINAL_DOC"]);
+  assert.deepEqual(l.senderRoles, ["legal_officer"]);
   assert.equal(l.requiresSwitch, false);
 });
 t("B2: ตัวเลือกตาม RESOLUTION_TYPES, บังคับ เลขที่/วันที่หนังสือตอบ", () => {
@@ -105,9 +105,9 @@ t("B3: ตัวเลือกเดียว 'มีมติมอบอำ�
   ]);
   assert.equal(l.requiresSwitch, false);
 });
-t("B4: ตัวเลือก DISCLOSE/PARTIAL/DENY, รอ L2_APPEAL_SUBMITTED_TO_BOARD, ผู้ส่ง 2 บทบาท, ผูกสวิตช์", () => {
+t("B4: ตัวเลือก NOT_ACCEPT/DENY/DISCLOSE/PARTIAL, รอ L2_APPEAL_SUBMITTED_TO_BOARD, ผู้ส่ง 2 บทบาท, ผูกสวิตช์", () => {
   const l = ACT7_LINKS.B4;
-  assert.deepEqual(l.options.map((o) => o.value), ["DISCLOSE", "PARTIAL", "DENY"]);
+  assert.deepEqual(l.options.map((o) => o.value), ["NOT_ACCEPT", "DENY", "DISCLOSE", "PARTIAL"]);
   assert.deepEqual(l.waitingStatuses, ["L2_APPEAL_SUBMITTED_TO_BOARD"]);
   assert.deepEqual(l.senderRoles, ["case_bureau_admin", "admin_legal"]);
   assert.deepEqual(l.required, ["decision", "noticeNo", "noticeDate"]);
@@ -185,7 +185,7 @@ t("วันที่ที่กรอกแต่อ่านไม่ออ�
 
 console.log("buildAct7Patch — ผลลัพธ์รายจุดเชื่อม");
 const historyOf = (patch) => patch.act7History[patch.act7History.length - 1];
-t("B1 AGREE → PENDING_GROUP_RESOLUTION/group_director (ขั้น 11 ผอ.กองถูกตัด), signedExecutiveOrder 'เห็นชอบให้ทำความเห็นแย้ง'", () => {
+t("B1 AGREE → เติมผลมติ ไม่เปลี่ยนสถานะ (นิติกรทำต่อที่หน้า 13), signedExecutiveOrder 'เห็นชอบให้ทำความเห็นแย้ง'", () => {
   const r = buildAct7Patch(
     "B1",
     { id: "คดี-1" },
@@ -206,10 +206,10 @@ t("B1 AGREE → PENDING_GROUP_RESOLUTION/group_director (ขั้น 11 ผอ.
   assert.equal(p.signedExecutiveOrder, "เห็นชอบให้ทำความเห็นแย้ง");
   assert.equal(p.boardNoticeDocNo, "ปป 0001/9");
   assert.equal(p.boardNoticeDate, "2026-08-13");
-  assert.equal(p.statusCode, "PENDING_GROUP_RESOLUTION");
-  assert.equal(p.assignedRole, "group_director");
+  assert.equal("statusCode" in p, false);
+  assert.equal("assignedRole" in p, false);
   assert.equal(r.advance, null);
-  assert.equal(r.submit, "submitLegalAdminResolutionIntake");
+  assert.equal(r.submit, null);
 });
 t("B1 DISAGREE → 'ไม่เห็นชอบ'; OTHER → ข้อความที่ระบุ", () => {
   const base = { meetingNo: "1/2569", meetingDate: "2026-10-01" };
@@ -219,7 +219,7 @@ t("B1 DISAGREE → 'ไม่เห็นชอบ'; OTHER → ข้อคว�
   assert.equal(o.signedExecutiveOrder, "ให้พิจารณาใหม่");
   assert.equal(o.boardResolutionOther, "ให้พิจารณาใหม่");
 });
-t("B2 → ฟิลด์ l2 รอบ 2 + advance L2-RECEIVE-BOARD-ROUND2 → dir_legal", () => {
+t("B2 → ฟิลด์ l2 รอบ 2 + advance L2-RECEIVE-BOARD-ROUND2 → sub_secretariat", () => {
   const r = buildAct7Patch(
     "B2",
     { id: "REQ-1", l2ResolutionType: "DENY" },
@@ -238,7 +238,7 @@ t("B2 → ฟิลด์ l2 รอบ 2 + advance L2-RECEIVE-BOARD-ROUND2 → d
   assert.equal(p.l2BoardResolutionRound2Text, "ไม่อนุญาตเปิดเผย", "ไม่กรอกรายละเอียด → ใช้ชื่อมติ");
   assert.deepEqual(p.l2BoardRound2Files, ["x.pdf", "y.pdf"]);
   assert.equal(p.l2ReceiveNotesRound2, "หมายเหตุ");
-  assert.equal(p.assignedRole, "dir_legal");
+  assert.equal(p.assignedRole, "sub_secretariat");
   assert.deepEqual(r.advance, { module: "Activity102", stepCode: "L2-RECEIVE-BOARD-ROUND2" });
   const withText = buildAct7Patch("B2", {}, { decision: "OTHER", noticeNo: "a", noticeDate: "2026-10-01", detail: "รายละเอียด" }, BY, AT).patch;
   assert.equal(withText.l2BoardResolutionRound2Text, "รายละเอียด");
@@ -284,7 +284,7 @@ t("B4 → มติอุทธรณ์ + L2_PENDING_APPEAL_NOTICE_DRAFT/case_t
   assert.ok(r.patch, r.error);
   const p = r.patch;
   assert.equal(p.l2AppealBoardResolutionType, "DENY");
-  assert.equal(p.l2AppealBoardResolutionTypeName, "ไม่เปิดเผยข้อมูล");
+  assert.equal(p.l2AppealBoardResolutionTypeName, "ยกอุทธรณ์ (ไม่เปิดเผยข้อมูล)");
   assert.equal(p.l2AppealBoardReplyDocNo, "ปป 0002/5312");
   assert.equal(p.l2AppealBoardReplyDate, "2026-02-10", "dd/mm/yyyy ค.ศ. → ISO");
   assert.equal(p.l2AppealBoardResolutionNotes, "-");
@@ -304,7 +304,7 @@ t("B5 APPEAL → L9_BOARD_APPROVED_APPEAL; NO_APPEAL → L9_BOARD_APPROVED_NO_AP
   assert.equal(a.l9BoardMeetingDate, "2026-09-25");
   assert.equal(a.l9BoardNotes, "เห็นชอบอุทธรณ์");
   assert.equal(a.statusCode, "L9_BOARD_APPROVED_APPEAL");
-  assert.equal(a.status, "รอธุรการรับหนังสือแจ้งมติบอร์ดเห็นชอบให้อุทธรณ์");
+  assert.equal(a.status, "รอธุรการรับหนังสือแจ้งมติคณะกรรมการ ป.ป.ท. เห็นชอบให้อุทธรณ์");
   assert.equal(a.assignedRole, "admin_legal");
   const n = buildAct7Patch(
     "B5", {},
@@ -312,7 +312,7 @@ t("B5 APPEAL → L9_BOARD_APPROVED_APPEAL; NO_APPEAL → L9_BOARD_APPROVED_NO_AP
     BY, AT,
   ).patch;
   assert.equal(n.statusCode, "L9_BOARD_APPROVED_NO_APPEAL");
-  assert.equal(n.status, "รอธุรการรับหนังสือแจ้งมติบอร์ดเห็นชอบไม่อุทธรณ์");
+  assert.equal(n.status, "รอธุรการรับหนังสือแจ้งมติคณะกรรมการ ป.ป.ท. เห็นชอบไม่อุทธรณ์");
   assert.equal(n.l9BoardNotes, "-");
 });
 t("ทุกจุดเชื่อมต่อท้าย act7History {at,by,linkId,decision,bypass:true} ไม่แก้ array เดิม", () => {
@@ -375,8 +375,12 @@ t("B3 รอมติ (ตัด 10-3-10 แล้ว 2026-10-21) → ปุ่�
   assert.equal(act7WaitInfo({ statusCode: "L3_READY_FOR_BOARD" }).linkId, "B3");
   assert.equal(act7WaitInfo({ statusCode: "L3_READY_FOR_BOARD" }).badge, "ระหว่างรอมติคณะกรรมการ ป.ป.ท.");
 });
-t("สถานะอื่น (รวม B1–B2, B7) / null → false", () => {
-  ["RETURNED_FROM_EXEC", "L2_READY_FOR_BOARD_ROUND2", "L7_SENT_TO_PROSECUTOR", ""].forEach((s) => {
+t("B2 รอมติคำขอ (ตัด 10-2-10 แล้ว 2026-12-25) → ปุ่มกล่องงานของฝ่ายเลขานุการฯ", () => {
+  assert.equal(act7WaitInfo({ statusCode: "L2_READY_FOR_BOARD_ROUND2" }).linkId, "B2");
+  assert.equal(act7WaitInfo({ statusCode: "L2_READY_FOR_BOARD_ROUND2" }).badge, "รอมติคณะกรรมการ ป.ป.ท.");
+});
+t("สถานะอื่น (รวม B1, B7) / null → false", () => {
+  ["RETURNED_FROM_EXEC", "L7_SENT_TO_PROSECUTOR", ""].forEach((s) => {
     assert.equal(isAct7Waiting({ statusCode: s }), false, s);
     assert.equal(act7WaitInfo({ statusCode: s }), null, s);
   });
@@ -419,7 +423,8 @@ t("B4–B6 ต้องเปิดสวิตช์ + เป็นบทบา
   assert.equal(act7CanAct("B4", "dir_legal", true), false);
   assert.equal(act7CanAct("B5", "Kanda.R", true), true);
   assert.equal(act7CanAct("B6", "case_bureau_admin", true), false);
-  assert.equal(act7CanAct("B1", "admin_legal", false), true);
+  assert.equal(act7CanAct("B1", "legal_officer", false), true);
+  assert.equal(act7CanAct("B1", "admin_legal", false), false);
   assert.equal(act7CanAct("B7", "case_legal_officer", false), true);
 });
 t("แถวรอกิจกรรมที่ 7: สวิตช์ ON + ผู้ส่ง → popup (B4/B5) / page (B6); OFF → null", () => {
@@ -460,8 +465,8 @@ t("defaultStatusPatch(L7_SUPREME_JUDGED) → FINAL; VIEW_ROUTES มีราย�
 });
 t("ขั้นตอนตัวเดิม (L10/L9A) ไม่เปลี่ยน", () => {
   assert.equal(
-    A3.buildSupremeJudgmentPatch({ statusCode: "L10_SENT_TO_PROSECUTOR" }, { result: "WIN" }, BY, AT).statusCode,
-    "L10_SUPREME_JUDGED",
+    A3.buildSupremeJudgmentPatch({ statusCode: "L9A_SENT_TO_PROSECUTOR" }, { result: "WIN" }, BY, AT).statusCode,
+    "L9A_SUPREME_JUDGED",
   );
   assert.equal(
     A3.buildSupremeJudgmentPatch({ statusCode: "L9A_SENT_TO_PROSECUTOR" }, { result: "WIN" }, BY, AT).statusCode,

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ผอ.กลุ่มงานคดี พิจารณาความเห็นการลงทะเบียนคดี | E-CMIS กิจกรรมที่ 10.3</title>
+    <title>ผอ.กลุ่มงานคดี พิจารณาความเห็นควรอุทธรณ์ | E-CMIS</title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,13 +23,13 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261022_m2325" />
-    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261022_stamp" />
+    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261225_16" />
 
     <style>
       h1,
@@ -303,6 +303,7 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -319,7 +320,7 @@
           <div class="breadcrumb">
             <span><i class="fa-solid fa-house" aria-hidden="true"></i> หน้าแรก</span> / <span>คดีปกครอง</span> /
             <span style="color: var(--text-title); font-weight: 600"
-              >ผอ.กลุ่มงานคดี พิจารณาความเห็นการลงทะเบียนคดี</span
+              >ผอ.กลุ่มงานคดี พิจารณาความเห็นควรอุทธรณ์</span
             >
           </div>
         </div>
@@ -557,7 +558,7 @@
                         >เห็นชอบตามที่นิติกรเสนอ
                       </div>
                       <div style="font-size: 0.78em; color: #64748b">
-                        (พิจารณาความเห็นและส่งต่อขั้นถัดไป)
+                        (เสนอ ผอ.กองกฎหมายพิจารณาและลงนาม)
                       </div>
                     </div>
                   </label>
@@ -622,14 +623,18 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
     <script src="assets/ecmis-capture.js"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-3.js?v=20261027_causes"></script>
-    <script src="assets/ecmis-10-3-prev.js?v=20261022_7"></script>
-    <script src="assets/ecmis-10-3-docs.js?v=20261022_rm181922"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-step-doc-models.js?v=20261225_16"></script>
+    <script src="assets/ecmis-step-doc.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-prev.js?v=20261225_16"></script>
+    <script src="assets/ecmis-split.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-docs.js?v=20261225_16"></script>
 
     <script>
       /* LAW0146 — ผอ.กลุ่มงานคดี พิจารณาและเห็นชอบการลงทะเบียนคดี — Part 8
@@ -705,7 +710,7 @@
 
         const noteEl = document.getElementById("nextStepNote");
         if (noteEl && branch) {
-          noteEl.innerHTML = ECMIS103.nextStepNoteHtml(branch.statusCode, {
+          noteEl.innerHTML = ECMIS103.nextStepNoteHtml(STEP.statusCode, {
             prefix: branch.label,
             fallbackLabel: branch.proposal,
           });
@@ -803,6 +808,7 @@
         }
 
         if (decision === "REJECT") {
+          if (!ECMIS103.requireReason("in_approveNotes")) return;
           ECMIS103.openSignatureModal(
             {
               title: "ลงนามยืนยันไม่เห็นชอบ",
@@ -811,12 +817,12 @@
             },
             (image) => {
               Activity103.sign(currentCase.id, STEP_CODE, image);
-              Activity103.advance(currentCase.id, STEP_CODE, {
+              Activity103.sendBackToLawyer(currentCase, STEP_CODE, {
+                by: "ผอ.กลุ่มงานคดี",
+                reason: notes,
                 status: "นิติกรทบทวนความเห็นควรอุทธรณ์ (ส่งกลับทบทวน)",
                 statusCode: "L8_PENDING_LAWYER_REGISTER",
-                l8GroupRejectNotes: notes,
-                assignedRole: "case_legal_officer",
-                officer: "นายกิตติศักดิ์ แสงทอง (นิติกร กลุ่มงานคดี)",
+                extra: { l8GroupRejectNotes: null },
               });
               doneAndBack(
                 "ลงนามและส่งความเห็นควรอุทธรณ์กลับให้นิติกรทบทวนเรียบร้อยแล้ว",
@@ -835,15 +841,11 @@
           (image) => {
             Activity103.sign(currentCase.id, STEP_CODE, image);
             Activity103.advance(currentCase.id, STEP_CODE, {
-              status: branch.status,
-              statusCode: branch.statusCode,
               l8GroupApproveNotes: notes,
               l8GroupRejectNotes: null,
             });
             doneAndBack(
-              "ลงนามพิจารณาความเห็นควรอุทธรณ์เรียบร้อยแล้ว (" +
-                branch.label +
-                ")",
+              "เสนอ ผอ.กองกฎหมายพิจารณาเรียบร้อยแล้ว (" + branch.label + ")",
             );
           },
         );

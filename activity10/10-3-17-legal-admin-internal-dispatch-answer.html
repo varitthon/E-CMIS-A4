@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ธุรการ ออกเลขส่งภายใน (คำให้การ) | E-CMIS กิจกรรมที่ 10.3</title>
+    <title>ธุรการ ออกเลขบันทึกข้อความเพื่อเสนอลงนาม | E-CMIS</title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,13 +23,13 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261022_m2325" />
-    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261022_stamp" />
+    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261225_16" />
 
     <style>
       h1,
@@ -252,6 +252,7 @@
       details.prev-step > .prev-step-body > .form-card { border: none; box-shadow: none; margin-bottom: 0; }
       .l3-doc-pane .l3-doc-pageframe { max-height: calc(100vh - 220px); min-height: 520px; }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -268,7 +269,7 @@
           <div class="breadcrumb">
             <span><i class="fa-solid fa-house" aria-hidden="true"></i> หน้าแรก</span> / <span>คดีปกครอง</span> /
             <span style="color: var(--text-title); font-weight: 600"
-              >ธุรการ ออกเลขหนังสือส่งภายในและเสนอผู้ลงนาม</span
+              >ธุรการ ออกเลขบันทึกข้อความเพื่อเสนอลงนาม</span
             >
           </div>
         </div>
@@ -360,7 +361,7 @@
           <div id="viewModeNotice" class="l3-note l3-note-info d-none">
             <i class="fa-solid fa-eye"></i>
             <div style="flex: 1">
-              <strong>ขั้นตอนนี้ดำเนินการแล้ว (ดูอย่างเดียว)</strong><br />
+              <strong>ขั้นตอนนี้ดำเนินการแล้ว (แสดงข้อมูลเท่านั้น)</strong><br />
               บันทึกโดย <span id="f_viewSigner">-</span> เมื่อ
               <span id="f_viewSignedAt">-</span><br />
               สถานะปัจจุบันของคดี: <strong id="f_viewStatus">-</strong>
@@ -536,68 +537,38 @@
             </div>
           </div>
 
-          <div class="form-card" id="actionCard" data-prev-step="ออกเลขหนังสือส่งภายใน / ส่งออก และบันทึกผู้ลงนาม" data-prev-step-current>
-            <div
-              class="form-card-header"
-              style="background: rgba(30, 58, 138, 0.05)"
-            >
-              <span
-                ><i class="fa-solid fa-stamp text-primary me-2"></i
-                >ออกเลขหนังสือส่งภายใน / ส่งออก และบันทึกผู้ลงนาม</span
-              >
-              <span class="badge" style="background: #1e3a8a; color: #fff"
-                ><i class="fa-solid fa-user-tie me-1"></i>ธุรการกองกฎหมาย</span
-              >
+          <div class="form-card" id="actionCard" data-prev-step="ออกเลขบันทึกข้อความเพื่อเสนอลงนาม" data-prev-step-current>
+            <div class="form-card-header" style="background: rgba(30, 58, 138, 0.05)">
+              <span><i class="fa-solid fa-stamp text-primary me-2"></i>ออกเลขบันทึกข้อความเพื่อเสนอลงนาม</span>
+              <span class="badge" style="background: #1e3a8a; color: #fff"><i class="fa-solid fa-user-tie me-1"></i>ธุรการกองกฎหมาย</span>
             </div>
             <div class="form-card-body">
               <div class="form-grid-2">
                 <div class="form-group">
-                  <label>เลขที่หนังสือส่งภายใน <span style="color: #dc2626">*</span></label>
+                  <label for="in_internalDocNo">เลขที่บันทึกข้อความ <span style="color: #dc2626">*</span></label>
                   <input
                     type="text"
-                    id="in_internalDocNo"
+                    data-doc-file="send" data-doc-file-folder="แฟ้มทะเบียนส่ง (สำนวนคดี) กกม. ทะเบียนส่ง" data-doc-file-name="บันทึกเสนอร่างคำให้การ" id="in_internalDocNo"
                     class="form-control font-monospace"
-                    placeholder="เช่น ปป 0003/4471"
-                    style="font-weight: 700; color: #1e3a8a" data-doc-no="ปป 0003/" data-doc-no-date="f_internalDocDate" />
+                    placeholder="เช่น ปป 0002/4471"
+                    style="font-weight: 700; color: #1e3a8a" data-doc-no="ปป 0002/" data-doc-no-date="f_internalDocDate" />
                 </div>
                 <div class="form-group">
                   <label>วันที่ออกเลข</label>
                   <div class="read-box" id="f_internalDocDate">-</div>
                 </div>
               </div>
-              <!-- เลขหนังสือส่งออก (เดิมระบบออกให้ที่ 10-3-18/19) — ว่างไว้ระบบออกให้อัตโนมัติเมื่อกดยืนยัน 2026-10-22 -->
+              <!-- สองสายคู่กัน: ผู้ลงนามของแต่ละฉบับ (assets/ecmis-10-3-sign.js) -->
               <div class="form-grid-2">
                 <div class="form-group">
-                  <label>เลขที่หนังสือส่งออก (ถึงอธิบดีอัยการ)</label>
-                  <input
-                    type="text"
-                    id="in_externalDocNo"
-                    class="form-control font-monospace"
-                    placeholder="เว้นว่างให้ระบบออกเลขเมื่อกดยืนยัน"
-                    style="font-weight: 700; color: #1e3a8a" data-doc-no="ปป 0003/" data-doc-no-date="f_externalDocDate" />
+                  <label for="in_answerSigner">ผู้ลงนามคำให้การ <span style="color: #dc2626">*</span></label>
+                  <select id="in_answerSigner" class="form-control"></select>
+                  <div class="l3-field-hint">ลงนามในเอกสารตัวจริง</div>
                 </div>
                 <div class="form-group">
-                  <label>วันที่ออกเลขส่งออก</label>
-                  <div class="read-box" id="f_externalDocDate">-</div>
-                </div>
-              </div>
-              <div class="form-group">
-                <label>ผู้ลงนามหนังสือนำส่ง (ลงนามบนกระดาษ ตามฉบับลงนามจริงที่นิติกรแนบ) <span style="color: #dc2626">*</span></label>
-                <div class="l3-recipient-list">
-                  <div class="l3-checkbox-row" id="rowSignerSecgen">
-                    <input type="radio" name="coverSigner" id="in_signerSecgen" value="secgen" onchange="onSignerChange()" />
-                    <label for="in_signerSecgen"
-                      >เลขาธิการ ป.ป.ท. — <span id="f_secgenName">-</span>
-                      <div style="font-weight: 400; font-size: 0.85em; color: #64748b">ลงนามในฐานะเลขาธิการคณะกรรมการ ป.ป.ท.</div></label
-                    >
-                  </div>
-                  <div class="l3-checkbox-row" id="rowSignerDeputy">
-                    <input type="radio" name="coverSigner" id="in_signerDeputy" value="deputy_sg" onchange="onSignerChange()" />
-                    <label for="in_signerDeputy"
-                      >รองเลขาธิการ ป.ป.ท. — <span id="f_deputyName">-</span>
-                      <div style="font-weight: 400; font-size: 0.85em; color: #64748b">ลงนามปฏิบัติราชการแทนเลขาธิการคณะกรรมการ ป.ป.ท.</div></label
-                    >
-                  </div>
+                  <label for="in_letterSigner">ผู้ลงนามหนังสือถึงพนักงานอัยการ <span style="color: #dc2626">*</span></label>
+                  <select id="in_letterSigner" class="form-control"></select>
+                  <div class="l3-field-hint">ลงนามในระบบ เลขที่หนังสือออกให้เมื่อลงนาม</div>
                 </div>
               </div>
               <div class="form-group">
@@ -608,7 +579,7 @@
             <div class="form-actions">
               <a href="01-work-inbox.html" class="btn btn-secondary">ยกเลิก</a>
               <button type="button" class="btn btn-primary" onclick="submitForm()">
-                <i class="fa-solid fa-paper-plane me-1"></i>ออกเลข และ ส่งนิติกรรวบรวมเอกสาร
+                <i class="fa-solid fa-paper-plane me-1"></i>ออกเลขและเสนอลงนาม
               </button>
             </div>
           </div>
@@ -617,15 +588,21 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-3.js?v=20261027_causes"></script>
-    <script src="assets/ecmis-10-3-extension-edit.js?v=20261022_1"></script>
-    <script src="assets/ecmis-10-3-docs.js?v=20261022_rm181922"></script>
-    <script src="assets/ecmis-10-3-prev.js?v=20261022_7"></script>
-    <script src="assets/ecmis-wetsign.js?v=20261022_rm181922"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-doc-file.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-original-doc.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-extension-edit.js?v=20261225_16"></script>
+    <script src="assets/ecmis-split.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-docs.js?v=20261225_16"></script>
+    <script src="assets/ecmis-answer-defaults.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-prev.js?v=20261225_16"></script>
+    <script src="assets/ecmis-wetsign.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-sign.js?v=20261225_16"></script>
 
     <script>
       const STEP_CODE = "L3-26";
@@ -672,26 +649,11 @@
 
       function fillSavedValues() {
         const c = currentCase;
+        const tracks = ECMIS103Sign.tracksOf(c);
         document.getElementById("in_internalDocNo").value = c.l3AnswerInternalDocNo || "";
-        ECMIS103.setText("f_internalDocDate", c.l3AnswerInternalDocDate || ECMIS103.formatThaiDate(new Date()));
-        const role = c.l3CoverLetterSignerRole;
-        document.getElementById("in_signerSecgen").checked = role === "secgen";
-        document.getElementById("in_signerDeputy").checked = role === "deputy_sg";
         document.getElementById("in_dispatchNotes").value = c.l3AnswerDispatchNotes || "";
-        document.getElementById("in_externalDocNo").value = c.l3AnswerExternalDocNo || "";
-        ECMIS103.setText("f_externalDocDate", c.l3AnswerExternalDocDate);
-        onSignerChange();
-      }
-
-      function selectedSigner() {
-        const el = document.querySelector('input[name="coverSigner"]:checked');
-        return el ? el.value : null;
-      }
-
-      function onSignerChange() {
-        const role = selectedSigner();
-        document.getElementById("rowSignerSecgen").classList.toggle("is-selected", role === "secgen");
-        document.getElementById("rowSignerDeputy").classList.toggle("is-selected", role === "deputy_sg");
+        document.getElementById("in_answerSigner").value = (tracks.answer || {}).signerRole || "";
+        document.getElementById("in_letterSigner").value = (tracks.letter || {}).signerRole || c.l3CoverLetterSignerRole || "";
       }
 
       function esc(t) {
@@ -739,12 +701,10 @@
           img.src = sig.image;
           img.classList.remove("d-none");
         }
-        ECMIS103.setText("f_secgenName", ECMIS103.signerLabel("secgen"));
-        ECMIS103.setText("f_deputyName", ECMIS103.signerLabel("deputy_sg"));
+        ECMIS103Sign.fillSignerSelect("in_answerSigner", "answer");
+        ECMIS103Sign.fillSignerSelect("in_letterSigner", "letter", c.l3CoverLetterSignerRole);
         ECMIS103.setText("f_internalDocDate", c.l3AnswerInternalDocDate || ECMIS103.formatThaiDate(new Date()));
         if (c.l3AnswerInternalDocNo) document.getElementById("in_internalDocNo").value = c.l3AnswerInternalDocNo;
-        if (c.l3AnswerExternalDocNo) document.getElementById("in_externalDocNo").value = c.l3AnswerExternalDocNo;
-        ECMIS103.setText("f_externalDocDate", c.l3AnswerExternalDocDate);
 
         const sigs = c.l3Signatures || {};
         const reviewText = (r, code) =>
@@ -810,13 +770,9 @@
         DOC_KEYS.forEach((k) => {
           const name = signedNameOf(c, docs, k);
           ECMIS103.renderAttachments("f_signed_" + k, name ? [name] : []);
+          document.getElementById("f_signed_" + k).closest(".form-group").classList.toggle("d-none", !name);
         });
-        if (!c.l3LiveDocs) {
-          DOC_KEYS.forEach((k) => {
-            document.getElementById("pv_doc_" + k).innerHTML = '<div class="read-box">ไม่มีร่างเอกสารสดในระบบ (เรื่องเดิม) — ดูไฟล์ฉบับลงนามจริงด้านบน</div>';
-          });
-          return;
-        }
+        if (!c.l3LiveDocs) DOC_KEYS.forEach((k) => ECMISAnswerDefaults.sampleNote("pv_doc_" + k));
         docModels = ECMIS103Docs.answerSetFromCase(c);
         const black = c.blackCaseNo || "";
         docViewers = {
@@ -841,70 +797,55 @@
       function submitForm() {
         if (!currentCase) return;
         const docNo = document.getElementById("in_internalDocNo").value.trim();
-        const role = selectedSigner();
-        if (!docNo) return warn("กรุณากรอกเลขที่หนังสือส่งภายใน", "กรุณากรอกเลขที่หนังสือส่งภายใน");
-        if (!role) return warn("กรุณาเลือกผู้ลงนามหนังสือนำส่ง", "กรุณาเลือกเลขาธิการ ป.ป.ท. หรือรองเลขาธิการ ป.ป.ท. (ปฏิบัติราชการแทน)");
-
-        const route = Activity103.COVER_SIGNER_ROUTES[role];
-        const signerName = ECMIS103.signerLabel(role);
+        const signers = {
+          answer: document.getElementById("in_answerSigner").value,
+          letter: document.getElementById("in_letterSigner").value,
+        };
+        if (!docNo) return warn("กรุณาออกเลขบันทึกข้อความ", "ระบุเลขที่บันทึกข้อความหรือเลือก “ออกเลขส่ง”");
+        if (!signers.answer) return warn("กรุณาเลือกผู้ลงนามคำให้การ", "เลือกประธานกรรมการ ป.ป.ท. หรือเลขาธิการ ป.ป.ท.");
+        if (!signers.letter) return warn("กรุณาเลือกผู้ลงนามหนังสือถึงพนักงานอัยการ", "เลือกผู้ช่วยเลขาธิการ รองเลขาธิการ หรือเลขาธิการ ผู้ใดผู้หนึ่ง");
         const docDate = currentCase.l3AnswerInternalDocDate || ECMIS103.formatThaiDate(new Date());
-        const notes = document.getElementById("in_dispatchNotes").value.trim() || "-";
-        /* เลขส่งออก: กรอก/กดออกเลขไว้ใช้ค่านั้น — ว่างให้ advance (autoExternalDocNo) ออกให้ */
-        const extNo = document.getElementById("in_externalDocNo").value.trim();
-        const extDateText = document.getElementById("f_externalDocDate").textContent.trim();
-        const extDate = extNo ? (extDateText && extDateText !== "-" ? extDateText : ECMIS103.formatThaiDate(new Date())) : "";
-        const docs = currentCase.l3AnswerDocs || {};
         const dueText = document.getElementById("f_currentDue").textContent + " (" + document.getElementById("f_daysLeft").textContent + ")";
-
         Swal.fire({
           icon: "question",
-          title: "ยืนยันการออกเลขและส่งนิติกรรวบรวมเอกสาร?",
+          title: "ยืนยันการออกเลขและเสนอลงนาม",
           html: `
  <div class="emd-summary">
  <p><strong>สำนวนคดี:</strong> ${esc(currentCase.lawReceiveNo || currentCase.id)}</p>
- <p><strong>เลขที่หนังสือส่งภายใน:</strong> ${esc(docNo)} ลงวันที่ ${esc(docDate)}</p>
+ <p><strong>เลขที่บันทึกข้อความ:</strong> ${esc(docNo)} ลงวันที่ ${esc(docDate)}</p>
  <p><strong>ครบกำหนดยื่นคำให้การ:</strong> ${esc(dueText)}</p>
- <p><strong>เอกสารที่เสนอ:</strong> ร่างคำให้การแก้คำฟ้อง, ร่างหนังสือนำส่ง (${esc((docs.letterFileNames || []).join(", ") || "-")})</p>
- <p><strong>เลขที่หนังสือส่งออก:</strong> ${esc(extNo || "ระบบออกเลขให้เมื่อยืนยัน")}</p>
- <p><strong>ผู้ลงนามหนังสือนำส่ง:</strong> ${esc(route.label)} — ${esc(signerName)}</p>
- <p class="emd-strong-ok"><strong>สถานะ:</strong> ส่ง นิติกร รวบรวมร่างคำให้การและเอกสารที่เกี่ยวข้อง (10-3-23)</p>
+ <p><strong>ผู้ลงนามคำให้การ:</strong> ${esc(ECMIS103Sign.signerText(signers.answer))}</p>
+ <p><strong>ผู้ลงนามหนังสือถึงพนักงานอัยการ:</strong> ${esc(ECMIS103Sign.signerText(signers.letter))}</p>
+ <p class="emd-strong-ok"><strong>สถานะ:</strong> ส่งธุรการผู้บริหารรับเรื่องทั้งสองฉบับ</p>
  </div>
  `,
           showCancelButton: true,
-          confirmButtonText: "ยืนยันออกเลขและส่งต่อ",
+          confirmButtonText: "ยืนยันออกเลขและเสนอลงนาม",
           cancelButtonText: "ยกเลิก",
           confirmButtonColor: "#16a34a",
           cancelButtonColor: "#64748b",
         }).then((res) => {
-          if (!res.isConfirmed) return;
-          ECMIS103.confirmRecord(
-            {
-              title: "ยืนยันออกเลขหนังสือส่งภายใน/ส่งออก",
-              signer: ECMIS103.signerLabel("admin_legal"),
-              certId: "PACC-ADMINLEGAL-2569-103",
-            },
-            (image) => {
-              Activity103.sign(currentCase.id, STEP_CODE, image);
-              Activity103.advance(currentCase.id, STEP_CODE, {
-                l3AnswerInternalDocNo: docNo,
-                l3AnswerInternalDocDate: docDate,
-                l3AnswerDispatchNotes: notes,
-                l3CoverLetterSignerRole: role,
-                l3CoverLetterSignerName: signerName,
-                ...(extNo ? { l3AnswerExternalDocNo: extNo, l3AnswerExternalDocDate: extDate } : {}),
-                /* 2026-10-22 ไม่มีขั้นธุรการบันทึกผลลงนาม (10-3-18/19/22) — ส่งนิติกรรวบรวมเอกสารทันที */
-                assignedRole: "case_legal_officer",
-              });
+          if (res.isConfirmed) saveDispatch(docNo, docDate, signers);
+        });
+      }
 
-              Swal.fire({
-                icon: "success",
-                title: "ออกเลขและส่งต่อสำเร็จ!",
-                text: "หนังสือเลขที่ " + docNo + " — ส่งนิติกรรวบรวมร่างคำให้การและเอกสารที่เกี่ยวข้องเรียบร้อยแล้ว",
-                timer: 2000,
-                showConfirmButton: false,
-              }).then(ECMIS103.goInbox);
-            },
-          );
+      function saveDispatch(docNo, docDate, signers) {
+        ECMIS103.confirmRecord({}, (image) => {
+          Activity103.sign(currentCase.id, STEP_CODE, image);
+          Activity103.advance(currentCase.id, STEP_CODE, Object.assign({
+            l3AnswerInternalDocNo: docNo,
+            l3AnswerInternalDocDate: docDate,
+            l3AnswerDispatchNotes: document.getElementById("in_dispatchNotes").value.trim() || "-",
+            l3CoverLetterSignerRole: signers.letter,
+            l3CoverLetterSignerName: ECMIS103.signerLabel(signers.letter),
+          }, ECMIS103Sign.startPatch(signers)));
+          Swal.fire({
+            icon: "success",
+            title: "ออกเลขและเสนอลงนามเรียบร้อยแล้ว",
+            text: "บันทึกข้อความเลขที่ " + docNo + " ส่งธุรการผู้บริหารแล้ว",
+            timer: 2000,
+            showConfirmButton: false,
+          }).then(ECMIS103.goInbox);
         });
       }
 
@@ -929,8 +870,8 @@
           dropdown.classList.remove("show");
       });
     </script>
-    <script src="assets/ecmis-doc-no.js?v=20261022_1"></script>
-    <script src="assets/ecmis-10-3-stay-edit.js?v=20261022_2"></script>
-    <script src="assets/ecmis-10-3-additional.js?v=20261022_7"></script>
+    <script src="assets/ecmis-doc-no.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-stay-edit.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-additional.js?v=20261225_16"></script>
   </body>
 </html>

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>นิติกร รับเรื่องและร่างคำอุทธรณ์ | E-CMIS กิจกรรมที่ 10.3</title>
+    <title>นิติกร รับเรื่องและร่างคำอุทธรณ์ | E-CMIS</title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,12 +23,12 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261022_m2325" />
+    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261225_16" />
 
     <style>
       h1, h2, h3, h4, h5, h6, .brand, .topbar { font-family: "Prompt", sans-serif; }
@@ -65,6 +65,8 @@
       .next-step-note { font-size: 0.85em; color: #64748b; margin: -10px 4px 20px; }
       .next-step-note strong { color: var(--text-title); }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -120,7 +122,8 @@
           <div>
             <strong>ยังไม่มีคดีในขั้นตอนนี้</strong><br />
             รอ ผอ.กลุ่มงานคดีมอบหมายที่หน้า
-            <a href="10-3v-29-legal-admin-board-appeal-intake.html">ธุรการ รับหนังสือแจ้งมติบอร์ด (10-3v-29)</a>
+            <a href="10-3v-21-legal-director-consider.html">ผอ.กองกฎหมาย พิจารณาความเห็นและลงนาม</a> หรือ
+            <a href="10-3v-29-legal-admin-board-appeal-intake.html">ธุรการ รับหนังสือแจ้งมติคณะกรรมการ ป.ป.ท.</a>
             ก่อน
           </div>
         </div>
@@ -144,25 +147,25 @@
             </div>
           </div>
 
-          <div class="form-card" data-prev-step="ประวัติความเห็นควรอุทธรณ์ / มติบอร์ด">
+          <div class="form-card" id="boardCard" data-prev-step="ประวัติความเห็นควรอุทธรณ์ / มติคณะกรรมการ ป.ป.ท.">
             <div class="form-card-header">
-              <span><i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>ประวัติความเห็นควรอุทธรณ์ / มติบอร์ด</span>
+              <span><i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>ประวัติความเห็นควรอุทธรณ์ / มติคณะกรรมการ ป.ป.ท.</span>
             </div>
             <div class="form-card-body">
               <div class="form-group"><label>ประเด็นแห่งคดี / เหตุผล</label><div class="read-box read-box-textarea" id="f_verdictIssues">-</div></div>
-              <div class="form-group"><label>เอกสารแนบบันทึกเสนอบอร์ด</label><div id="f_boardAttachments"></div></div>
-              <div class="form-grid-2">
-                <div class="form-group"><label>เลขที่มติบอร์ด</label><div class="read-box font-monospace" id="f_boardResolutionNo">-</div></div>
-                <div class="form-group"><label>วันประชุมบอร์ด</label><div class="read-box" id="f_boardMeetingDate">-</div></div>
+              <div class="form-group" data-board-only><label>เอกสารแนบบันทึกเสนอคณะกรรมการ ป.ป.ท.</label><div id="f_boardAttachments"></div></div>
+              <div class="form-grid-2" data-board-only>
+                <div class="form-group"><label>เลขที่มติคณะกรรมการ ป.ป.ท.</label><div class="read-box font-monospace" id="f_boardResolutionNo">-</div></div>
+                <div class="form-group"><label>วันประชุมคณะกรรมการ ป.ป.ท.</label><div class="read-box" id="f_boardMeetingDate">-</div></div>
               </div>
-              <div class="form-group"><label>หมายเหตุมติบอร์ด</label><div class="read-box read-box-textarea" id="f_boardNotes">-</div></div>
-              <div class="form-group"><label>ข้อสั่งการ ผอ.กลุ่มงานคดี (มอบหมาย)</label><div class="read-box read-box-textarea" id="f_groupAssignNotes">-</div></div>
+              <div class="form-group" data-board-only><label>หมายเหตุมติคณะกรรมการ ป.ป.ท.</label><div class="read-box read-box-textarea" id="f_boardNotes">-</div></div>
+              <div class="form-group"><label>ความเห็นและข้อสั่งการของ ผอ.กองกฎหมาย</label><div class="read-box read-box-textarea" id="f_groupAssignNotes">-</div></div>
             </div>
           </div>
 
           <div class="form-card" style="border: 2px solid #1e3a8a">
             <div class="form-card-header" style="background: rgba(30, 58, 138, 0.05)">
-              <span><i class="fa-solid fa-pen-fancy text-primary me-2"></i>รับเรื่อง และ ร่างคำอุทธรณ์</span>
+              <span><i class="fa-solid fa-pen-fancy text-primary me-2"></i>รับเรื่องและร่างคำอุทธรณ์</span>
               <span class="badge" style="background: #1e3a8a; color: #fff"><i class="fa-solid fa-user-tie me-1"></i>นิติกร</span>
             </div>
             <div class="form-card-body">
@@ -184,7 +187,7 @@
             <div class="form-actions">
               <a href="01-work-inbox.html" class="btn btn-secondary">ยกเลิก</a>
               <button type="button" class="btn btn-primary" onclick="submitForm()">
-                <i class="fa-solid fa-pen-nib me-1"></i>ลงนาม และ ส่งต่อ ผอ.กลุ่มงานคดี
+                <i class="fa-solid fa-pen-nib me-1"></i>ลงนามและส่งต่อ ผอ.กลุ่มงานคดี
               </button>
             </div>
           </div>
@@ -194,22 +197,29 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
     <script src="assets/ecmis-capture.js"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-3.js?v=20261027_causes"></script>
-    <script src="assets/ecmis-10-3-prev.js?v=20261022_7"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-split.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-docs.js?v=20261225_16"></script>
+    <script src="assets/ecmis-step-doc-models.js?v=20261225_16"></script>
+    <script src="assets/ecmis-step-doc.js?v=20261225_16"></script>
+    <script src="assets/ecmis-file-preview.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-prev.js?v=20261225_16"></script>
 
     <script>
       /* LAW0153+0156 (รวมหน้าเดียว) — นิติกร รับเรื่องเพื่อดำเนินการแจ้งผล +
          ร่างคำอุทธรณ์ (Branch A มติบอร์ด) นิติกรคนเดียวกันรับแล้วร่างต่อเนื่อง
-         ไม่มีเหตุผลให้แยก 2 หน้า เคสมาจาก 10-3v-31 ที่สถานะ
+         ไม่มีเหตุผลให้แยก 2 หน้า เคสมาจาก 10-3v-21 หรือ 10-3v-29 ที่สถานะ
          L9A_PENDING_LAWYER_DRAFT ดู docs/10.3 mockup/flow-page-10.md */
       const STEP_CODE = "LAW0153_0156";
       const STEP = Activity103.stepByCode(STEP_CODE);
       let currentCase = null;
+      let draftAttachedFiles = [];
 
       document.addEventListener("DOMContentLoaded", () => {
         ECMIS103.initUserProfile();
@@ -249,18 +259,21 @@
         ECMIS103.setText("f_blackCaseNo", c.blackCaseNo);
         ECMIS103.renderPartyList("f_plaintiffs", c.plaintiffs);
         ECMIS103.renderPartyList("f_defendants", c.defendants);
-        ECMIS103.setText("f_caseRegNo", c.l8CaseRegNo);
+        ECMIS103.setText("f_caseRegNo", c.l3VerdictRegNo || c.l8CaseRegNo);
 
         ECMIS103.setText("f_verdictIssues", c.l8VerdictIssues);
         ECMIS103.renderAttachments("f_boardAttachments", c.l8OpinionAttachments);
         ECMIS103.setText("f_boardResolutionNo", c.l9BoardResolutionNo);
         ECMIS103.setText("f_boardMeetingDate", c.l9BoardMeetingDate ? ECMIS103.formatThaiDate(new Date(c.l9BoardMeetingDate)) : "-");
         ECMIS103.setText("f_boardNotes", c.l9BoardNotes);
-        ECMIS103.setText("f_groupAssignNotes", c.l9aGroupAssignNotes);
+        ECMIS103.setText("f_groupAssignNotes", c.l8DirectorConsiderNotes || c.l9aGroupAssignNotes);
+        document.querySelectorAll("[data-board-only]").forEach((el) => el.classList.toggle("d-none", !c.l9BoardDecision));
+        document.getElementById("in_draftText").value = c.l9aDraftText || c.l8VerdictIssues || "-";
+        draftAttachedFiles = (c.l9aDraftAttachments || []).map((name) => ({ name: name, size: 0 }));
+        renderDraftAttachmentsList();
       }
 
       /* แนบร่างคำอุทธรณ์ (เหมือน pattern ของ 02-board-intake.html) */
-      let draftAttachedFiles = [];
 
       function escapeHtml(str) {
         return String(str == null ? "" : str)
@@ -320,7 +333,7 @@
             return `
  <div style="display:flex; align-items:center; gap:8px; padding:6px 10px; border:1px solid var(--border-color); border-radius:6px; margin-bottom:6px; font-size:0.85em;">
  <i class="fa-solid fa-paperclip" style="color:#2563eb;"></i>
- <span style="flex:1;">${escapeHtml(file.name)} <span style="color:#94a3b8;">(${sizeMb} MB)</span></span>
+ <span style="flex:1;">${escapeHtml(file.name)} ${file.size ? `<span style="color:#94a3b8;">(${sizeMb} MB)</span>` : ""}</span>
  <button type="button" class="btn btn-secondary" style="padding:2px 8px; font-size:0.78em;" onclick="removeDraftAttachment(${idx})" title="ลบไฟล์นี้">
  <i class="fa-solid fa-trash-can"></i>
  </button>

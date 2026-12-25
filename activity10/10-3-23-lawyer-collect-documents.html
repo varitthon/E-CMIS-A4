@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>นิติกร ส่งเอกสารถึงสำนักงานคดีปกครอง | E-CMIS กิจกรรมที่ 10.3</title>
+    <title>นิติกร ส่งเอกสารถึงสำนักงานคดีปกครอง | E-CMIS</title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,13 +23,13 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261022_m2325" />
-    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261022_stamp" />
+    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-shipping.css?v=20261022_2" />
 
     <style>
@@ -253,6 +253,7 @@
       details.prev-step > .prev-step-body > .form-card { border: none; box-shadow: none; margin-bottom: 0; }
       .l3-doc-pane .l3-doc-pageframe { max-height: calc(100vh - 220px); min-height: 520px; }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -359,7 +360,7 @@
           <div id="viewModeNotice" class="l3-note l3-note-info d-none">
             <i class="fa-solid fa-eye"></i>
             <div style="flex: 1">
-              <strong>ขั้นตอนนี้ดำเนินการแล้ว (ดูอย่างเดียว)</strong><br />
+              <strong>ขั้นตอนนี้ดำเนินการแล้ว (แสดงข้อมูลเท่านั้น)</strong><br />
               บันทึกโดย <span id="f_viewSigner">-</span> เมื่อ
               <span id="f_viewSignedAt">-</span><br />
               สถานะปัจจุบันของคดี: <strong id="f_viewStatus">-</strong>
@@ -464,11 +465,16 @@
             </div>
           </div>
 
+          <!-- สองสายลงนาม: คำให้การ และหนังสือถึงพนักงานอัยการ (assets/ecmis-10-3-sign.js) -->
+          <div class="form-card" id="signCard" data-prev-step="ความคืบหน้าการลงนาม" data-prev-step-open data-prev-step-hide-head>
+            <div class="form-card-body"><div id="trackProgress"></div></div>
+          </div>
+
           <div class="form-card" data-prev-step="ออกเลขหนังสือส่ง และผู้ลงนาม" data-prev-step-hide-head>
             <div class="form-card-body">
               <div class="form-grid-2">
                 <div class="form-group">
-                  <label>เลขที่หนังสือส่งภายใน</label>
+                  <label>เลขที่บันทึกข้อความ</label>
                   <div class="read-box font-monospace" id="f_internalDocNo">-</div>
                 </div>
                 <div class="form-group">
@@ -476,7 +482,7 @@
                   <div class="read-box" id="f_internalDocDate">-</div>
                 </div>
                 <div class="form-group">
-                  <label>เลขที่หนังสือส่งออก (ถึงอธิบดีอัยการ)</label>
+                  <label>เลขที่หนังสือถึงพนักงานอัยการ</label>
                   <div class="read-box font-monospace" id="f_externalDocNo">-</div>
                 </div>
                 <div class="form-group">
@@ -484,7 +490,7 @@
                   <div class="read-box" id="f_externalDocDate">-</div>
                 </div>
                 <div class="form-group">
-                  <label>ผู้ลงนามหนังสือนำส่ง</label>
+                  <label>ผู้ลงนามหนังสือถึงพนักงานอัยการ</label>
                   <div class="read-box" id="f_coverSigner">-</div>
                 </div>
                 <div class="form-group">
@@ -547,11 +553,15 @@
           <!-- ========== ขั้นปัจจุบัน: รวม 10-3-23/24/25 — สแกนชุดเอกสาร + หลักฐานการส่ง (EMS) 2026-10-22 ========== -->
           <div class="form-card" id="actionCard" data-prev-step="ส่งเอกสารถึงสำนักงานคดีปกครอง" data-prev-step-current>
             <div class="form-card-body">
+              <div class="l3-note l3-note-warn d-none" id="waitNote" role="status">
+                <i class="fa-solid fa-hourglass-half"></i>
+                <div><strong>ยังดำเนินการไม่ได้</strong> <span id="waitText"></span></div>
+              </div>
               <div class="l3-note l3-note-info">
                 <i class="fa-solid fa-circle-info"></i>
                 <div>
                   ส่งชุดเอกสาร (หนังสือนำส่ง + คำให้การ + สิ่งที่ส่งมาด้วย) ถึงสำนักงานคดีปกครอง —
-                  แนบ <strong>สแกนชุดเอกสารที่จัดส่ง</strong> และกรอก <strong>หลักฐานการส่ง</strong> แล้วกด "ยืนยันปิดขั้นตอนส่งคำให้การ"
+                  แนบ <strong>สแกนชุดเอกสารที่จัดส่ง</strong> และกรอก <strong>หลักฐานการส่ง</strong> แล้วเลือก "ยืนยันปิดขั้นตอนส่งคำให้การ"
                 </div>
               </div>
               <div class="form-group">
@@ -578,19 +588,25 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-3.js?v=20261027_causes"></script>
-    <script src="assets/ecmis-10-3-extension-edit.js?v=20261022_1"></script>
-    <script src="assets/ecmis-wetsign.js?v=20261022_rm181922"></script>
-    <script src="assets/ecmis-th-datepicker.js?v=20261014_3"></script>
-    <script src="assets/ecmis-10-3-case-edit.js?v=20261021_2"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-file-preview.js?v=20261225_16"></script>
+    <script src="assets/ecmis-original-doc.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-extension-edit.js?v=20261225_16"></script>
+    <script src="assets/ecmis-wetsign.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-sign.js?v=20261225_16"></script>
+    <script src="assets/ecmis-th-datepicker.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-case-edit.js?v=20261225_16"></script>
 
-    <script src="assets/ecmis-10-3-docs.js?v=20261022_rm181922"></script>
-    <script src="assets/ecmis-10-3-prev.js?v=20261022_7"></script>
-    <script src="assets/ecmis-shipping.js?v=20261022_2"></script>
+    <script src="assets/ecmis-split.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-docs.js?v=20261225_16"></script>
+    <script src="assets/ecmis-answer-defaults.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-prev.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shipping.js?v=20261225_16"></script>
 
     <script>
       /* 2026-10-22 รวม 10-3-23 (รวบรวม) / 10-3-24 (ส่งไปรษณีย์) / 10-3-25 (ติดตาม) เป็นหน้าเดียว
@@ -599,6 +615,7 @@
       const STEP = Activity103.stepByCode(STEP_CODE);
       const EXT_RESULT = { PENDING: "รอผลคำสั่งศาล", GRANTED: "ศาลอนุญาต", DENIED: "ศาลไม่อนุญาต" };
       const SCAN_ALLOWED = ["pdf", "png", "jpg", "jpeg"];
+      const WAIT_STATUS = "L3_PENDING_ANSWER_SIGN"; /* รอผู้บริหารลงนามสองสาย */
       let currentCase = null;
       let viewOnly = false;
       let setScans = [];
@@ -614,24 +631,41 @@
         const id = new URLSearchParams(window.location.search).get("id");
         const pending = Activity103.pendingStatusFor(STEP.page);
         const found = Activity103.getCase(id, pending);
-        if (found && found.statusCode === pending) {
+        if (found && (found.statusCode === pending || (found.id === id && found.statusCode === WAIT_STATUS))) {
           currentCase = found;
         } else if (id && found && found.id === id && Activity103.isStepSigned(found, STEP_CODE)) {
           currentCase = found;
           viewOnly = true;
         }
-        ECMIS103.renderStepperV2("stepperPart1", "stepperPart2", viewOnly ? null : STEP_CODE, currentCase);
+        const isWaiting = !!currentCase && currentCase.statusCode === WAIT_STATUS;
+        ECMIS103.renderStepperV2("stepperPart1", "stepperPart2", viewOnly ? null : isWaiting ? "L3-27" : STEP_CODE, currentCase);
+        if (isWaiting) ECMISOriginalDoc.show(null); /* ยังไม่ถึงขั้นส่งเอกสารตัวจริง */
         if (!currentCase) {
           document.getElementById("noCaseNotice").classList.remove("d-none");
           document.getElementById("pageBody").classList.add("d-none");
           return;
         }
         populate();
+        renderSigning();
         if (viewOnly) {
           document.getElementById("setScanBox").classList.add("d-none");
           document.getElementById("actionBar").classList.add("d-none");
           ECMIS103.applyViewMode(currentCase, STEP_CODE);
         }
+      }
+
+      /* ดำเนินการได้เมื่อลงนามครบทั้งสองสาย — ระหว่างรอแสดงสายที่ยังค้างและปิดช่องกรอก */
+      function renderSigning() {
+        const hasTracks = ECMIS103Sign.renderProgress("trackProgress", currentCase);
+        document.getElementById("signCard").classList.toggle("d-none", !hasTracks);
+        const waiting = ECMIS103Sign.pendingKeys(currentCase);
+        if (!waiting.length) return;
+        const tracks = ECMIS103Sign.tracksOf(currentCase);
+        document.getElementById("waitNote").classList.remove("d-none");
+        document.getElementById("waitText").textContent = waiting
+          .map((k) => ECMIS103Sign.TRACKS[k].label + ": " + ECMIS103Sign.stageText(k, tracks[k]) + " (" + tracks[k].signerName + ")")
+          .join(" และ ");
+        document.querySelectorAll("#actionCard input, #actionCard select, #actionCard textarea, #actionCard button").forEach((el) => { el.disabled = true; });
       }
 
       function esc(t) {
@@ -736,14 +770,10 @@
         DOC_KEYS.forEach((k) => {
           const name = signedNameOf(c, docs, k);
           ECMIS103.renderAttachments("f_signed_" + k, name ? [name] : []);
+          document.getElementById("f_signed_" + k).closest(".form-group").classList.toggle("d-none", !name);
         });
-        if (!c.l3LiveDocs) {
-          DOC_KEYS.forEach((k) => {
-            document.getElementById("pv_doc_" + k).innerHTML = '<div class="read-box">ไม่มีร่างเอกสารสดในระบบ (เรื่องเดิม) — ดูไฟล์ฉบับลงนามจริงด้านบน</div>';
-          });
-          return;
-        }
-        docModels = ECMIS103Docs.answerSetFromCase(c);
+        if (!c.l3LiveDocs) DOC_KEYS.forEach((k) => ECMISAnswerDefaults.sampleNote("pv_doc_" + k));
+        docModels = ECMIS103Sign.signedModels(c);
         const black = c.blackCaseNo || "";
         docViewers = {
           memo: ECMIS103Docs.createViewer("pv_doc_memo", { title: "บันทึกข้อความเสนอร่างคำให้การ", fileName: "บันทึกข้อความเสนอร่างคำให้การ " + black }),
@@ -804,13 +834,13 @@
 
       /* ยืนยันปิดขั้นตอน — ต้องมีสแกนชุดเอกสาร + หลักฐานการส่ง */
       function submitForm() {
-        if (!currentCase) return;
+        if (!currentCase || ECMIS103Sign.pendingKeys(currentCase).length) return;
         const ship = (Activity10.getCaseById(currentCase.id) || currentCase).l3AnswerShipping;
         if (!setScans.length) return warn("กรุณาแนบสแกนชุดเอกสาร", "กรุณาแนบสแกนชุดเอกสารที่จัดส่งอย่างน้อย 1 ไฟล์");
-        if (!ship) return warn("กรุณากรอกหลักฐานการส่ง", 'กด "กรอกข้อมูลจัดส่ง & บันทึกส่งหนังสือหน่วยงานภายนอก" แล้วแนบใบส่งไปรษณีย์');
+        if (!ship) return warn("กรุณากรอกหลักฐานการส่ง", 'เลือก "กรอกข้อมูลจัดส่ง & บันทึกส่งหนังสือหน่วยงานภายนอก" แล้วแนบใบส่งไปรษณีย์');
         Swal.fire({
           icon: "question",
-          title: "ยืนยันปิดขั้นตอนส่งคำให้การ?",
+          title: "ยืนยันปิดขั้นตอนส่งคำให้การ",
           html: `
  <div class="emd-summary">
  <p><strong>สำนวนคดี:</strong> ${esc(currentCase.lawReceiveNo || currentCase.id)}</p>
@@ -865,7 +895,7 @@
           dropdown.classList.remove("show");
       });
     </script>
-    <script src="assets/ecmis-10-3-stay-edit.js?v=20261022_2"></script>
-    <script src="assets/ecmis-10-3-additional.js?v=20261022_7"></script>
+    <script src="assets/ecmis-10-3-stay-edit.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-additional.js?v=20261225_16"></script>
   </body>
 </html>

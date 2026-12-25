@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ธุรการ เสนอมติตามลำดับชั้น (ไม่อุทธรณ์) | E-CMIS กิจกรรมที่ 10.3</title>
+    <title>ธุรการ เสนอมติตามลำดับชั้น (ไม่อุทธรณ์) | E-CMIS</title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,12 +23,12 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261022_m2325" />
+    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261225_16" />
 
     <style>
       h1,
@@ -257,6 +257,8 @@
         color: var(--text-title);
       }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -347,10 +349,8 @@
           <i class="fa-solid fa-triangle-exclamation"></i>
           <div>
             <strong>ยังไม่มีคดีในขั้นตอนนี้</strong><br />
-            รอ ผอ.กองกฎหมายลงนามเห็นชอบที่หน้า
-            <a href="10-3v-27-legal-director-board-approve.html"
-              >ผอ.กองกฎหมาย เห็นชอบเสนอมติบอร์ด</a
-            >
+            รอ ผอ.กองกฎหมายพิจารณาความเห็นและลงนามที่หน้า
+            <a href="10-3v-21-legal-director-consider.html">ผอ.กองกฎหมาย พิจารณาความเห็นและลงนาม</a>
             ก่อน
           </div>
         </div>
@@ -397,11 +397,11 @@
             </div>
           </div>
 
-          <div class="form-card" data-prev-step="บันทึกเสนอบอร์ด (เห็นชอบแล้ว)">
+          <div class="form-card" data-prev-step="บันทึกเสนอคณะกรรมการ ป.ป.ท. (เห็นชอบแล้ว)">
             <div class="form-card-header">
               <span
                 ><i class="fa-solid fa-pen-fancy text-primary me-2"></i
-                >บันทึกเสนอบอร์ด (เห็นชอบแล้ว)</span
+                >บันทึกเสนอคณะกรรมการ ป.ป.ท. (เห็นชอบแล้ว)</span
               >
             </div>
             <div class="form-card-body">
@@ -412,7 +412,7 @@
                 </div>
               </div>
               <div class="form-group">
-                <label>เอกสารแนบบันทึกเสนอบอร์ด</label>
+                <label>เอกสารแนบบันทึกเสนอคณะกรรมการ ป.ป.ท.</label>
                 <div id="f_draftAttachments"></div>
               </div>
               <div class="form-group">
@@ -442,7 +442,7 @@
                 >ผลพิจารณาจากการประชุมคณะกรรมการ ป.ป.ท.</span
               >
               <span class="badge" style="background: #e2e8f0; color: #475569"
-                >บันทึกแทนผลบอร์ด</span
+                >บันทึกแทนผลคณะกรรมการ ป.ป.ท.</span
               >
             </div>
             <div class="form-card-body">
@@ -474,10 +474,10 @@
                   <label>เลขที่บันทึกส่งภายใน</label>
                   <input
                     type="text"
-                    id="in_externalDocNo"
+                    data-doc-file="send" data-doc-file-folder="แฟ้มทะเบียนส่ง (สำนวนคดี) กกม. ทะเบียนส่ง" data-doc-file-name="บันทึกเสนอคณะกรรมการ ป.ป.ท. (เห็นควรไม่อุทธรณ์)" data-doc-file-to="in_proposeTo" id="in_externalDocNo"
                     class="form-control font-monospace"
-                    placeholder="เช่น ปป 0003/4451"
-                    style="font-weight: 700; color: #1e3a8a" data-doc-no="ปป 0003/" data-doc-no-date="in_dispatchDate" />
+                    placeholder="เช่น ปป 0002/4451"
+                    style="font-weight: 700; color: #1e3a8a" data-doc-no="ปป 0002/" data-doc-no-date="in_dispatchDate" />
                 </div>
                 <div class="form-group">
                   <label>วันที่เสนอมติตามลำดับชั้น</label>
@@ -495,13 +495,9 @@
                   >เสนอต่อ <span style="color: #dc2626">*</span></label
                 >
                 <select id="in_proposeTo" class="form-control" onchange="showProposeToName()">
-                  <option value="">-- เลือกผู้บริหารที่เสนอต่อ --</option>
-                  <option value="deputy_sg">
-                    รองเลขาธิการ ป.ป.ท. ปฏิบัติราชการแทนเลขาธิการ ป.ป.ท.
-                  </option>
-                  <option value="secgen">เลขาธิการ ป.ป.ท.</option>
+                  <option value="exec_admin">ธุรการผู้บริหาร</option>
                 </select>
-                <div class="read-box mt-2" id="f_proposeToName" style="display: none; font-weight: 600; color: #1e3a8a">
+                <div class="read-box mt-2" id="f_proposeToName" style="display: none; font-weight: 600; color: var(--text-title)">
                   <i class="fa-solid fa-user-tie me-1"></i><span></span>
                 </div>
               </div>
@@ -534,19 +530,26 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
     <script src="assets/ecmis-capture.js"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-3.js?v=20261027_causes"></script>
-    <script src="assets/ecmis-10-3-prev.js?v=20261022_7"></script>
-    <script src="assets/ecmis-act7-bypass.js?v=20261022_actref"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-th-datepicker.js?v=20261225_16"></script>
+    <script src="assets/ecmis-doc-file.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-split.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-docs.js?v=20261225_16"></script>
+    <script src="assets/ecmis-step-doc-models.js?v=20261225_16"></script>
+    <script src="assets/ecmis-step-doc.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-prev.js?v=20261225_16"></script>
+    <script src="assets/ecmis-act7-bypass.js?v=20261225_16"></script>
 
     <script>
       /* LAW0152 — ธุรการกองกฎหมาย ส่งมติเสนอบอร์ด (Part 9) — เป็น terminal
          step ไม่มี route ต่อ (black box ไปกิจกรรมที่ 7 เสนอมติต่อบอร์ดจริง ที่
-         ยังไม่ implement) เคสมาจาก 10-3v-27 ที่สถานะ L9_PENDING_DOC_SEND ดู
+         ยังไม่ implement) เคสมาจาก 10-3v-21 ที่สถานะ L9_PENDING_DOC_SEND ดู
          docs/10.3 mockup/flow-page-09.md */
       const STEP_CODE = "LAW0152";
       const STEP = Activity103.stepByCode(STEP_CODE);
@@ -559,7 +562,7 @@
         document.getElementById("nextStepNote").innerHTML =
           ECMIS103.nextStepNoteHtml(STEP.statusCode, {
             fallbackLabel:
-              "บอร์ดพิจารณามติ → LAW0153 (เห็นชอบอุทธรณ์) หรือ LAW0164 (เห็นชอบไม่อุทธรณ์)",
+              "คณะกรรมการ ป.ป.ท. พิจารณามีมติเห็นชอบให้อุทธรณ์ หรือไม่อุทธรณ์",
           });
         loadCase();
         const isViewOnly = ECMIS103.applyViewOnlyMode();
@@ -568,11 +571,7 @@
 
       function loadCase() {
         const id = new URLSearchParams(window.location.search).get("id");
-        const idx = Activity103.APPEAL_BOARD_STEPS.findIndex(
-          (s) => s.code === STEP_CODE,
-        );
-        const prev = Activity103.APPEAL_BOARD_STEPS[idx - 1];
-        const found = Activity103.getCase(id, prev ? prev.statusCode : null);
+        const found = Activity103.getCase(id, "L9_PENDING_DOC_SEND");
         /* getCase() ตกไปคดี 10.3 ใดก็ได้เมื่อหาไม่เจอ — หน้านี้รับเฉพาะเคส
            คำพิพากษาที่อยู่สถานะ L9_PENDING_DOC_SEND (รอส่ง) หรือ L9_PROPOSED_TO_BOARD
            (ส่งแล้ว รอกิจกรรมที่ 7 — B5) เท่านั้น */
@@ -600,7 +599,8 @@
         document.getElementById("act7Card").classList.toggle("d-none", !waiting);
         if (!waiting) return;
         const role = sessionStorage.getItem("ecmis_role") || "admin_legal";
-        const canAct = ECMIS_ACT7_HELPERS.act7CanAct("B5", role, ECMIS_ACT7.isOn());
+        const atExec = !!Activity10.execRouteOf(currentCase); /* ผู้บริหารยังไม่เสนอเรื่อง */
+        const canAct = !atExec && ECMIS_ACT7_HELPERS.act7CanAct("B5", role, ECMIS_ACT7.isOn());
         document.getElementById("btnAct7Save").classList.toggle("d-none", !canAct);
       }
       document.addEventListener("ecmis-act7-change", applyAct7State);
@@ -634,13 +634,12 @@
         ECMIS103.setText("f_caseRegNo", c.l3VerdictRegNo || c.l8CaseRegNo);
         ECMIS103.setText("f_verdictIssues", c.l8VerdictIssues);
         ECMIS103.renderAttachments("f_draftAttachments", c.l8OpinionAttachments);
-        ECMIS103.setText("f_reviewNotes", c.l9GroupApproveNotes);
-        ECMIS103.setText("f_signNotes", c.l9DirectorApproveNotes);
+        ECMIS103.setText("f_reviewNotes", c.l8GroupApproveNotes || c.l9GroupApproveNotes);
+        ECMIS103.setText("f_signNotes", c.l8DirectorConsiderNotes || c.l9DirectorApproveNotes);
         document.getElementById("in_externalDocNo").value =
           c.l9InternalDocNo || "";
         document.getElementById("in_dispatchDate").value =
           c.l9SentDate || todayISO();
-        if (c.l9ProposeTo) document.getElementById("in_proposeTo").value = c.l9ProposeTo;
         showProposeToName();
       }
 
@@ -684,7 +683,7 @@
           icon: "question",
           title: "ยืนยันเสนอมติตามลำดับชั้น",
           html:
-            "ส่งมติอุทธรณ์เสนอคณะกรรมการ ป.ป.ท. (เสนอมติต่อบอร์ด)<br/>เสนอต่อ: <strong>" +
+            "ส่งมติอุทธรณ์เสนอคณะกรรมการ ป.ป.ท.<br/>เสนอต่อ: <strong>" +
             proposeToLabel +
             "</strong>",
           showCancelButton: true,
@@ -701,10 +700,9 @@
             l9ProposeTo: proposeSel.value,
             l9ProposeToLabel: proposeToLabel,
           });
-          const finish = () => doneAndBack("ส่งมติอุทธรณ์เสนอบอร์ดเรียบร้อยแล้ว");
-          /* P12 (B5): สวิตช์ ON → ป๊อปอัปจำลองมติบอร์ด (อุทธรณ์/ไม่อุทธรณ์) หลังส่ง
-             [บันทึกผลทันที] → L9_BOARD_APPROVED_* / [ภายหลัง] → ค้าง L9_PROPOSED_TO_BOARD */
-          if (!promptAct7AfterOutbound(currentCase.id, "B5", finish)) finish();
+          const finish = () => doneAndBack("ส่งเรื่องให้ธุรการผู้บริหารเรียบร้อยแล้ว");
+          /* ผลมติคณะกรรมการบันทึกหลังผู้บริหารเสนอเรื่อง (exec-02-propose.html) */
+          finish();
         });
       }
 
@@ -730,6 +728,6 @@
           dropdown.classList.remove("show");
       });
     </script>
-    <script src="assets/ecmis-doc-no.js?v=20261022_1"></script>
+    <script src="assets/ecmis-doc-no.js?v=20261225_16"></script>
   </body>
 </html>

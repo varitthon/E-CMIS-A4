@@ -62,7 +62,7 @@
       const label = labelOf(el);
       if (label && !label.querySelector("." + TAG_CLASS)) {
         label.classList.add("vl-has-tag");
-        label.insertAdjacentHTML("beforeend", ' <span class="' + TAG_CLASS + '"><i class="fa-solid fa-link"></i>เติมจากสำนวนเดิม</span>');
+        label.insertAdjacentHTML("beforeend", ' <span class="' + TAG_CLASS + '"><i class="fa-solid fa-link"></i>ข้อมูลจากสำนวนเดิม</span>');
       }
       const controls = el.matches("input, select, textarea") ? [el] : Array.from(el.querySelectorAll("input"));
       controls.forEach(function (c) { c.classList.add(FIELD_CLASS); });
@@ -124,7 +124,7 @@
       ["หนังสือส่งคำให้การถึงอัยการ", c.l3AnswerExternalDocNo],
       ["ส่งคำให้การ", [methodText, ship.savedAt ? "เมื่อ " + thaiDate(ship.savedAt) : ""].filter(Boolean).join(" ")],
       ["เรื่องเพิ่มเติม", items.length ? items.length + " เรื่อง (ส่งแล้ว " + sent + ")" : ""],
-      ["คำขอทุเลา (เคสลูก -B)", child ? child.id + " — " + (child.status || "-") : ""],
+      ["คำขอทุเลา (สำนวนย่อย)", child ? child.id + " — " + (child.status || "-") : ""],
       ["สถานะคดีเดิม", c.status],
     ];
   }

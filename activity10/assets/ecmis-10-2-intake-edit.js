@@ -40,7 +40,7 @@
         { key: "title", label: "ชื่อเรื่อง", kind: "text", dom: "f_title", required: true },
         { key: "requesterName", label: "ชื่อผู้อุทธรณ์", kind: "text", dom: "f_requesterName", required: true, also: ["l2AppellantName"] },
         { key: "l2AppealReceiveNo", label: "เลขรับคำอุทธรณ์", kind: "text", dom: "f_receiveNo" },
-        { key: "l2AppealReceiveDate", label: "วันที่รับคำอุทธรณ์", kind: "text", dom: "f_receiveDate" },
+        { key: "l2AppealReceiveDate", label: "วันที่รับคำอุทธรณ์", kind: "date", dom: "f_receiveDate" },
         { key: "l2AppealChannel", label: "ช่องทางรับคำอุทธรณ์", kind: "text", dom: "f_channel" },
         { key: "l2AppealReceiveNotes", label: "หมายเหตุการรับเรื่อง", kind: "area", dom: "f_receiveNotes" },
       ],
@@ -117,7 +117,7 @@
     if (!extras.length || !host) return;
     const wrap = document.createElement("div");
     wrap.innerHTML =
-      '<div class="fw-bold text-dark" style="margin:14px 0 8px"><i class="fa-solid fa-pen-to-square text-primary me-2"></i>ข้อมูลรับเรื่องเพิ่มเติม (บันทึกจากหน้า 02)</div><div class="form-grid-2" id="intake102Grid"></div>';
+      '<div class="fw-bold text-dark" style="margin:14px 0 8px"><i class="fa-solid fa-pen-to-square text-primary me-2"></i>ข้อมูลรับเรื่องเพิ่มเติม</div><div class="form-grid-2" id="intake102Grid"></div>';
     host.insertAdjacentElement("afterend", wrap);
     const grid = wrap.querySelector("#intake102Grid");
     extras.forEach((f) => {
@@ -242,6 +242,7 @@
     state.controls = {};
     const editable = profile.roles.indexOf(roleId()) >= 0;
     if (editable) mountFields();
+    if (editable && global.ThaiDatePicker) global.ThaiDatePicker.enhanceAll();
     mountBarAndLog();
     renderLog();
     if (editable) snapshotOriginal();

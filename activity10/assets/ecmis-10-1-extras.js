@@ -10,7 +10,7 @@
   "use strict";
 
   /* หน้า 10.1 = 03–09, 10-legal-*, 11–22 (ไม่รวม 10-2-* / 10-3*) */
-  const PAGE_RE = /^(0[3-9]|1[1-9]|2[0-2])-|^10-legal/;
+  const PAGE_RE = /^(0[3-9]|1[1-9]|2[0-7])-|^10-legal/;
   /* หน้าที่แสดงแผงคำพิพากษา = หลังส่งอัยการ/อสส. */
   const JUDGMENT_PAGE_RE = /^(18|19|2[0-2])-/;
   const PANEL_ID = "ecmis101-extras";
@@ -427,7 +427,7 @@
 
   function exportLib() {
     if (global.ECMISExport) return global.ECMISExport;
-    if (global.Swal) global.Swal.fire({ icon: "error", title: "ไม่พบตัวช่วยส่งออก/นำเข้า Excel", confirmButtonColor: "#1e3a8a" });
+    if (global.Swal) global.Swal.fire({ icon: "error", title: "ไม่พบส่วนประกอบสำหรับส่งออก/นำเข้า Excel", confirmButtonColor: "#1e3a8a" });
     return null;
   }
 

@@ -68,7 +68,7 @@
       page: "10-3-04-lawyer-review-complaint.html",
       role: "case_legal_officer",
       roleTitle: "นิติกร กลุ่มงานคดี",
-      status: "ผอ.กลุ่มงานพิจารณาเห็นชอบ",
+      status: "ผอ.กลุ่มงานพิจารณาความเห็น",
       statusCode: "L3_PENDING_GROUP_APPROVE",
       label: "นิติกร ตรวจสอบคำฟ้องและจัดทำบันทึกความเห็น",
       stepName: "นิติกร ตรวจสอบ/จัดทำความเห็น",
@@ -79,10 +79,10 @@
       page: "10-3-07-group-director-approve.html",
       role: "case_group_director",
       roleTitle: "ผู้อำนวยการกลุ่มงานคดี",
-      status: "ผอ.กองกฎหมายลงนามผ่านเรื่อง",
+      status: "ผอ.กองกฎหมายพิจารณาความเห็น",
       statusCode: "L3_PENDING_DIRECTOR_SIGN",
-      label: "ผอ.กลุ่มงาน พิจารณาและเห็นชอบ",
-      stepName: "ผอ.กลุ่มงาน เห็นชอบ",
+      label: "ผอ.กลุ่มงาน พิจารณาความเห็นและลงนาม",
+      stepName: "ผอ.กลุ่มงาน พิจารณาความเห็น",
     },
     {
       code: "LAW0094",
@@ -90,10 +90,10 @@
       page: "10-3-08-legal-director-sign.html",
       role: "dir_legal",
       roleTitle: "ผู้อำนวยการกองกฎหมาย",
-      status: "ธุรการเสนอมติตามลำดับชั้น",
+      status: "ธุรการออกเลขส่งและเสนอคณะกรรมการ ป.ป.ท.",
       statusCode: "L3_PENDING_ADMIN_DISPATCH",
-      label: "ผอ.กองกฎหมาย ตรวจสอบและลงนามผ่านเรื่อง",
-      stepName: "ผอ.กองกฎหมาย ลงนาม",
+      label: "ผอ.กองกฎหมาย พิจารณาความเห็นและลงนาม",
+      stepName: "ผอ.กองกฎหมาย พิจารณาความเห็น",
     },
     {
       code: "LAW0095",
@@ -101,10 +101,10 @@
       page: "10-3-09-legal-admin-dispatch.html",
       role: "admin_legal",
       roleTitle: "เจ้าหน้าที่ธุรการกองกฎหมาย",
-      status: "รอเสนอบอร์ด",
+      status: "รอเสนอคณะกรรมการ ป.ป.ท.",
       statusCode: "L3_READY_FOR_BOARD",
-      label: "ธุรการเสนอมติตามลำดับชั้น",
-      stepName: "ธุรการเสนอมติตามลำดับชั้น",
+      label: "ธุรการกองกฎหมาย ออกเลขส่งและเสนอคณะกรรมการ ป.ป.ท.",
+      stepName: "ธุรการ ออกเลขส่งและเสนอ",
     },
   ];
 
@@ -134,7 +134,7 @@
       status: "ผอ.กองกฎหมายตรวจร่างคำชี้แจงคัดค้าน",
       statusCode: "L3B_PENDING_DIRECTOR_REVIEW",
       nextRole: "dir_legal",
-      label: "ผอ.กลุ่มงานคดี ตรวจร่างคำชี้แจงคัดค้านคำขอทุเลาคำบังคับคดี",
+      label: "ผอ.กลุ่มงานคดี ตรวจร่างคำชี้แจงและพิจารณาลงนาม",
       stepName: "ผอ.กลุ่มงาน ตรวจร่าง",
     },
     {
@@ -144,37 +144,37 @@
       page: "10-3b-01b-legal-director-review-stay-objection.html",
       role: "dir_legal",
       roleTitle: "ผู้อำนวยการกองกฎหมาย",
-      status: "ธุรการออกเลขหนังสือคำชี้แจงคัดค้าน",
+      status: "ธุรการออกเลขบันทึกข้อความ (คำชี้แจงคัดค้าน)",
       statusCode: "L3B_PENDING_ADMIN_NUMBER",
       nextRole: "admin_legal",
-      label: "ผอ.กองกฎหมาย ตรวจร่างคำชี้แจงคัดค้าน และล็อกฉบับส่งธุรการออกเลข",
+      label: "ผอ.กองกฎหมาย ตรวจร่างคำชี้แจงและพิจารณาลงนาม",
       stepName: "ผอ.กอง ตรวจร่าง",
     },
     {
-      /* 2026-11-03 sheet D 3.4 — ธุรการออกเลขหนังสือส่งออก + บันทึกเสนอ แล้วพิมพ์ฉบับจริงมีเลข */
+      /* 2026-12-25 ออกเลขบันทึกข้อความ และเลือกผู้ลงนามคำชี้แจง (ประธานหรือเลขาธิการ) */
       code: "LAW0097C",
       seq: 4,
       page: "10-3b-02-legal-admin-number-stay-objection.html",
       role: "admin_legal",
       roleTitle: "เจ้าหน้าที่ธุรการกองกฎหมาย",
-      status: "เลขาธิการตรวจร่างคำชี้แจงคัดค้าน",
-      statusCode: "L3B_PENDING_SECGEN_REVIEW",
-      nextRole: "secgen",
-      label: "ธุรการ ออกเลขหนังสือและบันทึกเสนอ พิมพ์ฉบับจริงเสนอเลขาธิการ",
-      stepName: "ธุรการ ออกเลข/พิมพ์",
+      status: "รอลงนามคำชี้แจงคัดค้านคำขอทุเลา",
+      statusCode: "L3B_PENDING_STATEMENT_SIGN",
+      nextRole: "exec_admin",
+      label: "ธุรการกองกฎหมาย ออกเลขบันทึกข้อความเพื่อเสนอลงนาม",
+      stepName: "ธุรการ ออกเลขบันทึกข้อความ",
     },
     {
-      /* 2026-11-03 sheet D 3.5 — เลขาธิการตรวจ (ไม่มอบรองเลขาธิการ) ประธานฯ ลงนามจริงบนกระดาษนอกระบบ */
+      /* แทน 10-3b-02a — สายลงนามเดียวกับคำให้การ (ecmis-10-3-sign.js) */
       code: "LAW0097D",
       seq: 5,
-      page: "10-3b-02a-secgen-review-stay-objection.html",
-      role: "secgen",
-      roleTitle: "เลขาธิการคณะกรรมการ ป.ป.ท.",
+      page: "10-3-18-exec-admin-sign-tracks.html",
+      role: "exec_admin",
+      roleTitle: "ธุรการผู้บริหาร",
       status: "นิติกรส่งคำชี้แจงคัดค้านต่อศาล",
       statusCode: "L3B_PENDING_LAWYER_DISPATCH",
       nextRole: "case_legal_officer",
-      label: "เลขาธิการ ตรวจร่างคำชี้แจงคัดค้าน เสนอประธานฯ ลงนามจริง (นอกระบบ)",
-      stepName: "เลขาธิการ ตรวจร่าง",
+      label: "ธุรการผู้บริหาร รับเรื่องและบันทึกการลงนามคำชี้แจงคัดค้าน",
+      stepName: "ประธาน/เลขาธิการ ลงนาม",
     },
     {
       code: "LAW0099",
@@ -190,29 +190,13 @@
     },
   ];
 
-  /* ส่งกลับในสายคัดค้านทุเลา (แบบ B) — 1 ขั้น ต้องระบุเหตุผลเสมอ
-     LAWYER: กลับนิติกร 3b-01 (จาก 3b-01a หรือจาก 3b-03 เมื่อประธานฯ ไม่ลงนาม/แก้ด้วยลายมือ)
-     GROUP: กลับ ผอ.กลุ่มงาน 3b-01a (จาก 3b-01b) */
+  /* ส่งกลับในสายคัดค้านทุเลา — ทุกหน้าส่งกลับผู้ร่าง (นิติกร 3b-01) ต้องระบุเหตุผลเสมอ */
   const STAY_SENDBACK = {
     LAWYER: {
       label: "ส่งกลับนิติกร",
       status: "นิติกรแก้ไขร่างคำชี้แจงคัดค้าน (ส่งกลับ)",
       statusCode: "L3B_PENDING_LAWYER_DRAFT",
       assignedRole: "case_legal_officer",
-    },
-    GROUP: {
-      label: "ส่งกลับ ผอ.กลุ่มงาน",
-      status: "ผอ.กลุ่มงานคดีทบทวนร่างคำชี้แจงคัดค้าน (ส่งกลับ)",
-      statusCode: "L3B_PENDING_GROUP_REVIEW",
-      assignedRole: "case_group_director",
-      officer: "นายพิชัย เรืองศรี (ผู้อำนวยการกลุ่มงานคดี)",
-    },
-    /* 2026-11-03 — จาก 3b-02 (ธุรการ) และ 3b-02a (เลขาธิการ) กลับ ผอ.กอง 3b-01b */
-    DIRECTOR: {
-      label: "ส่งกลับ ผอ.กองกฎหมาย",
-      status: "ผอ.กองกฎหมายทบทวนร่างคำชี้แจงคัดค้าน (ส่งกลับ)",
-      statusCode: "L3B_PENDING_DIRECTOR_REVIEW",
-      assignedRole: "dir_legal",
     },
   };
 
@@ -254,7 +238,6 @@
       stepName: "นิติกร ร่างคำอุทธรณ์",
     },
     {
-      /* ผอ.กลุ่ม ไม่ลงนาม — ตรวจแล้วเสนอ ผอ.กอง */
       code: "LAW0101B",
       seq: 3,
       page: "10-3b-06-group-director-review-stay-appeal.html",
@@ -263,7 +246,7 @@
       status: "ผอ.กองกฎหมายลงนามคำอุทธรณ์คำสั่งทุเลา",
       statusCode: "L3B2_PENDING_DIRECTOR_SIGN",
       nextRole: "dir_legal",
-      label: "ผอ.กลุ่มงานคดี ตรวจร่างคำอุทธรณ์คำสั่งทุเลา และเสนอ ผอ.กอง",
+      label: "ผอ.กลุ่มงานคดี ตรวจร่างคำอุทธรณ์และพิจารณาลงนาม",
       stepName: "ผอ.กลุ่ม ตรวจร่าง",
     },
     {
@@ -275,7 +258,7 @@
       status: "นิติกรส่งคำอุทธรณ์คำสั่งทุเลาต่อศาล",
       statusCode: "L3B2_PENDING_LAWYER_FILE",
       nextRole: "case_legal_officer",
-      label: "ผอ.กองกฎหมาย ลงนามคำอุทธรณ์คำสั่งทุเลาคำบังคับคดี",
+      label: "ผอ.กองกฎหมาย ตรวจร่างคำอุทธรณ์และพิจารณาลงนาม",
       stepName: "ผอ.กอง ลงนาม",
     },
     {
@@ -291,20 +274,13 @@
     },
   ];
 
-  /* ส่งกลับในสายอุทธรณ์คำสั่งทุเลา — 1 ขั้น ต้องระบุเหตุผลเสมอ
-     LAWYER: กลับนิติกร 3b-05 (จาก 3b-06) / GROUP: กลับ ผอ.กลุ่ม 3b-06 (จาก 3b-07) */
+  /* ส่งกลับในสายอุทธรณ์คำสั่งทุเลา — ทุกหน้าส่งกลับผู้ร่าง (นิติกร 3b-05) ต้องระบุเหตุผลเสมอ */
   const COURT_ORDER_SENDBACK = {
     LAWYER: {
       label: "ส่งกลับนิติกร",
       status: "นิติกรแก้ไขร่างคำอุทธรณ์คำสั่งทุเลา (ส่งกลับ)",
       statusCode: "L3B2_PENDING_APPEAL_DRAFT",
       assignedRole: "case_legal_officer",
-    },
-    GROUP: {
-      label: "ส่งกลับ ผอ.กลุ่มงาน",
-      status: "ผอ.กลุ่มงานคดีทบทวนร่างคำอุทธรณ์คำสั่งทุเลา (ส่งกลับ)",
-      statusCode: "L3B2_PENDING_GROUP_REVIEW",
-      assignedRole: "case_group_director",
     },
   };
 
@@ -349,7 +325,7 @@
       roleTitle: "ผู้อำนวยการกลุ่มงานคดี",
       status: "ผอ.กองกฎหมายตรวจสอบร่างคำให้การ",
       statusCode: "L3_PENDING_DIRECTOR_ANSWER_REVIEW",
-      label: "ผอ.กลุ่มงานคดี ตรวจสอบร่างคำให้การ",
+      label: "ผอ.กลุ่มงานคดี ตรวจร่างคำให้การและพิจารณาลงนาม",
       stepName: "ผอ.กลุ่มงานคดี ตรวจร่าง",
     },
     {
@@ -358,9 +334,9 @@
       page: "10-3-16-legal-director-review-answer.html",
       role: "dir_legal",
       roleTitle: "ผู้อำนวยการกองกฎหมาย",
-      status: "ธุรการออกเลขหนังสือส่งภายใน",
+      status: "ธุรการออกเลขบันทึกข้อความ (คำให้การ)",
       statusCode: "L3_PENDING_ADMIN_ANSWER_INTERNAL_NO",
-      label: "ผอ.กองกฎหมาย ตรวจสอบร่างคำให้การแก้คำฟ้อง",
+      label: "ผอ.กองกฎหมาย ตรวจร่างคำให้การและพิจารณาลงนาม",
       stepName: "ผอ.กองกฎหมาย ตรวจร่าง",
     },
     {
@@ -369,13 +345,25 @@
       page: "10-3-17-legal-admin-internal-dispatch-answer.html",
       role: "admin_legal",
       roleTitle: "เจ้าหน้าที่ธุรการกองกฎหมาย",
-      /* 2026-10-22 ตัด 10-3-18 / 10-3-19 / 10-3-22 (ธุรการบันทึกผลลงนามจริง) — ฉบับลงนามจริงแนบครบที่ 10-3-13
-         ธุรการออกเลขส่งภายใน + เลขส่งออก และบันทึกผู้ลงนามหนังสือนำส่ง แล้วส่งนิติกรรวบรวมเอกสาร (10-3-23) ทันที */
-      autoExternalDocNo: true,
+      /* 2026-12-25 ออกเลขบันทึกข้อความ แล้วแยกสองสายลงนาม: คำให้การ และหนังสือถึงพนักงานอัยการ */
+      status: "รอลงนามคำให้การ และหนังสือถึงพนักงานอัยการ",
+      statusCode: "L3_PENDING_ANSWER_SIGN",
+      nextRole: "exec_admin",
+      label: "ธุรการกองกฎหมาย ออกเลขบันทึกข้อความเพื่อเสนอลงนาม",
+      stepName: "ธุรการ ออกเลขบันทึกข้อความ",
+    },
+    {
+      /* สองสายคู่กัน ครบทั้งสองสายจึงเดินต่อ (ecmis-10-3-sign.js) */
+      code: "L3-27",
+      seq: 8,
+      page: "10-3-18-exec-admin-sign-tracks.html",
+      role: "exec_admin",
+      roleTitle: "ธุรการผู้บริหาร",
       status: "นิติกรส่งเอกสารถึงสำนักงานคดีปกครอง",
       statusCode: "L3_PENDING_LAWYER_COLLECT_DOCS",
-      label: "ธุรการกองกฎหมาย ออกเลขหนังสือส่งภายใน/ส่งออก และบันทึกผู้ลงนาม",
-      stepName: "ธุรการ ออกเลขส่งภายใน",
+      nextRole: "case_legal_officer",
+      label: "ธุรการผู้บริหารรับเรื่อง และผู้บริหารลงนามคำให้การและหนังสือถึงพนักงานอัยการ",
+      stepName: "ผู้บริหาร ลงนามคำให้การและหนังสือ",
     },
     {
       code: "L3-31",
@@ -391,7 +379,7 @@
     },
   ];
 
-  /* ผู้ลงนามหนังสือนำส่ง (ลงนามบนกระดาษ) ที่ธุรการบันทึกไว้ที่ 10-3-17 — ไม่ได้เป็นขั้นตอนในระบบแล้ว (2026-10-22) */
+  /* ผู้ลงนามหนังสือถึงพนักงานอัยการ — ธุรการกองกฎหมายเลือกที่ 10-3-17 */
   const COVER_SIGNER_ROUTES = {
     secgen: {
       role: "secgen",
@@ -400,6 +388,10 @@
     deputy_sg: {
       role: "deputy_sg",
       label: "รองเลขาธิการ ป.ป.ท. (ปฏิบัติราชการแทนเลขาธิการ)",
+    },
+    assist_sg: {
+      role: "assist_sg",
+      label: "ผู้ช่วยเลขาธิการ ป.ป.ท. (ปฏิบัติราชการแทนเลขาธิการ)",
     },
   };
 
@@ -413,6 +405,7 @@
      เริ่มที่ 10-3v-00 (LAW0119+LAW0120 รวมหน้าเดียว) ดู
      docs/10.3 mockup/implementation-plan-part5-6.md
      ขั้นที่ยังไม่มีหน้าจริง (10-3v-02 เป็นต้นไป) route ชี้ไปหน้าที่ยังไม่สร้าง */
+  const DIR_LEGAL_NAME = "นายนภัส สอนดี (ผู้อำนวยการกองกฎหมาย)";
   const VERDICT_STEPS = [
     {
       /* รวม LAW0119 (รับหนังสือแจ้งผลคำพิพากษา) + LAW0120 (ลงทะเบียนคดีปกครอง)
@@ -464,22 +457,14 @@
       page: "10-3v-04-lawyer-verdict-analysis.html",
       role: "case_legal_officer",
       roleTitle: "นิติกร กลุ่มงานคดี",
-      status: "ผอ.กลุ่มงานพิจารณาเห็นชอบ (คำพิพากษา)",
-      statusCode: "L3V_PENDING_GROUP_APPROVE",
+      status: "ผอ.กองกฎหมายกำหนดแนวทาง (คำพิพากษา)",
+      statusCode: "L3V_PENDING_DIRECTOR_DECIDE",
+      nextRole: "dir_legal",
+      nextOfficer: DIR_LEGAL_NAME,
       label: "นิติกร ตรวจ/วิเคราะห์ผลคำพิพากษา",
       stepName: "นิติกร วิเคราะห์ผลคำพิพากษา",
     },
-    {
-      code: "LAW0126",
-      seq: 4,
-      page: "10-3v-05-group-director-approve.html",
-      role: "case_group_director",
-      roleTitle: "ผู้อำนวยการกลุ่มงานคดี",
-      status: "ผอ.กองกฎหมายกำหนดแนวทาง (คำพิพากษา)",
-      statusCode: "L3V_PENDING_DIRECTOR_DECIDE",
-      label: "ผอ.กลุ่มงาน พิจารณาและเห็นชอบ (คำพิพากษา)",
-      stepName: "ผอ.กลุ่มงาน เห็นชอบ",
-    },
+    /* 2026-12-25 ตัด 10-3v-05 (ผอ.กลุ่มงานเห็นชอบ) ตามผัง — นิติกรเสนอ ผอ.กองกฎหมายที่ 10-3v-06 โดยตรง */
     {
       /* สถานะที่เขียนจริงมาจาก VERDICT_BRANCHES ตามทางที่ ผอ.กองเลือก — ค่านี้เป็นแค่ค่าตั้งต้น */
       code: "LAW0127",
@@ -524,12 +509,10 @@
       resultLabel: "ศาลพิพากษาเพิกถอนคำสั่งทางปกครอง / คำพิพากษา/คำสั่งอื่น",
       appealNote: null,
       proposal: "พิจารณาความเห็นควรอุทธรณ์",
-      /* ไม่รอหนังสือสำนักงานคดีปกครองแล้ว (ตัด 10-3v-16 ออก 2026-10-14) —
-         ส่งตรงถึง ผอ.กลุ่มงานคดีมอบหมายนิติกร (10-3v-18) */
-      status: "ผอ.กลุ่มงานมอบหมายนิติกร (พิจารณาอุทธรณ์)",
-      statusCode: "L3V_TO_APPEAL_CONSIDER",
-      nextRole: "case_group_director",
-      nextOfficer: "นายพิชัย เรืองศรี (ผู้อำนวยการกลุ่มงานคดี)",
+      /* ผอ.กองกฎหมายมอบหมายนิติกรในหน้าเดียวกัน (2026-12-25 ตัด 10-3v-18 ตามผัง) */
+      status: "นิติกรพิจารณาความเห็นควรอุทธรณ์",
+      statusCode: "L8_PENDING_LAWYER_REGISTER",
+      nextRole: "case_legal_officer",
     },
     CLOSE: {
       label: "ศาลพิพากษายกฟ้อง (ผู้ฟ้องคดีไม่ยื่นอุทธรณ์)",
@@ -541,23 +524,13 @@
     },
   };
 
-  /* ส่งกลับ 1 ขั้น ในสายคำพิพากษา (10-3v-05 / 10-3v-06) — ต้องระบุเหตุผลเสมอ
-     LAWYER: กลับไปนิติกร (10-3v-04) แก้ผลวิเคราะห์/ความเห็นควรอุทธรณ์
-     GROUP: กลับไป ผอ.กลุ่มงาน (10-3v-05) ทบทวน
-     statusCode ใช้ค่าเดิมของขั้นนั้น จึง route เข้าหน้าเดิมได้เลย */
+  /* ส่งกลับในสายคำพิพากษา (10-3v-06) — กลับผู้ร่างคือนิติกร (10-3v-04) ต้องระบุเหตุผลเสมอ */
   const VERDICT_SENDBACK = {
     LAWYER: {
       label: "ส่งกลับนิติกร",
       status: "นิติกรแก้ไขผลวิเคราะห์คำพิพากษา (ส่งกลับ)",
       statusCode: "L3V_PENDING_LAWYER_ANALYSIS",
       assignedRole: "case_legal_officer",
-    },
-    GROUP: {
-      label: "ส่งกลับ ผอ.กลุ่มงาน",
-      status: "ผอ.กลุ่มงานทบทวนผลวิเคราะห์คำพิพากษา (ส่งกลับ)",
-      statusCode: "L3V_PENDING_GROUP_APPROVE",
-      assignedRole: "case_group_director",
-      officer: "นายพิชัย เรืองศรี (ผู้อำนวยการกลุ่มงานคดี)",
     },
   };
 
@@ -657,30 +630,10 @@
   ];
 
   /* ------------------------------------------------------------- PART 8
-     พิจารณาความเห็นควรอุทธรณ์ (LAW0142–0148) — เดินต่อบนเคสคำพิพากษาเดิม
-     (ไม่สร้างเคสใหม่) เข้าที่ L3V_TO_APPEAL_CONSIDER จาก 10-3v-06 (แพ้คดี)
-     ใช้คำนำหน้า L8_ แยกจาก L3V_/L7_ ดู
-     docs/10.3 mockup/implementation-plan-part8.md — เก็บ assign loop ตามผัง
-     AS-IS ตรงๆ (ไม่ตัดรอบซ้ำเหมือน Part 7) — 2026-10-14: ตัด 10-3v-16 (รับหนังสือ)
-     และ 10-3v-17 (ผอ.กองมอบหมาย) ออก เริ่มที่ ผอ.กลุ่มงานมอบหมาย (10-3v-18) */
+     พิจารณาความเห็นควรอุทธรณ์ — เดินต่อบนเคสคำพิพากษาเดิม (คำนำหน้า L8_)
+     2026-12-25 ตามผัง: ผอ.กองกฎหมายมอบหมายนิติกร (10-3v-06) → นิติกรทำความเห็น → ผอ.กลุ่มงาน
+     → ผอ.กองกฎหมายพิจารณาและลงนาม → อุทธรณ์ (10-3v-32) / ไม่อุทธรณ์ (10-3v-28) */
   const APPEAL_CONSIDER_STEPS = [
-    /* 10-3v-16 (LAW0143+0144 ธุรการรับหนังสือแจ้งผลจากสำนักงานคดีปกครอง) ถูกตัดออก
-       2026-10-14 — 10-3v-06 เลือก "แพ้คดี" แล้วส่งตรงถึง 10-3v-18 ไม่ต้องรอหนังสือ
-       (เลขรับ/เลขทะเบียนคดีบันทึกไว้แล้วที่ 10-3v-00) */
-    /* 10-3v-17-legal-director-assign1.html (ผอ.กองกฎหมาย มอบหมาย) ถูกตัดออก 2026-10-14 — ขั้นก่อนหน้าส่งตรงถึง
-       ผอ.กลุ่มงาน ดู docs/remove-dir-legal-assign/plan.md */
-    {
-      /* (เพิ่ม) ในผัง AS-IS — ไม่มีเลข LAW ของตัวเอง ใช้รหัสภายใน "L8GROUPASSIGN1" */
-      code: "L8GROUPASSIGN1",
-      seq: 2,
-      page: "10-3v-18-group-director-assign1.html",
-      role: "case_group_director",
-      roleTitle: "ผู้อำนวยการกลุ่มงานคดี",
-      status: "นิติกรลงทะเบียนคดีปกครอง",
-      statusCode: "L8_PENDING_LAWYER_REGISTER",
-      label: "ผอ.กลุ่มงาน มอบหมายนิติกร (ลงทะเบียนคดี)",
-      stepName: "ผอ.กลุ่มงาน มอบหมาย",
-    },
     {
       /* รวม LAW0145 (ลงทะเบียน) + LAW0148 (ตรวจสอบคำพิพากษา) + decision
          (เห็นควรอุทธรณ์หรือไม่) เป็นหน้าเดียว — ผู้ใช้ยืนยันให้ตัดรอบมอบหมายที่ 2
@@ -691,101 +644,56 @@
       page: "10-3v-19-lawyer-register.html",
       role: "case_legal_officer",
       roleTitle: "นิติกร กลุ่มงานคดี",
-      status: "ผอ.กลุ่มงานพิจารณาเห็นชอบการลงทะเบียน",
+      status: "ผอ.กลุ่มงานพิจารณาความเห็นควรอุทธรณ์",
       statusCode: "L8_PENDING_GROUP_APPROVE1",
-      label: "นิติกร ลงทะเบียนคดี/ตรวจสอบคำพิพากษา/เสนอความเห็นควรอุทธรณ์",
-      stepName: "นิติกร ลงทะเบียน/เสนอความเห็น",
+      label: "นิติกร พิจารณาคำพิพากษาและทำความเห็นควรอุทธรณ์",
+      stepName: "นิติกร ทำความเห็น",
     },
     {
-      /* สถานะที่เขียนจริงมาจาก APPEAL_CONSIDER_BRANCHES ตามที่ ผอ.กลุ่มงานเลือก —
-         ค่านี้เป็นแค่ค่าตั้งต้น (เหมือน VERDICT_STEPS LAW0127/10-3v-06) */
       code: "LAW0146",
       seq: 4,
       page: "10-3v-20-group-director-approve1.html",
       role: "case_group_director",
       roleTitle: "ผู้อำนวยการกลุ่มงานคดี",
-      status: "พิจารณาความเห็นควรอุทธรณ์แล้ว",
-      statusCode: "L8_DECIDED",
+      status: "ผอ.กองกฎหมายพิจารณาความเห็นและลงนาม",
+      statusCode: "L8_PENDING_DIRECTOR_CONSIDER",
+      nextRole: "dir_legal",
+      nextOfficer: DIR_LEGAL_NAME,
       label: "ผอ.กลุ่มงาน พิจารณาความเห็นควรอุทธรณ์",
-      stepName: "ผอ.กลุ่มงาน เห็นชอบ/ยืนยัน",
-    },
-  ];
-
-  /* LAW0148 (decision) — 2 ทางหลัง ผอ.กลุ่มงานพิจารณาความเห็น (ทั้งคู่เป็น
-     black box ไปกิจกรรมอื่น — กิจกรรมที่ 9/10 ยังไม่ implement) */
-  const APPEAL_CONSIDER_BRANCHES = {
-    APPEAL: {
-      label: "นิติกรเห็นควรอุทธรณ์",
-      proposal: "จัดทำคำอุทธรณ์",
-      status: "รอจัดทำคำอุทธรณ์",
-      statusCode: "L8_TO_APPEAL_DRAFT",
-    },
-    BOARD: {
-      label: "นิติกรเห็นควรไม่อุทธรณ์",
-      proposal: "เสนอมติต่อบอร์ด",
-      status: "รอเสนอมติอุทธรณ์ต่อบอร์ด",
-      statusCode: "L8_TO_BOARD_PROPOSE",
-    },
-  };
-
-  /* --------------------------------------------------------- PART 10a
-     ดำเนินการอุทธรณ์ (LAW0157-0160) — เดินต่อบนเคสคำพิพากษาเดิม เข้าที่
-     L8_TO_APPEAL_DRAFT จาก 10-3v-20 (ผอ.กลุ่มงานยืนยัน "เห็นควรอุทธรณ์")
-     ใช้คำนำหน้า L10_ แยกจาก L8_/L7_/L3V_ — ผังจริงมี LAW0161-0163 ต่อ (ยื่นศาล/
-     พิพากษา/ปิดสำนวน) ที่ยังไม่ implement (เป็นฝั่งอัยการ/ศาล ไม่ใช่ขั้นตอน
-     ภายในกองกฎหมาย) ดู flow-page-10.md
-
-     LAW0156 (นิติกร ร่างคำอุทธรณ์) "ตัด" ออกจากที่นี่แล้ว — ไม่ใช่เพราะยังไม่
-     implement แต่เพราะซ้ำกับ 10-3v-19 (LAW0145) ที่ให้นิติกรแนบร่างคำอุทธรณ์
-     ไปพร้อมกับตอนสรุปความเห็นควรอุทธรณ์อยู่แล้ว (ช่อง "แนบคำอุทธรณ์" เปลี่ยน
-     label ตามสาขาที่เลือกไว้ที่ 10-3v-19) จึงให้ L8_TO_APPEAL_DRAFT ข้ามตรงไป
-     LAW0157 (10-3v-22) เลย ไม่ผ่านหน้าร่างซ้ำอีกรอบ */
-  const APPEAL_DRAFT_STEPS = [
-    {
-      code: "LAW0157",
-      seq: 0,
-      page: "10-3v-22-group-director-review-appeal.html",
-      role: "case_group_director",
-      roleTitle: "ผู้อำนวยการกลุ่มงานคดี",
-      status: "ผอ.กองกฎหมายลงนามคำอุทธรณ์",
-      statusCode: "L10_PENDING_DIRECTOR_SIGN",
-      label: "ผอ.กลุ่มงาน ตรวจร่างคำอุทธรณ์",
-      stepName: "ผอ.กลุ่มงาน ตรวจร่าง",
+      stepName: "ผอ.กลุ่มงาน พิจารณาความเห็น",
     },
     {
-      code: "LAW0158",
-      seq: 1,
-      page: "10-3v-23-legal-director-sign-appeal.html",
+      /* สถานะที่เขียนจริงมาจาก APPEAL_CONSIDER_BRANCHES ตามที่ ผอ.กองกฎหมายเลือก */
+      code: "L8DIRCONSIDER",
+      seq: 5,
+      page: "10-3v-21-legal-director-consider.html",
       role: "dir_legal",
       roleTitle: "ผู้อำนวยการกองกฎหมาย",
-      status: "ธุรการออกเลขหนังสือ",
-      statusCode: "L10_PENDING_DOC_NO",
-      label: "ผอ.กองกฎหมาย พิจารณาและลงนามคำอุทธรณ์/หนังสือถึงสำนักงานคดีปกครอง",
-      stepName: "ผอ.กองกฎหมาย ลงนาม",
-    },
-    {
-      code: "LAW0159",
-      seq: 2,
-      page: "10-3v-24-legal-admin-dispatch.html",
-      role: "admin_legal",
-      roleTitle: "เจ้าหน้าที่ธุรการกองกฎหมาย",
-      status: "นิติกรส่งคำอุทธรณ์",
-      statusCode: "L10_PENDING_LAWYER_SEND",
-      label: "ธุรการ ออกเลขหนังสือส่งภายนอก",
-      stepName: "ธุรการ ออกเลขส่ง",
-    },
-    {
-      code: "LAW0160",
-      seq: 3,
-      page: "10-3v-25-lawyer-send-appeal.html",
-      role: "case_legal_officer",
-      roleTitle: "นิติกร กลุ่มงานคดี",
-      status: "ส่งคำอุทธรณ์แล้ว",
-      statusCode: "L10_SENT_TO_PROSECUTOR",
-      label: "นิติกร ส่งหนังสือและคำอุทธรณ์ไปยังสำนักงานคดีปกครอง",
-      stepName: "นิติกร ส่งคำอุทธรณ์",
+      status: "พิจารณาความเห็นควรอุทธรณ์แล้ว",
+      statusCode: "L8_DECIDED",
+      label: "ผอ.กองกฎหมาย พิจารณาความเห็นและลงนาม",
+      stepName: "ผอ.กองกฎหมาย พิจารณา/ลงนาม",
     },
   ];
+
+  /* ผลการพิจารณาของ ผอ.กองกฎหมาย (10-3v-21) — "ไม่อุทธรณ์" ธุรการออกเลขแล้วเสนอผ่านธุรการผู้บริหาร */
+  const APPEAL_CONSIDER_BRANCHES = {
+    APPEAL: {
+      label: "เห็นควรอุทธรณ์",
+      proposal: "จัดทำคำอุทธรณ์",
+      status: "นิติกรร่างคำอุทธรณ์",
+      statusCode: "L9A_PENDING_LAWYER_DRAFT",
+      nextRole: "case_legal_officer",
+    },
+    BOARD: {
+      label: "เห็นควรไม่อุทธรณ์",
+      proposal: "เสนอคณะกรรมการ ป.ป.ท.",
+      status: "ธุรการออกเลขส่งและเสนอคณะกรรมการ ป.ป.ท.",
+      statusCode: "L9_PENDING_DOC_SEND",
+      nextRole: "admin_legal",
+      nextOfficer: "นางกานดา รักษ์ธรรม (เจ้าหน้าที่ธุรการกองกฎหมาย)",
+    },
+  };
 
   /* --------------------------------------------------- PART 10 (Branch A)
      ดำเนินการอุทธรณ์ — ทางเข้าจากมติบอร์ด "เห็นชอบให้อุทธรณ์" (LAW0153-0160)
@@ -793,15 +701,8 @@
      (ยังไม่มีหน้าบันทึกมติบอร์ดจริง — ตอนนี้เข้าด้วย seed case ที่วางไว้ล่วงหน้า
      ที่สถานะนี้แล้ว ดู ecmis-activity10.js คดีปกครอง-100311/2569)
 
-     ต่างจาก Part 8a→10a (L8_TO_APPEAL_DRAFT) ตรงที่เคสสายนี้ไม่มีร่างคำอุทธรณ์
-     มาก่อนเลย (มีแต่ "บันทึกเสนอบอร์ด" จาก 10-3v-19) จึงต้องเดินเต็มสาย
-     บังคับบัญชา ธุรการ→ผอ.กองกฎหมาย→ผอ.กลุ่มงาน→นิติกร ตามที่ตกลง (เพิ่ม
-     ธุรการรับเรื่องนำหน้า แม้ผัง AS-IS เดิมของหน้านี้จะเริ่มที่นิติกรตรงๆ
-     เพราะไม่ถือเป็นเอกสารนอกเข้าใหม่ — แต่ที่ตกลงกันคือให้เดินสายบังคับบัญชา
-     ให้ครบเหมือน Part อื่นๆ) แล้วจบด้วยรีวิว/ลงนาม/ออกเลข/ส่ง เป็น "สาย
-     คู่ขนาน" แยกจาก APPEAL_DRAFT_STEPS ด้านบน (ใช้ statusCode คนละชุด L9A_
-     และ code คนละชุด เพื่อไม่ให้ชนกับ LAW0157-0160 ของสาย Part 8a) ตามที่
-     เลือกไว้ (แยกสาย ไม่ใช้หน้าร่วมกับ 10-3v-22-25)
+     2026-12-25 เป็นชุดคำอุทธรณ์ชุดเดียว (รวม 10-3v-22 ถึง 25 เข้ามา): เข้าได้จากมติคณะกรรมการ (10-3v-29)
+     หรือจาก ผอ.กองกฎหมายเห็นควรอุทธรณ์ (10-3v-21 → 10-3v-32 โดยตรง)
 
      ทุกขั้นตอน "เซ็น" ยกเว้นธุรการ (ตามที่ตกลง) นิติกรต้องแนบไฟล์ทั้งตอนร่าง
      (10-3v-32) และตอนส่ง (10-3v-36) */
@@ -816,7 +717,7 @@
       statusCode: "L9A_PENDING_LAWYER_DRAFT",
       nextRole: "case_legal_officer",
       nextOfficer: "นายกิตติศักดิ์ แสงทอง (นิติกร กลุ่มงานคดี)",
-      label: "ธุรการ รับหนังสือแจ้งมติบอร์ดเห็นชอบให้อุทธรณ์",
+      label: "ธุรการ รับหนังสือแจ้งมติคณะกรรมการ ป.ป.ท. เห็นชอบให้อุทธรณ์",
       stepName: "ธุรการ รับเรื่อง",
     },
     /* 10-3v-30-legal-director-assign2.html (ผอ.กองกฎหมาย มอบหมาย) ถูกตัดออก 2026-10-14 — ขั้นก่อนหน้าส่งตรงถึง
@@ -916,7 +817,7 @@
       statusCode: "L9B_PENDING_LAWYER_INTAKE",
       nextRole: "case_legal_officer",
       nextOfficer: "นายกิตติศักดิ์ แสงทอง (นิติกร กลุ่มงานคดี)",
-      label: "ธุรการ รับหนังสือแจ้งมติบอร์ดเห็นชอบไม่อุทธรณ์",
+      label: "ธุรการ รับหนังสือแจ้งมติคณะกรรมการ ป.ป.ท. เห็นชอบไม่อุทธรณ์",
       stepName: "ธุรการ รับเรื่อง",
     },
     /* 10-3v-38-legal-director-assign3.html (ผอ.กองกฎหมาย มอบหมาย) ถูกตัดออก 2026-10-14 — ขั้นก่อนหน้าส่งตรงถึง
@@ -931,6 +832,8 @@
       roleTitle: "นิติกร กลุ่มงานคดี",
       status: "ผอ.กลุ่มงานคดีตรวจสอบหนังสือ",
       statusCode: "L9B_PENDING_GROUP_REVIEW",
+      nextRole: "case_group_director",
+      nextOfficer: "นายพิชัย เรืองศรี (ผู้อำนวยการกลุ่มงานคดี)",
       label: "นิติกร รับเรื่องและจัดทำหนังสือส่งภายนอกถึงอัยการ",
       stepName: "นิติกร รับเรื่อง/จัดทำหนังสือ",
     },
@@ -981,51 +884,19 @@
   ];
 
   /* --------------------------------------------------------- PART 9
-     เสนอมติอุทธรณ์ต่อบอร์ด (LAW0150-0152) — เดินต่อบนเคสคำพิพากษาเดิม เข้าที่
-     L8_TO_BOARD_PROPOSE จาก 10-3v-20 (ผอ.กลุ่มงานยืนยัน "เห็นควรไม่อุทธรณ์")
-     ใช้คำนำหน้า L9_ แยกจาก L10_/L8_/L7_/L3V_ — ผังจริงมี LAW0153/0164 ต่อ
-     (บอร์ดเห็นชอบอุทธรณ์ → กิจกรรมที่ 10 / บอร์ดเห็นชอบไม่อุทธรณ์ → กิจกรรมที่ 11)
-     ที่ยังไม่ implement (เป็นมติบอร์ดจริง ไม่ใช่ขั้นตอนภายในกองกฎหมาย) ดู
-     flow-page-09.md
-
-     LAW0149 (นิติกรทำบันทึกสรุปความเห็น) "ตัด" ออกจากที่นี่แล้ว — ซ้ำกับ
-     10-3v-19 (LAW0145) ที่ให้นิติกรแนบบันทึกเสนอบอร์ดไปพร้อมกับตอนสรุป
-     ความเห็นควรอุทธรณ์อยู่แล้ว (ช่อง "แนบบันทึกเสนอบอร์ด" เปลี่ยน label ตาม
-     สาขาที่เลือกไว้ที่ 10-3v-19 เหมือนที่ทำกับ LAW0156 ใน Part 10a) จึงให้
-     L8_TO_BOARD_PROPOSE ข้ามตรงไป LAW0150 (10-3v-26) เลย */
+     เสนอคณะกรรมการ ป.ป.ท. กรณีไม่อุทธรณ์ — เข้าจาก 10-3v-21 แล้วเดินต่อผ่านธุรการผู้บริหาร
+     (EXEC_POINT_BY_STATUS.L9_PROPOSED_TO_BOARD) 2026-12-25 ตัด 10-3v-26/27 ตามผัง */
   const APPEAL_BOARD_STEPS = [
     {
-      code: "LAW0150",
-      seq: 0,
-      page: "10-3v-26-group-director-board-approve.html",
-      role: "case_group_director",
-      roleTitle: "ผู้อำนวยการกลุ่มงานคดี",
-      status: "ผอ.กองกฎหมายเห็นชอบ (เสนอมติบอร์ด)",
-      statusCode: "L9_PENDING_DIRECTOR_APPROVE",
-      label: "ผอ.กลุ่มงาน พิจารณาและลงนามเห็นชอบ (เสนอมติบอร์ด)",
-      stepName: "ผอ.กลุ่มงาน เห็นชอบ",
-    },
-    {
-      code: "LAW0151",
-      seq: 1,
-      page: "10-3v-27-legal-director-board-approve.html",
-      role: "dir_legal",
-      roleTitle: "ผู้อำนวยการกองกฎหมาย",
-      status: "ธุรการกองกฎหมายเสนอมติตามลำดับชั้น",
-      statusCode: "L9_PENDING_DOC_SEND",
-      label: "ผอ.กองกฎหมาย พิจารณาและลงนามเห็นชอบ (เสนอมติบอร์ด)",
-      stepName: "ผอ.กองกฎหมาย เห็นชอบ",
-    },
-    {
       code: "LAW0152",
-      seq: 2,
+      seq: 6,
       page: "10-3v-28-legal-admin-board-propose.html",
       role: "admin_legal",
       roleTitle: "เจ้าหน้าที่ธุรการกองกฎหมาย",
-      status: "รอบอร์ดพิจารณา",
+      status: "รอคณะกรรมการ ป.ป.ท. พิจารณา",
       statusCode: "L9_PROPOSED_TO_BOARD",
-      label: "ธุรการเสนอมติตามลำดับชั้น",
-      stepName: "ธุรการเสนอมติตามลำดับชั้น",
+      label: "ธุรการ ออกเลขส่งและเสนอคณะกรรมการ ป.ป.ท. (กรณีไม่อุทธรณ์)",
+      stepName: "ธุรการ ออกเลขส่งและเสนอ",
     },
   ];
 
@@ -1036,7 +907,6 @@
     VERDICT_STEPS,
     APPEAL_STEPS,
     APPEAL_CONSIDER_STEPS,
-    APPEAL_DRAFT_STEPS,
     BOARD_APPROVED_APPEAL_STEPS,
     APPEAL_BOARD_STEPS,
     BOARD_NO_APPEAL_STEPS,
@@ -1099,7 +969,6 @@
     "10-3v-02-legal-director-assign.html",
     "10-3v-03-group-director-assign.html",
     "10-3v-04-lawyer-verdict-analysis.html",
-    "10-3v-05-group-director-approve.html",
     "10-3v-06-legal-director-decide.html",
     "10-3v-07-lawyer-close-case.html",
   ];
@@ -1152,9 +1021,9 @@
 
   /* หน้า Part 8 ที่สร้างแล้วจริง (เพิ่มชื่อไฟล์ที่นี่เมื่อสร้างหน้าใหม่ต่อไป) */
   const APPEAL_CONSIDER_BUILT_PAGES = [
-    "10-3v-18-group-director-assign1.html",
     "10-3v-19-lawyer-register.html",
     "10-3v-20-group-director-approve1.html",
+    "10-3v-21-legal-director-consider.html",
   ];
   APPEAL_CONSIDER_STEPS.reduce(function (acc, step, i) {
     const next = APPEAL_CONSIDER_STEPS[i + 1];
@@ -1164,41 +1033,10 @@
     return acc;
   }, ROUTES);
 
-  /* L3V_TO_APPEAL_CONSIDER (แพ้คดี, Part 6b) เข้าตรงที่ ผอ.กลุ่มงานมอบหมาย
-     (10-3v-18) — เขียนโดย VERDICT_BRANCHES.APPEAL_CONSIDER ไม่ใช่ statusCode ของ
-     ขั้นก่อนหน้า จึงต่อ route ด้วยมือ; L8_PENDING_GROUP_ASSIGN1 คือสถานะเดิมที่
-     10-3v-16 (ตัดออกแล้ว) เคยเขียน — เคสค้างเก่าจึงเข้าหน้าเดียวกัน */
-  ROUTES["L3V_TO_APPEAL_CONSIDER"] = "10-3v-18-group-director-assign1.html";
-  ROUTES["L8_PENDING_GROUP_ASSIGN1"] = "10-3v-18-group-director-assign1.html";
-
-  /* หน้า Part 10a ที่สร้างแล้วจริง (เพิ่มชื่อไฟล์ที่นี่เมื่อสร้างหน้าใหม่ต่อไป) */
-  const APPEAL_DRAFT_BUILT_PAGES = [
-    "10-3v-22-group-director-review-appeal.html",
-    "10-3v-23-legal-director-sign-appeal.html",
-    "10-3v-24-legal-admin-dispatch.html",
-    "10-3v-25-lawyer-send-appeal.html",
-  ];
-  APPEAL_DRAFT_STEPS.reduce(function (acc, step, i) {
-    const next = APPEAL_DRAFT_STEPS[i + 1];
-    if (next && APPEAL_DRAFT_BUILT_PAGES.indexOf(next.page) !== -1) {
-      acc[step.statusCode] = next.page;
-    }
-    return acc;
-  }, ROUTES);
-
-  /* L8_TO_APPEAL_DRAFT (เห็นควรอุทธรณ์, Part 8) เข้าตรงที่ LAW0157 (10-3v-22) —
-     ข้าม LAW0156 (หน้าร่างแยก) ไปเลยเพราะซ้ำกับการแนบคำอุทธรณ์ที่ 10-3v-19
-     อยู่แล้ว (ดูหมายเหตุที่ APPEAL_DRAFT_STEPS ด้านบน) เขียนโดย
-     APPEAL_CONSIDER_BRANCHES.APPEAL ไม่ใช่ statusCode ของขั้นก่อนหน้า จึงต่อ
-     route ด้วยมือแบบเดียวกับ L3V_TO_APPEAL_CONSIDER */
-  if (
-    APPEAL_DRAFT_BUILT_PAGES.indexOf(
-      "10-3v-22-group-director-review-appeal.html",
-    ) !== -1
-  ) {
-    ROUTES["L8_TO_APPEAL_DRAFT"] =
-      "10-3v-22-group-director-review-appeal.html";
-  }
+  /* เข้าตรงด้วยมือ: ผอ.กองกฎหมายมอบหมายนิติกรที่ 10-3v-06 และเลือก "ไม่อุทธรณ์" ที่ 10-3v-21 */
+  ROUTES["L8_PENDING_LAWYER_REGISTER"] = "10-3v-19-lawyer-register.html";
+  ROUTES["L9A_PENDING_LAWYER_DRAFT"] = "10-3v-32-lawyer-draft-appeal2.html";
+  ROUTES["L9_PENDING_DOC_SEND"] = "10-3v-28-legal-admin-board-propose.html";
 
   /* หน้าสาย Branch A (มติบอร์ดเห็นชอบให้อุทธรณ์) ที่สร้างแล้วจริง */
   const BOARD_APPROVED_APPEAL_BUILT_PAGES = [
@@ -1227,34 +1065,6 @@
   ) {
     ROUTES["L9_BOARD_APPROVED_APPEAL"] =
       "10-3v-29-legal-admin-board-appeal-intake.html";
-  }
-
-  /* หน้า Part 9 ที่สร้างแล้วจริง (เพิ่มชื่อไฟล์ที่นี่เมื่อสร้างหน้าใหม่ต่อไป) */
-  const APPEAL_BOARD_BUILT_PAGES = [
-    "10-3v-26-group-director-board-approve.html",
-    "10-3v-27-legal-director-board-approve.html",
-    "10-3v-28-legal-admin-board-propose.html",
-  ];
-  APPEAL_BOARD_STEPS.reduce(function (acc, step, i) {
-    const next = APPEAL_BOARD_STEPS[i + 1];
-    if (next && APPEAL_BOARD_BUILT_PAGES.indexOf(next.page) !== -1) {
-      acc[step.statusCode] = next.page;
-    }
-    return acc;
-  }, ROUTES);
-
-  /* L8_TO_BOARD_PROPOSE (เห็นควรไม่อุทธรณ์, Part 8) เข้าตรงที่ LAW0150
-     (10-3v-26) — ข้าม LAW0149 (หน้าทำบันทึกแยก) ไปเลยเพราะซ้ำกับการแนบบันทึก
-     เสนอบอร์ดที่ 10-3v-19 อยู่แล้ว (ดูหมายเหตุที่ APPEAL_BOARD_STEPS ด้านบน)
-     เขียนโดย APPEAL_CONSIDER_BRANCHES.BOARD ไม่ใช่ statusCode ของขั้นก่อนหน้า
-     จึงต่อ route ด้วยมือแบบเดียวกับ L8_TO_APPEAL_DRAFT */
-  if (
-    APPEAL_BOARD_BUILT_PAGES.indexOf(
-      "10-3v-26-group-director-board-approve.html",
-    ) !== -1
-  ) {
-    ROUTES["L8_TO_BOARD_PROPOSE"] =
-      "10-3v-26-group-director-board-approve.html";
   }
 
   /* หน้าสาย Branch B (มติบอร์ดเห็นชอบไม่อุทธรณ์) ที่สร้างแล้วจริง */
@@ -1295,10 +1105,8 @@
       ANSWER_STEPS,
       VERDICT_STEPS,
       APPEAL_STEPS,
-      APPEAL_CONSIDER_STEPS,
-      APPEAL_DRAFT_STEPS,
+      APPEAL_CONSIDER_STEPS.concat(APPEAL_BOARD_STEPS),
       BOARD_APPROVED_APPEAL_STEPS,
-      APPEAL_BOARD_STEPS,
       BOARD_NO_APPEAL_STEPS,
     ].find(function (flow) {
       return flow.some(function (s) { return s.code === code; });
@@ -1309,13 +1117,13 @@
     "ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.",
     "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค.",
   ];
-  /* เลขที่หนังสือส่งออก (เดิมสารบรรณกลางกรอกที่ 10-3-20) — ออกให้อัตโนมัติเมื่อลงนามหนังสือนำส่ง
+  /* เลขที่หนังสือส่งออก — ออกให้อัตโนมัติเมื่อผู้บริหารลงนามหนังสือถึงพนักงานอัยการ (ecmis-10-3-sign.js)
      คงเลข/วันที่/ชั้นความเร็วเดิมถ้าสำนวนหรือ patch มีอยู่แล้ว */
   function autoExternalDoc(kase, patch) {
     const has = function (k) { return !!((patch && patch[k]) || (kase && kase[k])); };
     const out = {};
     if (!has("l3AnswerExternalDocNo")) {
-      out.l3AnswerExternalDocNo = "ปป 0003/" + String(Math.floor(1000 + Math.random() * 9000));
+      out.l3AnswerExternalDocNo = "ปป 0001/" + String(Math.floor(1000 + Math.random() * 9000));
     }
     if (!has("l3AnswerExternalDocDate")) out.l3AnswerExternalDocDate = formatThaiDate(new Date());
     if (!has("l3AnswerUrgency")) out.l3AnswerUrgency = "ด่วนที่สุด";
@@ -1361,23 +1169,20 @@
     L3_PENDING_LAWYER_TRACK_STATUS: "SENT_TO_PROSECUTOR",
     L3_AWAITING_JUDGMENT: "SENT_TO_PROSECUTOR",
     L7_SENT_TO_PROSECUTOR: "SENT_TO_PROSECUTOR",
-    L10_SENT_TO_PROSECUTOR: "SENT_TO_PROSECUTOR",
     L9A_SENT_TO_PROSECUTOR: "SENT_TO_PROSECUTOR",
   };
   const CASE_STATUS_BY_STATUS_CODE = {
     L7_SENT_TO_PROSECUTOR: "SUPREME_PENDING",
-    L10_SENT_TO_PROSECUTOR: "SUPREME_PENDING",
     L9A_SENT_TO_PROSECUTOR: "SUPREME_PENDING",
     L3V_CLOSED: "FINAL",
     L9B_CLOSED: "FINAL",
-    L10_SUPREME_JUDGED: "FINAL",
     L9A_SUPREME_JUDGED: "FINAL",
     L7_SUPREME_JUDGED: "FINAL",
   };
   const STATUS_FIELDS = ["opStatusType", "opStatusOther", "caseStatus", "caseStatusOther"];
 
   /* สายหลังรับคำพิพากษาชั้นต้น (10-3v-00 เป็นต้นไป) — สถานะทางคดี "ศาลชั้นต้นมีคำพิพากษา" */
-  const FIRST_JUDGED_PREFIX = /^(L3V|L7|L8|L9|L9A|L9B|L10)_/;
+  const FIRST_JUDGED_PREFIX = /^(L3V|L7|L8|L9|L9A|L9B)_/;
   function initialCaseStatus(kase) {
     if (kase && kase.courtLevel === "SUPREME") return "SUPREME_PENDING";
     return kase && FIRST_JUDGED_PREFIX.test(kase.statusCode || "") ? "FIRST_JUDGED" : "FIRST_PENDING";
@@ -1472,7 +1277,7 @@
   }
 
   /* TOR 10.3.4.2 ผลคำพิพากษาศาลปกครองสูงสุด — บันทึกบนหน้าส่งคำอุทธรณ์เดิม
-     (10-3v-25 / 10-3v-36) แล้วปิดสายงานด้วยสถานะ *_SUPREME_JUDGED */
+     (10-3v-36) แล้วปิดสายงานด้วยสถานะ *_SUPREME_JUDGED */
   const SUPREME_RESULTS = {
     WIN: "ศาลพิพากษายกฟ้อง",
     LOSE: "ศาลพิพากษาเพิกถอนคำสั่งทางปกครอง",
@@ -1480,7 +1285,6 @@
     PARTIAL: "คำพิพากษา/คำสั่งอื่น",
   };
   const SUPREME_JUDGED_STATUS = {
-    L10_SENT_TO_PROSECUTOR: "L10_SUPREME_JUDGED",
     L9A_SENT_TO_PROSECUTOR: "L9A_SUPREME_JUDGED",
     L7_SENT_TO_PROSECUTOR: "L7_SUPREME_JUDGED",
   };
@@ -1543,23 +1347,21 @@
     return Object.assign({}, statusChange, {
       l3SupremeJudgment: judgment,
       status: "คดีถึงที่สุด",
-      statusCode: SUPREME_JUDGED_STATUS[cur.statusCode] || "L10_SUPREME_JUDGED",
+      statusCode: SUPREME_JUDGED_STATUS[cur.statusCode] || "L9A_SUPREME_JUDGED",
       statusBadge: "bg-success text-white",
     });
   }
 
   /* หลังส่งคำอุทธรณ์แล้ว นิติกรกลับมาบันทึกผลศาลปกครองสูงสุดที่หน้าเดิม */
-  ROUTES["L10_SENT_TO_PROSECUTOR"] = "10-3v-25-lawyer-send-appeal.html";
   ROUTES["L9A_SENT_TO_PROSECUTOR"] = "10-3v-36-lawyer-send-appeal2.html";
   /* B7 (P10) Part 7 — หลังส่งคำแก้อุทธรณ์ (10-3v-15) นิติกรกลับมาบันทึกผลศาลปกครอง
-     สูงสุดที่หน้าเดิม ใช้การ์ดผลเดียวกับ 10-3v-25/36 → L7_SUPREME_JUDGED (คดีถึงที่สุด) */
+     สูงสุดที่หน้าเดิม ใช้การ์ดผลเดียวกับ 10-3v-36 → L7_SUPREME_JUDGED (คดีถึงที่สุด) */
   ROUTES["L7_SENT_TO_PROSECUTOR"] = "10-3v-15-lawyer-send-appeal-reply.html";
 
   /* สถานะที่บันทึกผลศาลปกครองสูงสุดแล้ว — ไม่มีขั้นที่ต้องทำต่อ (ไม่อยู่ใน ROUTES
      เพื่อไม่ให้เกิดปุ่ม "ดำเนินการ") แต่ eye icon เปิดหน้าเดิมแบบดูอย่างเดียว
      (?view=1) เพื่อดูผลที่บันทึกไว้ */
   const VIEW_ROUTES = {
-    L10_SUPREME_JUDGED: "10-3v-25-lawyer-send-appeal.html",
     L9A_SUPREME_JUDGED: "10-3v-36-lawyer-send-appeal2.html",
     L7_SUPREME_JUDGED: "10-3v-15-lawyer-send-appeal-reply.html",
   };
@@ -1613,7 +1415,7 @@
     APPEAL_STEPS: APPEAL_STEPS,
     APPEAL_CONSIDER_STEPS: APPEAL_CONSIDER_STEPS,
     APPEAL_CONSIDER_BRANCHES: APPEAL_CONSIDER_BRANCHES,
-    APPEAL_DRAFT_STEPS: APPEAL_DRAFT_STEPS,
+    APPEAL_DRAFT_STEPS: [], /* รวมเข้า BOARD_APPROVED_APPEAL_STEPS แล้ว (2026-12-25) คงชื่อไว้ให้หน้าที่อ่านรายการขั้น */
     APPEAL_BOARD_STEPS: APPEAL_BOARD_STEPS,
     BOARD_APPROVED_APPEAL_STEPS: BOARD_APPROVED_APPEAL_STEPS,
     BOARD_NO_APPEAL_STEPS: BOARD_NO_APPEAL_STEPS,
@@ -1623,6 +1425,7 @@
     appealDeadlineStatus: appealDeadlineStatus,
     VERDICT_SENDBACK: VERDICT_SENDBACK,
     STAY_SENDBACK: STAY_SENDBACK,
+    autoExternalDoc: autoExternalDoc,
     ROUTES: ROUTES,
     stepByCode: stepByCode,
     stepByPage: stepByPage,
@@ -1706,14 +1509,29 @@
       );
     },
 
+    /* นิติกรผู้รับผิดชอบสำนวน = ผู้ที่ได้รับมอบหมายล่าสุดของสายนั้น */
+    lawyerOf: function (kase) {
+      const c = kase || {};
+      const isReply = /^L7_/.test(c.statusCode || "");
+      return (isReply && c.l7GroupAssignTarget) || c.l8GroupAssignTarget || c.l3GroupAssignTarget || Activity10.CASE_LAWYERS[0];
+    },
+
+    /* ส่งกลับผู้ร่าง (นิติกร) พร้อมเหตุผล — แถบเหตุผลขึ้นเองที่หน้าผู้ร่าง (Activity10.sendBackPatch) */
+    sendBackToLawyer: function (kase, stepCode, o) {
+      return Activity103.advance(kase.id, stepCode, Object.assign({
+        status: o.status,
+        statusCode: o.statusCode,
+        assignedRole: "case_legal_officer",
+        officer: Activity103.lawyerOf(kase),
+      }, Activity10.sendBackPatch(o.by, o.reason, o.statusCode), o.extra || {}));
+    },
+
     /* เดินงานไปขั้นถัดไปตามตาราง STEPS — ใช้ร่วมกันทุกหน้า 10-3-xx */
     advance: function (caseId, stepCode, patch) {
       const step = stepByCode(stepCode);
       if (!step) return null;
+      if (global.ECMISDocFile) global.ECMISDocFile.commitAll(caseId, stepCode); /* แฟ้ม/ชื่อเอกสารของเลขที่ออกในหน้านี้ */
       const kase = Activity10.getCases().find(function (c) { return c.id === caseId; });
-      /* ออกเลขส่งออกเฉพาะเมื่อเดินไปประธาน — ไม่ออกเมื่อส่งกลับนิติกรแก้ไข (patch กำหนด statusCode อื่น) */
-      const goesForward = !patch || !patch.statusCode || patch.statusCode === step.statusCode;
-      if (step.autoExternalDocNo && goesForward) patch = Object.assign(autoExternalDoc(kase, patch), patch || {});
       const statusChange = kase
         ? buildStatusChange(
             kase,
@@ -1779,7 +1597,7 @@
       const kase = Activity10.getCaseById(caseId);
       if (kase && kase[docField]) return kase[docField];
       const seq = String(4400 + Math.floor(Math.random() * 500)).padStart(4, "0");
-      const docNo = "ปป 0003/" + seq;
+      const docNo = "ปป 0002/" + seq;
       const patch = {};
       patch[docField] = docNo;
       patch[dateField] = formatThaiDate(new Date());
@@ -1884,8 +1702,8 @@
     if (badge) {
       badge.innerHTML =
         mode === "hand"
-          ? '<i class="fa-solid fa-check me-1"></i> เซ็นมือ'
-          : '<i class="fa-solid fa-check me-1"></i> ลายเซ็นดิจิทัล';
+          ? '<i class="fa-solid fa-check me-1"></i> ลงลายมือชื่อ'
+          : '<i class="fa-solid fa-check me-1"></i> ลายมือชื่อดิจิทัล';
     }
     if (boxCanvas) boxCanvas.classList.toggle("is-visible", mode === "hand");
     if (boxCert) boxCert.classList.toggle("is-visible", mode === "cert");
@@ -1970,7 +1788,7 @@
   }
 
   /* บันทึกของธุรการ — ไม่มีแผงลายเซ็น (2026-10-21: ธุรการไม่ลงนาม)
-     ใช้แทน openSignatureModal ในหน้าธุรการ (10-3-17/18/19/22, 10-3b-02) ซึ่งถามยืนยันด้วย
+     ใช้แทน openSignatureModal ในหน้าธุรการ (10-3-17, 10-3b-02) ซึ่งถามยืนยันด้วย
      Swal ของหน้าเองแล้ว จึงบันทึกทันที; onConfirm(null) → Activity103.sign(..., null)
      ยังจดว่าขั้นนี้ทำแล้ว (ใช้เปิดโหมดดูอย่างเดียว) แต่ไม่มีภาพลายมือชื่อ */
   function confirmRecord(opts, onConfirm) {
@@ -2001,32 +1819,32 @@
         '<div class="text-muted emd-fs-sm">เลือกได้เพียง 1 วิธีต่อการลงนามหนึ่งครั้ง</div>' +
         "</div>" +
         '<div id="swal-sig-mode-badge" class="badge rounded-pill bg-light text-primary border px-2 py-1 emd-fs-sm">' +
-        '<i class="fa-solid fa-check me-1"></i> เซ็นมือ</div>' +
+        '<i class="fa-solid fa-check me-1"></i> ลงลายมือชื่อ</div>' +
         "</div>" +
         '<div class="row g-3 mb-3">' +
         '<div class="col-6">' +
         '<div id="swal-card-hand" class="p-3 rounded-3 border d-flex gap-3 align-items-start h-100 emd-sig-card is-active">' +
         '<div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0 emd-sig-ico is-primary">' +
         '<i class="fa-solid fa-pen fa-lg"></i></div>' +
-        '<div><div class="fw-bold text-dark emd-sig-card-title">1. เซ็นมือ</div>' +
-        '<div class="text-muted emd-sig-card-desc">ใช้เมาส์หรือทัชแพดลากลายเซ็น</div></div>' +
+        '<div><div class="fw-bold text-dark emd-sig-card-title">1. ลงลายมือชื่อ</div>' +
+        '<div class="text-muted emd-sig-card-desc">ใช้เมาส์หรือแผ่นสัมผัสเขียนลายมือชื่อ</div></div>' +
         "</div></div>" +
         '<div class="col-6">' +
         '<div id="swal-card-cert" class="p-3 rounded-3 border d-flex gap-3 align-items-start h-100 emd-sig-card">' +
         '<div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0 emd-sig-ico">' +
         '<i class="fa-solid fa-shield-halved fa-lg"></i></div>' +
-        '<div><div class="fw-bold text-dark emd-sig-card-title">2. ลายเซ็นดิจิทัล</div>' +
-        '<div class="text-muted emd-sig-card-desc">ประทับลายเซ็นอัตโนมัติด้วยใบรับรองอิเล็กทรอนิกส์ที่มีอยู่</div></div>' +
+        '<div><div class="fw-bold text-dark emd-sig-card-title">2. ลายมือชื่อดิจิทัล</div>' +
+        '<div class="text-muted emd-sig-card-desc">ประทับลายมือชื่ออัตโนมัติด้วยใบรับรองอิเล็กทรอนิกส์ที่มีอยู่</div></div>' +
         "</div></div>" +
         "</div>" +
         '<div id="swal-box-canvas" class="border rounded-3 p-3 mb-3 bg-white emd-sig-panel is-visible">' +
         '<div class="d-flex align-items-center justify-content-between mb-2">' +
         "<div>" +
-        '<div class="fw-bold emd-sig-label">เซ็นชื่อในกรอบด้านล่าง</div>' +
-        '<div class="text-muted emd-fs-sm">กดเมาส์ค้างแล้วลาก หรือใช้นิ้วบนอุปกรณ์ระบบสัมผัส</div>' +
+        '<div class="fw-bold emd-sig-label">ลงลายมือชื่อในกรอบด้านล่าง</div>' +
+        '<div class="text-muted emd-fs-sm">กดเมาส์ค้างและลากเพื่อเขียน หรือใช้นิ้วบนอุปกรณ์ระบบสัมผัส</div>' +
         "</div>" +
         '<button type="button" class="btn btn-sm btn-outline-secondary border px-2 py-1 rounded-2 emd-fs-sm" id="swal-sig-clear">' +
-        '<i class="fa-solid fa-eraser me-1"></i> ล้างลายเซ็น</button>' +
+        '<i class="fa-solid fa-eraser me-1"></i> ล้างลายมือชื่อ</button>' +
         "</div>" +
         '<div class="sig-canvas-wrapper emd-sig-pad">' +
         '<canvas id="swal-sig-canvas" width="640" height="170" class="emd-sig-canvas"></canvas>' +
@@ -2036,7 +1854,7 @@
         '<i class="fa-solid fa-circle-check text-success fa-lg"></i>' +
         "<strong>Certificate: " + certId + "</strong></div>" +
         "<div>ผู้ถือใบรับรอง: <strong>" + signerFull + "</strong></div>" +
-        '<div class="mt-1 text-success emd-fs-sm">ระบบจะประทับลายเซ็นอิเล็กทรอนิกส์ลงในเอกสารโดยอัตโนมัติ</div>' +
+        '<div class="mt-1 text-success emd-fs-sm">ระบบจะประทับลายมือชื่ออิเล็กทรอนิกส์ลงในเอกสารโดยอัตโนมัติ</div>' +
         "</div></div>",
       showCancelButton: true,
       confirmButtonText: '<i class="fa-solid fa-pen me-1"></i> ลงนาม',
@@ -2134,6 +1952,8 @@
       ["courtSarabanNo", "เลขรับ (สารบรรณ)"],
       ["chairReceivedDate", "วันที่ประธานกรรมการ ป.ป.ท. รับเรื่อง", "date"],
       ["chairReceiveNo", "เลขรับ (ประธานกรรมการ ป.ป.ท.)"],
+      ["l3AssignSignerName", "ผู้ลงนามมอบหมายกองกฎหมาย"],
+      ["l3AssignSignedDate", "วันที่ลงนามมอบหมายกองกฎหมาย", "date"],
       ["fiscalYear", "ปีงบประมาณที่รับเรื่อง"],
       ["receivingUnit", "หน่วยงานที่รับเรื่อง"],
       ["lawReceiveNo", "เลขรับกองกฎหมาย"],
@@ -2301,7 +2121,7 @@
     const banner = document.createElement("div");
     banner.className = "view-only-banner";
     banner.innerHTML =
-      '<i class="fa-solid fa-eye"></i><span>โหมดดูอย่างเดียว — ไม่สามารถลงนามหรือบันทึกได้ในหน้านี้</span>';
+      '<i class="fa-solid fa-eye"></i><span>แสดงข้อมูลเท่านั้น ไม่สามารถลงนามหรือบันทึกได้</span>';
     pageBody.parentNode.insertBefore(banner, pageBody);
 
     pageBody.querySelectorAll("input, textarea, select").forEach(function (el) {
@@ -2396,7 +2216,7 @@
 
   /* แถบขั้นตอน 2 แถวของหน้า Part 4 (10-3-10 … 10-3-25 เรียกใช้ แต่เดิมไม่มีฟังก์ชันนี้ ทำให้หน้า error ตั้งแต่โหลด)
      แถวบน = Part 1 ก่อนคณะกรรมการ ป.ป.ท. มีมติ (เสร็จแล้วทั้งหมด)
-     แถวล่าง = ANSWER_STEPS (ไม่มีขั้นบันทึกผลลงนามของธุรการ 10-3-18/19/22 แล้ว — 2026-10-22)
+     แถวล่าง = ANSWER_STEPS
      currentCode = null (โหมดดูอย่างเดียว) → ถือว่าขั้นล่าสุดของคดี (l3Step) เสร็จแล้ว */
   function renderStepperV2(part1ContainerId, part2ContainerId, currentCode, kase) {
     const el1 = document.getElementById(part1ContainerId);
@@ -2409,6 +2229,15 @@
     const part1 = withoutSkipped(STEPS, kase || caseFromUrl());
     el1.innerHTML = stepItemsHtml(part1, part1.length);
     el2.innerHTML = stepItemsHtml(answer, curIdx);
+  }
+
+  /* ส่งกลับต้องมีเหตุผล (ช่องความเห็นมี "-" เป็นค่าตั้งต้น) */
+  function requireReason(fieldId) {
+    const el = document.getElementById(fieldId);
+    const text = el ? el.value.trim() : "";
+    if (text && text !== "-") return true;
+    global.Swal.fire({ icon: "warning", title: "ข้อมูลไม่ครบถ้วน", text: "กรุณาระบุเหตุผลที่ส่งกลับ", confirmButtonColor: "#1e3a8a" }).then(function () { if (el) el.focus(); });
+    return false;
   }
 
   /* สร้าง HTML ของบรรทัด "ขั้นตอนถัดไป" ใต้ stepper-card — รับ statusCode ที่ขั้น
@@ -2432,7 +2261,7 @@
     if (cfg.fallbackLabel) {
       return (
         "ขั้นตอนถัดไป" + prefixHtml + ": " + cfg.fallbackLabel +
-        " <em>(ยังไม่ implement ในระบบ)</em>"
+        " <em>(อยู่ระหว่างการพัฒนาในระบบ)</em>"
       );
     }
     return "";
@@ -2716,7 +2545,7 @@
   }
 
   /* ----------------------------------------- SUPREME COURT RESULT (TOR 10.3.4.2)
-     แสดงบนหน้าส่งคำอุทธรณ์ (10-3v-25 / 10-3v-36) เมื่อคดีส่งคำอุทธรณ์แล้ว */
+     แสดงบนหน้าส่งคำอุทธรณ์ (10-3v-36) เมื่อคดีส่งคำอุทธรณ์แล้ว */
   /* การ์ดผลคำพิพากษา — หน้าตาเดียวกับ "ผลคดี" ใน 10-3v-04 (decision-card เขียว/แดง/ส้ม)
      ใช้ทั้งแผงบันทึกผลศาลปกครองสูงสุด (15/25/36) และ 10-3v-00 โหมดศาลปกครองสูงสุด */
   const SUPREME_RESULT_CARD = {
@@ -2936,7 +2765,24 @@
   /* 2026-10-27 ย่อชื่อสถานะ (chip ใน inbox) — เคสที่บันทึกไว้แล้วยังเก็บข้อความเดิม
      แปลงเฉพาะข้อความที่ตรงกับชื่อเดิมทุกตัวอักษร (ไม่แตะสถานะอื่น) */
   const RENAMED_STATUS_TEXT = {
-      "ธุรการออกเลขส่งและเสนอบอร์ด": "ธุรการเสนอมติตามลำดับชั้น",
+      /* 2026-12-25 ใช้คำตามผังกระบวนงาน */
+      "ผอ.กลุ่มงานพิจารณาเห็นชอบ": "ผอ.กลุ่มงานพิจารณาความเห็น",
+      "ผอ.กองกฎหมายลงนามผ่านเรื่อง": "ผอ.กองกฎหมายพิจารณาความเห็น",
+      "ธุรการเสนอมติตามลำดับชั้น": "ธุรการออกเลขส่งและเสนอคณะกรรมการ ป.ป.ท.",
+      "ธุรการออกเลขหนังสือส่งภายใน": "ธุรการออกเลขบันทึกข้อความ (คำให้การ)",
+      /* 2026-12-25 เปลี่ยน "บอร์ด" เป็นชื่อทางการ */
+      "นิติกรขอขยายเวลา/ร่างคำให้การ (ไม่เสนอบอร์ด)": "นิติกรขอขยายเวลา/ร่างคำให้การ (ไม่เสนอคณะกรรมการ ป.ป.ท.)",
+      "นิติกรตรวจสอบคำฟ้อง (เปลี่ยนเป็นเสนอบอร์ด)": "นิติกรตรวจสอบคำฟ้อง (เปลี่ยนเป็นเสนอคณะกรรมการ ป.ป.ท.)",
+      "นิติกรแก้ไขบันทึกเสนอบอร์ด (ส่งกลับจาก ผอ.กลุ่มงานคดี)": "นิติกรแก้ไขบันทึกเสนอคณะกรรมการ ป.ป.ท. (ส่งกลับจาก ผอ.กลุ่มงานคดี)",
+      "ผอ.กลุ่มงานคดีทบทวนบันทึกเสนอบอร์ด (ส่งกลับทบทวน)": "ผอ.กลุ่มงานคดีทบทวนบันทึกเสนอคณะกรรมการ ป.ป.ท. (ส่งกลับทบทวน)",
+      "รอมติบอร์ดตอบกลับ": "รอมติคณะกรรมการ ป.ป.ท. ตอบกลับ",
+      "รอเสนอบอร์ด": "รอเสนอคณะกรรมการ ป.ป.ท.",
+      "รอเสนอมติอุทธรณ์ต่อบอร์ด": "รอเสนอมติอุทธรณ์ต่อคณะกรรมการ ป.ป.ท.",
+      "ผอ.กองกฎหมายเห็นชอบ (เสนอมติบอร์ด)": "ผอ.กองกฎหมายเห็นชอบ (เสนอคณะกรรมการ ป.ป.ท.)",
+      "รอบอร์ดพิจารณา": "รอคณะกรรมการ ป.ป.ท. พิจารณา",
+      "รอธุรการรับหนังสือแจ้งมติบอร์ดเห็นชอบให้อุทธรณ์": "รอธุรการรับหนังสือแจ้งมติคณะกรรมการ ป.ป.ท. เห็นชอบให้อุทธรณ์",
+      "รอธุรการรับหนังสือแจ้งมติบอร์ดเห็นชอบไม่อุทธรณ์": "รอธุรการรับหนังสือแจ้งมติคณะกรรมการ ป.ป.ท. เห็นชอบไม่อุทธรณ์",
+      "ธุรการออกเลขส่งและเสนอบอร์ด": "ธุรการออกเลขส่งและเสนอคณะกรรมการ ป.ป.ท.",
       "ประธานกรรมการ ป.ป.ท. ลงนามคำชี้แจงคัดค้าน (บนกระดาษ) — นิติกรแนบฉบับลงนามจริงและส่งต่อศาล": "นิติกรส่งคำชี้แจงคัดค้านต่อศาล",
       "นิติกรส่งเอกสารถึงสำนักงานคดีปกครอง และแนบหลักฐานการส่ง": "นิติกรส่งเอกสารถึงสำนักงานคดีปกครอง",
       "ส่งคำให้การแล้ว รอศาลปกครองมีคำพิพากษา": "รอศาลมีคำพิพากษา",
@@ -2944,8 +2790,8 @@
       "รอปิดสำนวน (LAW0163)": "รอปิดสำนวน",
       "นิติกรส่งคำแก้อุทธรณ์ไปสำนักงานคดีปกครอง": "นิติกรส่งคำแก้อุทธรณ์",
       "ส่งคำแก้อุทธรณ์ไปสำนักงานคดีปกครองแล้ว": "ส่งคำแก้อุทธรณ์แล้ว",
-      "ผอ.กองกฎหมายพิจารณาและลงนามเห็นชอบ (เสนอมติบอร์ด)": "ผอ.กองกฎหมายเห็นชอบ (เสนอมติบอร์ด)",
-      "เสนอมติอุทธรณ์ต่อบอร์ดแล้ว (รอบอร์ดพิจารณา)": "รอบอร์ดพิจารณา",
+      "ผอ.กองกฎหมายพิจารณาและลงนามเห็นชอบ (เสนอมติบอร์ด)": "ผอ.กองกฎหมายเห็นชอบ (เสนอคณะกรรมการ ป.ป.ท.)",
+      "เสนอมติอุทธรณ์ต่อบอร์ดแล้ว (รอบอร์ดพิจารณา)": "รอคณะกรรมการ ป.ป.ท. พิจารณา",
       "ผอ.กองกฎหมายพิจารณาและลงนามคำอุทธรณ์": "ผอ.กองกฎหมายลงนามคำอุทธรณ์",
       "ธุรการกองกฎหมายออกเลขหนังสือส่งภายนอก (สายมติบอร์ด)": "ธุรการออกเลขหนังสือ",
       "ธุรการกองกฎหมายออกเลขหนังสือส่งภายนอก": "ธุรการออกเลขหนังสือ",
@@ -3013,5 +2859,6 @@
     renderStatusPanel: renderStatusPanel,
     renderSupremeResultPanel: renderSupremeResultPanel,
     fillLawyerSelects: fillLawyerSelects,
+    requireReason: requireReason,
   };
 })(window);

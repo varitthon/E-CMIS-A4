@@ -16,7 +16,7 @@
     ["", "ทุกสำนวน"],
     ["has", "มีบันทึกผลคำพิพากษา"],
     ["none", "ยังไม่มีบันทึก"],
-    ["draft", "มีร่างค้างอยู่"],
+    ["draft", "มีร่างที่ยังไม่แล้วเสร็จ"],
   ];
 
   function cases101() {
@@ -167,10 +167,10 @@
         val("ผู้กล่าวหา (ผู้ร้อง)", m.accuser) +
         val("ผู้ถูกกล่าวหา (จำเลย)", m.accused) +
         "</div>" +
-        "<details><summary>ข้อมูลเพิ่มเติมจากสำนวนเดิม / มติบอร์ด<span>กดเพื่อแสดง/ซ่อน</span></summary><dl>" +
+        "<details><summary>ข้อมูลเพิ่มเติมจากสำนวนเดิม / มติคณะกรรมการ ป.ป.ท.<span>เลือกเพื่อแสดงหรือซ่อน</span></summary><dl>" +
         d.rows.map((r) => "<div><dt>" + esc(r.label) + "</dt><dd>" + esc(r.value) + "</dd></div>").join("") +
         "</dl></details>"
-      : '<div style="color:#b45309">ยังไม่ได้ผูกสำนวนเดิม — ผูกได้ที่หน้าบันทึกผลคำพิพากษา</div>';
+      : '<div style="color:#b45309">ยังไม่ได้เชื่อมโยงสำนวนเดิม สามารถเชื่อมโยงได้ที่หน้าบันทึกผลคำพิพากษา</div>';
     return (
       '<tr class="vrr-detail"><td colspan="5" style="padding:10px 12px 14px">' +
       '<div class="vrr-pacc"><div class="vrr-pacc-title"><i class="fa-solid fa-folder-open" aria-hidden="true"></i>รายละเอียดข้อมูลสำนวนเดิม' +
@@ -190,7 +190,7 @@
       (kase.paccSourceId ? '<div class="vr-sub">สำนวนเดิม ' + esc(kase.paccSourceId) + "</div>" : "") + "</td>" +
       (is103(kase)
         ? "<td>ผู้ฟ้องคดี: " + esc((kase.plaintiffs || []).join(", ") || "-") + "<br>ผู้ถูกฟ้องคดี: " + esc((kase.defendants || []).join(", ") || "-") + "</td>" +
-          '<td>คดีปกครอง (10.3)<div class="vr-sub">บันทึกตอนธุรการรับคำพิพากษา</div></td>' +
+          '<td>คดีปกครอง<div class="vr-sub">บันทึกตอนธุรการรับคำพิพากษา</div></td>' +
           "<td>" + levelLinks(kase) + "</td>" +
           '<td style="white-space:nowrap"><button type="button" class="btn btn-outline" data-vrr-toggle="' + esc(kase.id) + '"><i class="fa-solid fa-eye"></i>ดูผล</button></td></tr>'
         : "<td>ผู้กล่าวหา: " + esc(kase.accuser || "-") + "<br>ผู้ถูกกล่าวหา: " + esc(kase.accused || "-") + "</td>" +
@@ -227,7 +227,7 @@
     const esc = F().esc;
     const recCount = casesAll().reduce((n, c) => n + R().getRecords(c).length, 0);
     hostEl.innerHTML =
-      '<div class="table-title-bar"><span>ฐานข้อมูลคำพิพากษา (บันทึกผลคำพิพากษารายชั้นศาล · 10.1 คดีอาญา + 10.3 คดีปกครอง)</span>' +
+      '<div class="table-title-bar"><span>ฐานข้อมูลคำพิพากษา (บันทึกผลคำพิพากษารายชั้นศาล · คดีอาญาและคดีปกครอง)</span>' +
       '<span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
       '<select data-vrr-filter="filter" aria-label="ตัวกรอง">' +
       FILTERS.map((f) => '<option value="' + f[0] + '"' + (f[0] === state.filter ? " selected" : "") + ">" + f[1] + "</option>").join("") +
@@ -262,7 +262,7 @@
       return;
     }
     global.Swal.fire({
-      title: "ยืนยันการรีเซ็ตข้อมูล?",
+      title: "ยืนยันการรีเซ็ตข้อมูล",
       html: "ระบบจะคืนข้อมูลคดีและสำนวนกลับสู่ค่าเริ่มต้นสำหรับการสาธิต<br><b style='color:#b91c1c'>สำนวนที่สร้างหรือแก้ไขเองทั้งหมดจะถูกลบถาวร</b> และไม่สามารถกู้คืนได้",
       icon: "warning",
       showCancelButton: true,
@@ -287,7 +287,7 @@
       global.Swal.fire(
         res.ok
           ? { icon: "success", width: 420, title: "คืนค่าตัวอย่างแล้ว", text: res.count + " สำนวน", timer: 1400, showConfirmButton: false }
-          : { icon: "error", width: 420, title: "คืนค่าไม่สำเร็จ", text: "ลองโหลดหน้าใหม่แล้วกดอีกครั้ง", confirmButtonColor: "#1e3a8a" },
+          : { icon: "error", width: 420, title: "คืนค่าไม่สำเร็จ", text: "กรุณาโหลดหน้าใหม่แล้วดำเนินการอีกครั้ง", confirmButtonColor: "#1e3a8a" },
       );
     };
     if (!global.Swal) return run();

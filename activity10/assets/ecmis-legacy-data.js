@@ -373,12 +373,11 @@
     files: () => null,
     /* ส่วนเพิ่มท้ายรายละเอียด: ผู้ถูกกล่าวหารายบุคคล + ไฟล์ + ประวัติสำนวนเดิม (ถ้ามีข้อมูล กจ.5) */
     extraHtml: (r) =>
-      '<div class="intake-files-title"><i class="fa-solid fa-users me-1" aria-hidden="true"></i>ผู้ถูกกล่าวหา (' + r.accused.length + ")</div>" +
+      global.ECMISCaseSearch.foldHtml({ icon: "fa-users", title: "ผู้ถูกกล่าวหา", count: r.accused.length, body:
       '<div class="lg-table-wrap"><table class="lg-table"><thead><tr><th>ชื่อ</th><th>สถานะ</th><th>ผลชี้มูล</th><th>สังกัด</th></tr></thead><tbody>' +
       r.accused.map((a) => `<tr><td>${esc(a.name)}</td><td>${esc(a.role)}</td><td>${esc(a.finding)}</td><td>${esc([a.unit, a.dept, a.ministry].join(" · "))}</td></tr>`).join("") +
-      "</tbody></table></div>" +
-      '<div class="intake-files-title"><i class="fa-solid fa-paperclip me-1" aria-hidden="true"></i>เอกสาร (' + r.files.length + ")</div>" +
-      fileRows(r.files) +
+      "</tbody></table></div>" }) +
+      global.ECMISCaseSearch.foldHtml({ icon: "fa-paperclip", title: "เอกสาร", count: r.files.length, body: fileRows(r.files) }) +
       renderImsPanel(r.paccCaseNo),
     /* มีสำนวนในระบบใหม่ที่เชื่อมเลขเดียวกัน ⇒ ลิงก์ไปดู; ไม่มี ⇒ แจ้งว่ายังไม่มี */
     action: (r) => {

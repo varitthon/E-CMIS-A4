@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>นิติกร ร่างคำแก้อุทธรณ์ | E-CMIS กิจกรรมที่ 10.3</title>
+    <title>นิติกร ร่างคำแก้อุทธรณ์ | E-CMIS</title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,13 +23,13 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
-    <link rel="stylesheet" href="assets/ecmis-case-search.css?v=20261014_3" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-case-search.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261022_m2325" />
+    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261225_16" />
 
     <style>
       h1,
@@ -282,6 +282,8 @@
         cursor: pointer;
       }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -580,7 +582,7 @@
                 class="btn btn-primary"
                 onclick="submitForm()"
               >
-                <i class="fa-solid fa-pen-nib me-1"></i>ลงนาม และ ส่งต่อ
+                <i class="fa-solid fa-pen-nib me-1"></i>ลงนามและส่งต่อ
                 ผอ.กลุ่มงานคดี
               </button>
             </div>
@@ -591,13 +593,20 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-case-search.js?v=20261022_legacy"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-3.js?v=20261027_causes"></script>
-    <script src="assets/ecmis-10-3-prev.js?v=20261022_7"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-case-search.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-th-datepicker.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-split.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-docs.js?v=20261225_16"></script>
+    <script src="assets/ecmis-step-doc-models.js?v=20261225_16"></script>
+    <script src="assets/ecmis-step-doc.js?v=20261225_16"></script>
+    <script src="assets/ecmis-file-preview.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-prev.js?v=20261225_16"></script>
     <script src="assets/ecmis-capture.js"></script>
 
     <script>
@@ -696,7 +705,7 @@
       const opinionSearchPanel = ECMISCaseSearch.mountPanel(document.getElementById("opinionSearchHost"), {
         prefix: "opinion",
         onSelect: (c) => selectOpinionCase(c.id),
-        hint: 'คลิกแถวเพื่อดูรายละเอียด แล้วกด "เลือกสำนวนนี้" เพื่อเชื่อมโยงเลขสำนวนที่เกี่ยวข้อง',
+        hint: 'เลือกแถวเพื่อแสดงรายละเอียด แล้วเลือก "เลือกสำนวนนี้" เพื่อเชื่อมโยงเลขสำนวนที่เกี่ยวข้อง',
       });
 
       /* สำนวนในกองกฎหมาย — ดูอย่างเดียว ไม่เชื่อมข้อมูล */
@@ -727,7 +736,7 @@
 
         Swal.fire({
           icon: "success",
-          title: "เชื่อมโยงสำนวนสำเร็จ!",
+          title: "เชื่อมโยงสำนวนเรียบร้อยแล้ว",
           text: `เชื่อมโยงเลขสำนวน ${cleanId} เรียบร้อยแล้ว`,
           timer: 1400,
           showConfirmButton: false,

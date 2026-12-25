@@ -91,7 +91,7 @@ t("บทบาททั่วไปเห็นเฉพาะที่ได�
 });
 
 console.log("\nอุทธรณ์ 10.2");
-t("appeal notify +3 / opinion +10 days from receive date", () => {
+t("อุทธรณ์: แจ้งรับ +3 / ตรวจ +10 วันทำการ นับจากวันที่รับ", () => {
   const sc = "L2_PENDING_CASE_OWNER_APPEAL_OPINION";
   const pick = (recvOffset) =>
     Object.fromEntries(
@@ -100,11 +100,13 @@ t("appeal notify +3 / opinion +10 days from receive date", () => {
         .map((x) => [x.id.split(":")[2], [x.level, x.daysLeft]]),
     );
   assert.deepEqual(pick(-2), { notify: ["danger", 1] });
-  assert.deepEqual(pick(-5), { notify: ["danger", -2], opinion: ["warning", 5] });
+  /* รับวันเสาร์ → นับเริ่มวันจันทร์ */
+  assert.deepEqual(pick(-5), { notify: ["danger", -1] });
+  assert.deepEqual(pick(-9), { notify: ["danger", -6], opinion: ["warning", 5] });
 });
 
 console.log("\nรูปแบบข้อมูล");
-t("id ไม่ซ้ำ และมี href ไปหน้าคิวงานพร้อม ?alert=", () => {
+t("id ไม่ซ้ำ และมี href ไปหน้ารายการงานพร้อม ?alert=", () => {
   const r = alerts([kase({ dueDate: iso(2), prescriptionDate: iso(10) })], "legal_officer");
   assert.equal(new Set(r.map((x) => x.id)).size, r.length);
   assert.ok(r.every((x) => /^01-work-inbox\.html\?(alert|tab)=/.test(x.href)));

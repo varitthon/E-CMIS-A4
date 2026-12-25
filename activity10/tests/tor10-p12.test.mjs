@@ -1,6 +1,6 @@
 /* หน่วยทดสอบ TOR 10 — P12 (ป๊อปอัปผลจากกิจกรรมที่ 7 หลังขั้นตอนขาออก)
-   - shouldPromptAfterOutbound(linkId)  เปิดป๊อปอัปเฉพาะ B1–B5 เมื่อสวิตช์ ON (B6/B7 ไม่เปิด)
-   - buildAct7Patch(..., {stage:"outbound"}) B1 บันทึกผลมติแต่คงสถานะ RETURNED_FROM_EXEC
+   - shouldPromptAfterOutbound(linkId)  เปิดป๊อปอัปเฉพาะ B2–B5 เมื่อสวิตช์ ON (B1/B6/B7 ไม่เปิด)
+   - buildAct7Patch(..., {stage:"outbound"}) B1 บันทึกผลมติแต่คงสถานะเดิม (หน้า 13)
    - สถานะขาออก → ขาเข้า รายจุดเชื่อม (บันทึกผลทันที vs ภายหลัง)
    - Activity10.signExecutiveDocRound1 ไม่เขียนผลมติตายตัวอีกต่อไป
    Run: node activity10/tests/tor10-p12.test.mjs */
@@ -40,15 +40,15 @@ const AT = "2026-10-02T09:00:00.000Z";
 const SENDER = "นายสุรพงษ์ วัฒนา (รองเลขาธิการ ป.ป.ท.)";
 
 console.log("shouldPromptAfterOutbound");
-t("สวิตช์ ON: B1–B5 เปิดป๊อปอัป", () => {
+t("สวิตช์ ON: B2–B5 เปิดป๊อปอัป", () => {
   ECMIS_ACT7.setOn(true);
-  ["B1", "B2", "B3", "B4", "B5"].forEach((id) =>
+  ["B2", "B3", "B4", "B5"].forEach((id) =>
     assert.equal(shouldPromptAfterOutbound(id), true, id),
   );
 });
-t("B6/B7 (ศาล) และจุดเชื่อมที่ไม่มีอยู่ ไม่เปิดป๊อปอัปแม้สวิตช์ ON", () => {
+t("B1 (บันทึกที่หน้า 13), B6/B7 (ศาล) และจุดเชื่อมที่ไม่มีอยู่ ไม่เปิดป๊อปอัปแม้สวิตช์ ON", () => {
   ECMIS_ACT7.setOn(true);
-  ["B6", "B7", "B9", "", undefined].forEach((id) =>
+  ["B1", "B6", "B7", "B9", "", undefined].forEach((id) =>
     assert.equal(shouldPromptAfterOutbound(id), false, String(id)),
   );
 });
@@ -62,17 +62,17 @@ t("สวิตช์ OFF: ไม่มีป๊อปอัปเลย", () =>
 
 console.log("สถานะขาออก → ขาเข้า รายจุดเชื่อม");
 t("act7OutboundStages: สถานะที่ค้างรอ (ภายหลัง) ตรงกับ waitingStatuses ของจุดเชื่อม", () => {
-  assert.equal(act7OutboundStages("B1").later, "RETURNED_FROM_EXEC");
+  assert.equal(act7OutboundStages("B1"), null);
   assert.equal(act7OutboundStages("B2").later, "L2_READY_FOR_BOARD_ROUND2");
   assert.equal(act7OutboundStages("B3").later, "L3_READY_FOR_BOARD");
   assert.equal(act7OutboundStages("B4").later, "L2_APPEAL_SUBMITTED_TO_BOARD");
   assert.equal(act7OutboundStages("B5").later, "L9_PROPOSED_TO_BOARD");
   assert.equal(act7OutboundStages("B6"), null);
 });
-t("B1 บันทึกผลทันที: คงสถานะ RETURNED_FROM_EXEC (ธุรการยังรับที่หน้า 10) แต่เติมผลมติ", () => {
+t("B1 บันทึกผลการพิจารณา: คงสถานะเดิมแต่เติมผลมติ", () => {
   const r = buildAct7Patch(
     "B1",
-    { id: "k1", statusCode: "RETURNED_FROM_EXEC" },
+    { id: "k1", statusCode: "PENDING_OFFICER_FINAL_DOC" },
     {
       decision: "AGREE", meetingNo: "14/2569", meetingDate: "2026-08-12",
       agendaNo: "5.2", detail: "เห็นชอบ", fileNames: ["m.pdf"],
@@ -86,20 +86,20 @@ t("B1 บันทึกผลทันที: คงสถานะ RETURNED_FR
   assert.equal(p.signedExecutiveOrder, "เห็นชอบให้ทำความเห็นแย้ง");
   assert.equal("statusCode" in p, false, "ไม่เปลี่ยนสถานะ");
   assert.equal("assignedRole" in p, false, "ไม่เปลี่ยนผู้รับ");
-  assert.equal(r.submit, null, "ไม่ส่งต่อ ผอ. เอง — ธุรการส่งต่อที่หน้า 10");
+  assert.equal(r.submit, null, "ไม่ส่งต่อเอง — นิติกรทำหนังสือต่อที่หน้า 13");
   assert.equal(p.act7History[0].by, SENDER, "ประวัติเก็บชื่อผู้ส่ง");
   assert.equal(p.act7History[0].bypass, true);
 });
-t("B1 ขาเข้า (ไม่ระบุ stage) เปลี่ยนเป็น PENDING_GROUP_RESOLUTION (ขั้น 11 ผอ.กองถูกตัด)", () => {
+t("B1 ขาเข้า (ไม่ระบุ stage) เติมผลมติโดยไม่เปลี่ยนสถานะเช่นกัน", () => {
   const r = buildAct7Patch(
     "B1", {},
     { decision: "AGREE", meetingNo: "1/2569", meetingDate: "2026-08-12" },
     SENDER, AT,
   );
-  assert.equal(r.patch.statusCode, "PENDING_GROUP_RESOLUTION");
-  assert.equal(r.submit, "submitLegalAdminResolutionIntake");
+  assert.equal("statusCode" in r.patch, false);
+  assert.equal(r.submit, null);
 });
-t("B2 บันทึกผลทันที: advance L2-RECEIVE-BOARD-ROUND2 → L2_PENDING_NOTICE_DRAFT", () => {
+t("B2 บันทึกผลการพิจารณา: advance L2-RECEIVE-BOARD-ROUND2 → L2_PENDING_NOTICE_DRAFT", () => {
   const r = buildAct7Patch(
     "B2", {},
     { decision: "DENY", noticeNo: "ปป 1/2", noticeDate: "2026-10-01" },
@@ -109,7 +109,7 @@ t("B2 บันทึกผลทันที: advance L2-RECEIVE-BOARD-ROUND2 �
   assert.equal(A2.stepByCode("L2-RECEIVE-BOARD-ROUND2").statusCode, "L2_PENDING_NOTICE_DRAFT");
   assert.equal(act7OutboundStages("B2").now, "L2_PENDING_NOTICE_DRAFT");
 });
-t("B3 บันทึกผลทันที: ส่งตรงนิติกร L3_PENDING_LAWYER_EXTENSION (10-3-13), ไม่มีลายเซ็นธุรการ", () => {
+t("B3 บันทึกผลการพิจารณา: ส่งตรงนิติกร L3_PENDING_LAWYER_EXTENSION (10-3-13), ไม่มีลายมือชื่อธุรการ", () => {
   const r = buildAct7Patch(
     "B3", {},
     {
@@ -125,7 +125,7 @@ t("B3 บันทึกผลทันที: ส่งตรงนิติก
   assert.equal(A3.ROUTES.L3_READY_FOR_BOARD, undefined, "รอกิจกรรมที่ 7 — ไม่มีหน้า");
   assert.equal(act7OutboundStages("B3").now, "L3_PENDING_LAWYER_EXTENSION");
 });
-t("B3 ขาเข้า (ไม่ระบุ stage) ไม่มีลายเซ็นธุรการเช่นกัน", () => {
+t("B3 ขาเข้า (ไม่ระบุ stage) ไม่มีลายมือชื่อธุรการเช่นกัน", () => {
   const r = buildAct7Patch(
     "B3", {},
     {
@@ -136,7 +136,7 @@ t("B3 ขาเข้า (ไม่ระบุ stage) ไม่มีลาย�
   );
   assert.equal(!!r.skipSignature, false);
 });
-t("B4 บันทึกผลทันที → L2_PENDING_APPEAL_NOTICE_DRAFT", () => {
+t("B4 บันทึกผลการพิจารณา → L2_PENDING_APPEAL_NOTICE_DRAFT", () => {
   const r = buildAct7Patch(
     "B4", {},
     { decision: "DENY", noticeNo: "ปป 2/5", noticeDate: "2026-10-01" },
@@ -145,7 +145,7 @@ t("B4 บันทึกผลทันที → L2_PENDING_APPEAL_NOTICE_DRAFT
   assert.equal(r.patch.statusCode, "L2_PENDING_APPEAL_NOTICE_DRAFT");
   assert.equal(act7OutboundStages("B4").now, "L2_PENDING_APPEAL_NOTICE_DRAFT");
 });
-t("B5 บันทึกผลทันที → L9_BOARD_APPROVED_APPEAL / _NO_APPEAL", () => {
+t("B5 บันทึกผลการพิจารณา → L9_BOARD_APPROVED_APPEAL / _NO_APPEAL", () => {
   const a = buildAct7Patch(
     "B5", {}, { decision: "APPEAL", meetingNo: "1/2569", meetingDate: "2026-09-25" },
     SENDER, AT, { stage: "outbound" },
@@ -166,8 +166,8 @@ t("ไม่เขียนผลมติตายตัว (14/2569 / เห�
   );
   assert.ok(seed, "ต้องมีเคสตัวอย่างที่ยังไม่มีมติ");
   const out = A.signExecutiveDocRound1(seed.id);
-  assert.equal(out.statusCode, "RETURNED_FROM_EXEC");
-  assert.equal(out.assignedRole, "admin_legal");
+  assert.equal(out.statusCode, "PENDING_OFFICER_FINAL_DOC");
+  assert.equal(out.assignedRole, "legal_officer");
   assert.ok(out.signedBy && out.signedDate, "เก็บผู้ลงนามและวันที่");
   ["boardResolution", "boardResolutionDetail", "boardMeetingNo", "boardMeetingDate",
     "signedExecutiveOrder", "signedDocFile"].forEach((k) =>

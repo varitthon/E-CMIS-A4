@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
-      ผอ.กองกฎหมาย พิจารณาสั่งการและมอบหมายงาน | E-CMIS กิจกรรมที่ 10.2
+      ผอ.กองกฎหมาย พิจารณาสั่งการและมอบหมายงาน | E-CMIS
     </title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,12 +25,12 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-2.css?v=20260902_3" />
+    <link rel="stylesheet" href="assets/ecmis-10-2.css?v=20261225_memo" />
 
     <style>
       h1,
@@ -305,6 +305,7 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -470,7 +471,7 @@
             >
               <span
                 ><i class="fa-solid fa-user-gear text-primary me-2"></i
-                >คำสั่งการและมอบหมายงาน</span
+                >มอบหมายฝ่ายเลขานุการคณะอนุกรรมการฯ</span
               >
               <span class="badge" style="background: #1e3a8a; color: #fff"
                 ><i class="fa-solid fa-user-tie me-1"></i>ผอ.กองกฎหมาย</span
@@ -479,18 +480,20 @@
             <div class="form-card-body">
               <div class="form-grid-2">
                 <div class="form-group">
-                  <label
-                    >มอบหมายให้ <span style="color: #dc2626">*</span></label
-                  >
+                  <label>
+                    <span
+                      >มอบหมายให้
+                      <span class="l2-role-hint" id="hint_assignTarget"></span
+                    ></span>
+                    <span style="color: #dc2626">*</span>
+                  </label>
+                  <!-- ตัวเลือกเติมจาก ECMIS.ROLES เฉพาะบทบาท sub_secretariat -->
                   <select
+                    data-workload
                     id="in_assignTarget"
-                    class="form-control"
+                    class="form-control l2-select"
                     style="font-weight: 600; color: #1e3a8a"
-                  >
-                    <option value="group_director">
-                      นายอานนท์ ชินประชา (ผู้อำนวยการกลุ่มงานความเห็นแย้ง)
-                    </option>
-                  </select>
+                  ></select>
                 </div>
                 <div class="form-group">
                   <label
@@ -507,13 +510,36 @@
               <div class="form-group">
                 <label>
                   <span
+                    >ประเด็นกฎหมายที่ต้องพิจารณา
+                    <button
+                      type="button"
+                      class="btn-mic"
+                      id="btnMicIssue"
+                      onclick="toggleSpeechToText('in_legalIssues', this)"
+                      title="บันทึกข้อความด้วยเสียง"
+                    >
+                      <i class="fa-solid fa-microphone"></i></button
+                  ></span>
+                </label>
+                <textarea
+                  id="in_legalIssues"
+                  class="form-control"
+                  rows="3"
+                  placeholder="ระบุประเด็นข้อกฎหมายที่ต้องพิจารณา..."
+                >
+-</textarea
+                >
+              </div>
+              <div class="form-group">
+                <label>
+                  <span
                     >ข้อสั่งการ / ความเห็นของ ผอ.กองกฎหมาย
                     <button
                       type="button"
                       class="btn-mic"
                       id="btnMicOrder"
                       onclick="toggleSpeechToText('in_orderNotes', this)"
-                      title="คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)"
+                      title="บันทึกข้อความด้วยเสียง"
                     >
                       <i class="fa-solid fa-microphone"></i></button
                   ></span>
@@ -535,7 +561,7 @@
                 class="btn btn-primary"
                 onclick="submitForm()"
               >
-                <i class="fa-solid fa-pen-nib me-1"></i>ลงนาม และ สั่งการ
+                <i class="fa-solid fa-pen-nib me-1"></i>ลงนามและมอบหมาย
               </button>
             </div>
           </div>
@@ -545,15 +571,14 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-2.js?v=20261022_docno"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-2.js?v=20261022_docno"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-th-datepicker.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-2.js?v=20261225_memo"></script>
+    <script src="assets/ecmis-workload.js?v=20261225_16"></script>
 
     <script>
       const STEP_CODE = "LAW0038";
@@ -571,9 +596,7 @@
       /* คำร้องที่รอขั้นตอนนี้ = คำร้องที่ค้าง statusCode ของขั้นก่อนหน้า */
       function loadCase() {
         const id = new URLSearchParams(window.location.search).get("id");
-        const idx = Activity102.STEPS.findIndex((s) => s.code === STEP_CODE);
-        const prev = Activity102.STEPS[idx - 1];
-        currentCase = Activity102.getCase(id, prev ? prev.statusCode : null);
+        currentCase = Activity102.getCase(id, Activity102.waitCodeOf(STEP_CODE));
 
         if (!currentCase) {
           document.getElementById("noCaseNotice").classList.remove("d-none");
@@ -632,18 +655,20 @@
 
       function populate() {
         populateCommon();
+        ECMIS102.fillRoleSelect("in_assignTarget", "sub_secretariat", "hint_assignTarget");
         document.getElementById("in_orderDate").value = todayISO();
       }
 
       function submitForm() {
         const notes =
           document.getElementById("in_orderNotes").value.trim() || "-";
-        const target = document.getElementById("in_assignTarget");
-        const targetName = target.options[target.selectedIndex].text;
+        const issues =
+          document.getElementById("in_legalIssues").value.trim() || "-";
+        const targetName = ECMIS102.selectedPersonLabel("in_assignTarget");
 
         ECMIS102.openSignatureModal(
           {
-            title: "ลงนามคำสั่งการและมอบหมายงาน",
+            title: "ลงนามมอบหมายฝ่ายเลขานุการคณะอนุกรรมการฯ",
             signer: ECMIS102.signerLabel("dir_legal"),
             certId: "PACC-DIRLEGAL-2569-102",
           },
@@ -654,7 +679,8 @@
               l2DirectorOrderDate:
                 document.getElementById("in_orderDate").value,
               l2DirectorAssignTarget: targetName,
-              assignedRole: "group_director",
+              l2LegalIssues: issues,
+              assignedRole: "sub_secretariat",
               officer: targetName,
             });
             doneAndBack("ส่งเรื่องให้ " + targetName + " เรียบร้อยแล้ว");

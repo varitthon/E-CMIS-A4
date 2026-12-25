@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
-      ผอ.กองกฎหมาย ลงนามหนังสือแจ้งมติกอง/สำนักที่ส่งคำร้อง (เปิดเผย/บางส่วน) | E-CMIS กิจกรรมที่ 10.2
+      ผอ.กองกฎหมาย ลงนามหนังสือแจ้งมติสำนัก/กองที่ส่งคำร้อง (เปิดเผย/บางส่วน) | E-CMIS
     </title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,12 +25,12 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-2.css?v=20260904_1" />
+    <link rel="stylesheet" href="assets/ecmis-10-2.css?v=20261225_memo" />
 
     <style>
       h1, h2, h3, h4, h5, h6, .brand, .topbar { font-family: 'Prompt', sans-serif; }
@@ -64,6 +64,7 @@
       .badge { padding: 4px 10px; border-radius: 12px; font-size: 0.8em; font-weight: 600; display: inline-block; white-space: nowrap; }
       .d-none { display: none !important; }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -73,7 +74,7 @@
           <button class="btn-toggle-menu" onclick="toggleSidebar()" title="ซ่อน/แสดงเมนู"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
           <div class="breadcrumb">
             <span><i class="fa-solid fa-house" aria-hidden="true"></i> หน้าแรก</span> / <span>คำขอเปิดเผยข้อมูลข่าวสาร</span> /
-            <span style="color: var(--text-title); font-weight: 600">ลงนามหนังสือแจ้งมติกอง/สำนักที่ส่งคำร้อง</span>
+            <span style="color: var(--text-title); font-weight: 600">ลงนามหนังสือแจ้งมติสำนัก/กองที่ส่งคำร้อง</span>
           </div>
         </div>
 
@@ -112,9 +113,9 @@
       <div class="content">
         <div id="statusBadges" style="display: flex; gap: 6px; margin-bottom: 14px"></div>
         <div class="stepper-card">
-          <div class="stepper-row-label"><i class="fa-solid fa-paper-plane"></i> ส่งเสนอคณะกรรมการ ป.ป.ท.</div>
+          <div class="stepper-row-label"><i class="fa-solid fa-inbox"></i> รับและพิจารณาคำขอ</div>
           <div class="stepper" id="stepperPart1"></div>
-          <div class="stepper-row-label"><i class="fa-solid fa-gavel"></i> หลังบอร์ดมีมติ</div>
+          <div class="stepper-row-label"><i class="fa-solid fa-paper-plane"></i> เสนอผู้บริหารและแจ้งผล</div>
           <div class="stepper" id="stepperPart2"></div>
         </div>
 
@@ -122,8 +123,8 @@
           <i class="fa-solid fa-triangle-exclamation"></i>
           <div>
             <strong>ยังไม่มีคำร้องในขั้นตอนนี้</strong><br />
-            คำร้องจะมาถึงขั้นตอนนี้หลัง ผอ.กลุ่มงานความเห็นแย้ง ให้ความเห็นและลงนามหนังสือแจ้งมติที่หน้า
-            <a href="10-2-37-group-director-notice-review.html">ผอ.กลุ่มงานความเห็นแย้ง ให้ความเห็นหนังสือแจ้งมติ</a>
+            คำขอจะมาถึงขั้นตอนนี้หลังฝ่ายเลขานุการฯ ทำหนังสือแจ้งมติหรือบันทึกตอบข้อหารือที่หน้า
+            <a href="10-2-11-secretariat-disclose-partial-notice-draft.html">ทำหนังสือแจ้งมติ</a>
           </div>
         </div>
 
@@ -138,7 +139,7 @@
 
           <div class="form-card">
             <div class="form-card-header">
-              <span><i class="fa-solid fa-file-lines text-primary me-2"></i>หนังสือแจ้งมติกอง/สำนักที่ส่งคำร้อง</span>
+              <span><i class="fa-solid fa-file-lines text-primary me-2"></i><span id="docTitle">หนังสือแจ้งมติถึงสำนัก/กองที่ส่งคำร้อง</span></span>
             </div>
             <div class="form-card-body">
               <div class="l2-doc" id="noticeDoc"></div>
@@ -148,7 +149,7 @@
           <div class="form-actions">
             <a href="01-work-inbox.html" class="btn btn-secondary">ย้อนกลับ</a>
             <button type="button" class="btn btn-primary" onclick="submitForm()">
-              <i class="fa-solid fa-pen-nib me-1"></i>ลงนามหนังสือแจ้งมติ
+              <i class="fa-solid fa-pen-nib me-1"></i>พิจารณาลงนาม
             </button>
           </div>
         </div>
@@ -156,12 +157,13 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-2.js?v=20261022_docno"></script>
-    <script src="assets/ecmis-review-decision.js?v=20261021_3"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-2.js?v=20261225_memo"></script>
+    <script src="assets/ecmis-review-decision.js?v=20261225_16"></script>
 
     <script>
       const STEP_CODE = "L2-NOTICE-SIGN";
@@ -175,8 +177,6 @@
         ECMIS102.guardRole(STEP.role, STEP.roleTitle);
       });
 
-      /* ทางเข้า 2 ทาง (DISCLOSE ตรงจาก 10-2-11 / PARTIAL ผ่าน 10-2-12) — ทั้งคู่
-         เขียน statusCode เดียวกัน "L2_PENDING_NOTICE_SIGN" จึงหาด้วยค่านี้ตรง ๆ */
       function loadCase() {
         const id = new URLSearchParams(window.location.search).get("id");
         currentCase = Activity102.getCase(id, "L2_PENDING_NOTICE_SIGN");
@@ -198,7 +198,7 @@
         const sigs = Activity102.signState(c);
         const s = sigs.noticeApprover;
         const img = s && s.image
-          ? '<img class="l2-sig-img" src="' + s.image + '" alt="ลายเซ็น" />'
+          ? '<img class="l2-sig-img" src="' + s.image + '" alt="ลายมือชื่อ" />'
           : '<div class="l2-sig-placeholder">รอลงนาม</div>';
         const when = s && s.signedAt ? '<div class="l2-sign-when">' + s.signedAt + "</div>" : "";
 
@@ -211,6 +211,8 @@
       }
 
       function populate() {
+        if (Activity102.isConsultReply(currentCase))
+          document.getElementById("docTitle").textContent = "บันทึกตอบข้อหารือถึงสำนัก/กองที่ส่งคำร้อง";
         renderNoticeDoc();
       }
 
@@ -222,7 +224,7 @@
 
         ECMIS102.openSignatureModal(
           {
-            title: "ลงนามหนังสือแจ้งมติกอง/สำนักที่ส่งคำร้อง (ผู้อำนวยการกองกฎหมาย)",
+            title: "ลงนามหนังสือแจ้งมติ/ข้อหารือ (ผู้อำนวยการกองกฎหมาย)",
             signer: ECMIS102.signerLabel("dir_legal"),
             certId: "PACC-DIRLEGAL-2569-102",
           },
@@ -239,10 +241,10 @@
               html:
                 '<div class="emd-summary">' +
                 "<p>หนังสือแจ้งมติผ่านการลงนามเรียบร้อยแล้ว</p>" +
-                "<p><strong>ขั้นตอนต่อไป:</strong> ธุรการกองกฎหมายออกเลขส่งและแจ้งผลกอง/สำนักที่ส่งคำร้อง</p>" +
+                "<p><strong>ขั้นตอนต่อไป:</strong> ธุรการกองกฎหมายออกเลขส่งและส่งสำนัก/กองที่ส่งคำร้อง</p>" +
                 "</div>",
               confirmButtonColor: "#1e3a8a",
-              confirmButtonText: "กลับหน้าคิวงาน",
+              confirmButtonText: "กลับหน้ารายการงาน",
             }).then(ECMIS102.goInbox);
           },
         );
@@ -271,20 +273,20 @@
         ECMISReviewDecision.mount({
           approveTitle: "เห็นชอบ",
           approveSub: "ลงนามหนังสือแจ้งมติ ส่งต่อธุรการ",
-          sendBackTitle: "ส่งกลับ ผอ.กลุ่มงานความเห็นแย้ง",
-          sendBackSub: "ทบทวนหนังสือแจ้งมติ",
+          sendBackTitle: "ส่งกลับฝ่ายเลขานุการฯ",
+          sendBackSub: "แก้ไขหนังสือแจ้งมติ/ข้อหารือ",
           hideOnSendBack: [],
           onApprove: submitForm,
           onSendBack: (reason) => {
-            Activity102.unsign(currentCase.id, "noticeGroupDirReview");
+            Activity102.unsign(currentCase.id, "noticeApprover");
             Activity102.advance(currentCase.id, STEP_CODE, Object.assign({
-              status: "ผอ.กลุ่มงานความเห็นแย้งทบทวนหนังสือแจ้งมติ (ส่งกลับจาก ผอ.กองกฎหมาย)",
-              statusCode: "L2_PENDING_NOTICE_GROUPDIR_REVIEW",
-              assignedRole: "group_director",
-              officer: ECMIS102.signerLabel("group_director"),
-            }, Activity10.sendBackPatch("ผอ.กองกฎหมาย", reason, "L2_PENDING_NOTICE_GROUPDIR_REVIEW")));
+              status: "ฝ่ายเลขานุการฯ แก้ไขหนังสือแจ้งมติ (ส่งกลับจาก ผอ.กองกฎหมาย)",
+              statusCode: "L2_PENDING_NOTICE_DRAFT",
+              assignedRole: "sub_secretariat",
+              officer: ECMIS102.signerLabel("sub_secretariat"),
+            }, Activity10.sendBackPatch("ผอ.กองกฎหมาย", reason, "L2_PENDING_NOTICE_DRAFT")));
           },
-          doneText: "ส่งเรื่องกลับให้ ผอ.กลุ่มงานความเห็นแย้ง ทบทวนแล้ว",
+          doneText: "ส่งเรื่องกลับให้ฝ่ายเลขานุการฯ แก้ไขแล้ว",
         });
       });
     </script>

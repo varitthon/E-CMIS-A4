@@ -1,7 +1,8 @@
 /* ECMIS 10.3 — รับเรื่องเพิ่มเติม (2026-10-22)
-   ธุรการ / นิติกร รับเรื่องเพิ่มเติมได้ทุกขั้นของคดีหลักก่อนพิพากษา (สถานะ L3_*) — ไม่กระทบ flow หลัก
+   ธุรการกองกฎหมายบันทึกรับเรื่องเพิ่มเติมได้ทุกขั้นของคดีหลักก่อนพิพากษา (สถานะ L3_*) — ไม่กระทบ flow หลัก
    เช่น ศาลสั่งให้ทำคำให้การเพิ่มเติม / คำชี้แจงเพิ่มเติม / อื่น ๆ — นิติกรจัดทำต่อที่ 10-3-add-additional.html
-   (บันทึกเสนอ + ร่าง ค.๓ ถ้ามี + หนังสือนำส่งอัยการ → ลงนามจริง → แนบสแกน → ออกเลข → ส่ง) ไม่ผ่าน ผอ. ในระบบ
+   (บันทึกเสนอ + ร่าง ค.๓ ถ้ามี + หนังสือนำส่ง) → ผอ.กลุ่มงานคดี → ผอ.กองกฎหมาย ตรวจและลงนาม (ส่งกลับ = นิติกร)
+   → นิติกรแนบฉบับลงนาม ออกเลข และส่งสำนักงานคดีปกครอง (2026-12-25)
    ประเภท "คำขอทุเลา" ไม่เก็บเป็นรายการ — สร้างเคสลูก -B ตามสายเดิม (10-3b)
    ข้อมูลอยู่ในเคสหลัก: case.l3AdditionalItems = [{ id, type, typeOther, orderNo, orderDate, dueDate, files[],
      note, recordedBy, recordedRole, recordedAt, status, template, useDraft, docs{}, extraFiles[], send{} }]
@@ -12,20 +13,34 @@
 
   const PAGE = "10-3-add-additional.html";
   const HOST_ID = "additionalPanel";
-  const ADD_ROLES = ["admin_legal", "case_legal_officer"];
+  const ADD_ROLES = ["admin_legal"];
   const WORK_ROLE = "case_legal_officer";
   const ALLOWED = ["pdf", "doc", "docx", "xls", "xlsx", "png", "jpg", "jpeg"];
   const TYPES = [
     { value: "ANSWER_MORE", label: "ให้ทำคำให้การเพิ่มเติม", draft: "คำให้การเพิ่มเติม" },
     { value: "EXPLAIN_MORE", label: "ให้ทำคำชี้แจงเพิ่มเติม", draft: "คำชี้แจงเพิ่มเติม" },
     { value: "OTHER", label: "อื่น ๆ (ตามคำสั่งศาล)", draft: "คำชี้แจง" },
-    { value: "STAY", label: "คำขอทุเลาคำบังคับคดี (แยกเป็นเคสลูก -B ตามสายเดิม)", draft: "" },
+    { value: "STAY", label: "คำขอทุเลาคำบังคับคดี (แยกเป็นสำนวนย่อย)", draft: "" },
   ];
   const STATUS = {
     RECEIVED: { label: "รับเรื่องแล้ว — รอนิติกรจัดทำ", cls: "bg-warning text-dark" },
     DRAFTING: { label: "นิติกรกำลังจัดทำ", cls: "bg-primary text-white" },
-    SENT: { label: "ส่งอัยการแล้ว", cls: "bg-success text-white" },
+    GROUP_REVIEW: { label: "รอ ผอ.กลุ่มงานคดีตรวจร่าง", cls: "bg-warning text-dark" },
+    DIRECTOR_REVIEW: { label: "รอ ผอ.กองกฎหมายตรวจร่าง", cls: "bg-warning text-dark" },
+    APPROVED: { label: "ลงนามแล้ว รอนิติกรส่งสำนักงานคดีปกครอง", cls: "bg-primary text-white" },
+    SENT: { label: "ส่งสำนักงานคดีปกครองแล้ว", cls: "bg-success text-white" },
   };
+
+  /* ผู้ถือเรื่องในแต่ละสถานะ และผลการตรวจของผู้บังคับบัญชา */
+  const OWNER = { RECEIVED: WORK_ROLE, DRAFTING: WORK_ROLE, GROUP_REVIEW: "case_group_director", DIRECTOR_REVIEW: "dir_legal", APPROVED: WORK_ROLE };
+  const REVIEWS = {
+    GROUP_REVIEW: { key: "group", by: "ผอ.กลุ่มงานคดี", next: "DIRECTOR_REVIEW" },
+    DIRECTOR_REVIEW: { key: "director", by: "ผอ.กองกฎหมาย", next: "APPROVED" },
+  };
+
+  function ownerOf(item) {
+    return OWNER[item && item.status] || "";
+  }
 
   function esc(t) {
     return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -71,6 +86,21 @@
     return item;
   }
 
+  /* บันทึกผลตรวจของขั้นปัจจุบัน: เห็นชอบ → ขั้นถัดไป · ส่งกลับ → นิติกรผู้ร่าง พร้อมเหตุผล */
+  function review(caseId, itemId, decision, notes, signature) {
+    const item = getItem(findCase(caseId), itemId);
+    const step = item && REVIEWS[item.status];
+    if (!step) throw new Error("เรื่องนี้ไม่ได้อยู่ในขั้นตรวจร่าง");
+    const isBack = decision === "RETURN";
+    if (isBack && !notes) throw new Error("กรุณาระบุเหตุผลที่ส่งกลับ");
+    const record = { decision: decision, notes: notes || "-", by: signerLabel(ownerOf(item)), at: nowThai(), signature: signature || "" };
+    return saveItem(caseId, Object.assign({}, item, {
+      status: isBack ? "DRAFTING" : step.next,
+      reviews: isBack ? {} : Object.assign({}, item.reviews, { [step.key]: record }),
+      sendBack: isBack ? { by: step.by, reason: notes, at: record.at } : null,
+    }));
+  }
+
   function thaiDate(iso) {
     return iso && global.ECMIS103 ? global.ECMIS103.formatThaiDate(String(iso).slice(0, 10)) : iso || "-";
   }
@@ -103,9 +133,9 @@
       '<div class="form-group"><label for="ad_type">ประเภทเรื่อง <span style="color:#dc2626">*</span></label>' +
       '<select id="ad_type" class="form-control">' + opts + "</select>" +
       '<div id="ad_stayHint" class="l3-note l3-note-info" style="margin-top:8px" hidden>' +
-      '<i class="fa-solid fa-circle-info"></i><div><strong>คำขอทุเลาคำบังคับคดี — เดินสายเคสลูก (-B)</strong><br />' +
-      "ระบบจะสร้างเคสลูกแยกต่างหาก ส่งนิติกรจัดทำคำชี้แจงคัดค้านที่ 10-3b-01 → ผอ.กลุ่มงานคดีตรวจ (01a) → ผอ.กองตรวจและพิมพ์เสนอประธานฯ (01b) → ประธานฯ ลงนามนอกระบบ → นิติกรส่งศาล (03) → รับคำสั่งศาล (04) · คดีหลักไม่ถูกหยุด<br />" +
-      '<a href="10-3b-01-lawyer-draft-stay-objection.html" target="_blank" rel="noopener" style="font-weight:600">ดูหน้าเริ่มสายทุเลา (10-3b-01)</a></div></div></div>' +
+      '<i class="fa-solid fa-circle-info"></i><div><strong>คำขอทุเลาคำบังคับคดี — ดำเนินการเป็นสำนวนย่อย</strong><br />' +
+      "ระบบจะสร้างสำนวนย่อยแยกต่างหาก และส่งให้นิติกรจัดทำคำชี้แจงคัดค้าน → ผอ.กลุ่มงานคดีและ ผอ.กองกฎหมายตรวจ → ธุรการออกเลขบันทึกข้อความ → ธุรการผู้บริหารเสนอประธานกรรมการหรือเลขาธิการลงนาม → นิติกรส่งศาล → รับคำสั่งศาล โดยคดีหลักดำเนินการต่อตามปกติ<br />" +
+      '<a href="10-3b-01-lawyer-draft-stay-objection.html" target="_blank" rel="noopener" style="font-weight:600">แสดงขั้นตอนจัดทำคำชี้แจงคัดค้าน</a></div></div></div>' +
       '<div class="form-group" id="ad_otherGroup" hidden><label for="ad_typeOther">ระบุ <span style="color:#dc2626">*</span></label>' +
       '<input type="text" id="ad_typeOther" class="form-control" placeholder="เช่น ให้ส่งพยานหลักฐานเพิ่มเติม" /></div>' +
       '<div class="form-grid-2">' +
@@ -243,7 +273,7 @@
       global.Swal.fire({
         icon: "success",
         title: "รับเรื่องเพิ่มเติมแล้ว",
-        text: "ส่งนิติกรเจ้าของสำนวนจัดทำต่อ — คดีหลักดำเนินต่อที่ขั้นตอนเดิม",
+        text: "ส่งนิติกรผู้รับผิดชอบสำนวนจัดทำต่อ คดีหลักดำเนินต่อที่ขั้นตอนเดิม",
         timer: 1800,
         showConfirmButton: false,
       }).then(function () { location.reload(); });
@@ -266,11 +296,11 @@
     global.Swal.fire({
       icon: "success",
       title: "สร้างเรื่องคำชี้แจงคัดค้านแล้ว",
-      text: "เคสลูก " + (kid ? kid.id : "-") + " — ส่งนิติกรจัดทำคำชี้แจงคัดค้านที่ 10-3b-01 (สายคำขอทุเลาเดิม)",
+      text: "สำนวนย่อย " + (kid ? kid.id : "-") + " ส่งให้นิติกรจัดทำคำชี้แจงคัดค้านแล้ว",
       showCancelButton: canOpen,
       showConfirmButton: canOpen,
-      confirmButtonText: "เปิดเคสลูก -B (10-3b-01)",
-      cancelButtonText: "อยู่หน้านี้",
+      confirmButtonText: "เปิดสำนวนย่อย",
+      cancelButtonText: "ปิด",
       confirmButtonColor: "#1e3a8a",
       timer: canOpen ? undefined : 2000,
     }).then(function (r) {
@@ -283,11 +313,15 @@
   }
 
   /* ---------------------------------------------------------------- การ์ดบนหน้า 10-3-xx */
+  function workLabel(item) {
+    return REVIEWS[item.status] ? "ตรวจร่าง" : item.status === "APPROVED" ? "ส่งเอกสาร" : "จัดทำ";
+  }
+
   function rowHTML(c, item) {
     const st = STATUS[item.status] || STATUS.RECEIVED;
-    const canWork = roleId() === WORK_ROLE;
-    const open = canWork && item.status !== "SENT"
-      ? '<a class="btn btn-primary" style="height:30px;font-size:0.82em" href="' + pageUrl(c, item, false) + '"><i class="fa-solid fa-pen-to-square me-1"></i>จัดทำ</a>'
+    const canWork = ownerOf(item) === roleId();
+    const open = canWork
+      ? '<a class="btn btn-primary" style="height:30px;font-size:0.82em" href="' + pageUrl(c, item, false) + '"><i class="fa-solid fa-pen-to-square me-1"></i>' + workLabel(item) + "</a>"
       : '<a class="btn btn-secondary" style="height:30px;font-size:0.82em" href="' + pageUrl(c, item, true) + '"><i class="fa-solid fa-eye me-1"></i>ดู</a>';
     return (
       '<div class="l3-attachment-row" style="align-items:center;gap:10px">' +
@@ -304,8 +338,8 @@
     return (
       '<div class="form-card-body">' +
       '<div class="l3-note l3-note-info" style="margin-bottom:12px"><i class="fa-solid fa-circle-info"></i><div>' +
-      "รับเรื่องเพิ่มเติมได้ทุกขั้นตอนก่อนพิพากษา (เช่น ศาลให้ทำคำให้การ / คำชี้แจงเพิ่มเติม) — นิติกรจัดทำต่อ " +
-      "ไม่ต้องผ่าน ผอ.กอง/กลุ่มในระบบ และไม่กระทบขั้นตอนของคดีหลัก</div></div>" +
+      "รับเรื่องเพิ่มเติมได้ทุกขั้นตอนก่อนพิพากษา (เช่น ศาลให้ทำคำให้การ / คำชี้แจงเพิ่มเติม) — นิติกรจัดทำร่าง " +
+      "ผอ.กลุ่มงานคดีและ ผอ.กองกฎหมายตรวจและลงนาม แล้วนิติกรส่งสำนักงานคดีปกครอง โดยไม่กระทบขั้นตอนของคดีหลัก</div></div>" +
       (items.length
         ? items.map(function (i) { return rowHTML(c, i); }).join("")
         : '<div class="read-box">ยังไม่มีเรื่องเพิ่มเติม</div>') +
@@ -377,17 +411,23 @@
   const WAIT_STATUS = "L3_AWAITING_JUDGMENT";
   const INTAKE_PAGE = "10-3-add-intake.html";
 
-  function inboxButton(row, role) {
-    if (!row || row.statusCode !== WAIT_STATUS || ADD_ROLES.indexOf(role) < 0) return "";
-    const c = findCase(row.id || row.caseNo);
-    if (!eligible(c)) return "";
-    const n = itemsOf(c).length;
+  function sideButton(href, icon, text, title) {
     return (
       '<a class="btn-action-primary" style="margin:0;background:#fff;color:#1e3a8a;border:1px solid #1e3a8a;text-decoration:none;' +
       'display:inline-flex;align-items:center;gap:4px;vertical-align:middle" ' +
-      'href="' + intakeUrl(c, "01-work-inbox.html") + '" title="รับเรื่องเพิ่มเติม (ไม่กระทบสถานะคดี)">' +
-      '<i class="fa-solid fa-folder-plus me-1"></i>รับเรื่องเพิ่มเติม' + (n ? " (" + n + ")" : "") + "</a>"
+      'href="' + href + '" title="' + title + '"><i class="fa-solid ' + icon + ' me-1"></i>' + text + "</a>"
     );
+  }
+
+  /* เรื่องเพิ่มเติมที่ถึงคิวบทบาทนี้ขึ้นปุ่มทุกสถานะของคดีหลัก · ธุรการรับเรื่องใหม่ได้ระหว่างรอคำพิพากษา */
+  function inboxButton(row, role) {
+    const c = row && findCase(row.id || row.caseNo);
+    if (!eligible(c)) return "";
+    const work = itemsOf(c).find(function (i) { return ownerOf(i) === role; });
+    if (work) return sideButton(pageUrl(c, work, false), "fa-folder-open", workLabel(work) + "เรื่องเพิ่มเติม", typeLabel(work));
+    if (row.statusCode !== WAIT_STATUS || ADD_ROLES.indexOf(role) < 0) return "";
+    const n = itemsOf(c).length;
+    return sideButton(intakeUrl(c, "01-work-inbox.html"), "fa-folder-plus", "รับเรื่องเพิ่มเติม" + (n ? " (" + n + ")" : ""), "รับเรื่องเพิ่มเติม (ไม่กระทบสถานะคดี)");
   }
 
   /* ---------------------------------------------------------------- หน้า 10-3-add-intake.html */
@@ -456,6 +496,9 @@
     typeLabel: typeLabel,
     itemsOf: itemsOf,
     getItem: getItem,
+    ownerOf: ownerOf,
+    review: review,
+    REVIEWS: REVIEWS,
     saveItem: saveItem,
     eligible: eligible,
     findCase: findCase,

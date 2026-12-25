@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ผอ.กองกฎหมาย กำหนดแนวทาง (คำพิพากษา) | E-CMIS กิจกรรมที่ 10.3</title>
+    <title>ผอ.กองกฎหมาย กำหนดแนวทาง (คำพิพากษา) | E-CMIS</title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,12 +23,12 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261022_m2325" />
+    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261225_16" />
 
     <style>
       h1,
@@ -299,6 +299,7 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -388,10 +389,8 @@
           <i class="fa-solid fa-triangle-exclamation"></i>
           <div>
             <strong>ยังไม่มีคดีในขั้นตอนนี้</strong><br />
-            รอ ผอ.กลุ่มงานคดีเห็นชอบที่หน้า
-            <a href="10-3v-05-group-director-approve.html"
-              >ผอ.กลุ่มงาน พิจารณาเห็นชอบ (คำพิพากษา)</a
-            >
+            รอนิติกรวิเคราะห์ผลคำพิพากษาที่หน้า
+            <a href="10-3v-04-lawyer-verdict-analysis.html">นิติกร วิเคราะห์ผลคำพิพากษา</a>
             ก่อน
           </div>
         </div>
@@ -459,7 +458,7 @@
                   <div class="read-box" id="f_verdictResult">-</div>
                 </div>
                 <div class="form-group">
-                  <label>ผู้ฟ้องคดียื่นอุทธรณ์?</label>
+                  <label>ผู้ฟ้องคดียื่นอุทธรณ์หรือไม่</label>
                   <div class="read-box" id="f_appealByPlaintiff">-</div>
                 </div>
               </div>
@@ -473,15 +472,6 @@
                 <div
                   class="read-box read-box-textarea"
                   id="f_verdictOpinionText"
-                >
-                  -
-                </div>
-              </div>
-              <div class="form-group">
-                <label>ความเห็นเพิ่มเติม (ผอ.กลุ่มงานคดี)</label>
-                <div
-                  class="read-box read-box-textarea"
-                  id="f_groupApproveNotes"
                 >
                   -
                 </div>
@@ -561,7 +551,7 @@
                         <i class="fa-solid fa-rotate-left me-1"></i>ส่งกลับ
                       </div>
                       <div style="font-size: 0.78em; color: #64748b">
-                        (ส่งกลับ ผอ.กลุ่มงาน / นิติกร พร้อมเหตุผล)
+                        (ส่งกลับนิติกร พร้อมเหตุผล)
                       </div>
                     </div>
                   </label>
@@ -638,7 +628,7 @@
                         >ศาลพิพากษาเพิกถอนคำสั่งทางปกครอง / คำพิพากษา/คำสั่งอื่น
                       </div>
                       <div style="font-size: 0.78em; color: #64748b">
-                        → ผอ.กลุ่มงานมอบหมายนิติกร พิจารณาความเห็นควรอุทธรณ์
+                        → มอบหมายนิติกรทำความเห็นควรอุทธรณ์
                       </div>
                     </div>
                   </label>
@@ -673,6 +663,12 @@
                 </div>
               </div>
 
+              <!-- เพิกถอน/คำสั่งอื่น: ผอ.กองกฎหมายมอบหมายนิติกรในขั้นนี้ -->
+              <div class="form-group d-none" id="grp_assignLawyer">
+                <label for="in_assignTarget">มอบหมายนิติกรผู้ทำความเห็น <span style="color: #dc2626">*</span></label>
+                <select data-workload id="in_assignTarget" data-lawyer-select="case_legal_officer" class="form-control" style="font-weight: 600; color: #1e3a8a"></select>
+              </div>
+
               <div
                 class="form-group d-none"
                 id="grp_branchReason"
@@ -696,72 +692,8 @@
               </div>
               </div>
 
-              <!-- ส่งกลับ 1 ขั้น (VERDICT_SENDBACK) — ต้องเลือกผู้รับและระบุเหตุผล -->
+              <!-- ส่งกลับนิติกรผู้ร่าง (VERDICT_SENDBACK) — ต้องระบุเหตุผล -->
               <div class="d-none" id="grp_sendBack">
-                <div class="form-group">
-                  <label
-                    >ส่งกลับไปยัง <span style="color: #dc2626">*</span></label
-                  >
-                  <div
-                    class="decision-grid"
-                    style="grid-template-columns: repeat(2, 1fr)"
-                  >
-                  <label
-                    class="decision-card"
-                    id="label_target_group"
-                    onclick="selectSendBackTarget('GROUP')"
-                  >
-                    <input
-                      type="radio"
-                      name="in_sendBackTarget"
-                      id="target_group"
-                      value="GROUP"
-                      style="accent-color: #d97706; width: 18px; height: 18px"
-                    />
-                    <div style="display: flex; flex-direction: column">
-                      <div
-                        style="
-                          font-weight: 700;
-                          color: #d97706;
-                          font-size: 0.92em;
-                        "
-                      >
-                        <i class="fa-solid fa-user-tie me-1"></i>ส่งกลับ ผอ.กลุ่มงาน (1 ขั้น)
-                      </div>
-                      <div style="font-size: 0.78em; color: #64748b">
-                        (ผอ.กลุ่มงานคดีทบทวน)
-                      </div>
-                    </div>
-                  </label>
-                  <label
-                    class="decision-card"
-                    id="label_target_lawyer"
-                    onclick="selectSendBackTarget('LAWYER')"
-                  >
-                    <input
-                      type="radio"
-                      name="in_sendBackTarget"
-                      id="target_lawyer"
-                      value="LAWYER"
-                      style="accent-color: #dc2626; width: 18px; height: 18px"
-                    />
-                    <div style="display: flex; flex-direction: column">
-                      <div
-                        style="
-                          font-weight: 700;
-                          color: #dc2626;
-                          font-size: 0.92em;
-                        "
-                      >
-                        <i class="fa-solid fa-user-pen me-1"></i>ส่งกลับนิติกร
-                      </div>
-                      <div style="font-size: 0.78em; color: #64748b">
-                        (แก้ความเห็นควรอุทธรณ์)
-                      </div>
-                    </div>
-                  </label>
-                  </div>
-                </div>
                 <div
                   class="form-group"
                   style="
@@ -803,7 +735,7 @@
                 onclick="submitForm()"
               >
                 <i class="fa-solid fa-pen-nib me-1"></i
-                ><span id="submitLabel">ลงนาม และ กำหนดแนวทาง</span>
+                ><span id="submitLabel">ลงนามและกำหนดแนวทาง</span>
               </button>
             </div>
           </div>
@@ -813,17 +745,19 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-3.js?v=20261027_causes"></script>
-    <script src="assets/ecmis-10-3-prev.js?v=20261022_7"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-workload.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-prev.js?v=20261225_16"></script>
     <script src="assets/ecmis-capture.js"></script>
 
     <script>
       /* LAW0127+0128 (รวมหน้าเดียว) — ผอ.กองกฎหมาย ยืนยัน/เปลี่ยนแนวทางดำเนินการ
-         และลงนาม (เคสรับผลคำพิพากษา, Part 5–6) — เคสมาจาก 10-3v-05 ที่สถานะ
+         และลงนาม (เคสรับผลคำพิพากษา, Part 5–6) — เคสมาจาก 10-3v-04 ที่สถานะ
          L3V_PENDING_DIRECTOR_DECIDE — เขียนสถานะ 1 ใน 3 ทาง (L3V_TO_*) ซึ่งเป็น
          black box ไปกิจกรรมอื่น (7/8/10) ที่ยังไม่ implement
          ดู docs/10.3 mockup/implementation-plan-part5-6.md */
@@ -832,7 +766,6 @@
       let currentCase = null;
       let proposedBranchKey = null;
       let decision = "";
-      let sendBackTarget = "";
 
       const APPEAL_OPINION_LABELS = {
         APPEAL: "เห็นควรอุทธรณ์",
@@ -891,7 +824,6 @@
         ECMIS103.setText("f_verdictResult", Activity103.verdictResultText(c));
         ECMIS103.setText("f_appealByPlaintiff", c.l3AppealByPlaintiff);
         ECMIS103.setText("f_verdictOpinionText", c.l3VerdictOpinionText);
-        ECMIS103.setText("f_groupApproveNotes", c.l3GroupApproveNotes);
         /* ความเห็นควรอุทธรณ์ของนิติกร (10-3v-04) — อ่านอย่างเดียว */
         ECMIS103.setText(
           "f_appealOpinion",
@@ -925,8 +857,9 @@
         ) {
           selectBranch(proposedBranchKey);
         }
-        /* ค่าตั้งต้น: กำหนดแนวทาง (พฤติกรรมเดิม) / ถ้าส่งกลับ ผู้รับตั้งต้นคือ ผอ.กลุ่มงาน */
-        selectSendBackTarget("GROUP");
+        const lawyers = Array.from(document.getElementById("in_assignTarget").options);
+        const own = lawyers.findIndex((o) => o.text.trim() === Activity103.lawyerOf(c));
+        if (own >= 0) document.getElementById("in_assignTarget").selectedIndex = own;
         selectDecision("DECIDE");
       }
 
@@ -960,28 +893,8 @@
           .getElementById("grp_sendBack")
           .classList.toggle("d-none", !isSendBack);
         document.getElementById("submitLabel").textContent = isSendBack
-          ? "ลงนาม และ ส่งกลับ"
-          : "ลงนาม และ กำหนดแนวทาง";
-      }
-
-      /* ผู้รับเมื่อส่งกลับ — key ตรงกับ Activity103.VERDICT_SENDBACK */
-      function selectSendBackTarget(key) {
-        const cards = {
-          GROUP: document.getElementById("label_target_group"),
-          LAWYER: document.getElementById("label_target_lawyer"),
-        };
-        const activeClass = {
-          GROUP: "decision-card active-partial",
-          LAWYER: "decision-card active-lose",
-        };
-        const radioIds = { GROUP: "target_group", LAWYER: "target_lawyer" };
-        Object.values(cards).forEach((el) => {
-          if (el) el.className = "decision-card";
-        });
-        if (!cards[key]) return;
-        sendBackTarget = key;
-        cards[key].className = activeClass[key];
-        document.getElementById(radioIds[key]).checked = true;
+          ? "ลงนามและส่งกลับ"
+          : "ลงนามและกำหนดแนวทาง";
       }
 
       /* การ์ดเลือกแนวทาง — แพทเทิร์นเดียวกับ selectVerdictResult() ใน 10-3v-04 */
@@ -1021,6 +934,7 @@
         const grp = document.getElementById("grp_branchReason");
         const changed = !!selected && selected !== proposedBranchKey;
         grp.classList.toggle("d-none", !changed);
+        document.getElementById("grp_assignLawyer").classList.toggle("d-none", selected !== "APPEAL_CONSIDER");
       }
 
       function doneAndBack(text) {
@@ -1048,16 +962,6 @@
           });
           return;
         }
-        /* แพ้คดี → ต้องมีความเห็นควรอุทธรณ์จากนิติกร (ผอ.กองแก้เองไม่ได้) */
-        if (selected === "APPEAL_CONSIDER" && !currentCase.l8ProposedBranch) {
-          Swal.fire({
-            icon: "warning",
-            title: "ยังไม่มีความเห็นควรอุทธรณ์",
-            text: "นิติกรยังไม่ได้ระบุความเห็นควรอุทธรณ์ กรุณาเลือก \"ส่งกลับ\" → ส่งกลับนิติกร เพื่อให้นิติกรระบุก่อน",
-            confirmButtonColor: "#1e3a8a",
-          });
-          return;
-        }
         const changed = selected !== proposedBranchKey;
         const reason = document.getElementById("in_branchReason").value.trim();
         if (changed && !reason) {
@@ -1073,6 +977,8 @@
         const notes =
           document.getElementById("in_decideNotes").value.trim() || "-";
         const branch = Activity103.VERDICT_BRANCHES[selected];
+        const assignSel = document.getElementById("in_assignTarget");
+        const lawyer = assignSel.options[assignSel.selectedIndex].text.trim();
 
         ECMIS103.openSignatureModal(
           {
@@ -1090,9 +996,8 @@
               l3DirectorDecideNotes: notes,
               l3VerdictSendBackNotes: null,
               l3VerdictSendBackBy: null,
-              /* APPEAL_CONSIDER ส่งตรงถึง ผอ.กลุ่มงานมอบหมายนิติกร (10-3v-18) */
-              ...(branch.nextRole
-                ? { assignedRole: branch.nextRole, officer: branch.nextOfficer }
+              ...(selected === "APPEAL_CONSIDER"
+                ? { assignedRole: branch.nextRole, officer: lawyer, l8GroupAssignTarget: lawyer, l8DirectorAssignNotes: notes }
                 : {}),
             });
             doneAndBack(
@@ -1102,19 +1007,9 @@
         );
       }
 
-      /* ส่งกลับ 1 ขั้น — ลงนามก่อนแล้ว advance ด้วย statusCode ของผู้รับ
-         (ทับค่าตั้งต้นของขั้น แบบเดียวกับ REJECT ใน 10-3v-23) */
+      /* ส่งกลับนิติกรผู้ร่าง — ลงนามก่อนแล้ว advance ด้วย statusCode ของนิติกร */
       function submitSendBack() {
-        const target = Activity103.VERDICT_SENDBACK[sendBackTarget];
-        if (!target) {
-          Swal.fire({
-            icon: "warning",
-            title: "ข้อมูลไม่ครบถ้วน",
-            text: "กรุณาเลือกผู้รับที่จะส่งกลับ",
-            confirmButtonColor: "#1e3a8a",
-          });
-          return;
-        }
+        const target = Activity103.VERDICT_SENDBACK.LAWYER;
         const reasonEl = document.getElementById("in_sendBackReason");
         const reason = reasonEl.value.trim();
         if (!reason) {
@@ -1127,12 +1022,6 @@
           reasonEl.focus();
           return;
         }
-        /* GROUP มีชื่อ ผอ.กลุ่มงานใน VERDICT_SENDBACK / LAWYER ใช้นิติกรที่มอบหมายที่ 10-3v-03 */
-        const officer =
-          sendBackTarget === "LAWYER"
-            ? currentCase.l3GroupAssignTarget
-            : target.officer;
-
         ECMIS103.openSignatureModal(
           {
             title: "ลงนามส่งกลับ",
@@ -1145,7 +1034,7 @@
               status: target.status,
               statusCode: target.statusCode,
               assignedRole: target.assignedRole,
-              ...(officer ? { officer: officer } : {}),
+              officer: Activity103.lawyerOf(currentCase),
               l3VerdictSendBackNotes: reason,
               l3VerdictSendBackBy: "ผอ.กองกฎหมาย",
             });

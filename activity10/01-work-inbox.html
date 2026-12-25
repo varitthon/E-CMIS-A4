@@ -17,10 +17,10 @@
       href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css?v=20260904_1" />
     <style>
       body {
@@ -653,7 +653,7 @@
               class="btn btn-outline"
               id="btnAppealIntakeTest"
               onclick="goToAppealIntake()"
-              title="รับเรื่องอุทธรณ์คำสั่งไม่เปิดเผยข้อมูล (Flow 4)"
+              title="รับเรื่องอุทธรณ์คำสั่งไม่เปิดเผยข้อมูล"
               style="display: none"
             >
               <i class="fa-solid fa-gavel me-1"></i>รับเรื่องอุทธรณ์
@@ -662,7 +662,7 @@
               href="10-3v-00-legal-admin-verdict-intake.html"
               class="btn btn-outline"
               id="btnVerdictIntake"
-              title="รับหนังสือแจ้งผลคำพิพากษาศาลปกครองชั้นต้น (LAW0119)"
+              title="รับหนังสือแจ้งผลคำพิพากษาศาลปกครองชั้นต้น"
               style="display: none"
               ><i class="fa-solid fa-gavel me-1"></i>บันทึกผลพิพากษา</a
             >
@@ -829,14 +829,18 @@
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-2.js?v=20261022_docno"></script>
-    <script src="assets/ecmis-10-3.js?v=20261027_causes"></script>
-    <script src="assets/ecmis-act7-bypass.js?v=20261030_2"></script>
-    <script src="assets/ecmis-10-3-additional.js?v=20261022_7"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-2.js?v=20261225_memo"></script>
+    <script src="assets/ecmis-10-3.js?v=20261225_16"></script>
+    <script src="assets/ecmis-act7-bypass.js?v=20261225_16"></script>
+    <script src="assets/ecmis-exec-route.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-1-inquiry.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-1-closing.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-sign.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-additional.js?v=20261225_16"></script>
     <script>
       /* ลิงก์จากการแจ้งเตือน: ?alert=<เลขสำนวน> เปิดหมวดของสำนวนแล้วกรองด้วยเลขสำนวน,
          ?openCase=<เลขสำนวน> เปิดหน้าสำนวน (ปุ่ม "เปิดสำนวน" ของ notices.html)
@@ -1694,7 +1698,7 @@
  <li><a href="06-officer-opinion.html"><i class="fa-solid fa-file-pen"></i> <span>ยกร่างความเห็น</span></a></li>
  <li><a href="13-officer-final-doc.html"><i class="fa-solid fa-file-signature"></i> <span>จัดทำหนังสือตามมติ</span></a></li>
  <li><a href="18-officer-external-dispatch.html"><i class="fa-solid fa-truck-fast"></i> <span>จัดส่งหนังสือให้อัยการ/อสส.</span></a></li>
- <li><a href="22-officer-case-closed-notify.html"><i class="fa-solid fa-file-circle-check"></i> <span>บันทึกผล และ แจ้งกองบริหารคดี</span></a></li>
+ <li><a href="22-officer-case-closed-notify.html"><i class="fa-solid fa-file-circle-check"></i> <span>บันทึกผลและแจ้งกองบริหารคดี</span></a></li>
  `;
         }
 
@@ -1744,8 +1748,13 @@
         return r ? r.name : "";
       }
 
+      /* เรื่องที่รอมติคณะกรรมการ ป.ป.ท. — ฝ่ายเลขานุการฯ เป็นผู้บันทึกผล จึงต้องเห็นในรายการ */
+      const BOARD_RESULT_PAGE_102 = "10-2-30-legal-admin-receive-board-round2.html";
+
       function getCasesForRoleBase(allCases) {
         const roleId = getCurrentRole();
+        /* เรื่องคดีปกครองที่เสนอผู้บริหารลงนาม (ecmis-10-3-sign.js) */
+        const isSignTrack = (c) => ECMIS103Sign.isInvolved(c.raw || c, roleId);
         /* Menu-Role Matrix v1.0: ธุรการกองกฎหมาย + ผอ.กอง / ผอ.กลุ่ม เห็นงานทุกสำนวน
            นิติกร (ทุกกลุ่มงาน) เห็นเฉพาะสำนวนที่ได้รับมอบหมายให้ตน
            ปุ่ม "ดำเนินการ" ยังขึ้นเฉพาะขั้นตอนที่ถึงคิวบทบาทนั้น (ดู getActionButton) */
@@ -1754,17 +1763,32 @@
           roleId,
           currentUserName(roleId),
         );
+        /* หลังแจ้งผลคำวินิจฉัยชี้ขาด: กองบริหารคดีและผู้รับผิดชอบสำนวนรับเรื่อง */
+        const isClosing = (c) => ECMISClosing.isInvolved(c.raw || c, roleId);
+        if (roleId === "original_officer") return allCases.filter((c) => scoped.includes(c) || isClosing(c));
         if (scoped) return scoped;
+        if (roleId === "exec_admin" || roleId === "assist_sg") {
+          return allCases.filter((c) => ECMISExec.isInvolved(c.raw || c, roleId) || isSignTrack(c));
+        }
+        if (roleId === "unit_admin") {
+          return allCases.filter((c) => Activity102.isUnitNoticeCase(c.raw || c));
+        }
+        /* เรื่องที่ยังอยู่ที่ธุรการผู้บริหาร หรือเลือกผู้เสนอคนอื่น ไม่ขึ้นในรายการของรองเลขาธิการและเลขาธิการ */
+        const waitsElsewhere = (c) => {
+          const route = ECMISExec.routeOf(c.raw || c);
+          return !!route && ECMISExec.stageRole(route) !== ECMISExec.roleOf(roleId).id;
+        };
         if (roleId === "deputy_sg" || roleId === "Surapong.W") {
           return allCases.filter(
             (c) =>
-              c.statusCode === "PENDING_DEPUTY_SG" ||
-              c.statusCode === "SUBMITTED_TO_EXEC_ROUND2" ||
+              !waitsElsewhere(c) &&
+              (ECMISExec.isInvolved(c.raw || c, roleId) ||
+              isSignTrack(c) ||
               c.assignedRole === "deputy_sg" ||
               (typeof Activity103 !== "undefined" &&
                 Activity103.isCourtCase(c) &&
                 Activity103.hasRoleSigned(c, "deputy_sg")) ||
-              (c.status && c.status.includes("ผู้บริหาร")),
+              (c.status && c.status.includes("ผู้บริหาร"))),
           );
         }
 
@@ -1776,9 +1800,11 @@
         ) {
           return allCases.filter(
             (c) =>
+              (roleId === "secgen" && (ECMISExec.isInvolved(c.raw || c, roleId) || isSignTrack(c))) ||
               (typeof Activity102 !== "undefined" &&
                 Activity102.isDisclosureCase(c) &&
-                c.assignedRole === roleId) ||
+                (c.assignedRole === roleId ||
+                  (roleId === "sub_secretariat" && Activity102.ROUTES[c.statusCode] === BOARD_RESULT_PAGE_102))) ||
               (typeof Activity103 !== "undefined" &&
                 Activity103.isCourtCase(c) &&
                 (c.assignedRole === roleId ||
@@ -2106,9 +2132,12 @@
           confirmButtonColor: "#1e3a8a",
         }).then((res) => {
           if (!res.isConfirmed) return;
-          Activity102.fileAppeal(caseId, {}, getCurrentRole());
+          const filed = Activity102.fileAppeal(caseId, {}, getCurrentRole());
+          if (!filed) return;
+          /* ส่วนกลาง → ธุรการกองบริหารคดี · หน่วยงานในสังกัด → รับแล้วส่งต่อส่วนกลาง */
           window.location.href =
-            "10-2-appeal-01-legal-admin-intake.html?id=" +
+            Activity102.ROUTES[Activity10.getCaseById(caseId).statusCode] +
+            "?id=" +
             encodeURIComponent(caseId);
         });
       }
@@ -2138,7 +2167,7 @@
                 '<div class="emd-summary">' +
                 `<p><strong>คำร้อง:</strong> ${c.id}</p>` +
                 `<p><strong>สถานะปัจจุบัน:</strong> ${c.status || "-"}</p>` +
-                '<p style="color:#b45309">ขั้นตอนถัดไปอยู่นอกขอบเขตของ Part 1</p></div>',
+                "<p>เรื่องนี้ไม่มีขั้นตอนที่บทบาทของท่านต้องดำเนินการ</p></div>",
               confirmButtonColor: "#1e3a8a",
             });
           }
@@ -2158,30 +2187,26 @@
                 '<div class="emd-summary">' +
                 `<p><strong>คดี:</strong> ${c.id}</p>` +
                 `<p><strong>สถานะปัจจุบัน:</strong> ${c.status || "-"}</p>` +
-                '<p style="color:#b45309">ขั้นตอนถัดไปยังไม่ implement</p></div>',
+                '<p style="color:#b45309">ขั้นตอนถัดไปอยู่ระหว่างการพัฒนาในระบบ</p></div>',
               confirmButtonColor: "#1e3a8a",
             });
           }
           return;
         }
 
+        /* คำสั่งไต่สวนเพิ่มเติม (หน้า 23–27) */
+        const inquiryStep = ECMISInquiry.actionFor(c, roleId) || ECMISClosing.actionFor(c.raw || c, roleId);
+        if (inquiryStep) {
+          window.location.href = `${inquiryStep.page}?id=${encodeURIComponent(c.id)}`;
+          return;
+        }
+
         if (roleId === "Kanda.R" || roleId === "admin_legal") {
           if (
             sc === "PENDING_ADMIN_OAG_VERDICT_INTAKE" ||
-            (sc === "DISPATCHED_TO_PROSECUTOR" &&
-              /* c มาจาก getAllDatabaseCases() ซึ่งเป็นแถวตาราง — ผลการพิจารณาอยู่ใน c.raw */
-              ((c.raw || c).dispatchRecipientType === "attorney_general" ||
-                (c.raw || c).dispatchScenario === "case_disagreed" ||
-                String((c.raw || c).finalOpinionType || "").includes(
-                  "เห็นแย้ง",
-                )))
+            sc === "DISPATCHED_TO_PROSECUTOR"
           ) {
             window.location.href = `19-legal-admin-oag-verdict-intake.html?id=${encodeURIComponent(c.id)}`;
-          } else if (
-            sc === "SUBMITTED_TO_EXEC_ROUND2" ||
-            sc === "PENDING_ADMIN_SIGNED_RECEIVE"
-          ) {
-            window.location.href = `17-legal-admin-external-dispatch-receive.html?id=${encodeURIComponent(c.id)}`;
           } else if (sc === "PENDING_FINAL_DISPATCH_ROUND2") {
             window.location.href = `16-legal-admin-final-dispatch.html?id=${encodeURIComponent(c.id)}`;
           } else if (sc === "PENDING_DISPATCH") {
@@ -2243,94 +2268,6 @@
         handleCaseAction(caseId);
       }
 
-      function signExecutiveRound1(caseId) {
-        const allCases = getAllDatabaseCases();
-        const c = allCases.find(
-          (item) => item.id === caseId || item.caseNo === caseId,
-        );
-        if (!c) return;
-
-        Swal.fire({
-          icon: "question",
-          title: "ลงนามหนังสือเสนอ คกก. ป.ป.ท.",
-          html: `
- <div class="emd-summary">
- <p><strong>สำนวน:</strong> ${c.title || c.id}</p>
- <p><strong>ผู้ลงนาม:</strong> นายสุรพงษ์ วัฒนา (รองเลขาธิการ ป.ป.ท.)</p>
- </div>
- `,
-          showCancelButton: true,
-          confirmButtonText: "ลงนามและเสนอ คกก. ป.ป.ท.",
-          cancelButtonText: "ยกเลิก",
-          confirmButtonColor: "#15803d",
-          cancelButtonColor: "#64748b",
-        }).then((res) => {
-          if (res.isConfirmed) {
-            if (
-              typeof Activity10 !== "undefined" &&
-              Activity10.signExecutiveDocRound1
-            ) {
-              Activity10.signExecutiveDocRound1(c.id);
-            }
-            /* 2026-10-30 ตัดหน้า 10 — ลงนามแล้วส่งตรงถึง ผอ.กลุ่มงาน (หน้า 12) ซึ่งบันทึกผลมติ
-               คณะกรรมการ ป.ป.ท. เองก่อนมอบหมายนิติกร จึงไม่เปิดป๊อปอัปผลมติที่นี่แล้ว */
-            Swal.fire({
-              icon: "success",
-              title: "ลงนามรอบที่ 1 สำเร็จ!",
-              text: "เสนอ คกก. ป.ป.ท. เรียบร้อยแล้ว — ส่งต่อ ผอ.กลุ่มงานความเห็นแย้งบันทึกผลมติ",
-              timer: 1500,
-              showConfirmButton: false,
-            }).then(() => {
-              updateCardCounts();
-              renderTable();
-            });
-          }
-        });
-      }
-
-      function signExecutiveRound2(caseId) {
-        const allCases = getAllDatabaseCases();
-        const c = allCases.find(
-          (item) => item.id === caseId || item.caseNo === caseId,
-        );
-        if (!c) return;
-
-        Swal.fire({
-          icon: "question",
-          title: "ลงนามหนังสือความเห็นฉบับสมบูรณ์",
-          html: `
- <div class="emd-summary">
- <p><strong>สำนวน:</strong> ${c.title || c.id}</p>
- <p><strong>ผู้ลงนาม:</strong> นายสุรพงษ์ วัฒนา (รองเลขาธิการ ป.ป.ท. ปฏิบัติราชการแทนเลขาธิการ ป.ป.ท.)</p>
- </div>
- `,
-          showCancelButton: true,
-          confirmButtonText: "ลงนามสมบูรณ์และส่งคืนกองกฎหมาย",
-          cancelButtonText: "ยกเลิก",
-          confirmButtonColor: "#15803d",
-          cancelButtonColor: "#64748b",
-        }).then((res) => {
-          if (res.isConfirmed) {
-            if (
-              typeof Activity10 !== "undefined" &&
-              Activity10.signExecutiveDocRound2
-            ) {
-              Activity10.signExecutiveDocRound2(c.id);
-            }
-            Swal.fire({
-              icon: "success",
-              title: "ลงนามรอบที่ 2 สำเร็จ!",
-              text: "ส่งหนังสือฉบับลงนามสมบูรณ์กลับไปยังธุรการกองกฎหมาย เรียบร้อยแล้ว",
-              timer: 1500,
-              showConfirmButton: false,
-            }).then(() => {
-              updateCardCounts();
-              renderTable();
-            });
-          }
-        });
-      }
-
       function resetDemoData() {
         Swal.fire({
           title: "คืนค่าข้อมูลตัวอย่าง",
@@ -2373,7 +2310,7 @@
           Swal.fire({
             icon: "info",
             title: "ไม่มีคำร้องที่รอรับเรื่องอุทธรณ์",
-            text: "ยังไม่มีคำร้องในสถานะรอรับเรื่องอุทธรณ์ (L2_PENDING_APPEAL_INTAKE) ในขณะนี้",
+            text: "ขณะนี้ไม่มีคำร้องที่รอรับเรื่องอุทธรณ์",
             confirmButtonColor: "#1e3a8a",
           });
           return;
@@ -2391,7 +2328,7 @@
       const ROUND2_OR_LATER_STATUS_CODES = [
         "L2_BOARD_RESOLVED_ROUND2",
         "L2_PENDING_NOTICE_DRAFT",
-        "L2_PENDING_REDACTION",
+        "L2_PENDING_UNIT_NOTIFY",
         "L2_PENDING_NOTICE_SIGN",
         "L2_PENDING_NOTICE_DISPATCH",
         "L2_CASE_CLOSED_NOTICE_SENT",
@@ -2412,7 +2349,7 @@
           (kase.l2CaseState || "INVESTIGATING") === "INVESTIGATING";
         const pastRound2 =
           ROUND2_OR_LATER_STATUS_CODES.indexOf(kase.statusCode) > -1;
-        return isInvestigating && pastRound2 ? "มติบอร์ด" : "มติเลขาธิการ";
+        return isInvestigating && pastRound2 ? "มติคณะกรรมการ ป.ป.ท." : "มติเลขาธิการ";
       }
 
       function resolutionBadge(item) {
@@ -2567,7 +2504,7 @@
           (s) => s.statusCode === kase.statusCode,
         );
         if (!step) return "";
-        return ` <span class="badge" style="background:#fef3c7; color:#92400e; border:1px solid #fde68a; font-weight:600;" title="อยู่ในสายเสนอมติต่อบอร์ด">${step.stepName}</span>`;
+        return ` <span class="badge" style="background:#fef3c7; color:#92400e; border:1px solid #fde68a; font-weight:600;" title="อยู่ในสายเสนอคณะกรรมการ ป.ป.ท.">${step.stepName}</span>`;
       }
 
       /* แบดจ์มติบอร์ด (บอร์ดเห็นชอบให้อุทธรณ์ / เห็นชอบไม่อุทธรณ์) — คู่กับสถานะ
@@ -2581,8 +2518,8 @@
         if (!kase || !kase.l9BoardDecision) return "";
         const isAppeal = kase.l9BoardDecision === "APPEAL";
         const label = isAppeal
-          ? "มติบอร์ดเห็นชอบให้อุทธรณ์"
-          : "มติบอร์ดเห็นชอบไม่อุทธรณ์";
+          ? "มติคณะกรรมการ ป.ป.ท. เห็นชอบให้อุทธรณ์"
+          : "มติคณะกรรมการ ป.ป.ท. เห็นชอบไม่อุทธรณ์";
         const bg = isAppeal ? "#dcfce7" : "#fee2e2";
         const fg = isAppeal ? "#15803d" : "#b91c1c";
         const border = isAppeal ? "#86efac" : "#fca5a5";
@@ -2600,7 +2537,7 @@
           (s) => s.statusCode === kase.statusCode,
         );
         if (!step) return "";
-        return ` <span class="badge" style="background:#fef3c7; color:#92400e; border:1px solid #fde68a; font-weight:600;" title="อยู่ในสายดำเนินการอุทธรณ์ (มติบอร์ด)">${step.stepName}</span>`;
+        return ` <span class="badge" style="background:#fef3c7; color:#92400e; border:1px solid #fde68a; font-weight:600;" title="อยู่ในสายดำเนินการอุทธรณ์ (มติคณะกรรมการ ป.ป.ท.)">${step.stepName}</span>`;
       }
 
       /* แบดจ์ชื่อขั้นตอนปัจจุบันของ Branch B (มติบอร์ดเห็นชอบไม่อุทธรณ์,
@@ -2614,7 +2551,7 @@
           (s) => s.statusCode === kase.statusCode,
         );
         if (!step) return "";
-        return ` <span class="badge" style="background:#fef3c7; color:#92400e; border:1px solid #fde68a; font-weight:600;" title="อยู่ในสายแจ้งความประสงค์ไม่อุทธรณ์ (มติบอร์ด)">${step.stepName}</span>`;
+        return ` <span class="badge" style="background:#fef3c7; color:#92400e; border:1px solid #fde68a; font-weight:600;" title="อยู่ในสายแจ้งความประสงค์ไม่อุทธรณ์ (มติคณะกรรมการ ป.ป.ท.)">${step.stepName}</span>`;
       }
 
       /* สีของป้ายอายุความ/SLA แทนสัญลักษณ์อีโมจิเดิม (แดง/เหลือง/เขียว)
@@ -2642,6 +2579,16 @@
           : "";
       }
 
+      /* เรื่องที่อยู่ในเส้นทางเสนอผู้บริหาร: ผู้ถือขั้นปัจจุบันได้ปุ่มดำเนินการ คนอื่นดูรายละเอียดได้อย่างเดียว */
+      function execActionButton(item, roleId, caseId) {
+        const route = ECMISExec.routeOf(item.raw || item);
+        if (!route) return "";
+        if (!ECMISExec.canAct(item.raw || item, roleId))
+          return `<button class="action-btn" onclick="viewCaseDetail('${caseId}')" title="ดูรายละเอียด">${svgEyeIcon}</button>`;
+        const title = { RECEIVE: "รับเรื่องและเลือกผู้เสนอ", PROPOSE: "เสนอเรื่อง", APPROVE: "ให้ความเห็นชอบ", CHAIR_SIGN: "บันทึกการลงนามของประธานกรรมการ ป.ป.ท." }[route.stage];
+        return `<a class="btn-action-primary" href="${ECMISExec.pageOf(route)}?id=${encodeURIComponent(caseId)}" title="${title}">ดำเนินการ</a>`;
+      }
+
       function act7ActionButton(item, roleId, caseId) {
         if (typeof ECMIS_ACT7_HELPERS === "undefined") return "";
         const act = ECMIS_ACT7_HELPERS.act7InboxAction(
@@ -2653,7 +2600,7 @@
         const title =
           act.linkId === "B6"
             ? "รับหนังสือแจ้งผลคำพิพากษา (รับคำพิพากษา)"
-            : "บันทึกผลพิจารณาของคณะกรรมการ ป.ป.ท. (bypass)";
+            : "บันทึกผลพิจารณาของคณะกรรมการ ป.ป.ท.";
         return `<button class="btn-action-primary" onclick="openAct7FromInbox('${caseId}', '${act.linkId}')" title="${title}">ดำเนินการ</button>`;
       }
 
@@ -2697,6 +2644,12 @@
         const caseId = item.id || item.caseNo;
         const statusCode = item.statusCode || "";
 
+        const execBtn = execActionButton(item, roleId, caseId);
+        if (execBtn) return execBtn;
+        if (roleId === "unit_admin" && Activity102.canUnitNotify(item.raw || item)) {
+          return `<a class="btn-action-primary" href="10-2-38-unit-admin-notify.html?id=${encodeURIComponent(caseId)}" title="ส่งหนังสือแจ้งผู้ยื่นคำขอ">ดำเนินการ</a>`;
+        }
+
         const act7Btn = act7ActionButton(item, roleId, caseId);
         if (act7Btn) return act7Btn;
 
@@ -2714,6 +2667,7 @@
           const appealBtn =
             (roleId === "admin_legal" ||
               roleId === "Kanda.R" ||
+              roleId === "district_admin" ||
               roleId === "case_bureau_admin") &&
             Activity102.canFileAppeal(item.raw || item)
               ? `<button class="btn-action-primary" style="margin-right:6px" onclick="fileAppealFromInbox('${caseId}')" title="ยื่นอุทธรณ์คำสั่งไม่อนุญาต/เปิดเผยบางส่วน">ยื่นอุทธรณ์</button>`
@@ -2727,6 +2681,8 @@
           typeof Activity103 !== "undefined" &&
           Activity103.isCourtCase(item)
         ) {
+          const signButton = ECMIS103Sign.inboxButton(item, roleId, svgEyeIcon);
+          if (signButton) return signButton;
           const nextPage3 = Activity103.ROUTES[statusCode];
           const nextStep3 = nextPage3
             ? Activity103.stepByPage(nextPage3)
@@ -2736,32 +2692,27 @@
           }
           const viewPage3 = nextPage3 || Activity103.VIEW_ROUTES[statusCode];
           const viewArg = viewPage3 ? `'${viewPage3}'` : "null";
-          return `<button class="action-btn" onclick="viewCourtCase('${caseId}', ${viewArg})" title="ดูรายละเอียดคดี (ดูอย่างเดียว)">${svgEyeIcon}</button>`;
+          return `<button class="action-btn" onclick="viewCourtCase('${caseId}', ${viewArg})" title="ดูรายละเอียดคดี (แสดงข้อมูลเท่านั้น)">${svgEyeIcon}</button>`;
+        }
+
+        const inquiryStep = ECMISInquiry.actionFor(item, roleId) || ECMISClosing.actionFor(item.raw || item, roleId);
+        if (inquiryStep) {
+          return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="${inquiryStep.action}">ดำเนินการ</button>`;
         }
 
         // 1. เจ้าหน้าที่ธุรการกองกฎหมาย (admin_legal / Kanda.R)
         if (roleId === "admin_legal" || roleId === "Kanda.R") {
           if (
             statusCode === "PENDING_ADMIN_OAG_VERDICT_INTAKE" ||
-            (statusCode === "DISPATCHED_TO_PROSECUTOR" &&
-              /* ฟิลด์ผลการพิจารณาอยู่ในระเบียนเคสจริง (item.raw) ไม่ได้คัดลอกมาในแถวตาราง */
-              ((item.raw || item).dispatchRecipientType ===
-                "attorney_general" ||
-                (item.raw || item).dispatchScenario === "case_disagreed" ||
-                String((item.raw || item).finalOpinionType || "").includes(
-                  "เห็นแย้ง",
-                )))
+            statusCode === "DISPATCHED_TO_PROSECUTOR"
           ) {
-            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="รับผลคำวินิจฉัย อสส. และ ส่งต่อ ผอ.กอง">ดำเนินการ</button>`;
-          }
-          if (statusCode === "PENDING_ADMIN_SIGNED_RECEIVE") {
-            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="ตรวจรับหนังสือลงนาม และ ส่งต่อนิติกร">ดำเนินการ</button>`;
+            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="ออกเลขรับและรับคำสั่งหรือคำวินิจฉัยของอัยการ">ดำเนินการ</button>`;
           }
           if (statusCode === "PENDING_FINAL_DISPATCH_ROUND2") {
-            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="ออกเลขส่งเสนอผู้บริหาร">ดำเนินการ</button>`;
+            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="ออกเลขส่งและเสนอประธานกรรมการ ป.ป.ท. ลงนาม">ดำเนินการ</button>`;
           }
           if (statusCode === "PENDING_DISPATCH") {
-            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="ออกเลขส่งและส่งต่อผู้บริหาร">ดำเนินการ</button>`;
+            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="ออกเลขส่งและเสนอคณะกรรมการ ป.ป.ท.">ดำเนินการ</button>`;
           }
           return `<button class="action-btn" onclick="viewCaseDetail('${caseId}')" title="ดูรายละเอียดสำนวน">${svgEyeIcon}</button>`;
         }
@@ -2769,13 +2720,13 @@
         // 2. ผอ.กองกฎหมาย (dir_legal / Napas.S)
         if (roleId === "dir_legal" || roleId === "Napas.S") {
           if (statusCode === "PENDING_DIRECTOR_OAG_VERDICT_REVIEW") {
-            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="ผอ.กอง ตรวจสอบคำวินิจฉัย อสส. และ สั่งการ">ดำเนินการ</button>`;
+            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="มอบหมาย ผอ.กลุ่มงานความเห็นแย้ง">ดำเนินการ</button>`;
           }
           if (statusCode === "PENDING_DIRECTOR_FINAL_REVIEW") {
-            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="ผอ.กองตรวจร่างหนังสือสมบูรณ์">ดำเนินการ</button>`;
+            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="พิจารณาลงนามหนังสือ">ดำเนินการ</button>`;
           }
           if (statusCode === "PENDING_DIRECTOR_APPROVAL") {
-            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="ตรวจพิจารณาร่างความเห็น">ดำเนินการ</button>`;
+            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="พิจารณาลงนามความเห็น">ดำเนินการ</button>`;
           }
           if (statusCode === "PENDING_DIRECTOR") {
             return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="มอบหมายกลุ่มงาน">ดำเนินการ</button>`;
@@ -2786,10 +2737,10 @@
         // 3. ผอ.กลุ่มงานความเห็นแย้ง (group_director / Arnon.C)
         if (roleId === "group_director" || roleId === "Arnon.C") {
           if (statusCode === "PENDING_GROUP_OAG_VERDICT_REVIEW") {
-            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="ผอ.กลุ่มงาน ตรวจสอบคำวินิจฉัย อสส. และ มอบหมายนิติกร">ดำเนินการ</button>`;
+            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="มอบหมายนิติกรดำเนินการ">ดำเนินการ</button>`;
           }
           if (statusCode === "PENDING_GROUP_FINAL_REVIEW") {
-            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="ผอ.กลุ่มงานตรวจร่างหนังสือสมบูรณ์">ดำเนินการ</button>`;
+            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="ตรวจร่างหนังสือ">ดำเนินการ</button>`;
           }
           if (statusCode === "PENDING_GROUP_REVIEW") {
             return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="ตรวจร่างความเห็น">ดำเนินการ</button>`;
@@ -2803,31 +2754,19 @@
         // 4. นิติกรเจ้าของสำนวน (legal_officer / Nattapol.B)
         if (roleId === "legal_officer" || roleId === "Nattapol.B") {
           if (statusCode === "PENDING_OFFICER_FINAL_NOTIFICATION") {
-            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="บันทึกผล และ แจ้งกองบริหารคดี">ดำเนินการ</button>`;
+            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="บันทึกผลคำวินิจฉัยชี้ขาด">ดำเนินการ</button>`;
           }
           if (
             statusCode === "PENDING_OFFICER_EXTERNAL_DISPATCH" ||
-            statusCode === "PENDING_OFFICER_FINAL_ACTION" ||
-            statusCode === "DISPATCHED_TO_PROSECUTOR"
+            statusCode === "PENDING_OFFICER_FINAL_ACTION"
           ) {
-            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="จัดส่งหนังสือให้อัยการ/อสส.">ดำเนินการ</button>`;
+            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="ส่งหนังสือถึงอัยการ">ดำเนินการ</button>`;
           }
           if (statusCode === "PENDING_OFFICER_FINAL_DOC") {
-            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="จัดทำหนังสือฉบับสมบูรณ์">ดำเนินการ</button>`;
+            return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="บันทึกผลมติและร่างหนังสือแจ้งผล">ดำเนินการ</button>`;
           }
           if (statusCode === "DRAFTING_OPINION") {
             return `<button class="btn-action-primary" onclick="handleCaseAction('${caseId}')" title="จัดทำความเห็น">ดำเนินการ</button>`;
-          }
-          return `<button class="action-btn" onclick="viewCaseDetail('${caseId}')" title="ดูรายละเอียดสำนวน">${svgEyeIcon}</button>`;
-        }
-
-        // 5. รองเลขาธิการ ป.ป.ท. (deputy_sg / Surapong.W)
-        if (roleId === "deputy_sg" || roleId === "Surapong.W") {
-          if (statusCode === "SUBMITTED_TO_EXEC_ROUND2") {
-            return `<button class="btn-action-primary" style="background:#15803d; border-color:#15803d;" onclick="signExecutiveRound2('${caseId}')" title="ผู้บริหารลงนามหนังสือฉบับสมบูรณ์"><i class="fa-solid fa-file-signature me-1"></i>ลงนาม</button>`;
-          }
-          if (statusCode === "PENDING_DEPUTY_SG") {
-            return `<button class="btn-action-primary" style="background:#15803d; border-color:#15803d;" onclick="signExecutiveRound1('${caseId}')" title="ผู้บริหารลงนามเสนอ คกก. ป.ป.ท."><i class="fa-solid fa-file-signature me-1"></i>ลงนาม</button>`;
           }
           return `<button class="action-btn" onclick="viewCaseDetail('${caseId}')" title="ดูรายละเอียดสำนวน">${svgEyeIcon}</button>`;
         }
@@ -2935,7 +2874,7 @@
  <th>ชื่อผู้ถูกกล่าวหา</th>
  <th>นิติกร</th>
  <th>สถานะ</th>
- <th>อายุความ / SLA</th>
+ <th>อายุความ / กรอบเวลา</th>
  <th style="text-align: center;">ดำเนินการ</th>
  </tr>`;
 
@@ -2971,7 +2910,7 @@
  <th>ผู้ร้องขอ</th>
  <th>นิติกร</th>
  <th>สถานะ</th>
- <th>อายุความ / SLA</th>
+ <th>อายุความ / กรอบเวลา</th>
  <th style="text-align: center;">ดำเนินการ</th>
  </tr>`;
 
@@ -3005,7 +2944,7 @@
  <th>ชื่อเรื่อง</th>
  <th>นิติกร</th>
  <th>สถานะ</th>
- <th>อายุความ / SLA</th>
+ <th>อายุความ / กรอบเวลา</th>
  <th style="text-align: center;">ดำเนินการ</th>
  </tr>`;
 
@@ -3017,7 +2956,7 @@
                     const isChild103 = !!(item.raw && item.raw.l3ParentCaseId);
                     return `
  <tr${isChild103 ? ' style="background:rgba(30,58,138,0.035);"' : ""}>
- <td>${isChild103 ? `<i class="fa-solid fa-turn-up fa-rotate-90 me-1" style="color:#94a3b8; font-size:0.85em;" title="เคสลูกของ ${item.raw.l3ParentCaseId}"></i>` : ""}<strong style="color:var(--text-title); font-family:monospace; font-size:1.02em;${isChild103 ? " margin-left:14px;" : ""}">${item.caseNo}</strong></td>
+ <td>${isChild103 ? `<i class="fa-solid fa-turn-up fa-rotate-90 me-1" style="color:#94a3b8; font-size:0.85em;" title="สำนวนย่อยของ ${item.raw.l3ParentCaseId}"></i>` : ""}<strong style="color:var(--text-title); font-family:monospace; font-size:1.02em;${isChild103 ? " margin-left:14px;" : ""}">${item.caseNo}</strong></td>
  <td>${item.lawNo && item.lawNo !== "-" ? `<span style="font-family:monospace; font-weight:600; color:#2563eb;">${item.lawNo}</span>` : '<span style="color:#94a3b8;">- ยังไม่ออกเลข -</span>'}</td>
  <td style="max-width:200px;">${renderSummonsBadge103(item)}</td>
  <td style="max-width:260px; white-space:normal; font-weight:500; color:var(--text-title);">${item.title}</td>

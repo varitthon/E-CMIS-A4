@@ -29,7 +29,7 @@
       act: "10.1, 10.2, 10.3",
       responsibilities:
         "รับทราบคำวินิจฉัยอัยการสูงสุด (ในกรณีเห็นแย้ง), ลงนามในมติการเปิดเผยข้อมูล, ลงนามในคำให้การ/คำชี้แจงต่อศาลปกครอง และหนังสือมอบอำนาจ",
-      note: "มีอำนาจตัดสินใจระดับบอร์ด หากบอร์ดมีมติเห็นแย้งกับอัยการ ต้องส่งเรื่องให้อัยการสูงสุดชี้ขาด",
+      note: "มีอำนาจตัดสินใจระดับคณะกรรมการ ป.ป.ท. หากคณะกรรมการ ป.ป.ท. มีมติเห็นแย้งกับอัยการ ต้องส่งเรื่องให้อัยการสูงสุดชี้ขาด",
       perms: ["view.all", "download", "sign.ruling", "vote"],
     },
 
@@ -45,7 +45,7 @@
       act: "10.2",
       responsibilities:
         "พิจารณาและให้ความเห็นเบื้องต้นเกี่ยวกับคำขอเปิดเผยข้อมูลข่าวสาร ก่อนเสนอเข้าที่ประชุมคณะกรรมการ ป.ป.ท.",
-      note: "กลั่นกรองเรื่องก่อนเสนอเข้าบอร์ดชุดใหญ่ (เฉพาะกิจกรรม 10.2 เท่านั้น)",
+      note: "กลั่นกรองเรื่องก่อนเสนอคณะกรรมการ ป.ป.ท. (เฉพาะคำขอเปิดเผยข้อมูลข่าวสาร)",
       perms: ["view.assigned", "download", "support.opinion"],
     },
 
@@ -60,7 +60,7 @@
       org: "สำนักงาน ป.ป.ท.",
       act: "10.1, 10.2, 10.3",
       responsibilities:
-        "พิจารณากลั่นกรองความเห็นของนิติกรก่อนเสนอบอร์ด และลงนามในหนังสือถึงอัยการ/ศาล",
+        "พิจารณากลั่นกรองความเห็นของนิติกรก่อนเสนอคณะกรรมการ ป.ป.ท. และลงนามในหนังสือถึงอัยการ/ศาล",
       note: 'สามารถมอบอำนาจให้รองเลขาธิการ ป.ป.ท. "ปฏิบัติราชการแทน" ลงนามแทนในงานคดีอาญาหรือคดีปกครองได้',
       perms: ["view.all", "download", "approve.general", "sign.general"],
     },
@@ -78,6 +78,32 @@
       note: "ได้รับมอบอำนาจเฉพาะกองงานที่ตนกำกับดูแลเท่านั้น",
       perms: ["view.all", "download", "approve.general"],
     },
+    {
+      id: "assist_sg",
+      login: "Thanakorn.P",
+      row: 6.1,
+      group: "คณะผู้บริหาร",
+      title: "ผู้ช่วยเลขาธิการ ป.ป.ท.",
+      name: "นายธนกร พิพัฒน์",
+      org: "สำนักงาน ป.ป.ท.",
+      act: "10.1, 10.2, 10.3",
+      responsibilities: "เสนอเรื่องของกองกฎหมายต่อคณะกรรมการ ป.ป.ท. เมื่อธุรการผู้บริหารเลือกให้เป็นผู้เสนอ",
+      note: "ทำหน้าที่เสนอเรื่องได้เช่นเดียวกับรองเลขาธิการและเลขาธิการ ผู้ใดผู้หนึ่ง",
+      perms: ["view.all", "download", "approve.general"],
+    },
+    {
+      id: "exec_admin",
+      login: "Orathai.M",
+      row: 6.2,
+      group: "คณะผู้บริหาร",
+      title: "เจ้าหน้าที่ธุรการผู้บริหาร",
+      name: "นางสาวอรทัย มั่นคง",
+      org: "สำนักงาน ป.ป.ท.",
+      act: "10.1, 10.2, 10.3",
+      responsibilities: "รับเรื่องที่กองกฎหมายเสนอ เลือกผู้เสนอเรื่อง และบันทึกผลการลงนามของประธานกรรมการ ป.ป.ท.",
+      note: "เลือกผู้เสนอเรื่องได้ 1 คน จากผู้ช่วยเลขาธิการ รองเลขาธิการ หรือเลขาธิการ",
+      perms: ["view.assigned", "download", "assign.work"],
+    },
 
     /* ── 4. กองบริหารคดี ───────────────────────────────────────────────── */
     /* 2026-10-27 ไม่มีขั้นงานใน flow — เข้าระบบเพื่อเพิ่มคำพิพากษาอย่างเดียว
@@ -92,7 +118,7 @@
       org: "กองบริหารคดี",
       act: "10.1",
       responsibilities: "บันทึก/เพิ่มคำพิพากษาในสารบบคำวินิจฉัย/คำพิพากษา",
-      note: "บทบาทนี้เพิ่มคำพิพากษาได้อย่างเดียว ไม่มีงานในขั้นตอนของกิจกรรมที่ 10",
+      note: "บทบาทนี้เพิ่มคำพิพากษาได้อย่างเดียว ไม่มีงานในขั้นตอนของกองกฎหมาย",
       perms: ["view.all", "download", "verdict.record"],
     },
 
@@ -102,13 +128,27 @@
       login: "Somchai.J",
       row: 8,
       group: "กอง/สำนักเจ้าของเรื่อง",
-      title: "นิติกร/นักสืบเจ้าของเรื่อง (เจ้าของสำนวนเดิม)",
+      title: "ผู้รับผิดชอบสำนวน",
       name: "นายสมชาย ใจซื่อ",
       org: "สนง. ป.ป.ท. เขต 1",
       act: "10.1, 10.2, 10.3",
       responsibilities:
         "ให้ข้อมูลข้อเท็จจริงประกอบการวิเคราะห์ความเห็นแย้ง, ให้ความเห็นประกอบการพิจารณาเปิดเผยข้อมูล และสนับสนุนข้อมูล/เอกสารในคดีปกครอง",
       note: "เจ้าของสำนวนเดิมมีสิทธิ์เข้าถึงเฉพาะสำนวนที่ตนเองรับผิดชอบ เพื่อเตรียมข้อมูลให้กองกฎหมาย",
+      perms: ["view.own", "download.own"],
+    },
+
+    {
+      id: "unit_admin",
+      login: "Suphawadi.K",
+      row: 8.1,
+      group: "กอง/สำนักเจ้าของเรื่อง",
+      title: "เจ้าหน้าที่ธุรการสำนัก/กองผู้รับผิดชอบสำนวน",
+      name: "นางสาวสุภาวดี แก้วกล้า",
+      org: "สำนัก/กองผู้รับผิดชอบสำนวน",
+      act: "10.2",
+      responsibilities: "ส่งหนังสือแจ้งผลการพิจารณาคำขอเปิดเผยข้อมูลข่าวสารให้ผู้ยื่นคำขอ และบันทึกหลักฐานการส่ง",
+      note: "รับเรื่องต่อจากธุรการกองกฎหมายเมื่อผลการพิจารณาเสร็จสิ้น",
       perms: ["view.own", "download.own"],
     },
 
@@ -144,7 +184,7 @@
       act: "10.1, 10.2, 10.3",
       responsibilities:
         "วิเคราะห์ข้อกฎหมาย/ข้อเท็จจริง, จัดทำบันทึกความเห็น (เห็นชอบ/เห็นแย้ง), ร่างคำให้การ/คำแก้อุทธรณ์คดีปกครอง และติดตามสถานะ/ผลคำพิพากษา",
-      note: "หากงานล้นมือ นิติกรกลุ่มงานอื่นอาจถูกมอบหมายให้ช่วยดำเนินการในคดีที่ไม่ซับซ้อนได้",
+      note: "หากมีปริมาณงานมาก นิติกรกลุ่มงานอื่นอาจได้รับมอบหมายให้ร่วมดำเนินการในคดีที่ไม่ซับซ้อนได้",
       perms: ["view.assigned", "download", "legal.opinion", "doc.generate"],
     },
     {
@@ -219,7 +259,7 @@
       act: "10.2",
       responsibilities:
         "วิเคราะห์ประเด็นกฎหมายและจัดทำรายงานความเห็นเสนอคณะอนุกรรมการพิจารณากลั่นกรองการเปิดเผยข้อมูลข่าวสาร, รวบรวมคำร้องบรรจุเข้าวาระการประชุม, นัดหมายคณะอนุกรรมการและจัดส่งเอกสารประกอบการประชุม, จัดทำผลมติและหนังสือแจ้งมติ",
-      note: "ลงนามในฐานะ \"อนุกรรมการและเลขานุการ คณะอนุกรรมการพิจารณากลั่นกรองการเปิดเผยข้อมูลข่าวสาร\" (เฉพาะกิจกรรม 10.2)",
+      note: "ลงนามในฐานะ \"อนุกรรมการและเลขานุการ คณะอนุกรรมการพิจารณากลั่นกรองการเปิดเผยข้อมูลข่าวสาร\" (เฉพาะคำขอเปิดเผยข้อมูลข่าวสาร)",
       perms: [
         "view.assigned",
         "download",
@@ -242,7 +282,7 @@
       act: "10.2",
       responsibilities:
         "พิจารณาเรื่องอุทธรณ์คำสั่งไม่เปิดเผยข้อมูลและมอบหมายกลุ่มงานบริหารติดตามคดี, พิจารณานำเรื่องเข้าที่ประชุมคณะกรรมการ ป.ป.ท.",
-      note: "ผู้บังคับบัญชาระดับผู้อำนวยการของกองบริหารคดี เฉพาะสายงานอุทธรณ์ (กิจกรรม 10.2)",
+      note: "ผู้บังคับบัญชาระดับผู้อำนวยการของกองบริหารคดี เฉพาะสายงานอุทธรณ์",
       perms: ["view.all", "download", "assign.work", "approve.general"],
     },
     {
@@ -256,7 +296,7 @@
       act: "10.2",
       responsibilities:
         "จัดทำวาระเสนอคณะอนุกรรมการวินิจฉัยอุทธรณ์, จัดทำบันทึกคำวินิจฉัยเสนอเข้าที่ประชุมคณะกรรมการ ป.ป.ท.",
-      note: "ทำหน้าที่เลขานุการของคณะอนุกรรมการวินิจฉัยอุทธรณ์โดยเฉพาะ (กิจกรรม 10.2)",
+      note: "ทำหน้าที่เลขานุการของคณะอนุกรรมการวินิจฉัยอุทธรณ์โดยเฉพาะ",
       perms: ["view.assigned", "download", "draft.doc", "manage.agenda"],
     },
     {
@@ -285,7 +325,7 @@
       act: "10.2",
       responsibilities:
         "จัดทำหนังสือแจ้งผลมติคณะกรรมการ ป.ป.ท. ต่อคำอุทธรณ์ และส่งสำเนามติให้เจ้าของสำนวน (sheet 7 แจ้งผลอุทธรณ์)",
-      note: "คนละคนกับ case_tracking_director (ผอ.กลุ่มงานบริหารติดตามคดี) — ทำหน้าที่เลขานุการธุรการของกลุ่มงานเดียวกัน เฉพาะขั้นตอนหลังบอร์ดมีมติ (docs/10-2-flow4-appeal-plan.md หัวข้อ 8)",
+      note: "คนละคนกับ case_tracking_director (ผอ.กลุ่มงานบริหารติดตามคดี) — ทำหน้าที่เลขานุการธุรการของกลุ่มงานเดียวกัน เฉพาะขั้นตอนหลังคณะกรรมการ ป.ป.ท. มีมติ (docs/10-2-flow4-appeal-plan.md หัวข้อ 8)",
       perms: ["view.assigned", "download", "draft.doc", "sign.own"],
     },
     {
@@ -311,13 +351,13 @@
       login: "Kittipong.D",
       row: 21,
       group: "เขต",
-      title: "เจ้าหน้าที่เขต",
+      title: "หน่วยงานในสังกัด",
       name: "นายกิตติพงษ์ ดูแลเขต",
       org: "สนง. ป.ป.ท. เขต 4",
       act: "10.2",
       responsibilities:
-        "รับเรื่องอุทธรณ์ที่ยื่นตรงที่เขตและบันทึกเข้าสู่ระบบ ส่งตรงถึงนิติกรเจ้าของสำนวนโดยไม่ผ่านกองบริหารคดี (sheet 6 อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล — สายเขต)",
-      note: "คนละคนกับ case_bureau_admin (ธุรการกองบริหารคดี, สายส่วนกลาง) — ทั้งสอง role ผลิตสถานะคนละค่ากัน ก่อนจะมาบรรจบที่นิติกรเจ้าของสำนวนจุดเดียวกัน",
+        "รับเรื่องอุทธรณ์ที่ยื่น ณ หน่วยงานในสังกัด บันทึกเข้าสู่ระบบ และส่งต่อธุรการกองบริหารคดี",
+      note: "คนละคนกับ case_bureau_admin (ธุรการกองบริหารคดี) ซึ่งรับเรื่องต่อจากบทบาทนี้",
       perms: ["view.assigned", "download", "assign.work"],
     },
   ];
@@ -472,13 +512,13 @@
     {
       k: "present.board",
       cat: "การประชุม",
-      label: "ชี้แจงต่อบอร์ดแทนนักสืบ (ชั้นไต่สวนเบื้องต้น)",
+      label: "ชี้แจงต่อคณะกรรมการ ป.ป.ท. แทนนักสืบ (ชั้นไต่สวนเบื้องต้น)",
       note: "ชีตแถว 10",
     },
     {
       k: "present.board.ruling",
       cat: "การประชุม",
-      label: "ชี้แจงต่อบอร์ดด้วยตนเอง (ชั้นวินิจฉัยชี้มูล)",
+      label: "ชี้แจงต่อคณะกรรมการ ป.ป.ท. ด้วยตนเอง (ชั้นวินิจฉัยชี้มูล)",
     },
     {
       k: "screen.vote",
@@ -676,7 +716,7 @@
      ไม่มีสถานะรองรับ "อยู่ในห้องประชุม" และ "มีมติแล้วแต่ยังไม่ล็อก PDF"
      ซึ่งเป็นสองจุดที่ EX-03 (เลื่อน/ถอนวาระ) และ EX-04 (องค์ประชุม) แตกออก */
     IN_MEETING: {
-      label: "อยู่ระหว่างประชุมบอร์ด",
+      label: "อยู่ระหว่างประชุมคณะกรรมการ ป.ป.ท.",
       cls: "st-review",
       owner: "board_sec",
     },
@@ -813,7 +853,7 @@
       actor: "chairman",
       ref: "G4→T11",
       guard: (k) => !!k.urgentCertified,
-      note: "สั่งบรรจุวาระด่วน — ต้องมีลายเซ็นรับรองของ ผอ.กบค. ก่อนเท่านั้น",
+      note: "สั่งบรรจุวาระด่วน — ต้องมีลายมือชื่อรับรองของ ผอ.กบค. ก่อนเท่านั้น",
     },
 
     /* ── T10 · T11 · T12 — อนุกลั่นกรองฯ → บรรจุวาระ ───────────────────── */
@@ -905,7 +945,7 @@
       event: "CLOSE_CASE",
       actor: "owner",
       ref: "G5 มติ 1/2",
-      note: "รับไว้ไต่สวน (ยิงกลับ กจ.5) หรือไม่รับไว้ไต่สวน (ปิดสำนวน)",
+      note: "รับไว้ไต่สวน (ส่งกลับ กจ.5) หรือไม่รับไว้ไต่สวน (ปิดสำนวน)",
     },
     {
       from: "RESOLVED",
@@ -974,7 +1014,7 @@
     { key: "chairman", label: "ประธานฯ สั่งการ", ref: "S4 · G4" },
     { key: "screening", label: "อนุกลั่นกรองฯ 1–8", ref: "S5 · S6" },
     { key: "agenda", label: "บรรจุวาระ", ref: "S7 · S8" },
-    { key: "resolution", label: "บอร์ดลงมติ", ref: "S9 · G5" },
+    { key: "resolution", label: "คณะกรรมการ ป.ป.ท. ลงมติ", ref: "S9 · G5" },
     { key: "order", label: "ออกคำสั่ง ม.24", ref: "S11" },
   ];
 
@@ -1570,7 +1610,7 @@
       reported: true,
       dueDate: "2569-05-15",
       boardOutcome:
-        "บอร์ดไม่มีมติเป็นอย่างอื่นภายใน 15 วัน — ถือว่ามีมติตามคำสั่งเลขาธิการฯ",
+        "คณะกรรมการ ป.ป.ท. ไม่มีมติเป็นอย่างอื่นภายใน 15 วัน — ถือว่ามีมติตามคำสั่งเลขาธิการฯ",
     },
     681523: {
       orderType: "REJECT",
@@ -1674,7 +1714,7 @@
       signer: "—",
       noticeDays: 15,
       noticeBasis:
-        "ม.32 — แจ้งผู้ถูกกล่าวหาไม่ช้ากว่า 15 วันนับแต่วันที่บอร์ดมีมติ",
+        "ม.32 — แจ้งผู้ถูกกล่าวหาไม่ช้ากว่า 15 วันนับแต่วันที่คณะกรรมการ ป.ป.ท. มีมติ",
       legalBasis: "ม.32",
     },
     {
@@ -2093,7 +2133,7 @@
 
           if (days <= 0) {
             notifications.push({
-              title: `สำนวนเกินกำหนดเวลา! (${cleanId})`,
+              title: `สำนวนเกินกำหนดเวลา (${cleanId})`,
               body: `สำนวน ${displayId} เกินกำหนดเวลาแล้ว ${Math.abs(days)} วัน`,
               time: "ด่วนที่สุด",
               icon: "fa-triangle-exclamation",
@@ -2155,21 +2195,21 @@
       notifications = [
         {
           title: "เสนอเรื่องใหม่",
-          body: "สำนวน คดี-10.1-2569/001 รอลงนามความเห็นแย้ง",
+          body: "สำนวน คดี-100001/2569 รอลงนามความเห็นแย้ง",
           time: "10 นาทีที่แล้ว",
           icon: "fa-user-check",
           cls: "bg-primary text-white",
         },
         {
           title: "คำขอเปิดเผยข้อมูล",
-          body: "คำร้อง-10.2-2569/014 เข้าสู่ระบบแล้ว",
+          body: "คำร้อง-100014/2569 เข้าสู่ระบบแล้ว",
           time: "1 ชม. ที่แล้ว",
           icon: "fa-envelope-open-text",
           cls: "bg-success text-white",
         },
         {
           title: "เตือนกรอบเวลาคดีปกครอง",
-          body: "คดีปกครอง-10.3-2569/002 เหลือเวลา 5 วัน",
+          body: "คดีปกครอง-100002/2569 เหลือเวลา 5 วัน",
           time: "2 ชม. ที่แล้ว",
           icon: "fa-clock",
           cls: "bg-warning text-dark",
@@ -2220,8 +2260,8 @@
                 : "";
               return `<li><a class="dropdown-item ${r.id === role.id ? "active" : ""}" href="#" data-role="${r.id}" ${up ? 'style="opacity:.72"' : ""}>
         <strong>${r.row}. ${r.title}</strong>${edit}
-        ${up ? '<span class="st st-draft ms-1" style="font-size:.6rem">นอกขอบเขต กจ.10</span>' : ""}
-        <small>${r.name} · ${r.org} · กิจกรรม ${r.act}</small>
+        ${up ? '<span class="st st-draft ms-1" style="font-size:.6rem">นอกขอบเขตงาน</span>' : ""}
+        <small>${r.name} · ${r.org}</small>
       </a></li>`;
             })
             .join(""),
@@ -2364,7 +2404,7 @@
     // Auto-wire AutoSave on forms with data-autosave attribute
     document.querySelectorAll("form[data-autosave]").forEach((f) => {
       const key = f.dataset.autosave || "draft_" + f.id;
-      initAutoSave(f.id, key, "คุณยังมีข้อมูลที่ไม่ได้บันทึก — ออกจากหน้านี้");
+      initAutoSave(f.id, key, "มีข้อมูลที่ยังไม่ได้บันทึก ต้องการออกจากหน้านี้");
     });
 
     // Skeleton loading: replace empty tables with shimmer, then resolve when JS fills them
@@ -3058,7 +3098,7 @@
       window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
       toastWarn(
-        "เบราว์เซอร์ของคุณไม่รองรับการพิมพ์ด้วยเสียง (Speech Recognition)",
+        "เบราว์เซอร์นี้ไม่รองรับการบันทึกข้อความด้วยเสียง",
       );
       return;
     }
@@ -3075,7 +3115,7 @@
       ta.hasAttribute("readonly") ||
       ta.hasAttribute("data-no-voice")
     ) {
-      toastWarn("ช่องนี้ไม่สามารถกรอกข้อมูลหรือพิมพ์ด้วยเสียงได้");
+      toastWarn("ช่องนี้ไม่สามารถกรอกข้อมูลหรือบันทึกข้อความด้วยเสียงได้");
       return;
     }
 
@@ -3096,12 +3136,12 @@
         btn.innerHTML = '<i class="fa-solid fa-microphone-slash"></i>';
       }
       if (indicator) indicator.style.display = "inline-flex";
-      toastOk("เริ่มต้นพิมพ์ด้วยเสียง... พูดได้เลยครับ/ค่ะ");
+      toastOk("เริ่มรับเสียงแล้ว กรุณาพูดข้อความ");
     };
 
     recognition.onerror = (e) => {
       console.error("Speech recognition error:", e.error);
-      toastWarn("การพิมพ์ด้วยเสียงขัดข้อง: " + e.error);
+      toastWarn("การบันทึกข้อความด้วยเสียงขัดข้อง: " + e.error);
       cleanupVoice(textareaId);
     };
 
@@ -3152,7 +3192,7 @@
       if (ta.hasAttribute("data-no-voice")) return;
       if (ta.id && !document.getElementById("voiceBtn-" + ta.id)) {
         const buttonHtml = `
-        <button type="button" class="btn btn-sm btn-outline-secondary voice-btn ms-2" id="voiceBtn-${ta.id}" title="พิมพ์ด้วยเสียง" style="border-radius: 50%; width: 28px; height: 28px; padding:0; display: inline-flex; align-items: center; justify-content: center;">
+        <button type="button" class="btn btn-sm btn-outline-secondary voice-btn ms-2" id="voiceBtn-${ta.id}" title="บันทึกข้อความด้วยเสียง" style="border-radius: 50%; width: 28px; height: 28px; padding:0; display: inline-flex; align-items: center; justify-content: center;">
           <i class="fa-solid fa-microphone"></i>
         </button>
         <span class="voice-indicator ms-2" id="voiceIndicator-${ta.id}" style="font-size:0.75rem; color: var(--ecmis-red); display:none;">
@@ -3302,7 +3342,7 @@
             el.dispatchEvent(new Event("input"));
           }
         });
-        toastOk("ดึงร่างข้อมูลที่บันทึกไว้อัตโนมัติแล้ว");
+        toastOk("นำร่างข้อมูลที่บันทึกอัตโนมัติมาแสดงแล้ว");
       } catch (e) {}
     }
 
@@ -3337,7 +3377,7 @@
     window.addEventListener("beforeunload", (e) => {
       if (modified) {
         e.preventDefault();
-        e.returnValue = warningText || "คุณยังมีข้อมูลที่ไม่ได้บันทึก";
+        e.returnValue = warningText || "มีข้อมูลที่ยังไม่ได้บันทึก";
         return e.returnValue;
       }
     });
@@ -3444,7 +3484,7 @@
       const boxes = checklist.querySelectorAll('input[type="checkbox"]');
       const allDone = Array.from(boxes).every((cb) => cb.checked);
       nextBtn.disabled = !allDone;
-      nextBtn.title = allDone ? "" : "กรุณาติ๊กรายการตรวจสอบให้ครบก่อน";
+      nextBtn.title = allDone ? "" : "กรุณาเลือกรายการตรวจสอบให้ครบถ้วน";
       if (allDone) nextBtn.classList.add("btn-save-pulse");
       else nextBtn.classList.remove("btn-save-pulse");
     }
@@ -3635,7 +3675,7 @@
         headBtn.type = "button";
         headBtn.className =
           "btn btn-sm btn-outline-secondary btn-doc-toggle btn-doc-toggle-header ms-2 no-print";
-        headBtn.title = "ซ่อน/แสดง เลย์เอาต์เอกสารฝั่งขวา";
+        headBtn.title = "ซ่อน/แสดง ส่วนแสดงเอกสารด้านขวา";
         headBtn.innerHTML =
           '<i class="fa-solid fa-eye-slash me-1"></i>ซ่อนเอกสาร';
         headBtn.addEventListener("click", () => setDocVisibility(!isHidden));

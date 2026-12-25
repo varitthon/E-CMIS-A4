@@ -1,5 +1,6 @@
 /* ECMIS 10.3 — หน้า "รับเรื่องเพิ่มเติม" (10-3-add-additional.html?id=&item=) 2026-10-22
-   นิติกรจัดทำเอกสารสด 2 แบบ (ตามฉบับจริง ref doc 4 / 5) → พิมพ์ → ลงนามจริง → แนบสแกน → ออกเลข → ส่งอัยการ
+   นิติกรจัดทำเอกสารสด 2 แบบ (ตามฉบับจริง ref doc 4 / 5) → ผอ.กลุ่มงาน → ผอ.กอง ตรวจในหน้าเดียวกัน (ส่งกลับ = นิติกร)
+   → นิติกรแนบฉบับลงนาม ออกเลข ส่งสำนักงานคดีปกครอง
      แบบ 4: บันทึกเสนอ (๑ ข้อเท็จจริง / ๒ ข้อเสนอ) + หนังสือถึงอัยการพิเศษฯ ลงนาม ผอ.กอง — เลขตั้งต้น ปป 0001/ (เลขกลาง)
      แบบ 5: บันทึกเสนอ (๑ เรื่องเดิม / ๒ ข้อเท็จจริง / ๓ ข้อเสนอ) + หนังสือถึงอธิบดีอัยการ ลงนามเลขาธิการ — ปป 0002/ (เลขกองกฎหมาย)
      ร่าง (ไม่บังคับ): คำให้การ / คำชี้แจงเพิ่มเติม แบบ ค.๓ (ECMIS103Docs.answer)
@@ -91,7 +92,7 @@
   const LABELS = { memo: "บันทึกเสนอ", answer: "ร่าง (ค.๓)", letter: "หนังสือนำส่งอัยการ" };
 
   const st = {
-    caseId: "", itemId: "", c: null, item: null, viewOnly: false, tpl: "4", active: "memo",
+    caseId: "", itemId: "", c: null, item: null, viewOnly: false, stage: "", tpl: "4", active: "memo",
     editors: {}, initialHTML: {}, viewers: {}, signed: { memo: "", answer: "", letter: "" },
     extra: [], copies: [], timer: null,
   };
@@ -133,6 +134,14 @@
     return out;
   }
 
+  /* ขั้นของผู้ใช้ปัจจุบัน: DRAFT จัดทำ · REVIEW ตรวจร่าง · SEND แนบฉบับลงนามและส่ง · "" ดูอย่างเดียว */
+  function stageOf(item, isView) {
+    if (isView || global.ECMIS103Additional.ownerOf(item) !== roleId()) return "";
+    if (item.status === "APPROVED") return "SEND";
+    return global.ECMIS103Additional.REVIEWS[item.status] ? "REVIEW" : "DRAFT";
+  }
+  function showsSigned() { return st.stage === "SEND" || st.item.status === "SENT"; }
+
   /* ---------------------------------------------------------------- form markup */
   function controlHTML(f) {
     const id = f[0];
@@ -140,7 +149,7 @@
     const x = f[3] || {};
     if (type === "select") return '<select id="' + id + '" class="form-control">' + x.map(function (o) { return '<option value="' + esc(o) + '">' + esc(o || "ไม่มี / ปกติ") + "</option>"; }).join("") + "</select>";
     if (type === "prefix") return '<select id="' + id + '" class="form-control font-monospace">' + PREFIXES.map(function (p) { return '<option value="' + p + '">' + p + (p === "ปป 0001/" ? " — เลขกลาง" : " — เลขกองกฎหมาย") + "</option>"; }).join("") + "</select>";
-    if (type === "docno") return '<input type="text" id="' + id + '" class="form-control font-monospace" data-doc-no="ปป 0001/" data-doc-no-date="' + x.date + '" />';
+    if (type === "docno") return '<input type="text" id="' + id + '" class="form-control font-monospace" data-doc-no="ปป 0001/" data-doc-no-date="' + x.date + '"' + filingAttrs(id) + " />";
     if (type === "date") return '<input type="date" id="' + id + '" class="form-control" lang="th-TH-u-ca-buddhist" />';
     if (type === "textarea") return '<textarea id="' + id + '" class="form-control" rows="3"></textarea>';
     if (type === "editor") {
@@ -168,9 +177,9 @@
       '<div class="l3-doc-pane" id="pane_' + key + '" data-doc="' + key + '"' + (key === "memo" ? "" : " hidden") + ">" +
       '<div class="l3-split l3-split--doc"><div class="l3-split-form l3-doc-form">' + rows + "</div>" +
       '<div id="preview_' + key + '"></div></div>' +
-      '<div class="l3-signed-upload"><div class="l3-signed-upload-head"><i class="fa-solid fa-file-signature text-primary"></i>' +
+      '<div class="l3-signed-upload' + (showsSigned() ? "" : " d-none") + '"><div class="l3-signed-upload-head"><i class="fa-solid fa-file-signature text-primary"></i>' +
       "<strong>ฉบับลงนามจริง — " + esc(LABELS[key]) + '</strong> <span style="color:#dc2626">*</span></div>' +
-      '<div class="l3-signed-upload-hint">ดาวน์โหลด/พิมพ์ร่างด้านบน → ลงนามด้วยหมึก → สแกนแล้วแนบไฟล์ที่นี่ (PDF / รูปภาพ)</div>' +
+      '<div class="l3-signed-upload-hint">ดาวน์โหลดหรือพิมพ์เอกสารด้านบน ลงนามด้วยหมึก แล้วแนบไฟล์สแกน (PDF / รูปภาพ)</div>' +
       '<div class="l3-upload-box" id="signedBox_' + key + '"><input type="file" accept=".pdf,.png,.jpg,.jpeg" data-signed="' + key + '" /></div>' +
       '<div id="signedFile_' + key + '"></div></div></div>'
     );
@@ -319,6 +328,17 @@
     if (!on && st.active === "answer") showDocTab("memo");
   }
 
+  const FILING = {
+    m_docNo: { folder: "บันทึกเสนอผู้บริหาร", name: "บันทึกเสนอเอกสารเพิ่มเติม", to: "" },
+    l_docNo: { folder: "หนังสือส่งพนักงานอัยการ", name: "หนังสือนำส่งเอกสารเพิ่มเติม", to: "พนักงานอัยการ" },
+  };
+
+  /* แฟ้ม/ชื่อเอกสารใต้ช่องเลข (ecmis-doc-file.js) */
+  function filingAttrs(id) {
+    const f = FILING[id];
+    return ' data-doc-file="send" data-doc-file-folder="' + f.folder + '" data-doc-file-name="' + f.name + '" data-doc-file-to-text="' + f.to + '"';
+  }
+
   function applyPrefix(key) {
     const input = $(key + "_docNo");
     const prefix = val(key + "_prefix");
@@ -370,6 +390,7 @@
       : st.viewOnly ? '<div class="read-box l3-optional">ไม่มีเอกสารแนบ</div>' : "";
     $("signedBox_" + key).classList.toggle("d-none", !!name || st.viewOnly);
     const s = $("tabState_" + key);
+    s.classList.toggle("d-none", !showsSigned());
     s.classList.toggle("is-done", !!name);
     s.innerHTML = name ? '<i class="fa-solid fa-circle-check"></i>' : '<i class="fa-solid fa-circle-exclamation"></i>';
     s.title = name ? "แนบฉบับลงนามจริงแล้ว" : "ยังไม่แนบฉบับลงนามจริง";
@@ -446,19 +467,29 @@
     global.Swal.fire({ toast: true, position: "top-end", icon: "success", title: "บันทึกร่างแล้ว " + now, showConfirmButton: false, timer: 2200 });
   }
 
-  function validate() {
+  function firstEmpty(req) {
+    const hit = req.find(function (r) { return !val(r[0]).trim(); });
+    return hit ? hit[1] : "";
+  }
+
+  function validateDraft() {
     const useDraft = $("in_useDraft").checked;
-    const req = [
-      ["m_division", "ส่วนราชการ (บันทึกเสนอ)"], ["m_docNo", "ที่ — ออกเลข (บันทึกเสนอ)"], ["m_docDate", "วันที่ (บันทึกเสนอ)"],
-      ["m_subject", "เรื่อง (บันทึกเสนอ)"], ["m_to", "เรียน (บันทึกเสนอ)"],
-      ["l_docNo", "ที่ — ออกเลข (หนังสือนำส่ง)"], ["l_docDate", "วันที่ (หนังสือนำส่ง)"], ["l_subject", "เรื่อง (หนังสือนำส่ง)"], ["l_to", "เรียน (หนังสือนำส่ง)"],
-    ].concat(useDraft ? [["a_respondentNo", "ผู้ถูกฟ้องคดีที่ (ร่าง)"], ["a_court", "ศาล (ร่าง)"], ["a_blackNo", "คดีหมายเลขดำ (ร่าง)"], ["a_date", "วันที่ (ร่าง)"], ["a_meName", "ข้าพเจ้า (ร่าง)"], ["a_submitType", "ขอยื่น (ร่าง)"]] : []);
-    for (let i = 0; i < req.length; i++) if (!val(req[i][0]).trim()) return req[i][1];
+    const missing = firstEmpty([
+      ["m_division", "ส่วนราชการ (บันทึกเสนอ)"], ["m_docDate", "วันที่ (บันทึกเสนอ)"], ["m_subject", "เรื่อง (บันทึกเสนอ)"], ["m_to", "เรียน (บันทึกเสนอ)"],
+      ["l_docDate", "วันที่ (หนังสือนำส่ง)"], ["l_subject", "เรื่อง (หนังสือนำส่ง)"], ["l_to", "เรียน (หนังสือนำส่ง)"],
+    ].concat(useDraft ? [["a_respondentNo", "ผู้ถูกฟ้องคดีที่ (ร่าง)"], ["a_court", "ศาล (ร่าง)"], ["a_blackNo", "คดีหมายเลขดำ (ร่าง)"], ["a_date", "วันที่ (ร่าง)"], ["a_meName", "ข้าพเจ้า (ร่าง)"], ["a_submitType", "ขอยื่น (ร่าง)"]] : []));
+    if (missing) return missing;
     if (!editorText("m_s1")) return "เนื้อความหัวข้อ 1 (บันทึกเสนอ)";
     if (!editorText("l_body")) return "เนื้อความ (หนังสือนำส่ง)";
-    if (useDraft && !editorText("a_body")) return "เนื้อความ (ร่าง)";
-    const need = useDraft ? DOC_KEYS : ["memo", "letter"];
-    for (let i = 0; i < need.length; i++) if (!st.signed[need[i]]) return "แนบฉบับลงนามจริง — " + LABELS[need[i]];
+    return useDraft && !editorText("a_body") ? "เนื้อความ (ร่าง)" : "";
+  }
+
+  function validateSend() {
+    const missing = firstEmpty([["m_docNo", "ที่ — ออกเลข (บันทึกเสนอ)"], ["l_docNo", "ที่ — ออกเลข (หนังสือนำส่ง)"]]);
+    if (missing) return missing;
+    const need = $("in_useDraft").checked ? DOC_KEYS : ["memo", "letter"];
+    const unsigned = need.find(function (k) { return !st.signed[k]; });
+    if (unsigned) return "แนบฉบับลงนามจริง — " + LABELS[unsigned];
     const m = val("in_sendMethod");
     if (!m) return "วิธีการจัดส่ง";
     if (m === "post" && !val("in_sentDate")) return "วันที่ส่ง";
@@ -467,14 +498,71 @@
     return "";
   }
 
+  /* นิติกรเสนอร่าง → ผอ.กลุ่มงานคดี */
+  function submitDraft() {
+    const missing = validateDraft();
+    if (missing) return warn("ข้อมูลไม่ครบถ้วน", "กรุณากรอก: " + missing);
+    global.Swal.fire({
+      icon: "question", title: "ยืนยันเสนอ ผอ.กลุ่มงานคดี", text: "เสนอร่างเอกสารเรื่องเพิ่มเติมให้ตรวจและพิจารณาลงนาม",
+      showCancelButton: true, confirmButtonText: "ยืนยันเสนอ", cancelButtonText: "ยกเลิก", confirmButtonColor: "#16a34a", cancelButtonColor: "#64748b",
+    }).then(function (res) {
+      if (!res.isConfirmed) return;
+      global.ECMIS103Additional.saveItem(st.caseId, nextItem({ status: "GROUP_REVIEW", sendBack: null, reviews: {} }));
+      finish("เสนอ ผอ.กลุ่มงานคดีเรียบร้อยแล้ว", "");
+    });
+  }
+
+  function finish(title, text) {
+    global.Swal.fire({ icon: "success", title: title, text: text, timer: 1900, showConfirmButton: false })
+      .then(function () { location.href = "01-work-inbox.html"; });
+  }
+
+  /* ผอ.กลุ่มงานคดี / ผอ.กองกฎหมาย: ตรวจร่างและพิจารณาลงนาม (การ์ดผลการพิจารณากลาง) */
+  function mountReview() {
+    const A = global.ECMIS103Additional;
+    const isGroup = st.item.status === "GROUP_REVIEW";
+    $("btnSend").removeAttribute("onclick");
+    $("btnSend").innerHTML = '<i class="fa-solid fa-circle-check me-1"></i>' + (isGroup ? "ลงนามและเสนอ ผอ.กองกฎหมาย" : "ลงนามและส่งนิติกร");
+    global.ECMISReviewDecision.mount({
+      button: "#btnSend",
+      approveTitle: "เห็นชอบ",
+      approveSub: isGroup ? "ลงนาม และเสนอ ผอ.กองกฎหมาย" : "ลงนาม และส่งนิติกรดำเนินการส่งสำนักงานคดีปกครอง",
+      sendBackTitle: "ส่งกลับนิติกร",
+      sendBackSub: "แก้ไขร่างเอกสาร",
+      hideOnSendBack: ["in_reviewNotes"],
+      onApprove: function () {
+        global.ECMIS103.confirmRecord({}, function (image) {
+          A.review(st.caseId, st.itemId, "APPROVE", val("in_reviewNotes").trim(), image);
+          finish("ลงนามเรียบร้อยแล้ว", isGroup ? "เสนอ ผอ.กองกฎหมายแล้ว" : "ส่งนิติกรผู้รับผิดชอบสำนวนแล้ว");
+        });
+      },
+      onSendBack: function (reason) { A.review(st.caseId, st.itemId, "RETURN", reason); },
+      doneText: "ส่งร่างกลับให้นิติกรแก้ไขแล้ว",
+    });
+    $("reviewBody").appendChild(document.querySelector(".rd-panel"));
+  }
+
+  function renderReviews() {
+    const r = st.item.reviews || {};
+    const back = st.item.sendBack;
+    const E = global.ECMIS103;
+    $("sendBackNotice").classList.toggle("d-none", !back);
+    if (back) $("f_sendBack").innerHTML = "<strong>" + esc(back.by) + " ส่งกลับให้แก้ไข</strong> " + esc(back.at) + "<br />เหตุผล: " + esc(back.reason);
+    $("reviewedCard").classList.toggle("d-none", !r.group);
+    ["group", "director"].forEach(function (k) {
+      E.setText("f_review_" + k, r[k] ? r[k].by + " เมื่อ " + global.Activity10.formatDisplayDate(r[k].at) + " · ความเห็น: " + r[k].notes : "-");
+    });
+  }
+
   function submitSend() {
-    if (st.viewOnly) return;
-    const missing = validate();
+    if (st.stage === "DRAFT") return submitDraft();
+    if (st.stage !== "SEND") return;
+    const missing = validateSend();
     if (missing) return warn("ข้อมูลไม่ครบถ้วน", "กรุณากรอก/แนบ: " + missing);
     const s = sendInfo();
     global.Swal.fire({
       icon: "question",
-      title: "ยืนยันส่งพนักงานอัยการ?",
+      title: "ยืนยันส่งสำนักงานคดีปกครอง",
       html: '<div class="emd-summary">' +
         "<p><strong>เรื่อง:</strong> " + esc(global.ECMIS103Additional.typeLabel(st.item)) + " (" + esc(st.item.orderNo) + ")</p>" +
         "<p><strong>บันทึกเสนอ:</strong> " + esc(val("m_docNo")) + " · <strong>หนังสือนำส่ง:</strong> " + esc(val("l_docNo")) + "</p>" +
@@ -488,7 +576,7 @@
     }).then(function (res) {
       if (!res.isConfirmed) return;
       global.ECMIS103.openSignatureModal(
-        { title: "ลงนามยืนยันส่งเอกสารเพิ่มเติมถึงพนักงานอัยการ", signer: global.ECMIS103.signerLabel(WORK_ROLE), certId: "PACC-CASELEGAL-2569-103A" },
+        { title: "ลงนามยืนยันส่งเอกสารเพิ่มเติมถึงสำนักงานคดีปกครอง", signer: global.ECMIS103.signerLabel(WORK_ROLE), certId: "PACC-CASELEGAL-2569-103A" },
         function (image) {
           global.ECMIS103Additional.saveItem(st.caseId, nextItem({
             status: "SENT",
@@ -496,7 +584,8 @@
             memoDocNo: val("m_docNo"),
             letterDocNo: val("l_docNo"),
           }));
-          global.Swal.fire({ icon: "success", title: "ส่งพนักงานอัยการแล้ว", text: "ปิดเรื่องเพิ่มเติมเรียบร้อย — คดีหลักดำเนินต่อตามเดิม", timer: 2000, showConfirmButton: false })
+          if (global.ECMISDocFile) global.ECMISDocFile.commitAll(st.caseId, "additional");
+          global.Swal.fire({ icon: "success", title: "ส่งสำนักงานคดีปกครองแล้ว", text: "ปิดเรื่องเพิ่มเติมเรียบร้อย คดีหลักดำเนินต่อตามเดิม", timer: 2000, showConfirmButton: false })
             .then(function () { location.href = backUrl(); });
         },
       );
@@ -532,7 +621,7 @@
     E.setText("f_itemOrderNo", it.orderNo);
     E.setText("f_itemOrderDate", it.orderDate ? E.formatThaiDate(it.orderDate) : "-");
     E.setText("f_itemDue", it.dueDate ? E.formatThaiDate(it.dueDate) : "-");
-    E.setText("f_itemBy", (it.recordedBy || "-") + " เมื่อ " + (it.recordedAt || "-"));
+    E.setText("f_itemBy", (it.recordedBy || "-") + " เมื่อ " + global.Activity10.formatDisplayDate(it.recordedAt));
     E.setText("f_itemNote", it.note || "-");
     E.renderAttachments("f_itemFiles", it.files);
     $("f_itemExtra").innerHTML = global.ECMIS103Additional.extraFieldsHTML(it.extraFields);
@@ -570,6 +659,8 @@
     applyPrefix("m");
     applyPrefix("l");
     if (global.ECMISDocNo) global.ECMISDocNo.attachAll($("docPanes"));
+    if (global.ECMISDocFile) global.ECMISDocFile.attachAll();
+    if (global.ThaiDatePicker) global.ThaiDatePicker.enhanceAll($("docPanes"));
     ["m", "l"].forEach(function (k) { $(k + "_prefix").addEventListener("change", function () { applyPrefix(k); scheduleRender(); }); });
 
     const black = st.c.blackCaseNo || "";
@@ -582,7 +673,7 @@
       if (e.target.dataset && e.target.dataset.signed) return onSignedChange(e);
       scheduleRender();
     });
-    if (st.viewOnly) document.querySelectorAll("#docPanes input, #docPanes select, #docPanes textarea").forEach(function (el) { el.disabled = true; });
+    lockDocs();
 
     const ids = [];
     DOC_KEYS.forEach(function (k) { editorIds(k).forEach(function (id) { ids.push(id); }); });
@@ -591,21 +682,38 @@
         toolbarId: "tb_" + id, initialHTML: eds[id] || "", placeholder: "พิมพ์ข้อความ...", onUpdate: scheduleRender,
       }).then(function (ed) {
         st.editors[id] = ed;
-        if (ed && st.viewOnly) ed.setEditable(false);
+        if (ed && st.stage !== "DRAFT") ed.setEditable(false);
       });
     })).then(renderPreview);
     renderPreview();
   }
 
+  /* แก้ร่างได้เฉพาะขั้นจัดทำ · ขั้นส่งแก้ได้เฉพาะเลขหนังสือและไฟล์ลงนาม */
+  function lockDocs() {
+    if (st.stage === "DRAFT") return;
+    const open = st.stage === "SEND" ? ["m_docNo", "l_docNo"] : [];
+    document.querySelectorAll("#docPanes input:not([type=file]), #docPanes select, #docPanes textarea").forEach(function (el) {
+      if (open.indexOf(el.id) < 0 && !el.closest(".df-box")) el.disabled = true;
+    });
+    document.querySelectorAll("#tplGrid input, #in_useDraft").forEach(function (el) { el.disabled = true; });
+  }
+
+  function applyStage() {
+    $("sendCard").classList.toggle("d-none", !showsSigned());
+    $("reviewCard").classList.toggle("d-none", st.stage !== "REVIEW");
+    document.querySelector("#actionBar [onclick^=saveDraftAll]").classList.toggle("d-none", st.stage === "REVIEW");
+    if (st.stage === "DRAFT") $("btnSend").innerHTML = '<i class="fa-solid fa-paper-plane me-1"></i>เสนอ ผอ.กลุ่มงานคดี';
+    if (st.stage === "REVIEW") mountReview();
+  }
+
   function applyViewMode() {
-    if (!st.viewOnly) return;
+    if (st.stage) return;
     const it = st.item;
     $("viewModeNotice").classList.remove("d-none");
     $("f_viewText").innerHTML = it.status === "SENT"
-      ? "<strong>ส่งพนักงานอัยการแล้ว (ดูอย่างเดียว)</strong><br />โดย " + esc((it.send || {}).sentBy || "-") + " เมื่อ " + esc((it.send || {}).sentAt || "-")
-      : "<strong>ดูอย่างเดียว</strong> — นิติกรเจ้าของสำนวนเป็นผู้จัดทำเรื่องเพิ่มเติม";
+      ? "<strong>ส่งสำนักงานคดีปกครองแล้ว (แสดงข้อมูลเท่านั้น)</strong><br />โดย " + esc((it.send || {}).sentBy || "-") + " เมื่อ " + esc((it.send || {}).sentAt || "-")
+      : "<strong>แสดงข้อมูลเท่านั้น</strong> " + esc((global.ECMIS103Additional.STATUS[it.status] || {}).label || "");
     document.querySelectorAll("#tplGrid input, #in_useDraft, #sendCard input, #sendCard select, #sendCard textarea").forEach(function (el) { el.disabled = true; });
-    ["extraBox", "copyBox"].forEach(function (id) { $(id).classList.add("d-none"); });
     document.querySelectorAll("#actionBar .btn-primary, #actionBar .btn-secondary:not(#btnBack)").forEach(function (b) { b.classList.add("d-none"); });
   }
 
@@ -623,7 +731,8 @@
       $("pageBody").classList.add("d-none");
       return;
     }
-    st.viewOnly = q.get("view") === "1" || roleId() !== WORK_ROLE || st.item.status === "SENT";
+    st.stage = stageOf(st.item, q.get("view") === "1");
+    st.viewOnly = st.stage !== "DRAFT" && st.stage !== "SEND";
     st.tpl = st.item.template || "4";
     st.extra = (st.item.extraFiles || []).slice();
     setTemplate(st.tpl, false);
@@ -645,7 +754,10 @@
         readOnly: st.viewOnly,
       });
     }
+    renderReviews();
+    applyStage();
     applyViewMode();
+    if (st.viewOnly) ["extraBox", "copyBox"].forEach(function (id) { $(id).classList.add("d-none"); });
   }
 
   document.addEventListener("DOMContentLoaded", init);

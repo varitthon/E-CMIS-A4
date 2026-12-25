@@ -72,7 +72,7 @@
     return (
       '<div class="dir-assign-lawyer' + (hasDeadline ? " form-grid-2" : "") + '" hidden>' +
       '<div class="form-group"><label for="dir_assign_lawyer">มอบหมายนิติกรผู้รับผิดชอบสำนวน <span style="color:#dc2626">*</span></label>' +
-      '<select id="dir_assign_lawyer" class="form-control" style="font-weight:600;color:#1e3a8a">' + options + "</select></div>" +
+      '<select id="dir_assign_lawyer" data-workload class="form-control" style="font-weight:600;color:#1e3a8a">' + options + "</select></div>" +
       deadline +
       "</div>"
     );
@@ -105,13 +105,14 @@
       '<div class="form-group"><label>รูปแบบการมอบหมาย <span style="color:#dc2626">*</span></label>' +
       '<div class="dir-assign-grid" role="radiogroup" aria-label="รูปแบบการมอบหมาย">' +
       card(MODE_GROUP, "fa-users", "ส่งต่อ ผอ.กลุ่มงาน", groupName + " มอบหมายนิติกรต่อ", true) +
-      card(MODE_LAWYER, "fa-user-pen", "มอบหมายนิติกรโดยตรง", "ข้ามขั้น ผอ.กลุ่มงานมอบหมาย — ผอ.กลุ่มงานตรวจร่างตามเดิม", false) +
+      card(MODE_LAWYER, "fa-user-pen", "มอบหมายนิติกรโดยตรง", "ไม่ผ่านขั้นตอนมอบหมายของ ผอ.กลุ่มงาน ทั้งนี้ ผอ.กลุ่มงานยังคงตรวจร่างตามปกติ", false) +
       "</div></div>" +
       lawyerBlock(state.opts);
     root.querySelectorAll('input[name="dir_assign_mode"]').forEach(function (input) {
       input.addEventListener("change", function () { setMode(input.value); });
     });
     setMode(MODE_GROUP);
+    if (global.ECMISWorkload) global.ECMISWorkload.attachAll();
   }
 
   function value() {

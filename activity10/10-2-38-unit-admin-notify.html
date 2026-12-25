@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      ธุรการสำนัก/กอง ส่งหนังสือแจ้งผู้ยื่นคำขอ | E-CMIS
+    </title>
+    <link rel="icon" type="image/png" href="pacc_logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
+    <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
+    <link rel="stylesheet" href="assets/ecmis-modal.css" />
+    <link rel="stylesheet" href="assets/ecmis-10-2.css?v=20261225_memo" />
+
+    <style>
+      h1, h2, h3, h4, h5, h6, .brand, .topbar { font-family: 'Prompt', sans-serif; }
+      .menu li a i { font-size: 1.1em; width: 20px; text-align: center; }
+      .user-profile-top:hover { background: rgba(0,0,0,0.04); }
+      .content { padding: 20px 24px; max-width: 1300px; margin: 0 auto; width: 100%; }
+
+      .stepper-card { background: var(--bg-card); border-radius: 10px; border: 1px solid var(--border-color); padding: 18px 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.02); overflow-x: auto; }
+      .stepper { display: flex; justify-content: flex-start; align-items: flex-start; position: relative; min-width: 900px; gap: 2px; }
+      .stepper::before { content: ''; position: absolute; top: 18px; left: 30px; right: 30px; height: 2px; background: var(--border-color); z-index: 1; }
+      .stepper-row-label { font-size: 0.78em; font-weight: 700; color: var(--text-title); margin: 0 0 10px 2px; display: flex; align-items: center; gap: 6px; }
+      .stepper-row-label:not(:first-child) { margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--border-color); }
+      .step-item { display: flex; flex-direction: column; align-items: center; position: relative; z-index: 2; flex: 0 0 92px; }
+      .step-circle { width: 36px; height: 36px; border-radius: 50%; background: var(--bg-body); border: 2px solid var(--border-color); color: #64748b; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9em; margin-bottom: 6px; }
+      .step-item.active .step-circle { background: #1e3a8a; border-color: #1e3a8a; color: #fff; box-shadow: 0 0 0 4px rgba(30,58,138,0.2); }
+      .step-item.completed .step-circle { background: #16a34a; border-color: #16a34a; color: #fff; }
+      .step-label { font-size: 0.72em; color: #64748b; text-align: center; white-space: normal; word-break: break-word; line-height: 1.3; padding: 0 2px; }
+      .step-item.active .step-label { color: var(--text-title); font-weight: 700; }
+
+      .form-card { background: var(--bg-card); border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.02); overflow: hidden; }
+      .form-card-header { padding: 14px 20px; background: var(--bg-card); border-bottom: 1px solid var(--border-color); font-weight: 700; color: var(--text-title); display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 1.05em; }
+      .form-card-body { padding: 20px; }
+
+      .form-group { display: flex; flex-direction: column; margin-bottom: 16px; }
+      .form-group:last-child { margin-bottom: 0; }
+      .form-group label { font-size: 0.88em; font-weight: 600; color: var(--text-title); margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; }
+      .form-control { width: 100%; padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 6px; outline: none; font-size: 0.9em; background-color: var(--bg-card); color: var(--text-title); }
+      textarea.form-control { height: auto; resize: vertical; padding: 10px 12px; }
+
+      .form-actions { padding: 16px 20px; background: var(--bg-card); border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; border-radius: 10px; margin-bottom: 20px; }
+      .btn { padding: 0 20px; border-radius: 6px; border: none; font-size: 0.9em; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 38px; white-space: nowrap; text-decoration: none; }
+      .btn-primary { background: #1e3a8a; color: #fff; }
+      .btn-primary:hover { background: #1e293b; color: #fff; }
+      .btn-secondary { background: var(--bg-body); color: var(--text-title); border: 1px solid var(--border-color); }
+      .btn-secondary:hover { background: var(--border-color); color: var(--text-title); }
+
+      .badge { padding: 4px 10px; border-radius: 12px; font-size: 0.8em; font-weight: 600; display: inline-block; white-space: nowrap; }
+      .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+      @media (max-width: 720px) { .form-grid-2 { grid-template-columns: 1fr; } }
+      .d-none { display: none !important; }
+    </style>
+    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
+  </head>
+  <body>
+
+    <div class="main">
+      <div class="topbar">
+        <div class="topbar-left">
+          <button class="btn-toggle-menu" onclick="toggleSidebar()" title="ซ่อน/แสดงเมนู"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+          <div class="breadcrumb">
+            <span><i class="fa-solid fa-house" aria-hidden="true"></i> หน้าแรก</span> / <span>คำขอเปิดเผยข้อมูลข่าวสาร</span> /
+            <span style="color: var(--text-title); font-weight: 600">ธุรการสำนัก/กอง ส่งหนังสือแจ้งผู้ยื่นคำขอ</span>
+          </div>
+        </div>
+
+        <div class="top-controls">
+          <div class="font-sizer" title="ปรับขนาดตัวอักษร">
+            <button class="ctrl-btn" onclick="changeFontSize(-1)">A-</button>
+            <button class="ctrl-btn" onclick="changeFontSize(0)">A</button>
+            <button class="ctrl-btn" onclick="changeFontSize(1)">A+</button>
+          </div>
+          <div class="icon-btn-group">
+            <button class="circle-icon-btn" onclick="toggleTheme()" id="themeBtn" title="สลับโหมดสี"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+            <div class="circle-icon-btn" title="การแจ้งเตือน"><i class="fa-solid fa-bell" aria-hidden="true"></i><span class="noti-badge">2</span></div>
+          </div>
+          <div class="user-profile-top" onclick="toggleProfileDropdown(event)" title="ข้อมูลผู้เข้าใช้ระบบและออกจากระบบ">
+            <div class="avatar" id="userAvatar">-</div>
+            <div class="user-info">
+              <span class="user-name" id="userName">-</span>
+              <span class="user-role" id="userRoleTitle">-</span>
+            </div>
+            <i class="fa-solid fa-chevron-down ms-1" style="font-size: 0.72rem; color: #64748b"></i>
+            <div class="profile-dropdown-menu" id="profileDropdown" onclick="event.stopPropagation()">
+              <div class="profile-dropdown-header">ข้อมูลผู้เข้าใช้ระบบ</div>
+              <div class="profile-dropdown-body">
+                <div class="profile-card">
+                  <span class="profile-card-name" id="profileCardName">-</span>
+                  <span class="profile-card-title" id="profileCardTitle">-</span>
+                  <span class="profile-card-org" id="profileCardOrg">-</span>
+                </div>
+                <span class="profile-note"><i class="fa-solid fa-circle-info me-1"></i>หากต้องการเปลี่ยนบทบาท กรุณาออกจากระบบแล้วเข้าสู่ระบบใหม่</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div id="noCaseNotice" class="l2-note l2-note-warn d-none">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <div><strong>ไม่มีเรื่องในขั้นตอนนี้</strong><br />กลับไปที่<a href="01-work-inbox.html">รายการงาน</a>เพื่อเลือกเรื่องอื่น</div>
+        </div>
+
+        <div id="pageBody">
+          <div class="form-card" data-prev-step="ข้อมูลคำขอและผลการพิจารณา">
+            <div class="form-card-header"><span><i class="fa-solid fa-folder-open text-primary me-2"></i>ข้อมูลคำขอและผลการพิจารณา</span></div>
+            <div class="form-card-body">
+              <div class="form-grid-2">
+                <div class="form-group"><label>เลขที่คำขอ</label><div class="read-box" id="f_caseNo">-</div></div>
+                <div class="form-group"><label>ผู้ยื่นคำขอ</label><div class="read-box" id="f_requester">-</div></div>
+                <div class="form-group"><label>ผลการพิจารณา</label><div class="read-box" id="f_result">-</div></div>
+                <div class="form-group"><label>สำนัก/กองผู้รับผิดชอบสำนวน</label><div class="read-box" id="f_unit">-</div></div>
+                <div class="form-group"><label>หนังสือแจ้งผลจากกองกฎหมาย</label><div class="read-box" id="f_noticeRef">-</div></div>
+              </div>
+              <div class="form-group"><label>เรื่อง</label><div class="read-box" id="f_title">-</div></div>
+            </div>
+          </div>
+          <div class="l3-split l3-split--doc" data-prev-step="ส่งหนังสือแจ้งผู้ยื่นคำขอ" data-prev-step-current>
+            <div class="l3-split-form">
+              <div class="form-card">
+                <div class="form-card-header">
+                  <span><i class="fa-solid fa-envelope-open-text text-primary me-2"></i>ส่งหนังสือแจ้งผู้ยื่นคำขอ</span>
+                  <span class="badge" style="background: #1e3a8a; color: #fff">ธุรการสำนัก/กอง</span>
+                </div>
+                <div class="form-card-body">
+                  <div class="form-grid-2">
+                    <div class="form-group">
+                      <label for="in_noticeNo">เลขที่หนังสือ <span style="color: #dc2626">*</span></label>
+                      <input type="text" id="in_noticeNo" class="form-control" placeholder="ระบุเลขที่หนังสือหรือเลือก “ออกเลขส่ง”" data-doc-no="ปป {N}/{BE}" data-doc-no-date="in_noticeDate" />
+                    </div>
+                    <div class="form-group">
+                      <label for="in_noticeDate">วันที่ส่ง <span style="color: #dc2626">*</span></label>
+                      <input type="date" id="in_noticeDate" class="form-control" />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="in_sendMethod">วิธีส่ง <span style="color: #dc2626">*</span></label>
+                    <select id="in_sendMethod" class="form-control">
+                      <option value="ไปรษณีย์ลงทะเบียนตอบรับ">ไปรษณีย์ลงทะเบียนตอบรับ</option>
+                      <option value="ผู้ยื่นคำขอรับด้วยตนเอง">ผู้ยื่นคำขอรับด้วยตนเอง</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="in_evidence">หลักฐานการส่ง</label>
+                    <input type="file" id="in_evidence" class="form-control" accept=".pdf,image/*" />
+                  </div>
+                  <div class="form-group">
+                    <label for="in_notes">หมายเหตุ</label>
+                    <textarea id="in_notes" class="form-control" rows="3" placeholder="ระบุหมายเหตุ (ถ้ามี)"></textarea>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <a href="01-work-inbox.html" class="btn btn-secondary">ยกเลิก</a>
+                  <button type="button" class="btn btn-primary" onclick="submitNotice()"><i class="fa-solid fa-paper-plane me-1"></i>บันทึกการส่งหนังสือ</button>
+                </div>
+              </div>
+            </div>
+            <div id="execDoc"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-th-datepicker.js?v=20261225_16"></script>
+    <script src="assets/ecmis-doc-file.js?v=20261225_16"></script>
+    <script src="assets/ecmis-doc-no.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-file-preview.js?v=20261225_16"></script>
+    <script src="assets/ecmis-original-doc.js?v=20261225_16"></script>
+    <script src="assets/ecmis-split.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-2.js?v=20261225_memo"></script>
+    <script src="assets/ecmis-10-3.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-docs.js?v=20261225_16"></script>
+    <script src="assets/ecmis-step-doc-models.js?v=20261225_16"></script>
+    <script src="assets/ecmis-act7-bypass.js?v=20261225_16"></script>
+    <script src="assets/ecmis-exec-route.js?v=20261225_16"></script>
+
+    <script>
+      const STEP_CODE = "L2-UNIT-NOTIFY";
+      const STEP = Activity102.stepByCode(STEP_CODE);
+      const ROLE_ID = STEP.role;
+      let currentCase = null;
+
+      function valueOf(id) {
+        return document.getElementById(id).value.trim();
+      }
+
+      function warn(title, text) {
+        Swal.fire({ icon: "warning", title: title, text: text, confirmButtonColor: "#1e3a8a" });
+      }
+
+      /* เรื่องที่รอขั้นนี้ก่อน แล้วจึงสำนวนเดิมที่ปิดก่อนมีขั้นนี้ */
+      function findWaitingCase() {
+        const list = Activity10.getCases().filter(Activity102.canUnitNotify);
+        return list.find((c) => c.statusCode === STEP.waits[0]) || list[0];
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        ECMIS102.initUserProfile();
+        const id = new URLSearchParams(window.location.search).get("id");
+        currentCase = id ? Activity10.getCaseById(id) : findWaitingCase();
+        if (!currentCase || !Activity102.canUnitNotify(currentCase)) {
+          document.getElementById("noCaseNotice").classList.remove("d-none");
+          document.getElementById("pageBody").classList.add("d-none");
+          return;
+        }
+        populate();
+        ECMIS102.guardRole(ROLE_ID, ECMISExec.roleOf(ROLE_ID).title);
+      });
+
+      function populate() {
+        const c = currentCase;
+        ECMIS102.setText("f_caseNo", c.id);
+        ECMIS102.setText("f_requester", c.requesterName);
+        ECMIS102.setText("f_result", Activity102.isConsultReply(c) ? "ตอบข้อหารือ (ไม่บรรจุวาระ)" : Activity102.finalResolutionOf(c).name);
+        ECMIS102.setText("f_unit", Activity102.noticeUnitOf(c));
+        ECMIS102.setText("f_title", c.title);
+        ECMIS102.setText("f_noticeRef", [c.l2NoticeDocNo, ECMIS102.formatThaiDate(c.l2NoticeDocDate)].filter(Boolean).join(" ลงวันที่ "));
+        document.getElementById("in_noticeDate").value = new Date().toLocaleDateString("sv-SE");
+        const built = ECMISStepDocModels.build("requesterNotice", c, fieldText);
+        const viewer = ECMIS103Docs.createViewer("execDoc", { title: built.title, fileName: built.title + " " + c.id });
+        const draw = () => viewer.render(ECMISStepDocModels.build("requesterNotice", c, fieldText).model);
+        ["in_noticeNo", "in_noticeDate"].forEach((f) => {
+          document.getElementById(f).addEventListener("input", draw);
+          document.getElementById(f).addEventListener("change", draw);
+        });
+        draw();
+      }
+
+      function fieldText(key) {
+        const id = { no: "in_noticeNo", date: "in_noticeDate" }[key];
+        return id ? valueOf(id) : "";
+      }
+
+      function submitNotice() {
+        const no = valueOf("in_noticeNo");
+        const date = valueOf("in_noticeDate");
+        if (!no) return warn("กรุณาระบุเลขที่หนังสือ", "ระบุเลขที่หนังสือหรือเลือก “ออกเลขส่ง”");
+        if (!date) return warn("กรุณาระบุวันที่ส่ง", "ระบุวันที่ส่งหนังสือ");
+        const file = document.getElementById("in_evidence").files[0];
+        /* สำนวนเดิมที่ปิดไปแล้วคงสถานะเดิม (อาจอยู่ระหว่างใช้สิทธิอุทธรณ์) */
+        const closed = currentCase.statusCode === STEP.waits[0] ? {} : { status: currentCase.status, statusCode: currentCase.statusCode };
+        Activity102.advance(currentCase.id, STEP_CODE, {
+          ...closed,
+          statusBadge: "bg-success text-white",
+          l2UnitNotice: { no, date, method: valueOf("in_sendMethod"), file: file ? file.name : "", notes: valueOf("in_notes"), by: ECMIS102.signerLabel(ROLE_ID) },
+        });
+        Swal.fire({ icon: "success", title: "บันทึกการส่งหนังสือเรียบร้อยแล้ว", text: "แจ้งผลการพิจารณาให้ผู้ยื่นคำขอแล้ว", timer: 1800, showConfirmButton: false }).then(ECMIS102.goInbox);
+      }
+
+      function toggleTheme() {
+        const isDark = document.body.classList.toggle("dark-mode");
+        document.getElementById("themeBtn").innerHTML = isDark ? '<i class="fa-solid fa-sun" aria-hidden="true"></i>' : '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
+        localStorage.setItem("ecmis_theme", isDark ? "dark" : "light");
+      }
+
+      function changeFontSize(direction) {
+        const currentSize = parseFloat(window.getComputedStyle(document.body).fontSize);
+        document.body.style.fontSize = direction === 0 ? "14px" : currentSize + direction + "px";
+      }
+
+      document.addEventListener("click", (e) => {
+        const dropdown = document.getElementById("profileDropdown");
+        if (dropdown && !dropdown.contains(e.target)) dropdown.classList.remove("show");
+      });
+    </script>
+  </body>
+</html>

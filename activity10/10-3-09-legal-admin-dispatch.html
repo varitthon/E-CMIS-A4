@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ธุรการ เสนอมติตามลำดับชั้น (คำฟ้อง) | E-CMIS กิจกรรมที่ 10.3</title>
+    <title>ธุรการ ออกเลขส่งและเสนอคณะกรรมการ ป.ป.ท. | E-CMIS</title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,13 +23,13 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261022_m2325" />
-    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261022_stamp" />
+    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261225_16" />
 
     <style>
       h1,
@@ -254,6 +254,7 @@
         display: none !important;
       }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -270,7 +271,7 @@
           <div class="breadcrumb">
             <span><i class="fa-solid fa-house" aria-hidden="true"></i> หน้าแรก</span> / <span>คดีปกครอง</span> /
             <span style="color: var(--text-title); font-weight: 600"
-              >ธุรการ เสนอมติตามลำดับชั้น (คำฟ้อง)</span
+              >ธุรการ ออกเลขส่งและเสนอคณะกรรมการ ป.ป.ท.</span
             >
           </div>
         </div>
@@ -343,9 +344,9 @@
           <i class="fa-solid fa-triangle-exclamation"></i>
           <div>
             <strong>ยังไม่มีคดีในขั้นตอนนี้</strong><br />
-            รอ ผอ.กองกฎหมายลงนามผ่านเรื่องที่หน้า
+            รอ ผอ.กองกฎหมายพิจารณาความเห็นที่หน้า
             <a href="10-3-08-legal-director-sign.html"
-              >ผอ.กองกฎหมาย ลงนามผ่านเรื่อง</a
+              >ผอ.กองกฎหมาย พิจารณาความเห็นและลงนาม</a
             >
             ก่อน
           </div>
@@ -408,7 +409,7 @@
             >
               <span
                 ><i class="fa-solid fa-paper-plane text-primary me-2"></i
-                >ออกเลขส่งภายในและเสนอตามลำดับชั้น</span
+                >ออกเลขส่งและเสนอคณะกรรมการ ป.ป.ท.</span
               >
               <span class="badge" style="background: #1e3a8a; color: #fff"
                 ><i class="fa-solid fa-user-tie me-1"></i>ธุรการกองกฎหมาย</span
@@ -421,24 +422,15 @@
                     >เลขที่หนังสือส่งภายใน
                     <span style="color: #dc2626">*</span></label
                   >
-                  <div style="display: flex; gap: 8px">
                     <input
                       type="text"
-                      id="in_internalDocNo"
+                      data-doc-file="send" data-doc-file-folder="แฟ้มทะเบียนส่ง (สำนวนคดี) กกม. ทะเบียนส่ง" data-doc-file-name="บันทึกเสนอคณะกรรมการ ป.ป.ท. เพื่อมีมติ" data-doc-file-to="in_proposeTo" id="in_internalDocNo"
+                      data-doc-no="ปป 0002/"
+                      data-doc-no-date="f_dispatchDate"
                       class="form-control font-monospace"
-                      placeholder="เช่น ปป 0003/4451 (กรอกเองหรือกดออกเลขส่ง)"
+                      placeholder="เช่น ปป 0002/4451 หรือเลือก “ออกเลขส่ง”"
                       style="font-weight: 700; color: #1e3a8a"
                     />
-                    <button
-                      type="button"
-                      class="btn btn-secondary"
-                      id="btn_issueDocNo"
-                      style="white-space: nowrap"
-                      onclick="issueInternalDocNo()"
-                    >
-                      <i class="fa-solid fa-hashtag me-1"></i>ออกเลขส่ง
-                    </button>
-                  </div>
                 </div>
                 <div class="form-group">
                   <label>วันที่ออกเลขส่ง</label>
@@ -447,20 +439,16 @@
                   </div>
                 </div>
               </div>
-              <!-- เสนอต่อผู้บริหาร (บันทึกไว้เท่านั้น เรื่องยังส่งเข้ากิจกรรมที่ 7 เหมือนเดิม) -->
+              <!-- เสนอต่อผู้บริหาร (ธุรการผู้บริหารรับเรื่องและเลือกผู้เสนอ) -->
               <div class="form-group">
                 <label for="in_proposeTo"
                   >เสนอต่อ <span style="color: #dc2626">*</span></label
                 >
                 <select id="in_proposeTo" class="form-control">
-                  <option value="">-- เลือกผู้บริหารที่เสนอต่อ --</option>
-                  <option value="deputy_sg">
-                    รองเลขาธิการ ป.ป.ท. ปฏิบัติราชการแทนเลขาธิการ ป.ป.ท.
-                  </option>
-                  <option value="secgen">เลขาธิการ ป.ป.ท.</option>
+                  <option value="exec_admin">ธุรการผู้บริหาร</option>
                 </select>
                 <!-- ชื่อผู้บริหารที่เลือก (ECMIS.ROLES) แสดงทันทีเมื่อเปลี่ยนตัวเลือก -->
-                <div class="read-box mt-2" id="f_proposeToName" style="display: none; font-weight: 600; color: #1e3a8a">
+                <div class="read-box mt-2" id="f_proposeToName" style="display: none; font-weight: 600; color: var(--text-title)">
                   <i class="fa-solid fa-user-tie me-1"></i><span></span>
                 </div>
               </div>
@@ -483,7 +471,7 @@
                 class="btn btn-primary"
                 onclick="submitForm()"
               >
-                <i class="fa-solid fa-paper-plane me-1"></i>เสนอตามลำดับชั้น
+                <i class="fa-solid fa-paper-plane me-1"></i>ออกเลขส่งและเสนอ
               </button>
             </div>
           </div>
@@ -493,13 +481,18 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-3.js?v=20261027_causes"></script>
-    <script src="assets/ecmis-10-3-docs.js?v=20261022_rm181922"></script>
-    <script src="assets/ecmis-act7-bypass.js?v=20261022_actref"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-doc-file.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-step-doc-models.js?v=20261225_16"></script>
+    <script src="assets/ecmis-step-doc.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3.js?v=20261225_16"></script>
+    <script src="assets/ecmis-split.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-docs.js?v=20261225_16"></script>
+    <script src="assets/ecmis-act7-bypass.js?v=20261225_16"></script>
 
     <script>
       const STEP_CODE = "LAW0095";
@@ -541,9 +534,6 @@
           docNoEl.value = c.l3InternalDocNo || "";
         }
         ECMIS103.setText("f_dispatchDate", c.l3InternalDocDate);
-        if (c.l3ProposeTo) {
-          document.getElementById("in_proposeTo").value = c.l3ProposeTo;
-        }
         showProposeToName();
       }
 
@@ -561,23 +551,6 @@
         populateCommon();
       }
 
-      function issueInternalDocNo() {
-        const docNo = Activity103.issueDocNo(
-          currentCase.id,
-          "l3InternalDocNo",
-          "l3InternalDocDate",
-        );
-        currentCase = Activity103.getCase(currentCase.id);
-        populateCommon();
-        Swal.fire({
-          icon: "success",
-          title: "ออกเลขส่งเรียบร้อยแล้ว",
-          text: "เลขที่หนังสือ " + docNo,
-          timer: 1500,
-          showConfirmButton: false,
-        });
-      }
-
       function showProposeToName() {
         const role = document.getElementById("in_proposeTo").value;
         const box = document.getElementById("f_proposeToName");
@@ -592,7 +565,7 @@
           Swal.fire({
             icon: "warning",
             title: "ข้อมูลไม่ครบถ้วน",
-            text: "กรุณาระบุหรือกดออกเลขที่หนังสือส่งภายใน",
+            text: "กรุณาระบุหรือออกเลขที่หนังสือส่งภายใน",
             confirmButtonColor: "#1e3a8a",
           });
           document.getElementById("in_internalDocNo").focus();
@@ -619,15 +592,15 @@
 
         Swal.fire({
           icon: "question",
-          title: "ยืนยันเสนอตามลำดับชั้น",
+          title: "ยืนยันการเสนอ",
           html:
-            "ส่งเรื่องเสนอคณะกรรมการ ป.ป.ท. (เสนอบอร์ด) ด้วยเลขที่หนังสือ <strong>" +
+            "ส่งเรื่องเสนอคณะกรรมการ ป.ป.ท. ด้วยเลขที่หนังสือ <strong>" +
             docNo +
             "</strong><br/>เสนอต่อ: <strong>" +
             proposeToLabel +
             "</strong>",
           showCancelButton: true,
-          confirmButtonText: "ยืนยันเสนอตามลำดับชั้น",
+          confirmButtonText: "ยืนยันการเสนอ",
           cancelButtonText: "ยกเลิก",
           confirmButtonColor: "#1e3a8a",
           cancelButtonColor: "#64748b",
@@ -642,11 +615,10 @@
           });
           const finish = () =>
             doneAndBack(
-              "เสนอตามลำดับชั้นเรียบร้อยแล้ว — สถานะ: รอเสนอบอร์ด",
+              "ส่งเรื่องให้ธุรการผู้บริหารเรียบร้อยแล้ว",
             );
-          /* P12 (B3): สวิตช์ ON → ป๊อปอัปจำลองมติมอบอำนาจหลังส่ง; [บันทึกผลทันที] → ส่งตรงถึงนิติกร 10-3-13 (ตัด 10-3-10/12 แล้ว 2026-10-21)
-             (ข้ามลายเซ็นธุรการ) / [ภายหลัง] → ค้าง L3_READY_FOR_BOARD */
-          if (!promptAct7AfterOutbound(currentCase.id, "B3", finish)) finish();
+          /* ผลมติคณะกรรมการบันทึกหลังผู้บริหารเสนอเรื่อง (exec-02-propose.html) */
+          finish();
         });
       }
 
@@ -675,26 +647,16 @@
     <!-- บันทึกเสนอเข้าบอร์ด (เอกสารสดจาก 10-3-04) — ฉบับครบความเห็น/ลายเซ็นข้อ ๕ ๖ ก่อนออกเลขส่ง -->
     <script>
       document.addEventListener("DOMContentLoaded", () => {
-        const memoCard = document.getElementById("boardMemoPreview");
-        if (!currentCase || !currentCase.l3BoardMemo) {
-          memoCard.closest(".l3-split--doc").style.display = "none";
-          document.getElementById("f_boardMemoSigned").closest(".form-group").style.display = "none";
-          return;
-        }
-        const sigs = currentCase.l3Signatures || {};
-        ECMIS103Docs.createViewer("boardMemoPreview", {
-          title: "บันทึกเสนอเข้าบอร์ดเพื่อมีมติ",
-          fileName: "บันทึกเสนอเข้าบอร์ดเพื่อมีมติ " + (currentCase.blackCaseNo || ""),
-        }).render(ECMIS103Docs.boardMemoFromCase(currentCase, {
-          groupSig: sigs.LAW0093,
-          directorSig: sigs.LAW0094,
-        }));
+        /* ตัวบันทึกแสดงข้างฟอร์มออกเลข (ecmis-step-doc.js) — ส่วนนี้เหลือเฉพาะไฟล์ฉบับลงนาม */
+        document.getElementById("boardMemoPreview").closest(".l3-split--doc").style.display = "none";
+        if (!currentCase) return;
         /* ไฟล์บันทึกฉบับลงนามจริงที่นิติกรอัปโหลดที่ 10-3-04 — แสดงเป็นไฟล์แนบเปิดดูได้ */
         ECMIS103.renderAttachments("f_boardMemoSigned", currentCase.l3BoardMemoSignedFile ? [currentCase.l3BoardMemoSignedFile] : []);
-        document.getElementById("f_opinionText").closest(".form-group").style.display = "none";
+        if (currentCase.l3BoardMemo) document.getElementById("f_opinionText").closest(".form-group").style.display = "none";
       });
     </script>
-    <script src="assets/ecmis-10-3-stay-edit.js?v=20261022_2"></script>
-    <script src="assets/ecmis-10-3-additional.js?v=20261022_7"></script>
+    <script src="assets/ecmis-10-3-stay-edit.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-additional.js?v=20261225_16"></script>
+    <script src="assets/ecmis-doc-no.js?v=20261225_16"></script>
   </body>
 </html>

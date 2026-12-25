@@ -616,9 +616,10 @@
     const comments = c.l3DocComments || {};
     /* ผู้ลงนามหนังสือนำส่งที่ธุรการบันทึกไว้ที่ 10-3-17 (เคสเดิม: ดูจากขั้น L3-27A) */
     const sgIsSecgen = c.l3CoverLetterSignerRole ? c.l3CoverLetterSignerRole === "secgen" : !!sigs["L3-27A"];
+    const sgIsAssist = c.l3CoverLetterSignerRole === "assist_sg";
     const sgCode = sgIsSecgen ? "L3-27A" : "L3-27B";
-    const sgName = roleNameOf(sgIsSecgen ? "secgen" : "deputy_sg");
-    const sgPos = sgIsSecgen ? "เลขาธิการคณะกรรมการ ป.ป.ท." : "รองเลขาธิการ ปฏิบัติราชการแทน" + NL + "เลขาธิการคณะกรรมการ ป.ป.ท.";
+    const sgName = roleNameOf(sgIsSecgen ? "secgen" : sgIsAssist ? "assist_sg" : "deputy_sg");
+    const sgPos = sgIsSecgen ? "เลขาธิการคณะกรรมการ ป.ป.ท." : (sgIsAssist ? "ผู้ช่วยเลขาธิการ" : "รองเลขาธิการ") + " ปฏิบัติราชการแทน" + NL + "เลขาธิการคณะกรรมการ ป.ป.ท.";
     const short = function (code) { return sigs[code] && sigs[code].signedAt ? String(sigs[code].signedAt).split(" ").slice(0, 3).join(" ") : ""; };
     const initials = function (code, roleId) { return sigs[code] ? firstNameOf(roleNameOf(roleId)) : ""; };
     const dp = dateParts(val("a_date"));
@@ -659,7 +660,7 @@
     const letterModel = letter({
       isCopy: val("l_copyMark") === "สำเนา",
       urgency: val("l_urgency"),
-      docNo: o.letterDocNo || c.l3AnswerExternalDocNo || "ปป 0002/ — รอออกเลข",
+      docNo: o.letterDocNo || c.l3AnswerExternalDocNo || "ปป 0001/ — รอออกเลข",
       address: val("l_address"),
       docDate: thaiLongDate(val("l_docDate")),
       subject: val("l_subject"),
@@ -710,8 +711,11 @@
   /* ชุดเอกสารจากฉบับที่นิติกรเสนอไว้ (l3LiveDocs) — หน้าตรวจถัดไปแสดงพรีวิวแบบอ่านอย่างเดียว */
   function answerSetFromCase(caseObj) {
     const saved = (caseObj && caseObj.l3LiveDocs) || {};
-    const fields = {};
-    const editors = {};
+    const hasDraft = !!(saved.memo || saved.letter || saved.answer);
+    /* สำนวนที่ไม่มีร่างในระบบ — แสดงตามแบบจากข้อมูลสำนวน (ecmis-answer-defaults.js) */
+    const base = !hasDraft && global.ECMISAnswerDefaults ? global.ECMISAnswerDefaults.answer(caseObj || {}) : {};
+    const fields = Object.assign({}, base.fields);
+    const editors = Object.assign({}, base.editors);
     ["memo", "letter", "answer"].forEach(function (k) {
       Object.assign(fields, (saved[k] && saved[k].fields) || {});
       Object.assign(editors, (saved[k] && saved[k].editors) || {});
@@ -846,84 +850,14 @@
   }
 
   /* ----------------------------------------------------------- SPLIT DIVIDER
-     ใช้เมื่อ host อยู่ใน .l3-split.l3-split--doc และมี .l3-split-form ข้าง ๆ
-     ลากเส้นแบ่งเพื่อปรับขนาด (แต่ละฝั่งกว้างอย่างน้อย 380px) / ดับเบิลคลิก = กลับครึ่ง-ครึ่ง
-     ปุ่ม « » บนเส้นแบ่ง = ขยายเอกสาร/ฟอร์มเต็มความกว้าง (กดอีกฝั่งเพื่อกลับสองฝั่ง)
-     จอ ≤1024px ซ่อนเส้นแบ่ง (CSS) และวางซ้อนเหมือนเดิม */
-  const SPLIT_MIN_PX = 380;
-  const SPLIT_KEY_STEP_PX = 24;
-
+     host ใน .l3-split.l3-split--doc ที่มี .l3-split-form ข้าง ๆ → เส้นแบ่งลากได้ (assets/ecmis-split.js) */
   function enhanceSplit(host) {
     const split = host.parentElement;
-    if (!split || !split.matches(".l3-split.l3-split--doc") || split.dataset.l3Resizable) return;
+    if (!global.ECMISSplit || !split || !split.matches(".l3-split.l3-split--doc")) return;
     const form = Array.prototype.find.call(split.children, function (el) {
       return el.classList.contains("l3-split-form");
     });
-    if (!form) return;
-    split.dataset.l3Resizable = "1";
-    split.classList.add("is-resizable");
-
-    const divider = document.createElement("div");
-    divider.className = "l3-split-divider";
-    divider.innerHTML =
-      '<div class="l3-split-divider-btns">' +
-      '<button type="button" data-split="doc" title="ขยายเอกสารเต็มจอ" aria-label="ขยายเอกสารเต็มจอ"><i class="fa-solid fa-angles-left"></i></button>' +
-      '<span class="l3-split-grip" role="separator" aria-orientation="vertical" aria-label="ลากเพื่อปรับขนาดฟอร์ม/เอกสาร" tabindex="0"></span>' +
-      '<button type="button" data-split="form" title="ขยายฟอร์มเต็มจอ" aria-label="ขยายฟอร์มเต็มจอ"><i class="fa-solid fa-angles-right"></i></button>' +
-      "</div>";
-    split.insertBefore(divider, host);
-
-    function setMode(mode) {
-      split.classList.toggle("is-full-doc", mode === "doc");
-      split.classList.toggle("is-full-form", mode === "form");
-    }
-
-    function setLeft(px) {
-      const rect = split.getBoundingClientRect();
-      const max = rect.width - divider.offsetWidth - SPLIT_MIN_PX;
-      if (max < SPLIT_MIN_PX) return;
-      split.style.setProperty("--l3-split-left", Math.round(Math.min(max, Math.max(SPLIT_MIN_PX, px))) + "px");
-    }
-
-    divider.addEventListener("click", function (e) {
-      const btn = e.target.closest("[data-split]");
-      if (!btn) return;
-      const want = btn.dataset.split;
-      const full = split.classList.contains("is-full-doc") ? "doc" : split.classList.contains("is-full-form") ? "form" : "";
-      setMode(full ? "" : want);
-    });
-
-    divider.addEventListener("dblclick", function (e) {
-      if (e.target.closest("button")) return;
-      setMode("");
-      split.style.removeProperty("--l3-split-left");
-    });
-
-    divider.addEventListener("pointerdown", function (e) {
-      if (e.button !== 0 || e.target.closest("button")) return;
-      if (split.classList.contains("is-full-doc") || split.classList.contains("is-full-form")) return;
-      e.preventDefault();
-      divider.setPointerCapture(e.pointerId);
-      split.classList.add("is-dragging");
-      const left = split.getBoundingClientRect().left;
-      const move = function (ev) { setLeft(ev.clientX - left - divider.offsetWidth / 2); };
-      const up = function () {
-        split.classList.remove("is-dragging");
-        divider.removeEventListener("pointermove", move);
-        divider.removeEventListener("pointerup", up);
-        divider.removeEventListener("pointercancel", up);
-      };
-      divider.addEventListener("pointermove", move);
-      divider.addEventListener("pointerup", up);
-      divider.addEventListener("pointercancel", up);
-    });
-
-    divider.querySelector(".l3-split-grip").addEventListener("keydown", function (e) {
-      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-      e.preventDefault();
-      const delta = e.key === "ArrowLeft" ? -SPLIT_KEY_STEP_PX : SPLIT_KEY_STEP_PX;
-      setLeft(form.getBoundingClientRect().width + delta);
-    });
+    global.ECMISSplit.enhance(split, form, host);
   }
 
   /* ------------------------------------------------------- TWO-WAY SYNC
@@ -1108,14 +1042,14 @@
     host.innerHTML =
       '<div class="l3-doc-viewer">' +
       '<div class="l3-doc-toolbar">' +
-      '<div class="l3-doc-toolbar-title"><i class="fa-solid fa-file-lines text-primary"></i><span>ตัวอย่างเอกสารสด — ' + esc(o.title) + "</span></div>" +
+      '<div class="l3-doc-toolbar-title"><i class="fa-solid fa-file-lines text-primary"></i><span>ตัวอย่างเอกสาร — ' + esc(o.title) + "</span></div>" +
       '<div class="l3-doc-toolbar-actions">' +
       (o.editTarget ? '<button type="button" class="l3-doc-btn" data-act="edit"><i class="fa-solid fa-pen-to-square"></i>แก้ไขเอกสาร</button>' : "") +
       '<button type="button" class="l3-doc-btn" data-act="download"><i class="fa-solid fa-download"></i>ดาวน์โหลด</button>' +
       '<button type="button" class="l3-doc-btn l3-doc-btn-icon l3-split-toggle" data-act="collapse" title="ย่อ/ขยาย"><i class="fa-solid fa-chevron-down"></i></button>' +
       "</div></div>" +
       '<div class="l3-doc-controlbar">' +
-      '<div class="l3-doc-viewmode"><button type="button" class="is-active" data-mode="single">ดูทีละหน้า</button><button type="button" data-mode="all">ดูทุกหน้าต่อเนื่อง</button></div>' +
+      '<div class="l3-doc-viewmode"><button type="button" class="is-active" data-mode="single">แสดงทีละหน้า</button><button type="button" data-mode="all">แสดงทุกหน้าต่อเนื่อง</button></div>' +
       '<div class="l3-doc-pagenav">' +
       '<button type="button" data-nav="first" title="หน้าแรก"><i class="fa-solid fa-angles-left"></i></button>' +
       '<button type="button" data-nav="prev" title="ก่อนหน้า"><i class="fa-solid fa-chevron-left"></i></button>' +
@@ -1295,7 +1229,7 @@
       .catch(function (err) {
         console.error("ECMIS103Docs.exportDocx error:", err);
         if (global.Swal) {
-          Swal.fire({ icon: "error", title: "ส่งออก DOCX ไม่สำเร็จ", text: "กรุณาลองใหม่อีกครั้ง", confirmButtonColor: "#1e3a8a" });
+          Swal.fire({ icon: "error", title: "ส่งออก DOCX ไม่สำเร็จ", text: "กรุณาดำเนินการอีกครั้ง", confirmButtonColor: "#1e3a8a" });
         }
       });
   }

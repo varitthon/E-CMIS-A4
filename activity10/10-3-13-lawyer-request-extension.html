@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>นิติกร ขอขยายเวลาและร่างคำให้การ | E-CMIS กิจกรรมที่ 10.3</title>
+    <title>นิติกร ขอขยายเวลาและร่างคำให้การ | E-CMIS</title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,13 +23,13 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261022_m2325" />
-    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261022_stamp" />
+    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261225_16" />
 
     <style>
       h1,
@@ -249,7 +249,7 @@
       .d-none {
         display: none !important;
       }
-      /* 2026-10-22 แท็บเอกสารสด — ฉบับลงนามจริง + ปุ่มบันทึกร่างแยกต่อแท็บ */
+      /* 2026-10-22 แท็บเอกสาร — ฉบับลงนามจริง + ปุ่มบันทึกร่างแยกต่อแท็บ */
       .l3-doc-pane > .l3-split { margin-top: 4px; }
       .l3-signed-upload {
         border: 1px dashed #1e3a8a;
@@ -260,7 +260,7 @@
       }
       .l3-signed-upload-head { display: flex; align-items: center; gap: 8px; color: var(--text-title); }
       .l3-signed-upload-hint { font-size: 0.8em; color: #64748b; margin: 4px 0 8px; }
-      /* ฟอร์มเอกสารสดเลื่อนเฉพาะในตัวเอง (สูงไม่เกินจอ) พรีวิวอยู่ข้าง ๆ */
+      /* ฟอร์มร่างเอกสารเลื่อนเฉพาะในตัวเอง (สูงไม่เกินจอ) พรีวิวอยู่ข้าง ๆ */
       .l3-doc-pane > .l3-split.l3-split--doc { align-items: start; margin-bottom: 0; }
       .l3-doc-form {
         position: sticky;
@@ -285,6 +285,7 @@
         margin-top: 12px;
       }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -389,7 +390,7 @@
           <div id="viewModeNotice" class="l3-note l3-note-info d-none">
             <i class="fa-solid fa-eye"></i>
             <div style="flex: 1">
-              <strong>ขั้นตอนนี้ดำเนินการแล้ว (ดูอย่างเดียว)</strong><br />
+              <strong>ขั้นตอนนี้ดำเนินการแล้ว (แสดงข้อมูลเท่านั้น)</strong><br />
               บันทึกโดย <span id="f_viewSigner">-</span> เมื่อ
               <span id="f_viewSignedAt">-</span><br />
               สถานะปัจจุบันของคดี: <strong id="f_viewStatus">-</strong>
@@ -451,8 +452,8 @@
           </div>
 
           <!-- ========== ข้อมูลขั้นก่อนหน้า (พับไว้) 2026-10-22 ========== -->
-          <div class="form-card" data-prev-step="ผลตรวจคำฟ้องและบันทึกเสนอบอร์ด" data-prev-step-hide-head>
-            <div class="form-card-header"><span>ผลตรวจคำฟ้องและบันทึกเสนอบอร์ด</span></div>
+          <div class="form-card" data-prev-step="ผลตรวจคำฟ้องและบันทึกเสนอคณะกรรมการ ป.ป.ท." data-prev-step-hide-head>
+            <div class="form-card-header"><span>ผลตรวจคำฟ้องและบันทึกเสนอคณะกรรมการ ป.ป.ท.</span></div>
             <div class="form-card-body">
               <div class="form-group">
                 <label>บันทึกสรุปความเห็น (นิติกร)</label>
@@ -469,15 +470,15 @@
                 </div>
               </div>
               <div class="form-group">
-                <label>บันทึกเสนอบอร์ดฉบับลงนามจริง</label>
+                <label>บันทึกเสนอคณะกรรมการ ป.ป.ท. ฉบับลงนามจริง</label>
                 <div id="f_prevBoardMemoSigned"></div>
               </div>
               <div class="l3-split--doc"><div id="prevBoardMemoPreview"></div></div>
             </div>
           </div>
 
-          <div class="form-card" data-prev-step="ออกเลขส่งและเสนอบอร์ด" data-prev-step-hide-head>
-            <div class="form-card-header"><span>ออกเลขส่งและเสนอบอร์ด</span></div>
+          <div class="form-card" data-prev-step="ออกเลขส่งและเสนอคณะกรรมการ ป.ป.ท." data-prev-step-hide-head>
+            <div class="form-card-header"><span>ออกเลขส่งและเสนอคณะกรรมการ ป.ป.ท.</span></div>
             <div class="form-card-body">
               <div class="form-grid-2">
                 <div class="form-group">
@@ -576,7 +577,7 @@
             </div>
           </div>
 
-          <div class="form-card" id="actionCard" data-prev-step="1. ยื่นคำขอขยายเวลาต่อศาล (ถ้ามี)" data-prev-step-current data-prev-step-hint="ไม่บังคับ — เพิ่ม/แก้ภายหลังได้">
+          <div class="form-card" id="actionCard" data-prev-step="1. ยื่นคำขอขยายเวลาต่อศาล (ถ้ามี)" data-prev-step-current data-prev-step-hint="ไม่บังคับ สามารถเพิ่มหรือแก้ไขในภายหลังได้">
             <div
               class="form-card-header"
               style="background: rgba(30, 58, 138, 0.05)"
@@ -606,7 +607,7 @@
                   ขอขยายเวลาได้ตามดุลพินิจศาล ปกติ 2–3 ครั้ง
                   และจำนวนวันที่ศาลอนุญาตจริงอาจไม่ครบตามที่ขอ —
                   ระบบคำนวณวันครบกำหนดใหม่จากจำนวนวันที่ศาลอนุญาต<br />
-                  <strong>ไม่บังคับ</strong> — ยังไม่ยื่นก็เสนอต่อได้ นิติกรเพิ่ม/แก้คำขอขยายเวลาภายหลังได้ทุกเมื่อจากหน้าถัดไปของคดี (ปุ่ม "เพิ่ม/แก้ไขคำขอขยายเวลา")
+                  <strong>ไม่บังคับ</strong> หากยังไม่ได้ยื่น สามารถเสนอเรื่องต่อได้ และนิติกรสามารถเพิ่มหรือแก้ไขคำขอขยายเวลาได้ในภายหลัง ที่รายการ "เพิ่ม/แก้ไขคำขอขยายเวลา"
                 </div>
               </div>
               <div id="extensionList"></div>
@@ -644,23 +645,23 @@
             </div>
           </div>
 
-          <!-- ========== 2. เอกสารสด (แท็บ) — ร่างในระบบ + ฉบับลงนามจริง (บังคับแนบทุกฉบับ) 2026-10-22 ========== -->
-          <div class="form-card" id="docsCard" data-prev-step="2. ร่างเอกสารและฉบับลงนามจริง" data-prev-step-current>
+          <!-- ========== 2. เอกสารสด (แท็บ) — ร่างในระบบ + บันทึกข้อความฉบับลงนาม ========== -->
+          <div class="form-card" id="docsCard" data-prev-step="2. ร่างเอกสาร" data-prev-step-current>
             <div class="form-card-header" style="background: rgba(30, 58, 138, 0.05)">
-              <span><i class="fa-solid fa-file-pen text-primary me-2"></i>2. ร่างเอกสารและฉบับลงนามจริง</span>
+              <span><i class="fa-solid fa-file-pen text-primary me-2"></i>2. ร่างเอกสาร</span>
             </div>
             <div class="form-card-body">
               <div class="l3-note l3-note-info">
                 <i class="fa-solid fa-circle-info"></i>
                 <div>
-                  เอกสารสดใช้จัดทำ <strong>ร่าง</strong> — แก้ข้อความ → ดาวน์โหลด/พิมพ์ → ลงนามจริงด้วยหมึก → แนบไฟล์สแกนกลับเข้าระบบ
-                  (<strong>ต้องแนบฉบับลงนามจริงครบทั้ง 3 ฉบับ</strong> ก่อนเสนอ) · แต่ละแท็บบันทึกร่างแยกกันได้
+                  จัดทำร่างเอกสารทั้ง 3 ฉบับในระบบ และแนบ<strong>บันทึกข้อความฉบับลงนามของผู้เสนอ</strong>ก่อนเสนอ
+                  ส่วนคำให้การและหนังสือถึงพนักงานอัยการ ผู้บริหารลงนามภายหลังธุรการออกเลขบันทึกข้อความ สามารถบันทึกร่างแยกตามเอกสารได้
                 </div>
               </div>
               <div class="l3-doc-tabs" role="tablist">
                 <button type="button" class="l3-doc-tab is-active" role="tab" data-tab="memo" onclick="showDocTab('memo')"><i class="fa-solid fa-file-lines"></i>บันทึกข้อความ<span class="l3-tab-state" id="tabState_memo"><i class="fa-solid fa-circle-exclamation"></i></span></button>
-                <button type="button" class="l3-doc-tab" role="tab" data-tab="letter" onclick="showDocTab('letter')"><i class="fa-solid fa-envelope"></i>หนังสือถึงอธิบดีอัยการ<span class="l3-tab-state" id="tabState_letter"><i class="fa-solid fa-circle-exclamation"></i></span></button>
-                <button type="button" class="l3-doc-tab" role="tab" data-tab="answer" onclick="showDocTab('answer')"><i class="fa-solid fa-scale-balanced"></i>คำให้การ (ค.๓)<span class="l3-tab-state" id="tabState_answer"><i class="fa-solid fa-circle-exclamation"></i></span></button>
+                <button type="button" class="l3-doc-tab" role="tab" data-tab="letter" onclick="showDocTab('letter')"><i class="fa-solid fa-envelope"></i>หนังสือถึงอธิบดีอัยการ</button>
+                <button type="button" class="l3-doc-tab" role="tab" data-tab="answer" onclick="showDocTab('answer')"><i class="fa-solid fa-scale-balanced"></i>คำให้การ (ค.๓)</button>
               </div>
             <div class="l3-doc-pane" id="pane_memo" data-doc="memo">
               <div class="l3-note l3-note-info d-none" id="draftNotice_memo">
@@ -776,7 +777,7 @@
                   <i class="fa-solid fa-file-signature text-primary"></i>
                   <strong>ฉบับลงนามจริง — บันทึกข้อความเสนอร่างคำให้การ</strong> <span style="color: #dc2626">*</span>
                 </div>
-                <div class="l3-signed-upload-hint">ดาวน์โหลด/พิมพ์ร่างด้านบน → ลงนามด้วยหมึก → สแกนแล้วแนบไฟล์ที่นี่ (PDF / รูปภาพ)</div>
+                <div class="l3-signed-upload-hint">ดาวน์โหลดหรือพิมพ์ร่างด้านบน ลงนามด้วยหมึก แล้วแนบไฟล์สแกน (PDF / รูปภาพ)</div>
                 <div class="l3-upload-box" id="signedBox_memo">
                   <input type="file" id="in_signed_memo" accept=".pdf,.png,.jpg,.jpeg" onchange="attachSigned('memo', this)" />
                 </div>
@@ -880,17 +881,6 @@
                 </div>
             <div id="letterPreviewCol"></div>
           </div>
-              <div class="l3-signed-upload">
-                <div class="l3-signed-upload-head">
-                  <i class="fa-solid fa-file-signature text-primary"></i>
-                  <strong>ฉบับลงนามจริง — หนังสือถึงอธิบดีอัยการ</strong> <span style="color: #dc2626">*</span>
-                </div>
-                <div class="l3-signed-upload-hint">ดาวน์โหลด/พิมพ์ร่างด้านบน → ลงนามด้วยหมึก → สแกนแล้วแนบไฟล์ที่นี่ (PDF / รูปภาพ)</div>
-                <div class="l3-upload-box" id="signedBox_letter">
-                  <input type="file" id="in_signed_letter" accept=".pdf,.png,.jpg,.jpeg" onchange="attachSigned('letter', this)" />
-                </div>
-                <div id="signedFile_letter"></div>
-              </div>
               <div class="l3-pane-actions">
                 <span class="l3-draft-saved" id="f_draftMeta_letter"></span>
                 <button type="button" class="btn btn-secondary" onclick="saveDocDraft('letter')">
@@ -1021,17 +1011,6 @@
                 </div>
             <div id="answerPreviewCol"></div>
           </div>
-              <div class="l3-signed-upload">
-                <div class="l3-signed-upload-head">
-                  <i class="fa-solid fa-file-signature text-primary"></i>
-                  <strong>ฉบับลงนามจริง — คำให้การ (ค.๓)</strong> <span style="color: #dc2626">*</span>
-                </div>
-                <div class="l3-signed-upload-hint">ดาวน์โหลด/พิมพ์ร่างด้านบน → ลงนามด้วยหมึก → สแกนแล้วแนบไฟล์ที่นี่ (PDF / รูปภาพ)</div>
-                <div class="l3-upload-box" id="signedBox_answer">
-                  <input type="file" id="in_signed_answer" accept=".pdf,.png,.jpg,.jpeg" onchange="attachSigned('answer', this)" />
-                </div>
-                <div id="signedFile_answer"></div>
-              </div>
               <div class="l3-pane-actions">
                 <span class="l3-draft-saved" id="f_draftMeta_answer"></span>
                 <button type="button" class="btn btn-secondary" onclick="saveDocDraft('answer')">
@@ -1067,7 +1046,7 @@
             <a href="01-work-inbox.html" class="btn btn-secondary">ยกเลิก</a>
             <div class="l3-actions-right">
               <button type="button" class="btn btn-secondary d-none" id="btnBackToBoard" onclick="switchToBoard()">
-                <i class="fa-solid fa-rotate-left me-1"></i>เปลี่ยนเป็นเสนอบอร์ด (กลับ 10-3-04)
+                <i class="fa-solid fa-rotate-left me-1"></i>เปลี่ยนเป็นเสนอคณะกรรมการ ป.ป.ท.
               </button>
               <button type="button" class="btn btn-primary" id="btnSubmit" onclick="submitForm()">
                 <i class="fa-solid fa-paper-plane me-1"></i>เสนอ ผอ.กลุ่มงานคดี
@@ -1079,14 +1058,18 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-3.js?v=20261027_causes"></script>
-    <script src="assets/ecmis-th-datepicker.js?v=20261014_3"></script>
-    <script src="assets/ecmis-10-3-case-edit.js?v=20261021_2"></script>
-    <script src="assets/ecmis-10-3-docs.js?v=20261022_rm181922"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-file-preview.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3.js?v=20261225_16"></script>
+    <script src="assets/ecmis-th-datepicker.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-case-edit.js?v=20261225_16"></script>
+    <script src="assets/ecmis-split.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-docs.js?v=20261225_16"></script>
+    <script src="assets/ecmis-answer-defaults.js?v=20261225_16"></script>
 
     <script>
       const STEP_CODE = "L3-22";
@@ -1105,9 +1088,10 @@
         /* ไฟล์เพิ่มเติม — ส่งต่อทุกขั้นถัดไป (l3AnswerDocs.extraNames) 2026-10-22 */
         extra: { listId: "extraFileList", label: "ไฟล์เพิ่มเติม", allowed: ["pdf", "doc", "docx", "xls", "xlsx", "png", "jpg", "jpeg"], files: [] },
       };
-      /* ฉบับลงนามจริง (สแกน) ของเอกสารสดแต่ละฉบับ — บังคับแนบครบทุกฉบับก่อนเสนอ */
+      /* บันทึกข้อความฉบับลงนามของผู้เสนอ (สแกน) — คำให้การ/หนังสือถึงพนักงานอัยการลงนามที่ขั้นผู้บริหาร */
+      const SIGNED_KEYS = ["memo"];
       const SIGNED_ALLOWED = ["pdf", "png", "jpg", "jpeg"];
-      const signedFiles = { memo: "", letter: "", answer: "" };
+      const signedFiles = { memo: "" };
 
       document.addEventListener("DOMContentLoaded", () => {
         ECMIS103.initUserProfile();
@@ -1220,7 +1204,7 @@
         if (!c.l3BoardSkipped) return;
         const note = document.createElement("div");
         note.className = "l3-note l3-note-info";
-        note.innerHTML = "<i class=\"fa-solid fa-circle-info\"></i><div><strong>ไม่เสนอบอร์ด</strong> — เหตุผล: " +
+        note.innerHTML = "<i class=\"fa-solid fa-circle-info\"></i><div><strong>ไม่เสนอคณะกรรมการ ป.ป.ท.</strong> — เหตุผล: " +
           (c.l3BoardSkipReason || "-") + " (ร่างคำให้การยังต้องผ่าน ผอ.กลุ่มงานคดี และ ผอ.กอง)</div>";
         document.getElementById("pageBody").prepend(note);
         document.getElementById("btnBackToBoard").classList.remove("d-none");
@@ -1229,8 +1213,8 @@
       function switchToBoard() {
         Swal.fire({
           icon: "question",
-          title: "เปลี่ยนเป็นเสนอบอร์ด?",
-          text: "เรื่องจะกลับไปที่ 10-3-04 เพื่อจัดทำบันทึกเสนอบอร์ด แล้วเดินสาย 07 → 08 → 09 ตามปกติ",
+          title: "เปลี่ยนเป็นเสนอคณะกรรมการ ป.ป.ท.",
+          text: "ระบบจะส่งเรื่องกลับไปยังขั้นตอนตรวจสอบและจัดทำความเห็น เพื่อจัดทำบันทึกเสนอคณะกรรมการ ป.ป.ท. แล้วดำเนินการตามลำดับชั้น",
           showCancelButton: true,
           confirmButtonText: "ยืนยัน",
           cancelButtonText: "ยกเลิก",
@@ -1239,7 +1223,7 @@
           if (!r.isConfirmed) return;
           Activity103.advance(currentCase.id, STEP_CODE, {
             statusCode: "L3_PENDING_LAWYER_REVIEW",
-            status: "นิติกรตรวจสอบคำฟ้อง (เปลี่ยนเป็นเสนอบอร์ด)",
+            status: "นิติกรตรวจสอบคำฟ้อง (เปลี่ยนเป็นเสนอคณะกรรมการ ป.ป.ท.)",
             assignedRole: "case_legal_officer",
             l3BoardSkipped: false,
             l3BoardSkipReason: "",
@@ -1325,8 +1309,8 @@
         if (c.l3BoardMemo) {
           const sigs = c.l3Signatures || {};
           ECMIS103Docs.createViewer("prevBoardMemoPreview", {
-            title: "บันทึกเสนอเข้าบอร์ดเพื่อมีมติ",
-            fileName: "บันทึกเสนอเข้าบอร์ดเพื่อมีมติ " + (c.blackCaseNo || ""),
+            title: "บันทึกเสนอคณะกรรมการ ป.ป.ท. เพื่อมีมติ",
+            fileName: "บันทึกเสนอคณะกรรมการ ป.ป.ท. เพื่อมีมติ " + (c.blackCaseNo || ""),
           }).render(ECMIS103Docs.boardMemoFromCase(c, { groupSig: sigs.LAW0093, directorSig: sigs.LAW0094 }));
         } else {
           memoHost.closest(".l3-split--doc").style.display = "none";
@@ -1387,7 +1371,7 @@
       function renderExtensionList() {
         const el = document.getElementById("extensionList");
         if (!extensionRows.length) {
-          el.innerHTML = '<div class="read-box" style="margin-bottom: 12px">ยังไม่มีคำขอขยายเวลา (ไม่บังคับ — เพิ่มตอนนี้หรือภายหลังได้)</div>';
+          el.innerHTML = '<div class="read-box" style="margin-bottom: 12px">ยังไม่มีคำขอขยายเวลา (ไม่บังคับ สามารถเพิ่มในภายหลังได้)</div>';
           document.getElementById("extensionCountWarn").classList.add("d-none");
           refreshDeadline();
           return;
@@ -1439,7 +1423,7 @@
  </div>` : ""}
  </div>` : ""}
  <div class="form-group" style="margin-bottom: 0">
- <label>แนบคำร้อง / คำสั่งศาล <span style="font-weight: 400; color: #64748b">(แนบภายหลังได้)</span></label>
+ <label>แนบคำร้อง / คำสั่งศาล <span style="font-weight: 400; color: #64748b">(สามารถแนบในภายหลังได้)</span></label>
  <div class="l3-upload-box"><input type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" multiple onchange="addExtFiles(${idx}, this)" /></div>
  <div style="margin-top: 8px">${files}</div>
  </div>
@@ -1501,8 +1485,8 @@
           }
         }
         const missing = validateLiveDocs();
-        if (missing) return warn("ข้อมูลเอกสารสดไม่ครบถ้วน", "กรุณาระบุ " + missing);
-        const unsigned = DOC_KEYS.find((k) => !signedFiles[k]);
+        if (missing) return warn("ข้อมูลในเอกสารไม่ครบถ้วน", "กรุณาระบุ " + missing);
+        const unsigned = SIGNED_KEYS.find((k) => !signedFiles[k]);
         if (unsigned) {
           showDocTab(unsigned);
           return warn("กรุณาแนบฉบับลงนามจริง", "ยังไม่ได้แนบไฟล์สแกนฉบับลงนามจริงของ \"" + LIVE_DOC_LABELS[unsigned] + "\"");
@@ -1515,22 +1499,22 @@
             (r, i) =>
               `ครั้งที่ ${i + 1}: ยื่น ${esc(formatISODate(r.filedDate))} ขอ ${esc(r.requestedDays)} วัน — ${resultLabel(r.result)}${r.result === "GRANTED" ? " " + esc(r.grantedDays) + " วัน" : ""}`,
           )
-          .join("<br/>") || "ยังไม่ยื่น (เพิ่มภายหลังได้)";
+          .join("<br/>") || "ยังไม่ยื่น (สามารถเพิ่มในภายหลังได้)";
         const dueText = d
           ? ECMIS103.formatThaiDate(d.currentDue) + " (" + document.getElementById("f_daysLeft").textContent + ")"
           : "-";
 
         Swal.fire({
           icon: "question",
-          title: "ยืนยันการเสนอคำขอขยายเวลาและร่างคำให้การ?",
+          title: "ยืนยันการเสนอคำขอขยายเวลาและร่างคำให้การ",
           html: `
  <div class="emd-summary">
  <p><strong>สำนวนคดี:</strong> ${esc(currentCase.lawReceiveNo || currentCase.id)}</p>
  <p><strong>คำขอขยายเวลา:</strong><br/>${rowsSummary}</p>
  <p><strong>ครบกำหนดยื่นคำให้การ:</strong> ${esc(dueText)}</p>
- <p><strong>ฉบับลงนามจริง:</strong><br/>${DOC_KEYS.map((k) => esc(LIVE_DOC_LABELS[k]) + ": " + esc(signedFiles[k])).join("<br/>")}</p>
+ <p><strong>ฉบับลงนามจริง:</strong><br/>${SIGNED_KEYS.map((k) => esc(LIVE_DOC_LABELS[k]) + ": " + esc(signedFiles[k])).join("<br/>")}</p>
  <p><strong>พยานหลักฐานแนบ:</strong> ${DOC_GROUPS.evidence.files.length} ไฟล์ · <strong>ไฟล์เพิ่มเติม:</strong> ${DOC_GROUPS.extra.files.length} ไฟล์</p>
- <p class="emd-strong-ok"><strong>สถานะ:</strong> ส่ง ผอ.กลุ่มงานคดี ตรวจสอบร่างคำให้การ</p>
+ <p class="emd-strong-ok"><strong>สถานะ:</strong> ส่ง ผอ.กลุ่มงานคดี ตรวจร่างคำให้การและพิจารณาลงนาม</p>
  </div>
  `,
           showCancelButton: true,
@@ -1564,8 +1548,8 @@
                 /* หน้าถัดไป (10-3-15 … 10-3-25) แสดงรายการไฟล์จาก answerFileNames/letterFileNames
                    = ไฟล์สแกนฉบับลงนามจริง ส่วนเนื้อหาร่างเก็บใน l3LiveDocs */
                 l3AnswerDocs: {
-                  answerFileNames: [signedFiles.answer],
-                  letterFileNames: [signedFiles.memo, signedFiles.letter],
+                  answerFileNames: [],
+                  letterFileNames: [signedFiles.memo],
                   evidenceNames: DOC_GROUPS.evidence.files.slice(),
                   extraNames: DOC_GROUPS.extra.files.slice(),
                   version: currentCase.l3AnswerReturn ? ((currentCase.l3AnswerDocs || {}).version || 1) + 1 : 1,
@@ -1579,7 +1563,7 @@
 
               Swal.fire({
                 icon: "success",
-                title: "เสนอร่างคำให้การสำเร็จ!",
+                title: "เสนอร่างคำให้การเรียบร้อยแล้ว",
                 text: "ครบกำหนดยื่นคำให้การ " + dueText + " — ส่ง ผอ.กลุ่มงานคดี ตรวจสอบร่างคำให้การเรียบร้อยแล้ว",
                 timer: 2000,
                 showConfirmButton: false,
@@ -1620,16 +1604,6 @@
       let renderTimer = null;
       let dirtyTracker = null;
 
-      function roleName(roleId) {
-        const roles = (window.ECMIS && ECMIS.ROLES) || [];
-        const r = roles.find((x) => x.id === roleId);
-        return r ? r.name : "";
-      }
-
-      function firstName(full) {
-        return String(full || "").replace(/^(นาย|นางสาว|นาง|น\.ส\.)/, "").trim().split(/\s+/)[0] || "";
-      }
-
       function val(id) {
         const el = document.getElementById(id);
         return el ? el.value : "";
@@ -1646,132 +1620,9 @@
         return box.textContent.trim();
       }
 
-      function p(text) {
-        return "<p>" + esc(text) + "</p>";
-      }
-
       /* ---------- ค่าตั้งต้นตามแบบ PDF 5 แทนค่าจากเคส ---------- */
-      function buildDefaults(c) {
-        const D = ECMIS103Docs;
-        const pl = (c.plaintiffs || []).filter(Boolean);
-        const df = (c.defendants || []).filter(Boolean);
-        const idx = df.findIndex((n) => /ป\.ป\.ท|ป้องกันและปราบปรามการทุจริตในภาครัฐ/.test(n));
-        const respNo = String(idx >= 0 ? idx + 1 : 3);
-        const plName = pl[0] || "……";
-        const defCount = df.length || "……";
-        const court = c.courtName || "ศาลปกครอง……";
-        const black = c.blackCaseNo || "……";
-        const days = c.courtDeadlineDays || 30;
-        const orderDate = D.thaiLongDate(c.courtOrderDate) || D.thaiLongDate(c.courtReceivedDate) || "……";
-        const r = c.l3BoardResolution || {};
-        const meeting = r.meetingNo
-          ? "ครั้งที่ " + r.meetingNo + " เมื่อวันที่ " + (D.thaiLongDate(r.meetingDate) || "……") + " วาระที่ " + (r.agendaNo || "……")
-          : "ครั้งที่ …… เมื่อวันที่ …… วาระที่ ……";
-        const meetingDate = D.thaiLongDate(r.meetingDate) || "……";
-        /* นิติกรเจ้าของเรื่องของเคส (ตัดวงเล็บตำแหน่ง) — ไม่มีจึงใช้ชื่อตามบทบาท */
-        const officer = String(c.officer || "").replace(/\s*\(.*\)\s*$/, "").trim() || roleName("case_legal_officer");
-        const deputy = roleName("deputy_sg");
-        const today = Activity103.toISODate(new Date());
-        const parties = "ระหว่าง " + plName + " (ผู้ฟ้องคดี) กับ คณะกรรมการ ป.ป.ท. (ผู้ถูกฟ้องคดีที่ " + respNo + ") กับพวกรวม " + defCount + " คน";
-
-        return {
-          fields: {
-            m_urgency: "ด่วนที่สุด",
-            m_secrecy: "ลับ",
-            m_division: "กกม. สำนักงาน ป.ป.ท.",
-            m_phone: "1801 (" + firstName(officer) + ")",
-            m_docDate: today,
-            m_subject: court + " มีหมายแจ้งคำสั่งศาลให้ทำคำให้การ คดีหมายเลขดำที่ " + black,
-            m_to: "ประธานกรรมการ ป.ป.ท. (ผ่านเลขาธิการคณะกรรมการ ป.ป.ท.)",
-            m_closing: "จึงเรียนมาเพื่อโปรดพิจารณา",
-            m_proposerName: officer,
-            m_proposerPos: "นิติกรชำนาญการ",
-
-            l_urgency: "ด่วนที่สุด",
-            l_copyMark: "สำเนา",
-            l_docDate: today,
-            l_address: "สำนักงาน ป.ป.ท.\nอาคารซอฟต์แวร์ปาร์ค ถนนแจ้งวัฒนะ\nอำเภอปากเกร็ด จังหวัดนนทบุรี 11120",
-            l_subject: "ขอให้ดำเนินการแก้ต่างคดีปกครอง คดีหมายเลขดำที่ " + black,
-            l_to: "อธิบดีอัยการ สำนักงานคดีปกครอง",
-            l_ref: "",
-            l_enclosures: [
-              "หมายเรียกและสำเนาคำฟ้องคดีปกครองในคดีหมายเลขดำที่ " + black + " จำนวน 1 ชุด",
-              "สรุปข้อเท็จจริงและเอกสารประกอบกรณีคำฟ้องคดีปกครองหมายเลขดำที่ " + black + " จำนวน 3 ชุด พร้อมแผ่นซีดีบรรจุสำเนาอิเล็กทรอนิกส์สรุปข้อเท็จจริงฯ จำนวน 1 แผ่น",
-              "หนังสือมอบอำนาจให้พนักงานอัยการ สำนักงานคดีปกครองดำเนินการและเอกสารที่เกี่ยวข้อง จำนวน 3 ชุด",
-              "สำเนาคำขอขยายระยะเวลาและคำสั่งศาล จำนวน 1 ชุด",
-            ].join("\n"),
-            l_closing: "จึงเรียนมาเพื่อโปรดพิจารณาดำเนินการต่อไป",
-            l_signerName: deputy,
-            l_signerPos: "รองเลขาธิการ ปฏิบัติราชการแทน\nเลขาธิการคณะกรรมการป้องกันและปราบปรามการทุจริตในภาครัฐ",
-            l_footer: "กองกฎหมาย สำนักงาน ป.ป.ท.\nโทร. 0 2502 6585\nโทรสาร. 0 2502 6592 (" + officer + " นิติกรชำนาญการ)",
-
-            a_copyMark: "สำเนา",
-            a_subtitle: "-สรุปข้อเท็จจริง-",
-            a_respondentNo: respNo,
-            a_court: court,
-            a_blackNo: black,
-            a_redNo: c.redCaseNo || "",
-            a_date: today,
-            a_submitType: "คำให้การ",
-            a_meName: "คณะกรรมการป้องกันและปราบปรามการทุจริตในภาครัฐ",
-            a_meRole: "ผู้ถูกฟ้องคดีที่ " + respNo,
-            a_birthDay: "-",
-            a_birthMonth: "-",
-            a_birthYear: "-",
-            a_age: "-",
-            a_occupation: "-",
-            a_address: "สำนักงาน ป.ป.ท. อาคารซอฟต์แวร์ปาร์ค",
-            a_moo: "-",
-            a_road: "แจ้งวัฒนะ",
-            a_soi: "-",
-            a_subdistrict: "คลองเกลือ",
-            a_district: "ปากเกร็ด",
-            a_province: "นนทบุรี",
-            a_postcode: "11120",
-            a_phone: "0 2502 6585",
-            a_signerName: roleName("chairman"),
-            a_signerPos: "ประธานกรรมการป้องกันและปราบปรามการทุจริตในภาครัฐ",
-          },
-          editors: {
-            m_background:
-              p("1.1 " + court + " ได้มีคำสั่งลงวันที่ " + orderDate + " ในคดีหมายเลขดำที่ " + black + " " + parties +
-                " โดย" + court + " มีคำสั่งให้คณะกรรมการ ป.ป.ท. ในฐานะผู้ถูกฟ้องคดีที่ " + respNo +
-                " จัดทำคำให้การแก้คำฟ้องพร้อมด้วยพยานหลักฐานที่เกี่ยวข้อง จำนวน 1 ชุด พร้อมสำเนาคำให้การและสำเนาพยานหลักฐานอีก 1 ชุด รวม 2 ชุด ยื่นต่อศาลภายใน " +
-                days + " วัน นับแต่วันที่ได้รับคำสั่งศาล") +
-              p("1.2 เมื่อวันที่ " + meetingDate + " กกม. ได้นำเรื่องดังกล่าวเสนอต่อที่ประชุมคณะกรรมการ ป.ป.ท. เพื่อพิจารณา โดยที่ประชุมคณะกรรมการ ป.ป.ท. ได้พิจารณาและมีมติการประชุมคณะกรรมการ ป.ป.ท. " +
-                meeting + " โดยมีมติเป็นเอกฉันท์ ดังนี้") +
-              p("(1) มีมติมอบอำนาจ (โดยมีใบมอบอำนาจ) ให้ผู้อำนวยการกองกฎหมาย ขอขยายระยะเวลายื่นคำให้การต่อ" + court + " นับแต่วันครบกำหนดเดิม, เข้าฟังการพิจารณาคดี และการพิพากษาคดีทั้งปวง ทั้งนี้ ให้มีอำนาจมอบอำนาจช่วงได้ด้วย") +
-              p("(2) มีมติมอบหมายพนักงานอัยการเป็นผู้แก้ต่างคดีปกครองตามพระราชบัญญัติองค์กรอัยการและพนักงานอัยการ พ.ศ. 2553 มาตรา 14 (4) และมีใบมอบอำนาจต่อพนักงานอัยการ สำนักงานคดีปกครองดำเนินการ โดยให้มีอำนาจมอบอำนาจช่วงได้ด้วย") +
-              p("(3) ในการดำเนินการตามข้อ 1) และข้อ 2) คณะกรรมการ ป.ป.ท. มีมติมอบหมายให้ประธานกรรมการ ป.ป.ท. เป็นผู้มีอำนาจลงนามในใบมอบอำนาจแทนคณะกรรมการ ป.ป.ท. ผู้มอบอำนาจ") +
-              p("(4) มอบหมายผู้อำนวยการกองกฎหมายร่วมกับผู้รับผิดชอบสำนวนและผู้รับผิดชอบในการประสานคดี รวบรวมข้อเท็จจริงและพยานหลักฐาน ประสานงานทางคดีกับพนักงานอัยการ โดยจัดส่งร่างคำให้การรวมทั้งเอกสารพยานหลักฐานที่เกี่ยวข้อง ให้ต่ออธิบดีอัยการ สำนักงานคดีปกครอง"),
-            m_facts: p(
-              "กกม. ได้ดำเนินการจัดทำร่างคำให้การ พร้อมด้วยพยานหลักฐานและเอกสารที่เกี่ยวข้อง เพื่อยื่นต่อ" + court +
-                " ในคดีหมายเลขดำที่ " + black + " " + parties + " เสร็จเรียบร้อยแล้ว",
-            ),
-            m_proposal:
-              p("เนื่องจาก กกม. ได้จัดทำร่างคำให้การพร้อมด้วยพยานหลักฐานและเอกสารที่เกี่ยวข้อง ในคดีหมายเลขดำที่ " + black + " เพื่อยื่นต่อ" + court + " เสร็จเรียบร้อยแล้ว จึงเห็นควรดำเนินการ ดังนี้") +
-              p("3.1 เสนอประธานกรรมการ ป.ป.ท. ลงนามในร่างคำให้การ") +
-              p("3.2 เสนอเลขาธิการคณะกรรมการ ป.ป.ท. ลงนามในหนังสือถึงอธิบดีอัยการ สำนักงานคดีปกครอง แนบท้ายบันทึกฉบับนี้"),
-            l_body:
-              p("ด้วยคณะกรรมการป้องกันและปราบปรามการทุจริตในภาครัฐ (คณะกรรมการ ป.ป.ท.) ได้รับหมายเรียกและสำเนาคำฟ้องในคดีปกครอง หมายเลขดำที่ " + black +
-                " ระหว่าง " + plName + " (ผู้ฟ้องคดี) กับ คณะกรรมการ ป.ป.ท. ที่ " + respNo + " กับพวกรวม " + defCount +
-                " คน (ผู้ถูกฟ้องคดี) โดยศาลเรียกให้คณะกรรมการ ป.ป.ท. ในฐานะผู้ถูกฟ้องคดีที่ " + respNo +
-                " จัดทำคำให้การแก้คำฟ้องพร้อมด้วยพยานหลักฐาน จำนวน 1 ชุด และจัดทำสำเนาคำให้การพร้อมสำเนาพยานหลักฐานดังกล่าวที่มีการรับรองสำเนาถูกต้องอีกจำนวน 1 ชุด รวม 2 ชุด ยื่นต่อศาลภายใน " +
-                days + " วัน นับแต่วันที่ได้รับแจ้งคำสั่งศาล") +
-              p("สำนักงานคณะกรรมการป้องกันและปราบปรามการทุจริตในภาครัฐ จึงขอส่งเรื่องดังกล่าวมายังท่านเพื่อโปรดพิจารณาแก้ต่างคดีแทนผู้ถูกฟ้องคดีที่ " + respNo +
-                " โดยได้จัดส่งหมายเรียกและสำเนาคำฟ้องคดีปกครองในคดีหมายเลขดำที่ " + black +
-                " สรุปข้อเท็จจริงและเอกสารประกอบ หนังสือมอบอำนาจให้พนักงานอัยการ สำนักงานคดีปกครองดำเนินการ และเอกสารอื่นๆ ที่เกี่ยวข้อง ตามสิ่งที่ส่งมาด้วย 1 ถึง 4 ทั้งนี้ ได้มอบหมายให้ผู้อำนวยการกองกฎหมาย สำนักงานคณะกรรมการป้องกันและปราบปรามการทุจริตในภาครัฐ เป็นผู้ประสานงานทางคดีด้วยแล้ว"),
-            a_body:
-              "<p><strong>ข้อ 1. สถานภาพของผู้ถูกฟ้องคดี</strong></p>" +
-              p("1.1 ผู้ถูกฟ้องคดีที่ " + respNo + " เป็นคณะกรรมการที่แต่งตั้งขึ้นตามมาตรา 5 แห่งพระราชบัญญัติมาตรการของฝ่ายบริหารในการป้องกันและปราบปรามการทุจริต พ.ศ. 2551 และที่แก้ไขเพิ่มเติม มีอำนาจหน้าที่ตามพระราชบัญญัติมาตรการของฝ่ายบริหารในการป้องกันและปราบปรามการทุจริต พ.ศ. 2551 และที่แก้ไขเพิ่มเติม มาตรา 17 ดังต่อไปนี้") +
-              p("(4) ไต่สวนข้อเท็จจริงและชี้มูลเกี่ยวกับการกระทำการทุจริตในภาครัฐของเจ้าหน้าที่ของรัฐ") +
-              p("(5) ไต่สวนข้อเท็จจริงและสรุปสำนวน พร้อมทั้งความเห็นส่งพนักงานอัยการ เพื่อฟ้องคดีอาญาต่อเจ้าหน้าที่ของรัฐ") +
-              "<p><strong>ข้อ 2. ข้อเท็จจริงและข้อต่อสู้</strong></p>" +
-              p("……") +
-              p("ข้อ 3. ด้วยข้อกฎหมาย ข้อเท็จจริง และเหตุผลดังกล่าวตามข้างต้น ผู้ถูกฟ้องคดีที่ " + respNo + " จึงขอกราบเรียนต่อศาลที่เคารพโปรดพิจารณาพิพากษายกฟ้องผู้ฟ้องคดีในคดีนี้ด้วย"),
-          },
-        };
-      }
+      /* ข้อความตั้งต้นอยู่ที่ ecmis-answer-defaults.js (ใช้ร่วมกับหน้าตรวจถัดไป) */
+      const buildDefaults = ECMISAnswerDefaults.answer;
 
       /* ชุดเอกสาร 3 ฉบับ — ตัวสร้างร่วม ECMIS103Docs.answerSetModels (10-3-15 ใช้แสดงพรีวิวแบบเดียวกัน) */
       function buildModels() {
@@ -1836,7 +1687,7 @@
             showDraftInfo("ext", ext, false);
           }
         }
-        DOC_KEYS.forEach(renderSigned);
+        SIGNED_KEYS.forEach(renderSigned);
         initialEditorHTML = eds;
         ECMIS103Docs.applyFields(fields);
 
@@ -2083,7 +1934,7 @@
           dropdown.classList.remove("show");
       });
     </script>
-    <script src="assets/ecmis-10-3-stay-edit.js?v=20261022_2"></script>
-    <script src="assets/ecmis-10-3-additional.js?v=20261022_7"></script>
+    <script src="assets/ecmis-10-3-stay-edit.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-additional.js?v=20261225_16"></script>
   </body>
 </html>

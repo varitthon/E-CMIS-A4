@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
-      ธุรการกองกฎหมาย ออกเลขส่งและแจ้งผลกอง/สำนักที่ส่งคำร้อง (เปิดเผย/บางส่วน) | E-CMIS กิจกรรมที่ 10.2
+      ธุรการกองกฎหมาย ออกเลขส่งและแจ้งผลสำนัก/กองที่ส่งคำร้อง (เปิดเผย/บางส่วน) | E-CMIS
     </title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,12 +25,12 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-2.css?v=20260904_1" />
+    <link rel="stylesheet" href="assets/ecmis-10-2.css?v=20261225_memo" />
 
     <style>
       h1, h2, h3, h4, h5, h6, .brand, .topbar { font-family: 'Prompt', sans-serif; }
@@ -75,6 +75,7 @@
       .font-monospace { font-family: monospace; }
       .d-none { display: none !important; }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -84,7 +85,7 @@
           <button class="btn-toggle-menu" onclick="toggleSidebar()" title="ซ่อน/แสดงเมนู"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
           <div class="breadcrumb">
             <span><i class="fa-solid fa-house" aria-hidden="true"></i> หน้าแรก</span> / <span>คำขอเปิดเผยข้อมูลข่าวสาร</span> /
-            <span style="color: var(--text-title); font-weight: 600">ออกเลขส่งและแจ้งผลกอง/สำนักที่ส่งคำร้อง</span>
+            <span style="color: var(--text-title); font-weight: 600">ออกเลขส่งและแจ้งผลสำนัก/กองที่ส่งคำร้อง</span>
           </div>
         </div>
 
@@ -123,9 +124,9 @@
       <div class="content">
         <div id="statusBadges" style="display: flex; gap: 6px; margin-bottom: 14px"></div>
         <div class="stepper-card">
-          <div class="stepper-row-label"><i class="fa-solid fa-paper-plane"></i> ส่งเสนอคณะกรรมการ ป.ป.ท.</div>
+          <div class="stepper-row-label"><i class="fa-solid fa-inbox"></i> รับและพิจารณาคำขอ</div>
           <div class="stepper" id="stepperPart1"></div>
-          <div class="stepper-row-label"><i class="fa-solid fa-gavel"></i> หลังบอร์ดมีมติ</div>
+          <div class="stepper-row-label"><i class="fa-solid fa-paper-plane"></i> เสนอผู้บริหารและแจ้งผล</div>
           <div class="stepper" id="stepperPart2"></div>
         </div>
 
@@ -134,7 +135,7 @@
           <div>
             <strong>ยังไม่มีคำร้องในขั้นตอนนี้</strong><br />
             คำร้องจะมาถึงขั้นตอนนี้หลัง ผอ.กองกฎหมายลงนามหนังสือแจ้งมติที่หน้า
-            <a href="10-2-13-legal-director-disclose-partial-notice-sign.html">ลงนามหนังสือแจ้งมติกอง/สำนักที่ส่งคำร้อง</a>
+            <a href="10-2-13-legal-director-disclose-partial-notice-sign.html">ลงนามหนังสือแจ้งมติสำนัก/กองที่ส่งคำร้อง</a>
           </div>
         </div>
 
@@ -143,14 +144,14 @@
             <i class="fa-solid fa-circle-info"></i>
             <div>
               หนังสือแจ้งมติผ่านการลงนามของผู้อำนวยการกองกฎหมายแล้ว
-              ธุรการกองกฎหมายมีหน้าที่ออกเลขที่หนังสือส่งและจัดส่งแจ้งผลไปยังกอง/สำนักที่ส่งคำร้อง
-              เมื่อดำเนินการเสร็จแล้ว คำร้องนี้จะสิ้นสุดขั้นตอน
+              ธุรการกองกฎหมายออกเลขส่งและส่งสำนัก/กองที่ส่งคำร้อง
+              จากนั้นธุรการสำนัก/กองส่งหนังสือแจ้งผู้ยื่นคำขอเป็นขั้นตอนต่อไป
             </div>
           </div>
 
-          <div class="form-card" data-prev-step="หนังสือแจ้งมติกอง/สำนักที่ส่งคำร้อง">
+          <div class="form-card" data-prev-step="หนังสือแจ้งมติสำนัก/กองที่ส่งคำร้อง">
             <div class="form-card-header">
-              <span><i class="fa-solid fa-file-lines text-primary me-2"></i>หนังสือแจ้งมติกอง/สำนักที่ส่งคำร้อง</span>
+              <span><i class="fa-solid fa-file-lines text-primary me-2"></i>หนังสือแจ้งมติสำนัก/กองที่ส่งคำร้อง</span>
             </div>
             <div class="form-card-body">
               <div class="l2-doc" id="noticeDoc"></div>
@@ -159,7 +160,7 @@
 
           <div class="form-card" style="border: 2px solid #1e3a8a">
             <div class="form-card-header" style="background: rgba(30, 58, 138, 0.05)">
-              <span><i class="fa-solid fa-stamp text-primary me-2"></i>แบบฟอร์มออกเลขส่งและแจ้งผล (ธุรการกองกฎหมาย)</span>
+              <span><i class="fa-solid fa-stamp text-primary me-2"></i>ออกเลขส่งและส่งสำนัก/กองที่ส่งคำร้อง</span>
               <span class="badge" style="background: #1e3a8a; color: #fff"><i class="fa-solid fa-paper-plane me-1"></i>ธุรการกองกฎหมาย</span>
             </div>
             <div class="form-card-body">
@@ -167,10 +168,14 @@
                 <label>เจ้าหน้าที่ผู้ดำเนินการ (ธุรการกองกฎหมาย)</label>
                 <input type="text" class="form-control" id="f_officer" readonly style="font-weight: 600" />
               </div>
+              <div class="form-group">
+                <label>สำนัก/กองผู้รับหนังสือ <span style="color: #dc2626">*</span></label>
+                <input type="text" class="form-control" id="in_unit" placeholder="ระบุสำนัก/กองที่ส่งคำร้อง" />
+              </div>
               <div class="form-grid-2">
                 <div class="form-group">
                   <label>เลขที่หนังสือส่ง</label>
-                  <div class="read-box font-monospace fw-bold text-primary" id="f_docNumber">ปป 0002/ — รอออกเลข</div>
+                  <input type="text" data-doc-file="send" data-doc-file-folder="แฟ้มทะเบียนส่ง (ลับ) กกม. ทะเบียนส่ง" data-doc-file-name="หนังสือแจ้งมติคณะอนุกรรมการพิจารณากลั่นกรองการเปิดเผยข้อมูลข่าวสาร" data-doc-file-to="in_unit" data-doc-no-date="in_dispatchDate" id="f_docNumber" class="form-control font-monospace fw-bold text-primary" placeholder="เช่น ปป 0002/4451" data-doc-no="ปป 0002/" />
                 </div>
                 <div class="form-group">
                   <label>วันที่ส่งหนังสือ <span style="color: #dc2626">*</span></label>
@@ -181,7 +186,7 @@
             <div class="form-actions">
               <a href="01-work-inbox.html" class="btn btn-secondary">ยกเลิก</a>
               <button type="button" class="btn btn-primary" onclick="submitDispatch()">
-                <i class="fa-solid fa-paper-plane me-1"></i>ออกเลข และ แจ้งผลกอง/สำนักที่ส่งคำร้อง
+                <i class="fa-solid fa-paper-plane me-1"></i>ออกเลขส่งและส่งสำนัก/กอง
               </button>
             </div>
           </div>
@@ -190,11 +195,14 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-2.js?v=20261022_docno"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-th-datepicker.js?v=20261225_16"></script>
+    <script src="assets/ecmis-doc-file.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-2.js?v=20261225_memo"></script>
 
     <script>
       const STEP_CODE = "L2-NOTICE-DISPATCH";
@@ -239,7 +247,7 @@
         const sigs = Activity102.signState(c);
         const s = sigs.noticeApprover;
         const img = s && s.image
-          ? '<img class="l2-sig-img" src="' + s.image + '" alt="ลายเซ็น" />'
+          ? '<img class="l2-sig-img" src="' + s.image + '" alt="ลายมือชื่อ" />'
           : '<div class="l2-sig-placeholder">รอลงนาม</div>';
         const when = s && s.signedAt ? '<div class="l2-sign-when">' + s.signedAt + "</div>" : "";
 
@@ -254,20 +262,23 @@
       function populate() {
         document.getElementById("f_officer").value = ECMIS102.signerLabel("admin_legal");
         if (currentCase.l2NoticeDocNo) ECMIS102.setText("f_docNumber", currentCase.l2NoticeDocNo);
+        document.getElementById("in_unit").value = currentCase.l2NoticeRecipient || Activity102.noticeUnitOf(currentCase);
         renderNoticeDoc();
       }
 
       function submitDispatch() {
         const dispatchDate = document.getElementById("in_dispatchDate").value;
-        if (!dispatchDate) {
-          Swal.fire({ icon: "warning", title: "ข้อมูลไม่ครบถ้วน", text: "กรุณาระบุวันที่ส่งหนังสือ", confirmButtonColor: "#1e3a8a" });
+        const unit = document.getElementById("in_unit").value.trim();
+        if (!dispatchDate || !unit) {
+          const text = unit ? "กรุณาระบุวันที่ส่งหนังสือ" : "กรุณาระบุสำนัก/กองผู้รับหนังสือ";
+          Swal.fire({ icon: "warning", title: "ข้อมูลไม่ครบถ้วน", text: text, confirmButtonColor: "#1e3a8a" });
           return;
         }
 
         Swal.fire({
           icon: "question",
-          title: "ยืนยันการออกเลขส่งและแจ้งผลกอง/สำนักที่ส่งคำร้อง?",
-          html: '<div class="emd-summary"><p>คำร้องนี้จะสิ้นสุดขั้นตอนหลังยืนยัน</p></div>',
+          title: "ยืนยันการออกเลขส่งและส่งสำนัก/กอง",
+          html: '<div class="emd-summary"><p><strong>ผู้รับหนังสือ:</strong> ' + unit + "</p></div>",
           showCancelButton: true,
           confirmButtonText: "ยืนยัน",
           cancelButtonText: "ยกเลิก",
@@ -276,21 +287,27 @@
         }).then((res) => {
           if (!res.isConfirmed) return;
 
+          ECMISDocNo.commit("f_docNumber", currentCase.id, "l2NoticeDocNo", "l2NoticeDocDate");
           const docNo = Activity102.issueDocNo(currentCase.id, "l2NoticeDocNo", "l2NoticeDocDate");
+          ECMIS102.setText("f_docNumber", docNo);
 
           Activity102.advance(currentCase.id, STEP_CODE, {
+            l2NoticeDocNo: docNo,
+            l2NoticeDocDate: dispatchDate,
             l2NoticeDispatchDate: dispatchDate,
-            statusBadge: "bg-success text-white",
+            l2NoticeAssignedDept: unit,
+            assignedRole: "unit_admin",
+            officer: ECMIS102.signerLabel("unit_admin"),
           });
 
           Swal.fire({
             icon: "success",
-            title: "แจ้งผลกอง/สำนักที่ส่งคำร้องเรียบร้อย",
+            title: "ส่งสำนัก/กองที่ส่งคำร้องเรียบร้อย",
             html:
               '<div class="emd-summary"><p><strong>เลขที่หนังสือส่ง:</strong> ' + docNo + "</p>" +
-              "<p>คำร้องนี้สิ้นสุดขั้นตอนแล้ว</p></div>",
+              "<p><strong>ขั้นตอนต่อไป:</strong> ธุรการสำนัก/กองส่งหนังสือแจ้งผู้ยื่นคำขอ</p></div>",
             confirmButtonColor: "#1e3a8a",
-            confirmButtonText: "กลับหน้าคิวงาน",
+            confirmButtonText: "กลับหน้ารายการงาน",
           }).then(ECMIS102.goInbox);
         });
       }
@@ -312,5 +329,6 @@
         if (dropdown && !dropdown.contains(e.target)) dropdown.classList.remove("show");
       });
     </script>
+    <script src="assets/ecmis-doc-no.js?v=20261225_16"></script>
   </body>
 </html>

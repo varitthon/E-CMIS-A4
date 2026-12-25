@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ธุรการ / นิติกร รับเรื่องเพิ่มเติม | E-CMIS กิจกรรมที่ 10.3</title>
+    <title>ธุรการกองกฎหมาย บันทึกรับเรื่องเพิ่มเติม | E-CMIS</title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,13 +23,13 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261022_m2325" />
-    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261022_stamp" />
+    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-shipping.css?v=20261022_2" />
 
     <style>
@@ -250,7 +250,7 @@
       .d-none {
         display: none !important;
       }
-      /* 2026-10-22 แท็บเอกสารสด — ฉบับลงนามจริง + ปุ่มบันทึกร่างแยกต่อแท็บ */
+      /* 2026-10-22 แท็บเอกสาร — ฉบับลงนามจริง + ปุ่มบันทึกร่างแยกต่อแท็บ */
       .l3-doc-pane > .l3-split { margin-top: 4px; }
       .l3-signed-upload {
         border: 1px dashed #1e3a8a;
@@ -261,7 +261,7 @@
       }
       .l3-signed-upload-head { display: flex; align-items: center; gap: 8px; color: var(--text-title); }
       .l3-signed-upload-hint { font-size: 0.8em; color: #64748b; margin: 4px 0 8px; }
-      /* ฟอร์มเอกสารสดเลื่อนเฉพาะในตัวเอง (สูงไม่เกินจอ) พรีวิวอยู่ข้าง ๆ */
+      /* ฟอร์มร่างเอกสารเลื่อนเฉพาะในตัวเอง (สูงไม่เกินจอ) พรีวิวอยู่ข้าง ๆ */
       .l3-doc-pane > .l3-split.l3-split--doc { align-items: start; margin-bottom: 0; }
       .l3-doc-form {
         position: sticky;
@@ -286,6 +286,7 @@
         margin-top: 12px;
       }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -302,7 +303,7 @@
           <div class="breadcrumb">
             <span><i class="fa-solid fa-house" aria-hidden="true"></i> หน้าแรก</span> / <span>คดีปกครอง</span> /
             <span style="color: var(--text-title); font-weight: 600"
-              >ธุรการ / นิติกร รับเรื่องเพิ่มเติม</span
+              >ธุรการกองกฎหมาย บันทึกรับเรื่องเพิ่มเติม</span
             >
           </div>
         </div>
@@ -402,7 +403,7 @@
               </div>
               <div class="form-grid-2">
                 <div class="form-group"><label>สถานะคดีปัจจุบัน (ไม่เปลี่ยน)</label><div class="read-box" id="f_mainStatus">-</div></div>
-                <div class="form-group"><label>นิติกรเจ้าของสำนวน</label><div class="read-box" id="f_officer">-</div></div>
+                <div class="form-group"><label>ผู้รับผิดชอบสำนวน</label><div class="read-box" id="f_officer">-</div></div>
               </div>
             </div>
           </div>
@@ -411,7 +412,7 @@
             <div class="form-card-body">
               <div class="l3-note l3-note-info" style="margin-bottom: 12px">
                 <i class="fa-solid fa-circle-info"></i>
-                <div>นิติกรกด "จัดทำ" เพื่อทำบันทึกเสนอ / ร่าง / หนังสือนำส่งอัยการ · ไม่ต้องผ่าน ผอ.กอง/กลุ่มในระบบ</div>
+                <div>นิติกรเลือก "จัดทำ" เพื่อจัดทำบันทึกเสนอ ร่าง และหนังสือนำส่งพนักงานอัยการ และเสนอ ผอ.กลุ่มงานคดี และ ผอ.กองกฎหมายตรวจและลงนาม</div>
               </div>
               <div id="itemList"></div>
             </div>
@@ -432,11 +433,12 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-3.js?v=20261027_causes"></script>
-    <script src="assets/ecmis-th-datepicker.js?v=20261014_3"></script>
-    <script src="assets/ecmis-10-3-additional.js?v=20261022_7"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3.js?v=20261225_16"></script>
+    <script src="assets/ecmis-th-datepicker.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-additional.js?v=20261225_16"></script>
   </body>
 </html>

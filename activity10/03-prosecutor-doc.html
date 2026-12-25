@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ตรวจดูเอกสารอัยการ และ รายละเอียดสำนวน | E-CMIS กิจกรรมที่ 10</title>
+    <title>ตรวจดูเอกสารอัยการและรายละเอียดสำนวน | E-CMIS</title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,10 +20,10 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css?v=20260904_1" />
     <style>
       h1,
@@ -226,6 +226,7 @@
         display: none !important;
       }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -244,7 +245,7 @@
           <div class="breadcrumb">
             <span><i class="fa-solid fa-house" aria-hidden="true"></i> หน้าแรก</span> / <span>งานกฎหมายในทางคดี</span> /
             <span style="color: var(--text-title); font-weight: 600"
-              >ตรวจดูเอกสารอัยการ และ รายละเอียดสำนวน</span
+              >ตรวจดูเอกสารอัยการและรายละเอียดสำนวน</span
             >
           </div>
         </div>
@@ -326,7 +327,7 @@
             </div>
             <div class="step-item active">
               <div class="step-circle">2</div>
-              <div class="step-label">2. ผอ.กอง ตรวจสั่งการ และ มอบหมาย</div>
+              <div class="step-label">2. ผอ.กอง ตรวจสั่งการและมอบหมาย</div>
             </div>
             <div class="step-item">
               <div class="step-circle">3</div>
@@ -338,7 +339,7 @@
             </div>
             <div class="step-item">
               <div class="step-circle">5</div>
-              <div class="step-label">5. เสนอผู้บริหารลงนามชี้ขาด</div>
+              <div class="step-label">5. เสนอคณะกรรมการ ป.ป.ท.ลงนามชี้ขาด</div>
             </div>
           </div>
         </div>
@@ -480,7 +481,7 @@
           <div class="form-card-header">
             <span
               ><i class="fa-solid fa-stamp text-primary me-2"></i
-              >ข้อมูลการลงรับกองกฎหมาย และ สถานะปัจจุบัน</span
+              >ข้อมูลการลงรับกองกฎหมายและสถานะปัจจุบัน</span
             >
             <span
               class="badge"
@@ -524,7 +525,7 @@
         <!-- Form Actions Footer -->
         <div class="form-actions" id="actionButtonsContainer">
           <a href="01-work-inbox.html" class="btn btn-secondary"
-            ><i class="fa-solid fa-arrow-left me-1"></i>กลับหน้าคิวงาน</a
+            ><i class="fa-solid fa-arrow-left me-1"></i>กลับหน้ารายการงาน</a
           >
         </div>
       </div>
@@ -532,14 +533,16 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
 
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-1-extras.js?v=20261018_1"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-1-steps.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-1-extras.js?v=20261225_16"></script>
     <script>
       let currentCase = null;
 
@@ -645,10 +648,10 @@
           "f_categoryName",
           currentCase.categoryName ||
             (currentCase.category === "10.1"
-              ? "10.1 ความเห็นอัยการ"
+              ? "ความเห็นพนักงานอัยการ (คดีอาญา)"
               : currentCase.category === "10.2"
-                ? "10.2 ขอเปิดเผยข้อมูลข่าวสาร"
-                : "10.3 คดีปกครอง"),
+                ? "คำขอเปิดเผยข้อมูลข่าวสาร"
+                : "คดีปกครอง"),
         );
         setElText(
           "f_prosecutorCaseTypeName",
@@ -686,14 +689,14 @@
             currentCase.statusCode === "PENDING_DIRECTOR"
           ) {
             actionContainer.innerHTML = `
- <a href="01-work-inbox.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left me-1"></i>กลับหน้าคิวงาน</a>
+ <a href="01-work-inbox.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left me-1"></i>กลับหน้ารายการงาน</a>
  <a href="04-legal-director-review.html?id=${encodeURIComponent(currentCase.id)}" class="btn btn-primary">
  <i class="fa-solid fa-pen-to-square me-1"></i>ไปยังหน้าพิจารณาสั่งการ (ผอ.กองกฎหมาย)
  </a>
  `;
           } else {
             actionContainer.innerHTML = `
- <a href="01-work-inbox.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left me-1"></i>กลับหน้าคิวงาน</a>
+ <a href="01-work-inbox.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left me-1"></i>กลับหน้ารายการงาน</a>
  `;
           }
         }

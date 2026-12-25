@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>เลขานุการฯ บันทึกมติที่ประชุมและทำบันทึกผลมติเลขา | E-CMIS กิจกรรมที่ 10</title>
+    <title>เลขานุการฯ บันทึกมติที่ประชุมและทำบันทึกผลมติเลขา | E-CMIS</title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,12 +23,12 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-2.css?v=20260903_1" />
+    <link rel="stylesheet" href="assets/ecmis-10-2.css?v=20261225_memo" />
 
     <style>
       h1,
@@ -343,6 +343,8 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -448,7 +450,7 @@
               ด้านล่าง <strong>ระบบสร้างให้อัตโนมัติ</strong>
               จากข้อมูลที่บันทึกไว้ในขั้นตอนเลขานุการฯ บรรจุวาระ
               และขั้นตอนคณะอนุกรรมการฯ มีมติ จึงไม่ต้องกรอกซ้ำ
-              ส่วนเลขหนังสือส่งภายใน ระบบจะออกให้เมื่อกดเสนอ
+              ส่วนเลขหนังสือส่งภายใน ระบบจะออกให้เมื่อเสนอเรื่อง
             </div>
           </div>
 
@@ -562,7 +564,7 @@
                       class="btn-mic"
                       id="btnMicCommittee"
                       onclick="toggleSpeechToText('in_committeeOpinion', this)"
-                      title="คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)"
+                      title="บันทึกข้อความด้วยเสียง"
                     >
                       <i class="fa-solid fa-microphone"></i></button
                   ></span>
@@ -585,7 +587,7 @@
                       class="btn-mic"
                       id="btnMicResolution"
                       onclick="toggleSpeechToText('in_resolutionDetail', this)"
-                      title="คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)"
+                      title="บันทึกข้อความด้วยเสียง"
                     >
                       <i class="fa-solid fa-microphone"></i></button
                   ></span>
@@ -623,7 +625,7 @@
                       class="btn-mic"
                       id="btnMicResolutionFacts"
                       onclick="toggleSpeechToText('in_resolutionFacts', this)"
-                      title="คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)"
+                      title="บันทึกข้อความด้วยเสียง"
                     >
                       <i class="fa-solid fa-microphone"></i></button
                   ></span>
@@ -685,10 +687,10 @@
                   class="is-active"
                   onclick="ECMIS102.setDocViewMode(this)"
                 >
-                  ดูทีละหน้า
+                  แสดงทีละหน้า
                 </button>
                 <button type="button" onclick="ECMIS102.setDocViewMode(this)">
-                  ดูทุกหน้าต่อเนื่อง
+                  แสดงทุกหน้าต่อเนื่อง
                 </button>
               </div>
               <div class="l2-doc-pagenav">
@@ -787,11 +789,8 @@
                     <div class="form-group">
                       <label
                         >ที่
-                        <span class="l2-optional"
-                          >(กรอกเอง / กดออกเลขส่ง หรือเว้นว่างให้ระบบออกเมื่อกดเสนอ)</span
-                        ></label
-                      >
-                      <input type="text" id="f_docNumber" class="form-control font-monospace fw-bold text-primary" placeholder="เช่น ปป 0002/4451" data-doc-no="ปป 0002/" data-doc-no-date="in_docDate" />
+                      </label>
+                      <input type="text" id="f_docNumber" class="form-control font-monospace fw-bold text-primary" placeholder="ธุรการกองกฎหมายออกเลขเมื่อส่งเสนอผู้บริหาร" readonly />
                     </div>
                     <div class="form-group">
                       <label
@@ -861,7 +860,7 @@
                           class="btn-mic"
                           id="btnMicBg"
                           onclick="toggleSpeechToText('in_background', this)"
-                          title="คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)"
+                          title="บันทึกข้อความด้วยเสียง"
                         >
                           <i class="fa-solid fa-microphone"></i></button
                       ></span>
@@ -906,7 +905,7 @@
                           class="btn-mic"
                           id="btnMicFacts"
                           onclick="toggleSpeechToText('in_facts', this)"
-                          title="คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)"
+                          title="บันทึกข้อความด้วยเสียง"
                         >
                           <i class="fa-solid fa-microphone"></i></button
                       ></span>
@@ -958,7 +957,7 @@
                           class="btn-mic"
                           id="btnMicLegal"
                           onclick="toggleSpeechToText('in_legalBasis', this)"
-                          title="คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)"
+                          title="บันทึกข้อความด้วยเสียง"
                         >
                           <i class="fa-solid fa-microphone"></i></button
                       ></span>
@@ -1004,7 +1003,7 @@
                           onclick="
                             toggleSpeechToText('in_considerations', this)
                           "
-                          title="คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)"
+                          title="บันทึกข้อความด้วยเสียง"
                         >
                           <i class="fa-solid fa-microphone"></i></button
                       ></span>
@@ -1060,7 +1059,7 @@
                     class="btn btn-primary"
                     onclick="submitForm()"
                   >
-                    <i class="fa-solid fa-pen-nib me-1"></i>ออกเลข ลงนาม
+                    <i class="fa-solid fa-pen-nib me-1"></i>ลงนาม
                     และเสนอ ผอ.กองกฎหมาย
                   </button>
                 </div>
@@ -1071,7 +1070,7 @@
                 <div class="l2-doc-toolbar">
                   <div class="l2-doc-toolbar-title">
                     <i class="fa-solid fa-file-lines text-primary"></i>
-                    <span>ตัวอย่างเอกสารสด — บันทึกเสนอเลขาธิการฯ</span>
+                    <span>ตัวอย่างเอกสาร — บันทึกเสนอเลขาธิการฯ</span>
                   </div>
                   <div class="l2-doc-toolbar-actions">
                     <button
@@ -1113,13 +1112,13 @@
                       class="is-active"
                       onclick="ECMIS102.setDocViewMode(this)"
                     >
-                      ดูทีละหน้า
+                      แสดงทีละหน้า
                     </button>
                     <button
                       type="button"
                       onclick="ECMIS102.setDocViewMode(this)"
                     >
-                      ดูทุกหน้าต่อเนื่อง
+                      แสดงทุกหน้าต่อเนื่อง
                     </button>
                   </div>
                   <div class="l2-doc-pagenav">
@@ -1180,15 +1179,16 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-2.js?v=20261101_1"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-2.js?v=20261101_1"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-split.js?v=20261225_16"></script>
+    <script src="assets/ecmis-th-datepicker.js?v=20261225_16"></script>
+    <script src="assets/ecmis-doc-file.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-file-preview.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-2.js?v=20261225_memo"></script>
 
     <script>
       const STEP_CODE = "LAW0044";
@@ -1206,9 +1206,7 @@
       /* คำร้องที่รอขั้นตอนนี้ = คำร้องที่ค้าง statusCode ของขั้นก่อนหน้า */
       function loadCase() {
         const id = new URLSearchParams(window.location.search).get("id");
-        const idx = Activity102.STEPS.findIndex((s) => s.code === STEP_CODE);
-        const prev = Activity102.STEPS[idx - 1];
-        currentCase = Activity102.getCase(id, prev ? prev.statusCode : null);
+        currentCase = Activity102.getCase(id, Activity102.waitCodeOf(STEP_CODE));
 
         if (!currentCase) {
           document.getElementById("noCaseNotice").classList.remove("d-none");
@@ -1473,12 +1471,6 @@
           const e = document.getElementById(id);
           return e ? e.value : "";
         };
-        const row = (label, value) =>
-          '<div class="l2-doc-row"><span class="l2-doc-label">' +
-          label +
-          '</span><span class="l2-doc-value">' +
-          (value || "") +
-          "</span></div>";
         const section = (label, html) =>
           '<div class="l2-doc-section"><span class="l2-doc-label">' +
           label +
@@ -1487,19 +1479,11 @@
           "</div></div>";
 
         el.innerHTML =
-          row("ส่วนราชการ", val("in_divisionName")) +
-          row("โทร.", val("in_divisionPhone")) +
-          row(
-            "ที่ / วันที่",
-            document.getElementById("f_docNumber")
-              ? (document.getElementById("f_docNumber").value || "ปป 0002/ — รอออกเลข") +
-                  " / " +
-                  val("in_docDate")
-              : val("in_docDate"),
-          ) +
-          row("การประชุมครั้งที่", val("in_meetingNo")) +
-          row("เรื่อง", val("in_subject")) +
-          row("เรียน", val("in_addressedTo")) +
+          ECMIS102.memoHeader({
+            division: val("in_divisionName"), phone: val("in_divisionPhone"), docNo: val("f_docNumber"),
+            docDate: ECMIS102.formatThaiDate(val("in_docDate")) || val("in_docDate"),
+            subject: val("in_subject"), to: val("in_addressedTo"),
+          }) +
           section("๑. เรื่องเดิม", bgEditor ? bgEditor.getHTML() : "") +
           section(
             "๒. ข้อเท็จจริง",
@@ -1580,7 +1564,7 @@
 
         Swal.fire({
           icon: "question",
-          title: "ยืนยันการออกเลขและลงนามในฐานะผู้เสนอเรื่อง?",
+          title: "ยืนยันลงนามในฐานะผู้เสนอเรื่อง",
           html:
             '<div class="emd-summary">' +
             "<p><strong>เรื่อง:</strong> " +
@@ -1591,16 +1575,12 @@
             "</p>" +
             "<p><strong>ขั้นตอนต่อไป:</strong> ผอ.กองกฎหมาย ให้ความเห็น (๕)</p></div>",
           showCancelButton: true,
-          confirmButtonText: "ออกเลข และลงนาม",
+          confirmButtonText: "ลงนาม",
           cancelButtonText: "ยกเลิก",
           confirmButtonColor: "#1e3a8a",
           cancelButtonColor: "#64748b",
         }).then((res) => {
           if (!res.isConfirmed) return;
-
-          /* LAW0046 ออกเลขหนังสือส่งภายใน — ไม่มีหน้าแยก ผูกกับปุ่มนี้ */
-          ECMISDocNo.commit("f_docNumber", currentCase.id, "l2InternalDocNo", "l2InternalDocDate");
-          const docNo = Activity102.issueInternalDocNo(currentCase.id);
 
           /* ตามต้นฉบับจริง (มติการประชุมอนุกรรมการฯ ที่นำเสนอเลขาธิก.docx) ผู้จัดทำ
              บันทึกลงนามในฐานะผู้เสนอเรื่องเอง ("อนุกรรมการและเลขานุการ คณะ
@@ -1642,14 +1622,12 @@
 
               Swal.fire({
                 icon: "success",
-                title: "ออกเลขและลงนามเรียบร้อย",
+                title: "ลงนามเรียบร้อย",
                 html:
-                  '<div class="emd-summary"><p><strong>เลขที่หนังสือ:</strong> ' +
-                  docNo +
-                  "</p>" +
+                  '<div class="emd-summary">' +
                   "<p>เสนอ ผอ.กองกฎหมาย ให้ความเห็นเรียบร้อยแล้ว</p></div>",
                 confirmButtonColor: "#1e3a8a",
-                confirmButtonText: "กลับหน้าคิวงาน",
+                confirmButtonText: "กลับหน้ารายการงาน",
               }).then(ECMIS102.goInbox);
             },
           );
@@ -1678,6 +1656,6 @@
           dropdown.classList.remove("show");
       });
     </script>
-    <script src="assets/ecmis-doc-no.js?v=20261022_1"></script>
+    <script src="assets/ecmis-doc-no.js?v=20261225_16"></script>
   </body>
 </html>

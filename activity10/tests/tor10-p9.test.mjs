@@ -88,9 +88,9 @@ t("district_admin หน่วยเดียวกัน → อนุญาต
 });
 
 console.log("\nActivity102.buildDispatchNoticePatch (10.2 → หนังสือแจ้งภายใน)");
-t("ขั้นไม่อนุญาต: ใช้หน่วยที่เลือก → internalNotices เพิ่ม 1 รายการ", () => {
-  const k = { id: "L2-2", title: "คำขอ X", l2DenyMemoDocNo: "ปป 0002/4411", internalNotices: [{ subject: "เดิม", units: ["กบค."] }] };
-  const p = A2.buildDispatchNoticePatch(k, "L2-DENY-DISPATCH-COMMITTEE", { l2DenyAssignedDept: "กองปราบปรามการทุจริตภาครัฐ 3", l2DenyAssignDate: "2026-10-02" }, "นายธุรการ");
+t("ขั้นออกเลขส่งหนังสือแจ้งผล: ใช้หน่วยที่เลือก → internalNotices เพิ่ม 1 รายการ", () => {
+  const k = { id: "L2-2", title: "คำขอ X", l2NoticeDocNo: "ปป 0002/4411", internalNotices: [{ subject: "เดิม", units: ["กบค."] }] };
+  const p = A2.buildDispatchNoticePatch(k, "L2-NOTICE-DISPATCH", { l2NoticeAssignedDept: "กองปราบปรามการทุจริตภาครัฐ 3", l2NoticeDocDate: "2026-10-02" }, "นายธุรการ");
   assert.equal(p.internalNotices.length, 2);
   const n = p.internalNotices[1];
   assert.deepEqual(n.units, ["กองปราบปรามการทุจริตภาครัฐ 3"]);
@@ -98,17 +98,18 @@ t("ขั้นไม่อนุญาต: ใช้หน่วยที่เ
   assert.equal(n.date, "2026-10-02");
   assert.ok(n.subject.indexOf("คำขอ X") >= 0);
 });
-t("ขั้นปิดเรื่อง: ใช้ฟิลด์ l2Close*", () => {
-  const p = A2.buildDispatchNoticePatch({ id: "L2-3", title: "T", l2CloseMemoDocNo: "ปป 1/2" }, "L2-CLOSE-DISPATCH-COMMITTEE", { l2CloseAssignedDept: "กบค.", l2CloseAssignDate: "2026-10-03" });
+t("เลขที่ออกในขั้นเดียวกันมาก่อนเลขเดิมของเรื่อง", () => {
+  const p = A2.buildDispatchNoticePatch({ id: "L2-3", title: "T", l2NoticeDocNo: "ปป 1/2" }, "L2-NOTICE-DISPATCH", { l2NoticeAssignedDept: "กบค.", l2NoticeDocNo: "ปป 0002/9" });
   assert.deepEqual(p.internalNotices[0].units, ["กบค."]);
+  assert.equal(p.internalNotices[0].docNo, "ปป 0002/9");
 });
 t("ขั้นอื่น/ไม่มีหน่วย → null", () => {
-  assert.equal(A2.buildDispatchNoticePatch({ id: "x" }, "L2-DENY-DISPATCH-COMMITTEE", {}), null);
-  assert.equal(A2.buildDispatchNoticePatch({ id: "x" }, "L2-CLOSE-MEMO", { l2CloseAssignedDept: "a" }), null);
+  assert.equal(A2.buildDispatchNoticePatch({ id: "x" }, "L2-NOTICE-DISPATCH", {}), null);
+  assert.equal(A2.buildDispatchNoticePatch({ id: "x" }, "L2-NOTICE-DRAFT", { l2NoticeAssignedDept: "a" }), null);
 });
 t("buildAlerts เห็นหนังสือที่เพิ่ม (kind = notice) สำหรับหน่วยปลายทาง", () => {
   const k = { id: "L2-4", category: "10.2", title: "T", status: "สิ้นสุด", assignedRole: "admin_legal" };
-  const p = A2.buildDispatchNoticePatch(k, "L2-DENY-DISPATCH-COMMITTEE", { l2DenyAssignedDept: "กองกฎหมาย (กอท.)", l2DenyAssignDate: "2026-10-02" });
+  const p = A2.buildDispatchNoticePatch(k, "L2-NOTICE-DISPATCH", { l2NoticeAssignedDept: "กองกฎหมาย (กอท.)", l2NoticeDocDate: "2026-10-02" });
   const alerts = A.buildAlerts([Object.assign({}, k, p)], "admin_legal", new Date(2026, 9, 2), { unit: "กองกฎหมาย (กอท.)" });
   assert.ok(alerts.some((a) => a.kind === "notice"));
 });

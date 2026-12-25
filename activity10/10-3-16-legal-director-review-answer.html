@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ผอ.กองกฎหมาย ตรวจร่างคำให้การ | E-CMIS กิจกรรมที่ 10.3</title>
+    <title>ผอ.กองกฎหมาย ตรวจร่างคำให้การและพิจารณาลงนาม | E-CMIS</title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,13 +23,13 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261022_m2325" />
-    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261022_stamp" />
+    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261225_16" />
 
     <style>
       h1,
@@ -252,6 +252,7 @@
       details.prev-step > .prev-step-body > .form-card { border: none; box-shadow: none; margin-bottom: 0; }
       .l3-doc-pane .l3-doc-pageframe { max-height: calc(100vh - 220px); min-height: 520px; }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -268,7 +269,7 @@
           <div class="breadcrumb">
             <span><i class="fa-solid fa-house" aria-hidden="true"></i> หน้าแรก</span> / <span>คดีปกครอง</span> /
             <span style="color: var(--text-title); font-weight: 600"
-              >ผอ.กองกฎหมาย ตรวจสอบร่างคำให้การแก้คำฟ้อง</span
+              >ผอ.กองกฎหมาย ตรวจร่างคำให้การและพิจารณาลงนาม</span
             >
           </div>
         </div>
@@ -360,7 +361,7 @@
           <div id="viewModeNotice" class="l3-note l3-note-info d-none">
             <i class="fa-solid fa-eye"></i>
             <div style="flex: 1">
-              <strong>ขั้นตอนนี้ดำเนินการแล้ว (ดูอย่างเดียว)</strong><br />
+              <strong>ขั้นตอนนี้ดำเนินการแล้ว (แสดงข้อมูลเท่านั้น)</strong><br />
               บันทึกโดย <span id="f_viewSigner">-</span> เมื่อ
               <span id="f_viewSignedAt">-</span><br />
               สถานะปัจจุบันของคดี: <strong id="f_viewStatus">-</strong>
@@ -553,16 +554,15 @@
               <div class="l3-note l3-note-info" style="margin-bottom: 12px">
                 <i class="fa-solid fa-circle-info"></i>
                 <div>
-                  หนังสือนำส่งและคำให้การส่งออกนอกสำนักงาน ต้องลงนามด้วยหมึกบนแบบฟอร์มทางการ —
-                  เมื่อเห็นชอบ ระบบจะล็อกเอกสารเป็นฉบับจริง พิมพ์ฉบับนี้เสนอผู้ลงนาม (ช่องลงนามเว้นว่าง
-                  ไม่มีลายเซ็นอิเล็กทรอนิกส์) แล้วธุรการบันทึกผลการลงนามจริงภายหลัง
+                  เมื่อเห็นชอบ ระบบจะล็อกคำให้การและหนังสือถึงพนักงานอัยการเป็นฉบับจริง จากนั้นธุรการกองกฎหมายออกเลขบันทึกข้อความ
+                  และเลือกผู้ลงนามของแต่ละฉบับ คำให้การลงนามในเอกสารตัวจริง ส่วนหนังสือถึงพนักงานอัยการลงนามในระบบ
                 </div>
               </div>
               <div id="printDocs"></div>
             </div>
           </div>
 
-          <div class="form-card" id="actionCard" data-prev-step="ตรวจสอบร่างคำให้การแก้คำฟ้อง" data-prev-step-current>
+          <div class="form-card" id="actionCard" data-prev-step="ตรวจร่างคำให้การและพิจารณาลงนาม" data-prev-step-current>
             <div class="form-card-body">
               <div class="form-group">
                 <label>ความเห็น ผอ.กองกฎหมาย <span style="font-weight: 400; color: #64748b">(ถ้ามี)</span></label>
@@ -586,7 +586,7 @@
             <div class="form-actions">
               <a href="01-work-inbox.html" class="btn btn-secondary">ยกเลิก</a>
               <button type="button" class="btn btn-primary" id="btnSubmit" onclick="submitForm()">
-                <i class="fa-solid fa-circle-check me-1"></i>ยืนยันในระบบ (เห็นชอบ ล็อกฉบับจริง) และ ส่งธุรการออกเลขส่งภายใน
+                <i class="fa-solid fa-circle-check me-1"></i>ลงนามและส่งธุรการออกเลขบันทึกข้อความ
               </button>
             </div>
           </div>
@@ -595,16 +595,19 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-3.js?v=20261027_causes"></script>
-    <script src="assets/ecmis-10-3-extension-edit.js?v=20261022_1"></script>
-    <script src="assets/ecmis-10-3-docs.js?v=20261022_rm181922"></script>
-    <script src="assets/ecmis-10-3-prev.js?v=20261022_7"></script>
-    <script src="assets/ecmis-review-decision.js?v=20261021_3"></script>
-    <script src="assets/ecmis-wetsign.js?v=20261022_rm181922"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-extension-edit.js?v=20261225_16"></script>
+    <script src="assets/ecmis-split.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-docs.js?v=20261225_16"></script>
+    <script src="assets/ecmis-answer-defaults.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-prev.js?v=20261225_16"></script>
+    <script src="assets/ecmis-review-decision.js?v=20261225_16"></script>
+    <script src="assets/ecmis-wetsign.js?v=20261225_16"></script>
 
     <script>
       const STEP_CODE = "L3-25";
@@ -622,7 +625,7 @@
         if (currentCase && !viewOnly) {
           ECMISReviewDecision.mount({
             approveTitle: "เห็นชอบ",
-            approveSub: "ล็อกฉบับจริง ส่งธุรการออกเลขหนังสือส่งภายใน",
+            approveSub: "ลงนาม ล็อกฉบับจริง และส่งธุรการออกเลขบันทึกข้อความ",
             sendBackTitle: "ส่งกลับนิติกร",
             sendBackSub: "แก้ไขร่างคำให้การ / หนังสือนำส่ง / บันทึกข้อความ",
             hideOnSendBack: ["in_reviewNotes", "in_forwardTo"],
@@ -803,13 +806,9 @@
         DOC_KEYS.forEach((k) => {
           const name = signedNameOf(c, docs, k);
           ECMIS103.renderAttachments("f_signed_" + k, name ? [name] : []);
+          document.getElementById("f_signed_" + k).closest(".form-group").classList.toggle("d-none", !name);
         });
-        if (!c.l3LiveDocs) {
-          DOC_KEYS.forEach((k) => {
-            document.getElementById("pv_doc_" + k).innerHTML = '<div class="read-box">ไม่มีร่างเอกสารสดในระบบ (เรื่องเดิม) — ดูไฟล์ฉบับลงนามจริงด้านบน</div>';
-          });
-          return;
-        }
+        if (!c.l3LiveDocs) DOC_KEYS.forEach((k) => ECMISAnswerDefaults.sampleNote("pv_doc_" + k));
         docModels = ECMIS103Docs.answerSetFromCase(c);
         const black = c.blackCaseNo || "";
         docViewers = {
@@ -844,7 +843,7 @@
         };
       }
 
-      /* เห็นชอบ → ล็อกฉบับจริง แล้วส่งธุรการออกเลขส่งภายใน */
+      /* เห็นชอบ → ล็อกฉบับจริง แล้วส่งธุรการออกเลขบันทึกข้อความ */
       function submitForm() {
         if (!currentCase) return;
         const notes = document.getElementById("in_reviewNotes").value.trim() || "-";
@@ -853,7 +852,7 @@
         const dueText = document.getElementById("f_currentDue").textContent + " (" + document.getElementById("f_daysLeft").textContent + ")";
         Swal.fire({
           icon: "question",
-          title: "ยืนยันผลการตรวจสอบร่างคำให้การแก้คำฟ้อง?",
+          title: "ยืนยันผลการตรวจสอบร่างคำให้การแก้คำฟ้อง",
           html: `
  <div class="emd-summary">
  <p><strong>สำนวนคดี:</strong> ${esc(currentCase.lawReceiveNo || currentCase.id)}</p>
@@ -862,7 +861,7 @@
  <p><strong>ความเห็น ผอ.กลุ่มงานคดี:</strong> ${esc((currentCase.l3AnswerGroupReview || {}).notes || "-")}</p>
  <p><strong>ความเห็น ผอ.กองกฎหมาย:</strong> ${esc(notes)}</p>
  <p><strong>ส่งต่อให้:</strong> ${esc(adminTo)}</p>
- <p class="emd-strong-ok"><strong>สถานะ:</strong> ล็อกคำให้การและหนังสือนำส่งเป็นฉบับจริง แล้วส่ง ธุรการกองกฎหมาย ออกเลขหนังสือส่งภายใน</p>
+ <p class="emd-strong-ok"><strong>สถานะ:</strong> ล็อกคำให้การและหนังสือนำส่งเป็นฉบับจริง แล้วส่งธุรการกองกฎหมายออกเลขบันทึกข้อความ</p>
  </div>
  `,
           showCancelButton: true,
@@ -886,8 +885,8 @@
             );
             Swal.fire({
               icon: "success",
-              title: "ตรวจสอบร่างคำให้การสำเร็จ!",
-              text: "ส่งร่างคำให้การและหนังสือนำส่งให้ " + adminTo + " ออกเลขหนังสือส่งภายในเรียบร้อยแล้ว",
+              title: "ตรวจสอบร่างคำให้การเรียบร้อยแล้ว",
+              text: "ส่งร่างคำให้การและหนังสือนำส่งให้ " + adminTo + " ออกเลขบันทึกข้อความเรียบร้อยแล้ว",
               timer: 2000,
               showConfirmButton: false,
             }).then(ECMIS103.goInbox);
@@ -932,7 +931,7 @@
           dropdown.classList.remove("show");
       });
     </script>
-    <script src="assets/ecmis-10-3-stay-edit.js?v=20261022_2"></script>
-    <script src="assets/ecmis-10-3-additional.js?v=20261022_7"></script>
+    <script src="assets/ecmis-10-3-stay-edit.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-additional.js?v=20261225_16"></script>
   </body>
 </html>

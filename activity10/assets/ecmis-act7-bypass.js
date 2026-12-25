@@ -23,11 +23,11 @@
   const BOARD_APPEAL_STATUS = {
     APPEAL: {
       statusCode: "L9_BOARD_APPROVED_APPEAL",
-      status: "รอธุรการรับหนังสือแจ้งมติบอร์ดเห็นชอบให้อุทธรณ์",
+      status: "รอธุรการรับหนังสือแจ้งมติคณะกรรมการ ป.ป.ท. เห็นชอบให้อุทธรณ์",
     },
     NO_APPEAL: {
       statusCode: "L9_BOARD_APPROVED_NO_APPEAL",
-      status: "รอธุรการรับหนังสือแจ้งมติบอร์ดเห็นชอบไม่อุทธรณ์",
+      status: "รอธุรการรับหนังสือแจ้งมติคณะกรรมการ ป.ป.ท. เห็นชอบไม่อุทธรณ์",
     },
   };
   /* ผลวินิจฉัยอุทธรณ์ของคณะอนุกรรมการ (10-2-appeal-06) → มติบอร์ดที่สอดคล้อง */
@@ -35,6 +35,7 @@
     UPHOLD: "DENY",
     REVERSE_FULL: "DISCLOSE",
     REVERSE_PARTIAL: "PARTIAL",
+    NOT_ACCEPT: "NOT_ACCEPT",
   };
 
   const opt = (value, label) => ({ value: value, label: label });
@@ -69,7 +70,7 @@
     B2: {
       id: "B2",
       flow: "10.2",
-      title: "มติคณะกรรมการ ป.ป.ท. (รอบ 2)",
+      title: "มติคณะกรรมการ ป.ป.ท. ต่อคำขอเปิดเผยข้อมูลข่าวสาร",
       options: [
         opt("DISCLOSE", "อนุญาตเปิดเผย"),
         opt("PARTIAL", "อนุญาตเปิดเผยบางส่วน"),
@@ -80,7 +81,10 @@
       show: ["detail", "files", "notes"],
       labels: {},
       waitingStatuses: ["L2_READY_FOR_BOARD_ROUND2", "L2_BOARD_RESOLVED_ROUND2"],
-      senderRoles: ["admin_legal"],
+      /* 2026-12-25 ผังให้ฝ่ายเลขานุการฯ บันทึกผลมติ — ธุรการกองกฎหมายที่รับหนังสือยังบันทึกแทนได้ */
+      showWaiting: true,
+      waitBadge: "รอมติคณะกรรมการ ป.ป.ท.",
+      senderRoles: ["sub_secretariat", "admin_legal"],
       requiresSwitch: false,
       popup: true,
       promptAfterOutbound: true,
@@ -109,12 +113,14 @@
     },
     B4: {
       id: "B4",
-      flow: "10.2 อุทธรณ์",
+      flow: "คำอุทธรณ์ข้อมูลข่าวสาร",
       title: "มติคณะกรรมการ ป.ป.ท. ต่อคำอุทธรณ์",
       options: [
+        /* ชุดเดียวกับ BOARD_APPEAL_RESOLUTION_TYPES ใน ecmis-10-2.js */
+        opt("NOT_ACCEPT", "ไม่รับไว้พิจารณา"),
+        opt("DENY", "ยกอุทธรณ์ (ไม่เปิดเผยข้อมูล)"),
         opt("DISCLOSE", "ให้เปิดเผยข้อมูลทั้งหมด"),
         opt("PARTIAL", "ให้เปิดเผยข้อมูลบางส่วน"),
-        opt("DENY", "ไม่เปิดเผยข้อมูล"),
       ],
       required: ["decision", "noticeNo", "noticeDate"],
       show: ["detail"],
@@ -130,7 +136,7 @@
     },
     B5: {
       id: "B5",
-      flow: "10.3 คำพิพากษา",
+      flow: "คำพิพากษาศาลปกครอง",
       title: "มติคณะกรรมการ ป.ป.ท. (อุทธรณ์/ไม่อุทธรณ์)",
       options: [opt("APPEAL", "ให้อุทธรณ์"), opt("NO_APPEAL", "ไม่อุทธรณ์")],
       required: ["decision", "meetingNo", "meetingDate"],
@@ -147,7 +153,7 @@
     },
     B6: {
       id: "B6",
-      flow: "10.3 คำพิพากษา",
+      flow: "คำพิพากษาศาลปกครอง",
       title: "รับหนังสือแจ้งผลคำพิพากษาศาลปกครองชั้นต้น",
       options: [],
       required: [],
@@ -163,7 +169,7 @@
     },
     B7: {
       id: "B7",
-      flow: "10.3 ศาลสูงสุด",
+      flow: "ศาลปกครองสูงสุด",
       title: "ผลคำพิพากษาศาลปกครองสูงสุด",
       options: [],
       required: [],
@@ -376,7 +382,7 @@
           l2BoardResolutionRound2TypeName: type.label,
           l2BoardRound2Files: f.fileNames,
           l2ReceiveNotesRound2: f.notes,
-          assignedRole: "dir_legal",
+          assignedRole: "sub_secretariat",
         },
         advance: { module: "Activity102", stepCode: "L2-RECEIVE-BOARD-ROUND2" },
         submit: null,
@@ -463,7 +469,7 @@
     const link = ACT7_LINKS[linkId];
     const builder = PATCH_BUILDERS[linkId];
     if (!link || !link.popup || !builder) {
-      return { error: "จุดเชื่อมผลมติบอร์ด ไม่รองรับการบันทึกผ่านป๊อปอัป: " + linkId };
+      return { error: "จุดเชื่อมผลมติคณะกรรมการ ป.ป.ท. ไม่รองรับการบันทึกผ่านหน้าต่างย่อย: " + linkId };
     }
     const checked = validateForm(link, form);
     if (checked.error) return { error: checked.error };
@@ -506,6 +512,9 @@
   function act7WaitInfo(kase) {
     const code = kase && kase.statusCode;
     if (!code) return null;
+    /* เรื่องยังอยู่ที่ธุรการผู้บริหาร/ผู้เสนอ จึงยังไม่ถึงคณะกรรมการ */
+    const A = global.Activity10;
+    if (A && A.execRouteOf && A.execRouteOf(kase.raw || kase)) return null;
     const id = Object.keys(ACT7_LINKS).find(function (k) {
       const l = ACT7_LINKS[k];
       return l.showWaiting && l.waitingStatuses.indexOf(code) >= 0;
@@ -821,7 +830,7 @@
       if (res.advance) {
         const mod = global[res.advance.module];
         const extra = {};
-        if (linkId === "B2" && global.ECMIS102) extra.officer = global.ECMIS102.signerLabel("dir_legal");
+        if (linkId === "B2" && global.ECMIS102) extra.officer = global.ECMIS102.signerLabel("sub_secretariat");
         if (linkId === "B3" && global.ECMIS103) {
           extra.l3ResolutionNotice = Object.assign({}, res.patch.l3ResolutionNotice, {
             notifiedAt: global.ECMIS103.formatThaiDateTime(new Date()),
@@ -874,14 +883,14 @@
     const by = signerOf(currentRoleId());
 
     return Swal.fire({
-      title: 'ผลพิจารณาจากการประชุมคณะกรรมการ ป.ป.ท.<span class="act7-tag">บันทึกแทนผลบอร์ด</span>',
+      title: 'ผลพิจารณาจากการประชุมคณะกรรมการ ป.ป.ท.<span class="act7-tag">บันทึกแทนผลคณะกรรมการ ป.ป.ท.</span>',
       html:
         '<div style="text-align:left;margin-bottom:10px;font-size:0.85em;color:#64748b">' +
         escHtml(link.title) + " — สำนวน " + escHtml(kase.id) + "</div>" +
         (later
           ? '<div style="text-align:left;margin-bottom:10px;padding:8px 10px;border-radius:6px;background:#eff6ff;' +
-            'color:#1e3a8a;font-size:0.85em">ส่งเรื่องเสนอคณะกรรมการ ป.ป.ท. แล้ว — จำลองผลพิจารณาของคณะกรรมการ ป.ป.ท. ' +
-            "ตอบกลับทันที หรือเลือก “ภายหลัง” ให้สำนวนค้างรอมติคณะกรรมการ ป.ป.ท.</div>"
+            'color:#1e3a8a;font-size:0.85em">ส่งเรื่องเสนอคณะกรรมการ ป.ป.ท. แล้ว สามารถบันทึกผลการพิจารณาของคณะกรรมการ ป.ป.ท. ' +
+            "หรือเลือก “ภายหลัง” เพื่อให้สำนวนอยู่ในสถานะรอมติคณะกรรมการ ป.ป.ท.</div>"
           : "") +
         popupHtml(link, d, opts),
       width: 640,
@@ -889,8 +898,8 @@
       showDenyButton: later,
       allowOutsideClick: !later,
       allowEscapeKey: !later,
-      confirmButtonText: later ? "บันทึกผลทันที" : "บันทึกผล",
-      denyButtonText: "ภายหลัง (ค้างรอมติคณะกรรมการ ป.ป.ท.)",
+      confirmButtonText: later ? "บันทึกผลการพิจารณา" : "บันทึกผล",
+      denyButtonText: "ภายหลัง (รอมติคณะกรรมการ ป.ป.ท.)",
       cancelButtonText: "ยกเลิก",
       confirmButtonColor: "#1e3a8a",
       denyButtonColor: "#64748b",
@@ -948,7 +957,7 @@
 
   function goInboxLater() {
     return global.Swal.fire({
-      icon: "info", title: "ค้างรอมติคณะกรรมการ ป.ป.ท.", text: "สำนวนอยู่ระหว่างรอผลพิจารณาของคณะกรรมการ ป.ป.ท.",
+      icon: "info", title: "รอมติคณะกรรมการ ป.ป.ท.", text: "สำนวนอยู่ระหว่างรอผลพิจารณาของคณะกรรมการ ป.ป.ท.",
       timer: 1600, showConfirmButton: false,
     }).then(function () { global.location.href = INBOX_PAGE; });
   }

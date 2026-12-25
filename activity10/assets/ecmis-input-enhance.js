@@ -6,6 +6,7 @@
       select เดิมยังอยู่และเป็นตัวเก็บค่า — เลือกแล้วตั้ง value + ส่ง change ให้โค้ดเดิมทำงานตามปกติ
       คีย์บอร์ด (Tab/ลูกศร) ยังใช้ select เดิมได้
    ช่องที่สร้างทีหลัง (เช่น แท็บรายบุคคล) เสริมให้อัตโนมัติด้วย MutationObserver
+   กล่องโต้ตอบ (modal) ไม่มีไมค์ — เฉพาะช่องบนหน้าจอหลัก
    ไม่ต้องการให้เสริม: ใส่ data-no-enhance ที่ช่องนั้น */
 (function (global) {
   "use strict";
@@ -59,8 +60,11 @@
     );
   }
 
+  /* ในกล่องโต้ตอบไม่มีไมค์ — กล่อง Swal ทุกกล่องมี textarea ซ่อนอยู่ จึงเคยมีปุ่มไมค์โผล่แม้ไม่มีช่องให้กรอก */
+  const DIALOGS = ".swal2-container, [role='dialog'], dialog, .dash-modal-overlay";
+
   function addMic(area) {
-    if (hasOldMic(area)) return;
+    if (area.closest(DIALOGS) || hasOldMic(area)) return;
     const btn = doc.createElement("button");
     btn.type = "button";
     btn.className = "ecmis-mic";
@@ -70,7 +74,7 @@
       btn.disabled = true;
       btn.title = "เบราว์เซอร์นี้ไม่รองรับการพูดเป็นข้อความ (ใช้ Chrome หรือ Edge ผ่าน http/https)";
     } else {
-      btn.title = "คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)";
+      btn.title = "บันทึกข้อความด้วยเสียง";
       btn.addEventListener("click", () => toggleMic(area, btn));
     }
     const label = labelOf(area);
@@ -94,7 +98,7 @@
 
   function setMicState(btn, on) {
     btn.classList.toggle("recording", on);
-    btn.title = on ? "กำลังฟังเสียง... (คลิกอีกครั้งเพื่อหยุด)" : "คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)";
+    btn.title = on ? "กำลังรับเสียง เลือกอีกครั้งเพื่อหยุด" : "บันทึกข้อความด้วยเสียง";
   }
 
   function toggleMic(area, btn) {
@@ -119,7 +123,7 @@
     };
     rec.onerror = (e) => {
       if (e.error === "not-allowed" || e.error === "service-not-allowed") {
-        btn.title = "ไม่ได้รับอนุญาตให้ใช้ไมโครโฟน — อนุญาตไมโครโฟนในเบราว์เซอร์แล้วลองใหม่";
+        btn.title = "ไม่ได้รับอนุญาตให้ใช้ไมโครโฟน — กรุณาอนุญาตในเบราว์เซอร์แล้วดำเนินการอีกครั้ง";
       }
     };
     rec.onend = () => {

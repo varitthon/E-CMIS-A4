@@ -735,7 +735,7 @@
           </button>
           <span class="util-divider"></span>
           <a href="01-work-inbox.html" class="util-link"
-            ><i class="fa-solid fa-house me-1"></i>กลับหน้าคิวงาน</a
+            ><i class="fa-solid fa-house me-1"></i>กลับหน้ารายการงาน</a
           >
         </div>
       </div>
@@ -851,7 +851,7 @@
                 <input
                   type="password"
                   id="loginPassword"
-                  placeholder="กรอกรหัสผ่าน (สาธิตกรอกอะไรก็ได้)"
+                  placeholder="กรอกรหัสผ่าน (ระบบสาธิต ใช้รหัสผ่านใดก็ได้)"
                   required
                   value="123456"
                 />
@@ -1012,7 +1012,7 @@
               <li class="mb-2">
                 <a href="01-work-inbox.html"
                   ><i class="fa-solid fa-angle-right me-1"></i
-                  >คิวงานระบบกฎหมาย</a
+                  >รายการงานระบบกฎหมาย</a
                 >
               </li>
               <li class="mb-2">
@@ -1027,7 +1027,7 @@
       </div>
       <div class="footer-bottom text-center py-3 mt-4">
         &copy; 2569 สำนักงานคณะกรรมการป้องกันและปราบปรามการทุจริตในภาครัฐ
-        (ป.ป.ท.) — E-CMIS ระบบกฎหมายในทางคดี Mockup
+        (ป.ป.ท.) — E-CMIS ระบบกฎหมายในทางคดี (ระบบต้นแบบ)
       </div>
     </footer>
 
@@ -1075,8 +1075,8 @@
     <!-- ============ Scripts ============ -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
 
     <script>
       // --- Populate Activity 10 Username Hints ---
@@ -1092,6 +1092,9 @@
         "subcommittee_screen",
         "deputy_sg",
         "secgen",
+        "assist_sg",
+        "exec_admin",
+        "unit_admin",
         // กิจกรรม 10.2 — Flow 4 อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล
         "case_bureau_director",
         "appeal_subcommittee_secretariat",
@@ -1109,26 +1112,31 @@
       // เพิ่ม/แก้บทบาทใน ACTIVE_ROLE_IDS แล้วต้องมาแก้ ids ในกลุ่มนี้คู่กันด้วย
       const ROLE_GROUPS = [
         {
-          label: "กิจกรรมที่ 10.1",
+          label: "ความเห็นพนักงานอัยการ (คดีอาญา)",
           ids: [
             "case_bureau_investigator",
             "admin_legal",
             "dir_legal",
             "group_director",
             "legal_officer",
+            "original_officer",
+            "case_bureau_admin",
           ],
         },
         {
-          label: "กิจกรรมที่ 10.2 — คำขอเปิดเผยข้อมูลข่าวสาร",
+          label: "คำขอเปิดเผยข้อมูลข่าวสาร",
           ids: [
             "sub_secretariat",
             "subcommittee_screen",
-            "deputy_sg",
-            "secgen",
+            "unit_admin",
           ],
         },
         {
-          label: "กิจกรรมที่ 10.2 — อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล",
+          label: "ผู้บริหารและธุรการผู้บริหาร",
+          ids: ["exec_admin", "assist_sg", "deputy_sg", "secgen"],
+        },
+        {
+          label: "อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล",
           ids: [
             "case_bureau_admin",
             "district_admin",
@@ -1140,7 +1148,7 @@
           ],
         },
         {
-          label: "กิจกรรมที่ 10.3 — คดีปกครอง",
+          label: "คดีปกครอง",
           ids: ["case_group_director", "case_legal_officer"],
         },
       ];

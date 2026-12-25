@@ -211,6 +211,17 @@
       .join("");
   }
 
+  /* ส่วนที่พับได้ (accordion) — opts = { title, body (HTML), icon, count } กางไว้ก่อนเสมอ */
+  function foldHtml(opts) {
+    const icon = opts.icon ? `<i class="fa-solid ${opts.icon}" aria-hidden="true"></i>` : "";
+    const count = opts.count == null ? "" : `<span class="cs-fold-count">${Number(opts.count)} รายการ</span>`;
+    return `
+ <details class="cs-fold" open>
+ <summary>${icon}<span>${escapeHtml(opts.title)}</span>${count}<i class="fa-solid fa-chevron-down acc-chevron" aria-hidden="true"></i></summary>
+ <div class="cs-fold-body">${opts.body}</div>
+ </details>`;
+  }
+
   /* รายการเอกสาร [{ name, href? }] — มี href ⇒ ปุ่ม "เปิดดู" เปิดไฟล์ในแท็บใหม่ */
   function renderFileList(files) {
     return (files || [])
@@ -234,27 +245,28 @@
     const A10 = global.Activity10;
     const groups = src === SOURCES.pacc && A10 && A10.complaintIntakeGroups ? A10.complaintIntakeGroups(c) : [];
     const complaintHtml = groups
-      .map(
-        (g) =>
-          `<div class="complaint-intake-group">${escapeHtml(g.title)}</div>` +
-          `<dl class="intake-preview-grid">${renderDetailList(g.rows)}</dl>`,
-      )
+      .filter((g) => g.rows.some(([, v]) => present(v))) /* กลุ่มที่ไม่มีข้อมูลเลยไม่ต้องขึ้นหัวข้อ */
+      .map((g) => foldHtml({ title: g.title, body: `<dl class="intake-preview-grid">${renderDetailList(g.rows)}</dl>` }))
       .join("");
     /* files() คืน null ⇒ แหล่งนั้นแสดงไฟล์เองใน extraHtml */
     const files = src.files(c);
     const filesHtml = !files
       ? ""
-      : `<div class="intake-files-title"><i class="fa-solid fa-paperclip me-1" aria-hidden="true"></i>เอกสารในสำนวน (${files.length})</div>
- ${files.length ? renderFileList(files) : '<div style="font-size:0.85em; color:#64748b;">ไม่มีเอกสารในสำนวน</div>'}`;
-    return `
- <div class="intake-preview-head">
- <i class="fa-solid fa-folder-open" style="color:#2563eb;" aria-hidden="true"></i>
- <span>รายละเอียดสำนวน <span class="intake-preview-no">${escapeHtml(src.caseNo(c))}</span></span>
- </div>
+      : foldHtml({
+          icon: "fa-paperclip",
+          title: "เอกสารในสำนวน",
+          count: files.length,
+          body: files.length ? renderFileList(files) : '<div class="cs-results-hint">ไม่มีเอกสารในสำนวน</div>',
+        });
+    return foldHtml({
+      icon: "fa-folder-open",
+      title: "รายละเอียดสำนวน " + src.caseNo(c),
+      body: `
  <dl class="intake-preview-grid">${renderDetailList(src.detailRows(c))}</dl>
  ${complaintHtml}
  ${filesHtml}
- ${src.extraHtml ? src.extraHtml(c) : legacyImsHtml(c)}`;
+ ${src.extraHtml ? src.extraHtml(c) : legacyImsHtml(c)}`,
+    });
   }
 
   function cellHtml(parts) {
@@ -275,18 +287,18 @@
     const rows = cases
       .map(
         (c) => `
- <tr data-case-id="${escapeHtml(c.id)}" tabindex="0" title="คลิกเพื่อดูรายละเอียดสำนวน">
+ <tr data-case-id="${escapeHtml(c.id)}" tabindex="0" title="เลือกเพื่อแสดงรายละเอียดสำนวน">
  <td><strong class="font-monospace" style="color:var(--text-title);">${escapeHtml(src.caseNo(c))}</strong></td>
  ${src.columns.map((col) => `<td>${cellHtml(col[1](c))}</td>`).join("")}
  </tr>`,
       )
       .join("");
     return `
- <div style="padding: 12px; background: var(--bg-body); border-radius: 8px; border: 1px solid var(--border-color);">
- <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
- <div style="font-weight: 700; color: var(--text-title); font-size: 0.9em;"><i class="fa-solid fa-list-check me-1" aria-hidden="true"></i>พบข้อมูลสำนวนที่ตรงกัน (${cases.length} รายการ):</div>
- <button type="button" class="ctrl-btn" style="padding: 2px 8px; font-size: 0.75rem;" data-cs-action="hide-results" title="ปิดแถบผลการค้นหา"><i class="fa-solid fa-xmark me-1" aria-hidden="true"></i>ปิด</button>
- </div>
+ <div class="cs-results">${foldHtml({
+   icon: "fa-list-check",
+   title: "ผลการค้นหา",
+   count: cases.length,
+   body: `
  <div style="overflow-x: auto;">
  <table class="search-results-table">
  <thead><tr>${head.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>
@@ -294,8 +306,9 @@
  </tbody>
  </table>
  </div>
- <div style="font-size: 0.8em; color: #64748b; margin-top: 6px;"><i class="fa-solid fa-circle-info me-1" aria-hidden="true"></i>${escapeHtml(hint)}</div>
- <div id="${ids.preview}" class="intake-preview d-none" aria-live="polite"></div>
+ <div class="cs-results-hint"><i class="fa-solid fa-circle-info me-1" aria-hidden="true"></i>${escapeHtml(hint)}</div>
+ <div id="${ids.preview}" class="intake-preview d-none" aria-live="polite"></div>`,
+ })}
  </div>`;
   }
 
@@ -338,12 +351,14 @@
  </button>
  </div>
  </div>
- <div class="case-search-filter-box">
- <div class="case-search-filter-title"><i class="fa-solid fa-filter me-1" aria-hidden="true"></i>ตัวกรองเพิ่มเติม</div>
- ${rows}
+ <div class="case-search-filter-box">${foldHtml({
+   icon: "fa-filter",
+   title: "ตัวกรองเพิ่มเติม",
+   body: `${rows}
  <div class="case-search-filter-actions">
  <button type="button" class="btn btn-secondary" data-cs-action="clear"><i class="fa-solid fa-eraser" aria-hidden="true"></i> ล้างเงื่อนไข</button>
- </div>
+ </div>`,
+ })}
  </div>
  <div class="helper-text case-search-helper">${opts.helper}</div>
  <div id="${prefix}SearchResults" class="d-none" style="margin-bottom: 12px"></div>`;
@@ -383,10 +398,10 @@
             ? "พิมพ์เลขสำนวน / เลขรับกองกฎหมาย / ชื่อเรื่อง / ชื่อคู่กรณี..."
             : "พิมพ์เลขสำนวน / เลขสำนวนไต่สวน (ป.ป.ท.) / ชื่อผู้กล่าวหา / ชื่อผู้ถูกกล่าวหา...",
         helper: isLegacy
-          ? "* ค้นหาข้อมูลที่ย้ายมาจากระบบเดิม (IMS) ของกองกฎหมาย — ดูอย่างเดียว · สำนวนที่มีข้อมูลเรื่องร้องเรียนในระบบเดิมจะแสดงลำดับเหตุการณ์ มติ และเอกสารครบชุด"
+          ? "* ค้นหาข้อมูลที่ย้ายมาจากระบบเดิม (IMS) ของกองกฎหมาย (แสดงข้อมูลเท่านั้น) · สำนวนที่มีข้อมูลเรื่องร้องเรียนในระบบเดิมจะแสดงลำดับเหตุการณ์ มติ และเอกสารครบชุด"
           : isLegal
-            ? "* ค้นหาสำนวนที่รับเข้าระบบกองกฎหมายแล้ว (ดูอย่างเดียว ไม่เชื่อมข้อมูล) — ถ้าไม่พบ ธุรการบันทึกรับเรื่องใหม่ได้ในหน้าบันทึกรับเรื่อง"
-            : "* ค้นหาได้จาก: <strong>เลขสำนวน</strong>, <strong>เลขสำนวนไต่สวน ป.ป.ท.</strong>, <strong>ชื่อผู้กล่าวหา</strong> หรือ <strong>ชื่อผู้ถูกกล่าวหา</strong> / กรอกตัวกรองเพิ่มเติมเพื่อกรองผลให้แคบลง",
+            ? "* ค้นหาสำนวนที่รับเข้าระบบกองกฎหมายแล้ว (แสดงข้อมูลเท่านั้น ไม่เชื่อมโยงข้อมูล) หากไม่พบ ธุรการสามารถบันทึกรับเรื่องใหม่ได้ในหน้าบันทึกรับเรื่อง"
+            : "* ค้นหาได้จาก: <strong>เลขสำนวน</strong>, <strong>เลขสำนวนไต่สวน ป.ป.ท.</strong>, <strong>ชื่อผู้กล่าวหา</strong> หรือ <strong>ชื่อผู้ถูกกล่าวหา</strong> / ระบุเงื่อนไขเพิ่มเติมเพื่อจำกัดผลการค้นหา",
       },
       options || {},
     );
@@ -396,8 +411,8 @@
     const hint =
       opts.hint ||
       (opts.onSelect
-        ? 'คลิกแถวเพื่อดูรายละเอียด แล้วกด "' + opts.selectLabel + '"'
-        : "คลิกแถวเพื่อดูรายละเอียดและเอกสารในสำนวน");
+        ? 'เลือกแถวเพื่อแสดงรายละเอียด แล้วเลือก "' + opts.selectLabel + '"'
+        : "เลือกแถวเพื่อแสดงรายละเอียดและเอกสารในสำนวน");
     host.innerHTML = panelMarkup(src, p, opts);
 
     const el = (id) => document.getElementById(id);
@@ -479,7 +494,6 @@
         const a = btn.getAttribute("data-cs-action");
         if (a === "search") runSearch();
         else if (a === "clear") clearAll();
-        else if (a === "hide-results") el(ids.results).classList.add("d-none");
         else if (a === "close-preview") closePreview();
         else if (a === "select" && opts.onSelect) {
           const c = findIn(src, el(ids.preview).dataset.caseId);
@@ -520,6 +534,7 @@
     renderDetail: (c) => renderDetailFor(SOURCES.pacc, c),
     legacyImsHtml: legacyImsHtml,
     renderFileList: renderFileList,
+    foldHtml: foldHtml,
     openFile: openFile,
     markRow: markRow,
     escapeHtml: escapeHtml,

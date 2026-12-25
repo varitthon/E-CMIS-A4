@@ -279,7 +279,7 @@
         e.preventDefault();
         e.stopImmediatePropagation();
         if (global.Swal) {
-          global.Swal.fire({ icon: "warning", title: "กรุณากรอกหลักฐานการส่ง", text: 'กด "กรอกข้อมูลจัดส่ง" แล้วแนบใบส่งไปรษณีย์ก่อน', confirmButtonColor: "#1e3a8a" });
+          global.Swal.fire({ icon: "warning", title: "กรุณากรอกหลักฐานการส่ง", text: 'เลือก "กรอกข้อมูลจัดส่ง" แล้วแนบใบส่งไปรษณีย์ก่อน', confirmButtonColor: "#1e3a8a" });
         }
       }, true);
     }

@@ -64,7 +64,7 @@
   function childStatusHTML(child) {
     if (!child) return "";
     return '<div class="l3-note l3-note-info" style="margin-bottom:12px"><i class="fa-solid fa-code-branch"></i><div>' +
-      "<strong>สร้างเรื่องคำชี้แจงคัดค้านแล้ว</strong> — เคสลูก <span class=\"font-monospace\">" + esc(child.id) + "</span><br />" +
+      "<strong>สร้างเรื่องคำชี้แจงคัดค้านแล้ว</strong> — สำนวนย่อย <span class=\"font-monospace\">" + esc(child.id) + "</span><br />" +
       "สถานะปัจจุบัน: " + esc(child.status || "-") + "</div></div>";
   }
 
@@ -90,7 +90,7 @@
         ? '<div style="display:flex;justify-content:flex-end"><button type="button" class="btn btn-primary" id="stay_save">' +
           (child
             ? '<i class="fa-solid fa-floppy-disk me-1"></i>บันทึกข้อมูลคำขอทุเลา'
-            : '<i class="fa-solid fa-code-branch me-1"></i>บันทึก และ สร้างเรื่องคำชี้แจงคัดค้าน (เคสลูก -B)') +
+            : '<i class="fa-solid fa-code-branch me-1"></i>บันทึกและสร้างเรื่องคำชี้แจงคัดค้าน (สำนวนย่อย)') +
           "</button></div>"
         : "") +
       "</div>"
@@ -124,8 +124,8 @@
     if (child) return save(parent, child);
     global.Swal.fire({
       icon: "question",
-      title: "สร้างเรื่องคำชี้แจงคัดค้านคำขอทุเลา?",
-      html: '<div class="emd-summary"><p>ระบบจะสร้างเคสลูก (-B) ส่งนิติกรเจ้าของสำนวนจัดทำคำชี้แจงคัดค้าน</p>' +
+      title: "สร้างเรื่องคำชี้แจงคัดค้านคำขอทุเลา",
+      html: '<div class="emd-summary"><p>ระบบจะสร้างสำนวนย่อยและส่งให้นิติกรเจ้าของสำนวนจัดทำคำชี้แจงคัดค้าน</p>' +
         "<p>คดีหลัก <strong>" + esc(parent.id) + "</strong> ดำเนินต่อที่ขั้นตอนเดิม ไม่เปลี่ยนสถานะ</p></div>",
       showCancelButton: true,
       confirmButtonText: "ยืนยันสร้างเรื่อง",
@@ -188,7 +188,7 @@
     card.id = HOST_ID;
     card.setAttribute("data-prev-step", "คำขอทุเลาคำบังคับคดี");
     card.setAttribute("data-prev-step-hide-head", "");
-    card.setAttribute("data-prev-step-hint", child ? "สร้างเคสลูกแล้ว · แก้ไขได้" : editable ? "เพิ่มได้ทุกขั้นตอน" : "ดูอย่างเดียว");
+    card.setAttribute("data-prev-step-hint", child ? "สร้างสำนวนย่อยแล้ว · แก้ไขได้" : editable ? "เพิ่มได้ทุกขั้นตอน" : "แสดงข้อมูลเท่านั้น");
     card.innerHTML = '<div class="form-card-body">' + bodyHTML(parent, child, editable) + "</div>";
     at.el.insertAdjacentElement(at.where, card);
     if (editable) wire(card, parent, child);

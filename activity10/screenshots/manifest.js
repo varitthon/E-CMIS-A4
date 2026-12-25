@@ -127,7 +127,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T06:59:32.425Z"
+  "capturedAt": "2026-12-25T06:08:25.816Z"
  },
  "101.0.a03": {
   "act": "101",
@@ -153,7 +153,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T06:59:36.220Z"
+  "capturedAt": "2026-12-25T06:08:27.394Z"
  },
  "101.0.a04": {
   "act": "101",
@@ -175,12 +175,12 @@ window.SHOT_MANIFEST = {
     "file": "101/a04_04-legal-director-review__LAWYER_01.png",
     "thumb": "101/a04_04-legal-director-review__LAWYER_01.thumb.jpg",
     "branch": "LAWYER",
-    "label": "มอบหมายนิติกรโดยตรง ข้ามขั้น ผอ.กลุ่มงานมอบหมาย — ผอ.กลุ่มงานตรวจร่างตามเดิม",
+    "label": "มอบหมายนิติกรโดยตรง ไม่ผ่านขั้นตอนมอบหมายของ ผอ.กลุ่มงาน ทั้งนี้ ผอ.กลุ่มงานยังค",
     "group": "dir_assign_mode"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T06:59:44.110Z"
+  "capturedAt": "2026-12-25T06:08:30.451Z"
  },
  "101.0.a05": {
   "act": "101",
@@ -199,7 +199,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T06:59:46.556Z"
+  "capturedAt": "2026-12-25T06:08:31.601Z"
  },
  "101.0.a06": {
   "act": "101",
@@ -221,7 +221,7 @@ window.SHOT_MANIFEST = {
     "file": "101/a06_06-officer-opinion__DISSENT_01.png",
     "thumb": "101/a06_06-officer-opinion__DISSENT_01.thumb.jpg",
     "branch": "DISSENT",
-    "label": "เสนอทำความเห็นแย้งคำสั่งไม่ฟ้องของพนักงานอัยการ (เสนอเลขาธิการ ป.ป.ท. ส่ง อสส. ช",
+    "label": "เสนอทำความเห็นแย้งคำสั่งไม่ฟ้องของพนักงานอัยการ (เสนอคณะกรรมการ ป.ป.ท. พิจารณามี",
     "group": "in_opinionResult"
    },
    {
@@ -234,7 +234,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T06:59:56.277Z"
+  "capturedAt": "2026-12-25T06:08:36.238Z"
  },
  "101.0.a07": {
   "act": "101",
@@ -256,17 +256,17 @@ window.SHOT_MANIFEST = {
     "file": "101/a07_07-group-director-approval__RETURN_01.png",
     "thumb": "101/a07_07-group-director-approval__RETURN_01.thumb.jpg",
     "branch": "RETURN",
-    "label": "ไม่เห็นชอบตามคำร่างที่เสนอ (ส่งคืนให้นิติกรเจ้าของสำนวนปรับปรุงเนื้อหา)",
+    "label": "ไม่เห็นชอบตามคำร่างที่เสนอ (ส่งคืนให้นิติกรผู้รับผิดชอบสำนวนปรับปรุงเนื้อหา)",
     "group": "in_groupReviewResult"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:00:03.127Z"
+  "capturedAt": "2026-12-25T06:08:38.981Z"
  },
  "101.0.a08": {
   "act": "101",
   "graph": "10.1 ทั้งสาย",
-  "label": "08 ผอ.กอง ตรวจพิจารณา",
+  "label": "08 ผอ.กอง พิจารณาลงนาม",
   "page": "08-legal-director-approval.html",
   "role": "dir_legal",
   "caseId": "คดี-100004/2569",
@@ -283,17 +283,17 @@ window.SHOT_MANIFEST = {
     "file": "101/a08_08-legal-director-approval__RETURN_01.png",
     "thumb": "101/a08_08-legal-director-approval__RETURN_01.thumb.jpg",
     "branch": "RETURN",
-    "label": "ไม่เห็นชอบตามความเห็นที่เสนอ (ส่งสำนวนกลับไปยังกลุ่มงานความเห็นแย้งเพื่อทบทวน)",
+    "label": "ไม่เห็นชอบตามความเห็นที่เสนอ (ส่งสำนวนกลับไปยังนิติกรผู้ร่างเพื่อแก้ไข)",
     "group": "in_directorDecision"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:00:09.934Z"
+  "capturedAt": "2026-12-25T06:08:41.756Z"
  },
  "101.0.a09": {
   "act": "101",
   "graph": "10.1 ทั้งสาย",
-  "label": "09 ธุรการ ออกเลขส่ง เสนอผู้บริหาร",
+  "label": "09 ธุรการ ออกเลขส่ง และเสนอคณะกรรมการ ป.ป.ท.",
   "page": "09-legal-admin-dispatch.html",
   "role": "admin_legal",
   "caseId": "DEMO-09-legal-admin-dispatch/2569",
@@ -307,33 +307,50 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:00:12.318Z"
+  "capturedAt": "2026-12-25T06:08:42.860Z"
  },
- "101.0.r1": {
+ "101.0.q1": {
   "act": "101",
   "graph": "10.1 ทั้งสาย",
-  "label": "รองเลขาฯ ลงนามรอบ 1 (ปุ่มในรายการงาน)",
-  "page": "01-work-inbox.html",
-  "role": "deputy_sg",
-  "caseId": null,
+  "label": "ธุรการผู้บริหาร รับเรื่อง เลือกผู้เสนอ",
+  "page": "exec-01-admin-receive.html",
+  "role": "exec_admin",
+  "caseId": "DEMO-OPINION_TO_BOARD-RECEIVE/2569",
   "shots": [
    {
     "part": 1,
-    "file": "101/r1_01-work-inbox_01.png",
-    "thumb": "101/r1_01-work-inbox_01.thumb.jpg",
+    "file": "101/q1_exec-01-admin-receive_01.png",
+    "thumb": "101/q1_exec-01-admin-receive_01.thumb.jpg",
     "branch": null,
     "label": "ค่าเริ่มต้น"
    }
   ],
-  "errors": [
-   "no .form-card (top of page captured)"
+  "errors": [],
+  "capturedAt": "2026-12-25T06:08:43.919Z"
+ },
+ "101.0.r1": {
+  "act": "101",
+  "graph": "10.1 ทั้งสาย",
+  "label": "ผู้ช่วย/รอง/เลขาธิการ ผู้ใดผู้หนึ่ง เสนอคณะกรรมการ ป.ป.ท.",
+  "page": "exec-02-propose.html",
+  "role": "deputy_sg",
+  "caseId": "DEMO-OPINION_TO_BOARD-PROPOSE/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "101/r1_exec-02-propose_01.png",
+    "thumb": "101/r1_exec-02-propose_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
   ],
-  "capturedAt": "2026-11-05T07:00:14.121Z"
+  "errors": [],
+  "capturedAt": "2026-12-25T06:08:44.971Z"
  },
  "101.0.a13": {
   "act": "101",
   "graph": "10.1 ทั้งสาย",
-  "label": "13 นิติกร ตรวจ/แก้ผลมติ + ร่างหนังสือตามมติ",
+  "label": "13 นิติกร บันทึกผลมติ และร่างหนังสือแจ้งผล",
   "page": "13-officer-final-doc.html",
   "role": "legal_officer",
   "caseId": "คดี-100005/2569",
@@ -357,7 +374,7 @@ window.SHOT_MANIFEST = {
     "file": "101/a13_13-officer-final-doc__DISSENT_01.png",
     "thumb": "101/a13_13-officer-final-doc__DISSENT_01.thumb.jpg",
     "branch": "DISSENT",
-    "label": "ทำหนังสือความเห็นแย้งมติอัยการ (เสนอ อสส. ชี้ขาด) (จัดทำหนังสือส่งถึงอัยการสูงสุ",
+    "label": "ทำหนังสือความเห็นแย้งมติอัยการ (ส่งอัยการสูงสุดชี้ขาด) (จัดทำหนังสือส่งถึงอัยการ",
     "group": "in_opinionOption"
    },
    {
@@ -365,7 +382,7 @@ window.SHOT_MANIFEST = {
     "file": "101/a13_13-officer-final-doc__DISSENT_02.png",
     "thumb": "101/a13_13-officer-final-doc__DISSENT_02.thumb.jpg",
     "branch": "DISSENT",
-    "label": "ทำหนังสือความเห็นแย้งมติอัยการ (เสนอ อสส. ชี้ขาด) (จัดทำหนังสือส่งถึงอัยการสูงสุ",
+    "label": "ทำหนังสือความเห็นแย้งมติอัยการ (ส่งอัยการสูงสุดชี้ขาด) (จัดทำหนังสือส่งถึงอัยการ",
     "group": "in_opinionOption"
    },
    {
@@ -386,12 +403,12 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:00:30.115Z"
+  "capturedAt": "2026-12-25T06:08:50.490Z"
  },
  "101.0.a14": {
   "act": "101",
   "graph": "10.1 ทั้งสาย",
-  "label": "14 ผอ.กลุ่ม ตรวจร่าง",
+  "label": "14 ผอ.กลุ่ม ตรวจร่างหนังสือ",
   "page": "14-group-director-final-review.html",
   "role": "group_director",
   "caseId": "DEMO-14-group-director-final-review/2569",
@@ -408,17 +425,17 @@ window.SHOT_MANIFEST = {
     "file": "101/a14_14-group-director-final-review__RETURN_01.png",
     "thumb": "101/a14_14-group-director-final-review__RETURN_01.thumb.jpg",
     "branch": "RETURN",
-    "label": "ส่งกลับให้นิติกรแก้ไขเพิ่มเติม ส่งเรื่องกลับไปให้นิติกรเจ้าของสำนวนปรับปรุงแก้ไข",
+    "label": "ส่งกลับให้นิติกรแก้ไขเพิ่มเติม ส่งเรื่องกลับไปให้นิติกรผู้รับผิดชอบสำนวนปรับปรุง",
     "group": "rdReviewOption"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:00:36.032Z"
+  "capturedAt": "2026-12-25T06:08:53.280Z"
  },
  "101.0.a15": {
   "act": "101",
   "graph": "10.1 ทั้งสาย",
-  "label": "15 ผอ.กอง ตรวจหนังสือ",
+  "label": "15 ผอ.กอง พิจารณาลงนามหนังสือ",
   "page": "15-legal-director-final-review.html",
   "role": "dir_legal",
   "caseId": "DEMO-15-legal-director-final-review/2569",
@@ -435,17 +452,17 @@ window.SHOT_MANIFEST = {
     "file": "101/a15_15-legal-director-final-review__b1-2_01.png",
     "thumb": "101/a15_15-legal-director-final-review__b1-2_01.thumb.jpg",
     "branch": "b1-2",
-    "label": "ไม่เห็นชอบตามความเห็นที่เสนอ (ส่งกลับให้กลุ่มงานความเห็นแย้งทบทวน/แก้ไข)",
+    "label": "ไม่เห็นชอบตามความเห็นที่เสนอ (ส่งกลับให้นิติกรผู้ร่างแก้ไข)",
     "group": "in_legalDirectorAction"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:00:43.160Z"
+  "capturedAt": "2026-12-25T06:08:56.025Z"
  },
  "101.0.a16": {
   "act": "101",
   "graph": "10.1 ทั้งสาย",
-  "label": "16 ธุรการ ออกเลขส่ง",
+  "label": "16 ธุรการ ออกเลขส่ง และเสนอประธานกรรมการ ป.ป.ท. ลงนาม",
   "page": "16-legal-admin-final-dispatch.html",
   "role": "admin_legal",
   "caseId": "DEMO-16-legal-admin-final-dispatch/2569",
@@ -459,52 +476,69 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:00:46.636Z"
+  "capturedAt": "2026-12-25T06:08:57.149Z"
  },
- "101.0.r2": {
+ "101.0.q2": {
   "act": "101",
   "graph": "10.1 ทั้งสาย",
-  "label": "รองเลขาฯ ลงนามรอบ 2 (ปุ่มในรายการงาน)",
-  "page": "01-work-inbox.html",
-  "role": "deputy_sg",
-  "caseId": null,
+  "label": "ธุรการผู้บริหาร รับเรื่อง เลือกผู้เสนอ",
+  "page": "exec-01-admin-receive.html",
+  "role": "exec_admin",
+  "caseId": "DEMO-LETTER_TO_CHAIR-RECEIVE/2569",
   "shots": [
    {
     "part": 1,
-    "file": "101/r2_01-work-inbox_01.png",
-    "thumb": "101/r2_01-work-inbox_01.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   }
-  ],
-  "errors": [
-   "no .form-card (top of page captured)"
-  ],
-  "capturedAt": "2026-11-05T07:00:49.056Z"
- },
- "101.0.a17": {
-  "act": "101",
-  "graph": "10.1 ทั้งสาย",
-  "label": "17 ธุรการ รับหนังสือที่ลงนาม ส่งนิติกร",
-  "page": "17-legal-admin-external-dispatch-receive.html",
-  "role": "admin_legal",
-  "caseId": "คดี-100007/2569",
-  "shots": [
-   {
-    "part": 1,
-    "file": "101/a17_17-legal-admin-external-dispatch-receive_01.png",
-    "thumb": "101/a17_17-legal-admin-external-dispatch-receive_01.thumb.jpg",
+    "file": "101/q2_exec-01-admin-receive_01.png",
+    "thumb": "101/q2_exec-01-admin-receive_01.thumb.jpg",
     "branch": null,
     "label": "ค่าเริ่มต้น"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:00:51.456Z"
+  "capturedAt": "2026-12-25T06:08:58.262Z"
+ },
+ "101.0.r2": {
+  "act": "101",
+  "graph": "10.1 ทั้งสาย",
+  "label": "ผู้ช่วย/รอง/เลขาธิการ ผู้ใดผู้หนึ่ง เสนอประธานกรรมการ ป.ป.ท.",
+  "page": "exec-02-propose.html",
+  "role": "deputy_sg",
+  "caseId": "DEMO-LETTER_TO_CHAIR-PROPOSE/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "101/r2_exec-02-propose_01.png",
+    "thumb": "101/r2_exec-02-propose_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:08:59.412Z"
+ },
+ "101.0.q3": {
+  "act": "101",
+  "graph": "10.1 ทั้งสาย",
+  "label": "ธุรการผู้บริหาร บันทึกประธานลงนาม และออกเลขส่ง",
+  "page": "exec-01-admin-receive.html",
+  "role": "exec_admin",
+  "caseId": "DEMO-LETTER_TO_CHAIR-CHAIR_SIGN/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "101/q3_exec-01-admin-receive_01.png",
+    "thumb": "101/q3_exec-01-admin-receive_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:09:00.572Z"
  },
  "101.0.a18": {
   "act": "101",
   "graph": "10.1 ทั้งสาย",
-  "label": "18 นิติกร ส่งหนังสือถึงอัยการ/อสส.",
+  "label": "18 นิติกร ส่งหนังสือถึงอัยการสูงสุดหรือพนักงานอัยการ",
   "page": "18-officer-external-dispatch.html",
   "role": "legal_officer",
   "caseId": "คดี-100008/2569",
@@ -515,15 +549,22 @@ window.SHOT_MANIFEST = {
     "thumb": "101/a18_18-officer-external-dispatch_01.thumb.jpg",
     "branch": null,
     "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 2,
+    "file": "101/a18_18-officer-external-dispatch_02.png",
+    "thumb": "101/a18_18-officer-external-dispatch_02.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:00:53.935Z"
+  "capturedAt": "2026-12-25T06:09:02.223Z"
  },
  "101.0.a19": {
   "act": "101",
   "graph": "10.1 ทั้งสาย",
-  "label": "19 ธุรการ รับผลคำวินิจฉัย อสส.",
+  "label": "19 ธุรการ ออกเลขรับ และรับคำสั่งหรือคำวินิจฉัย",
   "page": "19-legal-admin-oag-verdict-intake.html",
   "role": "admin_legal",
   "caseId": "คดี-100010/2569",
@@ -537,12 +578,12 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:00:56.378Z"
+  "capturedAt": "2026-12-25T06:09:03.419Z"
  },
  "101.0.a20": {
   "act": "101",
   "graph": "10.1 ทั้งสาย",
-  "label": "20 ผอ.กอง ตรวจสอบ สั่งการ",
+  "label": "20 ผอ.กอง มอบหมาย ผอ.กลุ่ม",
   "page": "20-legal-director-oag-verdict-review.html",
   "role": "dir_legal",
   "caseId": "คดี-100011/2569",
@@ -563,7 +604,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:00:59.114Z"
+  "capturedAt": "2026-12-25T06:09:04.858Z"
  },
  "101.0.a21": {
   "act": "101",
@@ -589,12 +630,12 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:01:02.906Z"
+  "capturedAt": "2026-12-25T06:09:06.230Z"
  },
  "101.0.a22": {
   "act": "101",
   "graph": "10.1 ทั้งสาย",
-  "label": "22 นิติกร บันทึกผล แจ้ง ปิดเรื่อง",
+  "label": "22 นิติกร บันทึกผลคำวินิจฉัยชี้ขาด แจ้งกองบริหารคดีและผู้รับผิดชอบสำนวนไต่สวน",
   "page": "22-officer-case-closed-notify.html",
   "role": "legal_officer",
   "caseId": "คดี-100013/2569",
@@ -622,11 +663,222 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:01:06.024Z"
+  "capturedAt": "2026-12-25T06:09:07.987Z"
+ },
+ "101.0.a23": {
+  "act": "101",
+  "graph": "10.1 ทั้งสาย",
+  "label": "23 นิติกร ร่างหนังสือถึงกอง/สำนักที่ต้องไต่สวนเพิ่มเติม",
+  "page": "23-officer-inquiry-letter.html",
+  "role": "legal_officer",
+  "caseId": "คดี-100017/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "101/a23_23-officer-inquiry-letter_01.png",
+    "thumb": "101/a23_23-officer-inquiry-letter_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:09:09.056Z"
+ },
+ "101.0.a24": {
+  "act": "101",
+  "graph": "10.1 ทั้งสาย",
+  "label": "24 ผอ.กลุ่ม ตรวจร่างหนังสือ",
+  "page": "24-group-director-inquiry-review.html",
+  "role": "group_director",
+  "caseId": "คดี-100018/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "101/a24_24-group-director-inquiry-review_01.png",
+    "thumb": "101/a24_24-group-director-inquiry-review_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 2,
+    "file": "101/a24_24-group-director-inquiry-review_02.png",
+    "thumb": "101/a24_24-group-director-inquiry-review_02.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 1,
+    "file": "101/a24_24-group-director-inquiry-review__APPROVE_01.png",
+    "thumb": "101/a24_24-group-director-inquiry-review__APPROVE_01.thumb.jpg",
+    "branch": "APPROVE",
+    "label": "เห็นชอบร่างหนังสือ เสนอ ผอ.กองกฎหมาย พิจารณาลงนาม",
+    "group": "rd_decision"
+   },
+   {
+    "part": 2,
+    "file": "101/a24_24-group-director-inquiry-review__APPROVE_02.png",
+    "thumb": "101/a24_24-group-director-inquiry-review__APPROVE_02.thumb.jpg",
+    "branch": "APPROVE",
+    "label": "เห็นชอบร่างหนังสือ เสนอ ผอ.กองกฎหมาย พิจารณาลงนาม",
+    "group": "rd_decision"
+   },
+   {
+    "part": 1,
+    "file": "101/a24_24-group-director-inquiry-review__SENDBACK_01.png",
+    "thumb": "101/a24_24-group-director-inquiry-review__SENDBACK_01.thumb.jpg",
+    "branch": "SENDBACK",
+    "label": "ส่งกลับนิติกร ให้นิติกรผู้ร่างแก้ไขหนังสือ",
+    "group": "rd_decision"
+   },
+   {
+    "part": 2,
+    "file": "101/a24_24-group-director-inquiry-review__SENDBACK_02.png",
+    "thumb": "101/a24_24-group-director-inquiry-review__SENDBACK_02.thumb.jpg",
+    "branch": "SENDBACK",
+    "label": "ส่งกลับนิติกร ให้นิติกรผู้ร่างแก้ไขหนังสือ",
+    "group": "rd_decision"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:09:14.303Z"
+ },
+ "101.0.a25": {
+  "act": "101",
+  "graph": "10.1 ทั้งสาย",
+  "label": "25 ผอ.กอง พิจารณาลงนามหนังสือ",
+  "page": "25-legal-director-inquiry-sign.html",
+  "role": "dir_legal",
+  "caseId": "คดี-100019/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "101/a25_25-legal-director-inquiry-sign_01.png",
+    "thumb": "101/a25_25-legal-director-inquiry-sign_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 2,
+    "file": "101/a25_25-legal-director-inquiry-sign_02.png",
+    "thumb": "101/a25_25-legal-director-inquiry-sign_02.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 1,
+    "file": "101/a25_25-legal-director-inquiry-sign__APPROVE_01.png",
+    "thumb": "101/a25_25-legal-director-inquiry-sign__APPROVE_01.thumb.jpg",
+    "branch": "APPROVE",
+    "label": "เห็นชอบและลงนาม ส่งธุรการกองกฎหมายออกเลขส่ง",
+    "group": "rd_decision"
+   },
+   {
+    "part": 2,
+    "file": "101/a25_25-legal-director-inquiry-sign__APPROVE_02.png",
+    "thumb": "101/a25_25-legal-director-inquiry-sign__APPROVE_02.thumb.jpg",
+    "branch": "APPROVE",
+    "label": "เห็นชอบและลงนาม ส่งธุรการกองกฎหมายออกเลขส่ง",
+    "group": "rd_decision"
+   },
+   {
+    "part": 1,
+    "file": "101/a25_25-legal-director-inquiry-sign__SENDBACK_01.png",
+    "thumb": "101/a25_25-legal-director-inquiry-sign__SENDBACK_01.thumb.jpg",
+    "branch": "SENDBACK",
+    "label": "ส่งกลับนิติกร ให้นิติกรผู้ร่างแก้ไขหนังสือ",
+    "group": "rd_decision"
+   },
+   {
+    "part": 2,
+    "file": "101/a25_25-legal-director-inquiry-sign__SENDBACK_02.png",
+    "thumb": "101/a25_25-legal-director-inquiry-sign__SENDBACK_02.thumb.jpg",
+    "branch": "SENDBACK",
+    "label": "ส่งกลับนิติกร ให้นิติกรผู้ร่างแก้ไขหนังสือ",
+    "group": "rd_decision"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:09:19.608Z"
+ },
+ "101.0.a26": {
+  "act": "101",
+  "graph": "10.1 ทั้งสาย",
+  "label": "26 ธุรการ ออกเลขส่ง",
+  "page": "26-legal-admin-inquiry-dispatch.html",
+  "role": "admin_legal",
+  "caseId": "คดี-100020/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "101/a26_26-legal-admin-inquiry-dispatch_01.png",
+    "thumb": "101/a26_26-legal-admin-inquiry-dispatch_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:09:20.817Z"
+ },
+ "101.0.a27": {
+  "act": "101",
+  "graph": "10.1 ทั้งสาย",
+  "label": "27 ผู้รับผิดชอบสำนวน ไต่สวนเพิ่มเติม และส่งเอกสารให้อัยการสูงสุด",
+  "page": "27-case-owner-additional-inquiry.html",
+  "role": "original_officer",
+  "caseId": "คดี-100021/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "101/a27_27-case-owner-additional-inquiry_01.png",
+    "thumb": "101/a27_27-case-owner-additional-inquiry_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:09:22.017Z"
+ },
+ "101.0.a28": {
+  "act": "101",
+  "graph": "10.1 ทั้งสาย",
+  "label": "28 ธุรการกองบริหารคดี รับเรื่อง",
+  "page": "28-case-closing-receive.html",
+  "role": "case_bureau_admin",
+  "caseId": "คดี-100022/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "101/a28_28-case-closing-receive_01.png",
+    "thumb": "101/a28_28-case-closing-receive_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:09:23.177Z"
+ },
+ "101.0.b28": {
+  "act": "101",
+  "graph": "10.1 ทั้งสาย",
+  "label": "28 ผู้รับผิดชอบสำนวน บันทึกและเก็บเข้าสำนวน",
+  "page": "28-case-closing-receive.html",
+  "role": "original_officer",
+  "caseId": "คดี-100022/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "101/b28_28-case-closing-receive_01.png",
+    "thumb": "101/b28_28-case-closing-receive_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:09:24.214Z"
  },
  "102.0.c02": {
   "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
+  "graph": "10.2 คำขอเปิดเผยข้อมูลข่าวสาร",
   "label": "02 ธุรการ รับคำขอ",
   "page": "02-board-intake.html",
   "role": "admin_legal",
@@ -751,11 +1003,11 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:01:32.201Z"
+  "capturedAt": "2026-12-25T06:09:35.056Z"
  },
  "102.0.c01": {
   "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
+  "graph": "10.2 คำขอเปิดเผยข้อมูลข่าวสาร",
   "label": "10-2-01 ผอ.กอง มอบหมาย",
   "page": "10-2-01-legal-director-assign.html",
   "role": "dir_legal",
@@ -770,31 +1022,12 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:09:30.013Z"
- },
- "102.0.c02b": {
-  "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
-  "label": "10-2-02 ผอ.กลุ่ม มอบหมาย",
-  "page": "10-2-02-group-director-assign.html",
-  "role": "group_director",
-  "caseId": "DEMO-10-2-02-group-director-assign/2569",
-  "shots": [
-   {
-    "part": 1,
-    "file": "102/c02b_10-2-02-group-director-assign_01.png",
-    "thumb": "102/c02b_10-2-02-group-director-assign_01.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   }
-  ],
-  "errors": [],
-  "capturedAt": "2026-12-19T11:09:31.444Z"
+  "capturedAt": "2026-12-25T06:09:36.101Z"
  },
  "102.0.c03": {
   "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
-  "label": "10-2-03 ฝ่ายเลขาฯ รายงานความเห็น + เลือกบรรจุวาระ (แก้ข้อมูลรับเรื่องได้) · ไม่บรรจุ+ลงนาม = เปิดหน้าถัดไปทันที (15/22/25) ไม่กลับกล่องงาน",
+  "graph": "10.2 คำขอเปิดเผยข้อมูลข่าวสาร",
+  "label": "10-2-03 ฝ่ายเลขาฯ ทำความเห็น + เลือกบรรจุวาระ (แก้ข้อมูลรับเรื่องได้) · ไม่บรรจุวาระ = เปิดหน้าทำหนังสือแจ้งผลต่อทันที",
   "page": "10-2-03-secretariat-opinion.html",
   "role": "sub_secretariat",
   "caseId": "DEMO-10-2-03-secretariat-opinion/2569",
@@ -814,13 +1047,6 @@ window.SHOT_MANIFEST = {
     "label": "ค่าเริ่มต้น"
    },
    {
-    "part": 3,
-    "file": "102/c03_10-2-03-secretariat-opinion_03.png",
-    "thumb": "102/c03_10-2-03-secretariat-opinion_03.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   },
-   {
     "part": 1,
     "file": "102/c03_10-2-03-secretariat-opinion__NO_01.png",
     "thumb": "102/c03_10-2-03-secretariat-opinion__NO_01.thumb.jpg",
@@ -835,22 +1061,14 @@ window.SHOT_MANIFEST = {
     "branch": "NO",
     "label": "ไม่บรรจุวาระ",
     "group": "#"
-   },
-   {
-    "part": 3,
-    "file": "102/c03_10-2-03-secretariat-opinion__NO_03.png",
-    "thumb": "102/c03_10-2-03-secretariat-opinion__NO_03.thumb.jpg",
-    "branch": "NO",
-    "label": "ไม่บรรจุวาระ",
-    "group": "#"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:09:36.278Z"
+  "capturedAt": "2026-12-25T06:09:39.448Z"
  },
  "102.0.c06": {
   "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
+  "graph": "10.2 คำขอเปิดเผยข้อมูลข่าวสาร",
   "label": "10-2-06 ฝ่ายเลขาฯ บันทึกมติ + บันทึกผลมติเลขา",
   "page": "10-2-06-subcommittee-resolution.html",
   "role": "sub_secretariat",
@@ -878,13 +1096,6 @@ window.SHOT_MANIFEST = {
     "label": "ค่าเริ่มต้น"
    },
    {
-    "part": 4,
-    "file": "102/c06_10-2-06-subcommittee-resolution_04.png",
-    "thumb": "102/c06_10-2-06-subcommittee-resolution_04.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   },
-   {
     "part": 1,
     "file": "102/c06_10-2-06-subcommittee-resolution__PARTIAL_01.png",
     "thumb": "102/c06_10-2-06-subcommittee-resolution__PARTIAL_01.thumb.jpg",
@@ -904,14 +1115,6 @@ window.SHOT_MANIFEST = {
     "part": 3,
     "file": "102/c06_10-2-06-subcommittee-resolution__PARTIAL_03.png",
     "thumb": "102/c06_10-2-06-subcommittee-resolution__PARTIAL_03.thumb.jpg",
-    "branch": "PARTIAL",
-    "label": "อนุญาตเปิดเผยบางส่วน",
-    "group": "#"
-   },
-   {
-    "part": 4,
-    "file": "102/c06_10-2-06-subcommittee-resolution__PARTIAL_04.png",
-    "thumb": "102/c06_10-2-06-subcommittee-resolution__PARTIAL_04.thumb.jpg",
     "branch": "PARTIAL",
     "label": "อนุญาตเปิดเผยบางส่วน",
     "group": "#"
@@ -941,14 +1144,6 @@ window.SHOT_MANIFEST = {
     "group": "#"
    },
    {
-    "part": 4,
-    "file": "102/c06_10-2-06-subcommittee-resolution__DENY_04.png",
-    "thumb": "102/c06_10-2-06-subcommittee-resolution__DENY_04.thumb.jpg",
-    "branch": "DENY",
-    "label": "ไม่อนุญาตเปิดเผย",
-    "group": "#"
-   },
-   {
     "part": 1,
     "file": "102/c06_10-2-06-subcommittee-resolution__OTHER_01.png",
     "thumb": "102/c06_10-2-06-subcommittee-resolution__OTHER_01.thumb.jpg",
@@ -968,14 +1163,6 @@ window.SHOT_MANIFEST = {
     "part": 3,
     "file": "102/c06_10-2-06-subcommittee-resolution__OTHER_03.png",
     "thumb": "102/c06_10-2-06-subcommittee-resolution__OTHER_03.thumb.jpg",
-    "branch": "OTHER",
-    "label": "อื่นๆ",
-    "group": "#"
-   },
-   {
-    "part": 4,
-    "file": "102/c06_10-2-06-subcommittee-resolution__OTHER_04.png",
-    "thumb": "102/c06_10-2-06-subcommittee-resolution__OTHER_04.thumb.jpg",
     "branch": "OTHER",
     "label": "อื่นๆ",
     "group": "#"
@@ -1003,22 +1190,14 @@ window.SHOT_MANIFEST = {
     "branch": "INVESTIGATING",
     "label": "อยู่ระหว่างไต่สวน",
     "group": "#"
-   },
-   {
-    "part": 4,
-    "file": "102/c06_10-2-06-subcommittee-resolution__INVESTIGATING_04.png",
-    "thumb": "102/c06_10-2-06-subcommittee-resolution__INVESTIGATING_04.thumb.jpg",
-    "branch": "INVESTIGATING",
-    "label": "อยู่ระหว่างไต่สวน",
-    "group": "#"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:09:51.414Z"
+  "capturedAt": "2026-12-25T06:09:50.513Z"
  },
  "102.0.c08": {
   "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
+  "graph": "10.2 คำขอเปิดเผยข้อมูลข่าวสาร",
   "label": "10-2-08 ผอ.กอง ความเห็น (๕)",
   "page": "10-2-08-legal-director-propose.html",
   "role": "dir_legal",
@@ -1049,12 +1228,12 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:09:57.262Z"
+  "capturedAt": "2026-12-25T06:09:54.909Z"
  },
  "102.0.c09": {
   "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
-  "label": "10-2-09 ธุรการ ออกเลขส่ง เลือกผู้บริหาร",
+  "graph": "10.2 คำขอเปิดเผยข้อมูลข่าวสาร",
+  "label": "10-2-09 ธุรการ ออกเลขส่ง",
   "page": "10-2-09-legal-admin-dispatch.html",
   "role": "admin_legal",
   "caseId": "DEMO-10-2-09-legal-admin-dispatch/2569",
@@ -1068,11 +1247,37 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:09:59.004Z"
+  "capturedAt": "2026-12-25T06:09:55.978Z"
+ },
+ "102.0.q4": {
+  "act": "102",
+  "graph": "10.2 คำขอเปิดเผยข้อมูลข่าวสาร",
+  "label": "ธุรการผู้บริหาร รับเรื่อง",
+  "page": "exec-01-admin-receive.html",
+  "role": "exec_admin",
+  "caseId": "DEMO-DISCLOSURE_TO_SECGEN-RECEIVE/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "102/q4_exec-01-admin-receive_01.png",
+    "thumb": "102/q4_exec-01-admin-receive_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 2,
+    "file": "102/q4_exec-01-admin-receive_02.png",
+    "thumb": "102/q4_exec-01-admin-receive_02.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:09:57.313Z"
  },
  "102.0.c32": {
   "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
+  "graph": "10.2 คำขอเปิดเผยข้อมูลข่าวสาร",
   "label": "10-2-32 รองเลขาฯ ความเห็น (๖)",
   "page": "10-2-32-deputy-sg-opinion-sign.html",
   "role": "deputy_sg",
@@ -1173,11 +1378,11 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:02:32.511Z"
+  "capturedAt": "2026-12-25T06:10:05.654Z"
  },
  "102.0.c31": {
   "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
+  "graph": "10.2 คำขอเปิดเผยข้อมูลข่าวสาร",
   "label": "10-2-31 เลขาฯ ความเห็น (๗)",
   "page": "10-2-31-secgen-opinion-sign.html",
   "role": "secgen",
@@ -1278,201 +1483,15 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:02:48.782Z"
- },
- "102.0.c10": {
-  "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
-  "label": "10-2-10 ธุรการ รับทราบมติ แยกทาง",
-  "page": "10-2-10-legal-admin-receive-outcome.html",
-  "role": "admin_legal",
-  "caseId": "คำร้อง-100025/2569",
-  "shots": [
-   {
-    "part": 1,
-    "file": "102/c10_10-2-10-legal-admin-receive-outcome_01.png",
-    "thumb": "102/c10_10-2-10-legal-admin-receive-outcome_01.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   }
-  ],
-  "errors": [],
-  "capturedAt": "2026-12-19T11:10:00.476Z"
- },
- "102.0.d15": {
-  "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
-  "label": "10-2-15 ฝ่ายเลขาฯ บันทึกไม่อนุญาต",
-  "page": "10-2-15-secretariat-deny-memo.html",
-  "role": "sub_secretariat",
-  "caseId": "คำร้อง-100013/2569",
-  "shots": [
-   {
-    "part": 1,
-    "file": "102/d15_10-2-15-secretariat-deny-memo_01.png",
-    "thumb": "102/d15_10-2-15-secretariat-deny-memo_01.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   },
-   {
-    "part": 2,
-    "file": "102/d15_10-2-15-secretariat-deny-memo_02.png",
-    "thumb": "102/d15_10-2-15-secretariat-deny-memo_02.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   }
-  ],
-  "errors": [],
-  "capturedAt": "2026-11-05T07:02:55.760Z"
- },
- "102.0.d16": {
-  "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
-  "label": "10-2-16 ผอ.กอง ลงนาม",
-  "page": "10-2-16-legal-director-deny-propose.html",
-  "role": "dir_legal",
-  "caseId": "คำร้อง-100018/2569",
-  "shots": [
-   {
-    "part": 1,
-    "file": "102/d16_10-2-16-legal-director-deny-propose_01.png",
-    "thumb": "102/d16_10-2-16-legal-director-deny-propose_01.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   },
-   {
-    "part": 1,
-    "file": "102/d16_10-2-16-legal-director-deny-propose__APPROVE_01.png",
-    "thumb": "102/d16_10-2-16-legal-director-deny-propose__APPROVE_01.thumb.jpg",
-    "branch": "APPROVE",
-    "label": "เห็นชอบ ลงนามและเสนอเลขาธิการคณะกรรมการ ป.ป.ท.",
-    "group": "rd_decision"
-   },
-   {
-    "part": 1,
-    "file": "102/d16_10-2-16-legal-director-deny-propose__SENDBACK_01.png",
-    "thumb": "102/d16_10-2-16-legal-director-deny-propose__SENDBACK_01.thumb.jpg",
-    "branch": "SENDBACK",
-    "label": "ส่งกลับฝ่ายเลขานุการฯ แก้ไขบันทึกมติไม่อนุญาต",
-    "group": "rd_decision"
-   }
-  ],
-  "errors": [],
-  "capturedAt": "2026-11-05T07:03:06.202Z"
- },
- "102.0.d17": {
-  "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
-  "label": "10-2-17 ธุรการ ออกเลขส่ง แจ้งผล",
-  "page": "10-2-17-legal-admin-deny-dispatch-committee.html",
-  "role": "admin_legal",
-  "caseId": "คำร้อง-100019/2569",
-  "shots": [
-   {
-    "part": 1,
-    "file": "102/d17_10-2-17-legal-admin-deny-dispatch-committee_01.png",
-    "thumb": "102/d17_10-2-17-legal-admin-deny-dispatch-committee_01.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   }
-  ],
-  "errors": [],
-  "capturedAt": "2026-11-05T07:03:08.612Z"
- },
- "102.0.e22": {
-  "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
-  "label": "10-2-22 ฝ่ายเลขาฯ บันทึกเปิดเผย",
-  "page": "10-2-22-secretariat-close-memo.html",
-  "role": "sub_secretariat",
-  "caseId": "คำร้อง-100020/2569",
-  "shots": [
-   {
-    "part": 1,
-    "file": "102/e22_10-2-22-secretariat-close-memo_01.png",
-    "thumb": "102/e22_10-2-22-secretariat-close-memo_01.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   },
-   {
-    "part": 2,
-    "file": "102/e22_10-2-22-secretariat-close-memo_02.png",
-    "thumb": "102/e22_10-2-22-secretariat-close-memo_02.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   }
-  ],
-  "errors": [],
-  "capturedAt": "2026-11-05T07:03:12.194Z"
- },
- "102.0.e23": {
-  "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
-  "label": "10-2-23 ผอ.กอง ลงนาม",
-  "page": "10-2-23-legal-director-close-propose.html",
-  "role": "dir_legal",
-  "caseId": "คำร้อง-100022/2569",
-  "shots": [
-   {
-    "part": 1,
-    "file": "102/e23_10-2-23-legal-director-close-propose_01.png",
-    "thumb": "102/e23_10-2-23-legal-director-close-propose_01.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   },
-   {
-    "part": 1,
-    "file": "102/e23_10-2-23-legal-director-close-propose__APPROVE_01.png",
-    "thumb": "102/e23_10-2-23-legal-director-close-propose__APPROVE_01.thumb.jpg",
-    "branch": "APPROVE",
-    "label": "เห็นชอบ ลงนามและเสนอเลขาธิการคณะกรรมการ ป.ป.ท.",
-    "group": "rd_decision"
-   },
-   {
-    "part": 1,
-    "file": "102/e23_10-2-23-legal-director-close-propose__SENDBACK_01.png",
-    "thumb": "102/e23_10-2-23-legal-director-close-propose__SENDBACK_01.thumb.jpg",
-    "branch": "SENDBACK",
-    "label": "ส่งกลับฝ่ายเลขานุการฯ แก้ไขบันทึกมติ (คดีเสร็จสิ้นแล้ว)",
-    "group": "rd_decision"
-   }
-  ],
-  "errors": [],
-  "capturedAt": "2026-12-19T11:10:05.776Z"
- },
- "102.0.e24": {
-  "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
-  "label": "10-2-24 ธุรการ ออกเลขส่ง แจ้งผล",
-  "page": "10-2-24-legal-admin-close-dispatch.html",
-  "role": "admin_legal",
-  "caseId": "คำร้อง-100023/2569",
-  "shots": [
-   {
-    "part": 1,
-    "file": "102/e24_10-2-24-legal-admin-close-dispatch_01.png",
-    "thumb": "102/e24_10-2-24-legal-admin-close-dispatch_01.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   },
-   {
-    "part": 2,
-    "file": "102/e24_10-2-24-legal-admin-close-dispatch_02.png",
-    "thumb": "102/e24_10-2-24-legal-admin-close-dispatch_02.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   }
-  ],
-  "errors": [],
-  "capturedAt": "2026-12-19T11:10:07.570Z"
+  "capturedAt": "2026-12-25T06:10:14.082Z"
  },
  "102.0.f25": {
   "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
-  "label": "10-2-25 ฝ่ายเลขาฯ บันทึกเสนอเลขาธิการ",
+  "graph": "10.2 คำขอเปิดเผยข้อมูลข่าวสาร",
+  "label": "10-2-25 ฝ่ายเลขาฯ คดีแล้วเสร็จ ? / ทำเรื่องเสนอคณะกรรมการ ป.ป.ท.",
   "page": "10-2-25-secretariat-committee-memo-draft.html",
   "role": "sub_secretariat",
-  "caseId": "คำร้อง-100029/2569",
+  "caseId": "คำร้อง-100025/2569",
   "shots": [
    {
     "part": 1,
@@ -1494,15 +1513,23 @@ window.SHOT_MANIFEST = {
     "thumb": "102/f25_10-2-25-secretariat-committee-memo-draft_03.thumb.jpg",
     "branch": null,
     "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 1,
+    "file": "102/f25_10-2-25-secretariat-committee-memo-draft__CLOSED_01.png",
+    "thumb": "102/f25_10-2-25-secretariat-committee-memo-draft__CLOSED_01.thumb.jpg",
+    "branch": "CLOSED",
+    "label": "คดีเสร็จสิ้นแล้ว",
+    "group": "#"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:10:10.005Z"
+  "capturedAt": "2026-12-25T06:10:17.639Z"
  },
  "102.0.f27": {
   "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
-  "label": "10-2-27 ผอ.กลุ่ม อนุมัติ",
+  "graph": "10.2 คำขอเปิดเผยข้อมูลข่าวสาร",
+  "label": "10-2-27 ผอ.กลุ่ม ตรวจร่างหนังสือ",
   "page": "10-2-27-group-director-committee-approve.html",
   "role": "group_director",
   "caseId": "คำร้อง-100030/2569",
@@ -1519,7 +1546,7 @@ window.SHOT_MANIFEST = {
     "file": "102/f27_10-2-27-group-director-committee-approve__APPROVE_01.png",
     "thumb": "102/f27_10-2-27-group-director-committee-approve__APPROVE_01.thumb.jpg",
     "branch": "APPROVE",
-    "label": "เห็นชอบ อนุมัติและลงนาม ส่งต่อ ผอ.กองกฎหมาย",
+    "label": "เห็นชอบ ร่างหนังสือถูกต้อง ส่ง ผอ.กองกฎหมายพิจารณาลงนาม",
     "group": "rd_decision"
    },
    {
@@ -1532,12 +1559,12 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:10:15.334Z"
+  "capturedAt": "2026-12-25T06:10:22.011Z"
  },
  "102.0.f26": {
   "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
-  "label": "10-2-26 ผอ.กอง ความเห็น",
+  "graph": "10.2 คำขอเปิดเผยข้อมูลข่าวสาร",
+  "label": "10-2-26 ผอ.กอง พิจารณาลงนาม",
   "page": "10-2-26-legal-director-committee-opinion.html",
   "role": "dir_legal",
   "caseId": "DEMO-10-2-26-legal-director-committee-opinion/2569",
@@ -1562,20 +1589,20 @@ window.SHOT_MANIFEST = {
     "file": "102/f26_10-2-26-legal-director-committee-opinion__SENDBACK_01.png",
     "thumb": "102/f26_10-2-26-legal-director-committee-opinion__SENDBACK_01.thumb.jpg",
     "branch": "SENDBACK",
-    "label": "ส่งกลับ ผอ.กลุ่มงานความเห็นแย้ง ทบทวนการอนุมัติ",
+    "label": "ส่งกลับฝ่ายเลขานุการฯ แก้ไขบันทึกเสนอคณะกรรมการ ป.ป.ท.",
     "group": "rd_decision"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:10:20.544Z"
+  "capturedAt": "2026-12-25T06:10:26.590Z"
  },
  "102.0.f29": {
   "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
-  "label": "10-2-29 ธุรการ ออกเลขส่ง เสนอรองเลขาฯ",
+  "graph": "10.2 คำขอเปิดเผยข้อมูลข่าวสาร",
+  "label": "10-2-29 ธุรการ ออกเลขส่งธุรการผู้บริหาร",
   "page": "10-2-29-legal-admin-committee-dispatch.html",
   "role": "admin_legal",
-  "caseId": "คำร้อง-100033/2569",
+  "caseId": "คำร้อง-100061/2569",
   "shots": [
    {
     "part": 1,
@@ -1586,15 +1613,67 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:10:21.951Z"
+  "capturedAt": "2026-12-25T06:10:27.708Z"
+ },
+ "102.0.q5": {
+  "act": "102",
+  "graph": "10.2 คำขอเปิดเผยข้อมูลข่าวสาร",
+  "label": "ธุรการผู้บริหาร รับเรื่อง เลือกผู้เสนอ",
+  "page": "exec-01-admin-receive.html",
+  "role": "exec_admin",
+  "caseId": "คำร้อง-100062/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "102/q5_exec-01-admin-receive_01.png",
+    "thumb": "102/q5_exec-01-admin-receive_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 2,
+    "file": "102/q5_exec-01-admin-receive_02.png",
+    "thumb": "102/q5_exec-01-admin-receive_02.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:10:29.150Z"
+ },
+ "102.0.r5": {
+  "act": "102",
+  "graph": "10.2 คำขอเปิดเผยข้อมูลข่าวสาร",
+  "label": "ผู้ช่วย/รอง/เลขาธิการ ผู้ใดผู้หนึ่ง เสนอเรื่อง",
+  "page": "exec-02-propose.html",
+  "role": "deputy_sg",
+  "caseId": "DEMO-DISCLOSURE_TO_BOARD-PROPOSE/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "102/r5_exec-02-propose_01.png",
+    "thumb": "102/r5_exec-02-propose_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 2,
+    "file": "102/r5_exec-02-propose_02.png",
+    "thumb": "102/r5_exec-02-propose_02.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:10:30.625Z"
  },
  "102.0.f30": {
   "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
-  "label": "10-2-30 ธุรการ รับมติบอร์ด",
+  "graph": "10.2 คำขอเปิดเผยข้อมูลข่าวสาร",
+  "label": "10-2-30 ฝ่ายเลขาฯ บันทึกผลมติคณะกรรมการ ป.ป.ท.",
   "page": "10-2-30-legal-admin-receive-board-round2.html",
-  "role": "admin_legal",
-  "caseId": "คำร้อง-100034/2569",
+  "role": "sub_secretariat",
+  "caseId": "คำร้อง-100062/2569",
   "shots": [
    {
     "part": 1,
@@ -1605,12 +1684,12 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:10:23.425Z"
+  "capturedAt": "2026-12-25T06:10:31.778Z"
  },
  "102.0.g11": {
   "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
-  "label": "10-2-11 ฝ่ายเลขาฯ ร่างหนังสือแจ้งมติ",
+  "graph": "10.2 คำขอเปิดเผยข้อมูลข่าวสาร",
+  "label": "10-2-11 ฝ่ายเลขาฯ ทำหนังสือแจ้งมติ / บันทึกตอบข้อหารือ",
   "page": "10-2-11-secretariat-disclose-partial-notice-draft.html",
   "role": "sub_secretariat",
   "caseId": "คำร้อง-100013/2569",
@@ -1624,47 +1703,12 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:10:25.004Z"
- },
- "102.0.g37": {
-  "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
-  "label": "10-2-37 ผอ.กลุ่ม ความเห็น ลงนาม",
-  "page": "10-2-37-group-director-notice-review.html",
-  "role": "group_director",
-  "caseId": "DEMO-10-2-37-group-director-notice-review/2569",
-  "shots": [
-   {
-    "part": 1,
-    "file": "102/g37_10-2-37-group-director-notice-review_01.png",
-    "thumb": "102/g37_10-2-37-group-director-notice-review_01.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   },
-   {
-    "part": 1,
-    "file": "102/g37_10-2-37-group-director-notice-review__APPROVE_01.png",
-    "thumb": "102/g37_10-2-37-group-director-notice-review__APPROVE_01.thumb.jpg",
-    "branch": "APPROVE",
-    "label": "เห็นชอบ ให้ความเห็นและลงนาม ส่งต่อ ผอ.กองกฎหมาย",
-    "group": "rd_decision"
-   },
-   {
-    "part": 1,
-    "file": "102/g37_10-2-37-group-director-notice-review__SENDBACK_01.png",
-    "thumb": "102/g37_10-2-37-group-director-notice-review__SENDBACK_01.thumb.jpg",
-    "branch": "SENDBACK",
-    "label": "ส่งกลับฝ่ายเลขานุการฯ แก้ไขร่างหนังสือแจ้งมติ",
-    "group": "rd_decision"
-   }
-  ],
-  "errors": [],
-  "capturedAt": "2026-12-19T11:10:30.191Z"
+  "capturedAt": "2026-12-25T06:10:33.051Z"
  },
  "102.0.g13": {
   "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
-  "label": "10-2-13 ผอ.กอง ตรวจ ลงนาม",
+  "graph": "10.2 คำขอเปิดเผยข้อมูลข่าวสาร",
+  "label": "10-2-13 ผอ.กอง พิจารณาลงนาม",
   "page": "10-2-13-legal-director-disclose-partial-notice-sign.html",
   "role": "dir_legal",
   "caseId": "คำร้อง-100014/2569",
@@ -1704,7 +1748,7 @@ window.SHOT_MANIFEST = {
     "file": "102/g13_10-2-13-legal-director-disclose-partial-notice-sign__SENDBACK_01.png",
     "thumb": "102/g13_10-2-13-legal-director-disclose-partial-notice-sign__SENDBACK_01.thumb.jpg",
     "branch": "SENDBACK",
-    "label": "ส่งกลับ ผอ.กลุ่มงานความเห็นแย้ง ทบทวนหนังสือแจ้งมติ",
+    "label": "ส่งกลับฝ่ายเลขานุการฯ แก้ไขหนังสือแจ้งมติ/ข้อหารือ",
     "group": "rd_decision"
    },
    {
@@ -1712,16 +1756,16 @@ window.SHOT_MANIFEST = {
     "file": "102/g13_10-2-13-legal-director-disclose-partial-notice-sign__SENDBACK_02.png",
     "thumb": "102/g13_10-2-13-legal-director-disclose-partial-notice-sign__SENDBACK_02.thumb.jpg",
     "branch": "SENDBACK",
-    "label": "ส่งกลับ ผอ.กลุ่มงานความเห็นแย้ง ทบทวนหนังสือแจ้งมติ",
+    "label": "ส่งกลับฝ่ายเลขานุการฯ แก้ไขหนังสือแจ้งมติ/ข้อหารือ",
     "group": "rd_decision"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:10:36.641Z"
+  "capturedAt": "2026-12-25T06:10:38.490Z"
  },
  "102.0.g14": {
   "act": "102",
-  "graph": "10.2 สายหลัก และ 3 ทางหลังรับผลมติ",
+  "graph": "10.2 คำขอเปิดเผยข้อมูลข่าวสาร",
   "label": "10-2-14 ธุรการ ออกเลขส่ง แจ้งกอง/สำนักที่ส่งคำร้อง",
   "page": "10-2-14-legal-admin-disclose-partial-notice-dispatch.html",
   "role": "admin_legal",
@@ -1736,12 +1780,31 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:10:38.149Z"
+  "capturedAt": "2026-12-25T06:10:39.563Z"
+ },
+ "102.0.u38": {
+  "act": "102",
+  "graph": "10.2 คำขอเปิดเผยข้อมูลข่าวสาร",
+  "label": "10-2-38 ธุรการสำนัก/กอง ส่งหนังสือแจ้งผู้ยื่นคำขอ",
+  "page": "10-2-38-unit-admin-notify.html",
+  "role": "unit_admin",
+  "caseId": "คำร้อง-100019/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "102/u38_10-2-38-unit-admin-notify_01.png",
+    "thumb": "102/u38_10-2-38-unit-admin-notify_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:10:40.638Z"
  },
  "102.1.h01": {
   "act": "102",
   "graph": "10.2 อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล",
-  "label": "appeal-01 ธุรการกองบริหารคดี (ส่วนกลาง)",
+  "label": "appeal-01 ธุรการกองบริหารคดี ออกเลขรับ รับอุทธรณ์",
   "page": "10-2-appeal-01-legal-admin-intake.html",
   "role": "case_bureau_admin",
   "caseId": "คำร้อง-100032/2569",
@@ -1759,22 +1822,15 @@ window.SHOT_MANIFEST = {
     "thumb": "102/h01_10-2-appeal-01-legal-admin-intake_02.thumb.jpg",
     "branch": null,
     "label": "ค่าเริ่มต้น"
-   },
-   {
-    "part": 3,
-    "file": "102/h01_10-2-appeal-01-legal-admin-intake_03.png",
-    "thumb": "102/h01_10-2-appeal-01-legal-admin-intake_03.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:10:40.304Z"
+  "capturedAt": "2026-12-25T06:10:42.052Z"
  },
  "102.1.h01b": {
   "act": "102",
   "graph": "10.2 อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล",
-  "label": "appeal-01b เจ้าหน้าที่เขต (สายเขต)",
+  "label": "appeal-01b หน่วยงานในสังกัด รับอุทธรณ์ ส่งต่อส่วนกลาง",
   "page": "10-2-appeal-01b-district-intake.html",
   "role": "district_admin",
   "caseId": "คำร้อง-100049/2569",
@@ -1795,12 +1851,12 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:10:42.045Z"
+  "capturedAt": "2026-12-25T06:10:43.413Z"
  },
  "102.1.h04": {
   "act": "102",
   "graph": "10.2 อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล",
-  "label": "appeal-04 นิติกรเจ้าของสำนวน ทำความเห็น (แก้ข้อมูลรับอุทธรณ์ได้)",
+  "label": "appeal-04 ผู้รับผิดชอบสำนวน แจ้งรับอุทธรณ์ ตรวจอุทธรณ์ (แก้ข้อมูลรับอุทธรณ์ได้)",
   "page": "10-2-appeal-04-case-owner-opinion.html",
   "role": "original_officer",
   "caseId": "คำร้อง-100033/2569",
@@ -1825,15 +1881,58 @@ window.SHOT_MANIFEST = {
     "thumb": "102/h04_10-2-appeal-04-case-owner-opinion_03.thumb.jpg",
     "branch": null,
     "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 1,
+    "file": "102/h04_10-2-appeal-04-case-owner-opinion__NOT_ACCEPT_01.png",
+    "thumb": "102/h04_10-2-appeal-04-case-owner-opinion__NOT_ACCEPT_01.thumb.jpg",
+    "branch": "NOT_ACCEPT",
+    "label": "ไม่ควรรับไว้พิจารณา",
+    "group": "#"
+   },
+   {
+    "part": 2,
+    "file": "102/h04_10-2-appeal-04-case-owner-opinion__NOT_ACCEPT_02.png",
+    "thumb": "102/h04_10-2-appeal-04-case-owner-opinion__NOT_ACCEPT_02.thumb.jpg",
+    "branch": "NOT_ACCEPT",
+    "label": "ไม่ควรรับไว้พิจารณา",
+    "group": "#"
+   },
+   {
+    "part": 3,
+    "file": "102/h04_10-2-appeal-04-case-owner-opinion__NOT_ACCEPT_03.png",
+    "thumb": "102/h04_10-2-appeal-04-case-owner-opinion__NOT_ACCEPT_03.thumb.jpg",
+    "branch": "NOT_ACCEPT",
+    "label": "ไม่ควรรับไว้พิจารณา",
+    "group": "#"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:10:44.195Z"
+  "capturedAt": "2026-12-25T06:10:47.456Z"
+ },
+ "102.1.h05": {
+  "act": "102",
+  "graph": "10.2 อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล",
+  "label": "appeal-05 ฝ่ายเลขาฯ อุทธรณ์ รับเรื่อง เสนอคณะอนุฯ",
+  "page": "10-2-appeal-05-secretariat-receive.html",
+  "role": "appeal_subcommittee_secretariat",
+  "caseId": "คำร้อง-100036/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "102/h05_10-2-appeal-05-secretariat-receive_01.png",
+    "thumb": "102/h05_10-2-appeal-05-secretariat-receive_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:10:48.509Z"
  },
  "102.1.h06": {
   "act": "102",
   "graph": "10.2 อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล",
-  "label": "appeal-06 คณะอนุฯ วินิจฉัยอุทธรณ์",
+  "label": "appeal-06 คณะอนุฯ มีคำวินิจฉัย (รวมไม่รับไว้พิจารณา)",
   "page": "10-2-appeal-06-subcommittee-ruling.html",
   "role": "appeal_ruling_subcommittee",
   "caseId": "คำร้อง-100037/2569",
@@ -1847,10 +1946,18 @@ window.SHOT_MANIFEST = {
    },
    {
     "part": 1,
+    "file": "102/h06_10-2-appeal-06-subcommittee-ruling__NOT_ACCEPT_01.png",
+    "thumb": "102/h06_10-2-appeal-06-subcommittee-ruling__NOT_ACCEPT_01.thumb.jpg",
+    "branch": "NOT_ACCEPT",
+    "label": "ไม่รับไว้พิจารณา",
+    "group": "#"
+   },
+   {
+    "part": 1,
     "file": "102/h06_10-2-appeal-06-subcommittee-ruling__REVERSE_FULL_01.png",
     "thumb": "102/h06_10-2-appeal-06-subcommittee-ruling__REVERSE_FULL_01.thumb.jpg",
     "branch": "REVERSE_FULL",
-    "label": "กลับคำสั่งเดิม (ให้เปิดเผยทั้งหมด)",
+    "label": "ให้เปิดเผยทั้งหมด",
     "group": "#"
    },
    {
@@ -1858,17 +1965,17 @@ window.SHOT_MANIFEST = {
     "file": "102/h06_10-2-appeal-06-subcommittee-ruling__REVERSE_PARTIAL_01.png",
     "thumb": "102/h06_10-2-appeal-06-subcommittee-ruling__REVERSE_PARTIAL_01.thumb.jpg",
     "branch": "REVERSE_PARTIAL",
-    "label": "กลับคำสั่งบางส่วน (ให้เปิดเผยบางส่วน)",
+    "label": "ให้เปิดเผยบางส่วน",
     "group": "#"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:10:48.990Z"
+  "capturedAt": "2026-12-25T06:10:54.522Z"
  },
  "102.1.h07": {
   "act": "102",
   "graph": "10.2 อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล",
-  "label": "appeal-07 ฝ่ายเลขาคณะอนุฯ บันทึกเสนอ",
+  "label": "appeal-07 ฝ่ายเลขาฯ อุทธรณ์ ทำเรื่องเสนอคณะกรรมการ ป.ป.ท.",
   "page": "10-2-appeal-07-secretariat-memo.html",
   "role": "appeal_subcommittee_secretariat",
   "caseId": "คำร้อง-100038/2569",
@@ -1882,15 +1989,15 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:10:50.150Z"
+  "capturedAt": "2026-12-25T06:10:55.593Z"
  },
  "102.1.h09": {
   "act": "102",
   "graph": "10.2 อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล",
-  "label": "appeal-09 ผอ.กองบริหารคดี เสนอบอร์ด",
+  "label": "appeal-09 ผอ.กองบริหารคดี พิจารณาลงนาม",
   "page": "10-2-appeal-09-case-bureau-director-board-propose.html",
   "role": "case_bureau_director",
-  "caseId": "คำร้อง-100036/2569",
+  "caseId": "คำร้อง-100039/2569",
   "shots": [
    {
     "part": 1,
@@ -1898,15 +2005,130 @@ window.SHOT_MANIFEST = {
     "thumb": "102/h09_10-2-appeal-09-case-bureau-director-board-propose_01.thumb.jpg",
     "branch": null,
     "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 2,
+    "file": "102/h09_10-2-appeal-09-case-bureau-director-board-propose_02.png",
+    "thumb": "102/h09_10-2-appeal-09-case-bureau-director-board-propose_02.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 1,
+    "file": "102/h09_10-2-appeal-09-case-bureau-director-board-propose__APPROVE_01.png",
+    "thumb": "102/h09_10-2-appeal-09-case-bureau-director-board-propose__APPROVE_01.thumb.jpg",
+    "branch": "APPROVE",
+    "label": "เห็นชอบ ลงนามบันทึกเสนอ ส่งฝ่ายเลขานุการฯ ออกเลขส่ง",
+    "group": "rd_decision"
+   },
+   {
+    "part": 2,
+    "file": "102/h09_10-2-appeal-09-case-bureau-director-board-propose__APPROVE_02.png",
+    "thumb": "102/h09_10-2-appeal-09-case-bureau-director-board-propose__APPROVE_02.thumb.jpg",
+    "branch": "APPROVE",
+    "label": "เห็นชอบ ลงนามบันทึกเสนอ ส่งฝ่ายเลขานุการฯ ออกเลขส่ง",
+    "group": "rd_decision"
+   },
+   {
+    "part": 1,
+    "file": "102/h09_10-2-appeal-09-case-bureau-director-board-propose__SENDBACK_01.png",
+    "thumb": "102/h09_10-2-appeal-09-case-bureau-director-board-propose__SENDBACK_01.thumb.jpg",
+    "branch": "SENDBACK",
+    "label": "ส่งกลับฝ่ายเลขานุการฯ แก้ไขบันทึกเสนอคำวินิจฉัยอุทธรณ์",
+    "group": "rd_decision"
+   },
+   {
+    "part": 2,
+    "file": "102/h09_10-2-appeal-09-case-bureau-director-board-propose__SENDBACK_02.png",
+    "thumb": "102/h09_10-2-appeal-09-case-bureau-director-board-propose__SENDBACK_02.thumb.jpg",
+    "branch": "SENDBACK",
+    "label": "ส่งกลับฝ่ายเลขานุการฯ แก้ไขบันทึกเสนอคำวินิจฉัยอุทธรณ์",
+    "group": "rd_decision"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:10:51.268Z"
+  "capturedAt": "2026-12-25T06:11:01.013Z"
+ },
+ "102.1.h10": {
+  "act": "102",
+  "graph": "10.2 อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล",
+  "label": "appeal-10 ฝ่ายเลขาฯ อุทธรณ์ ออกเลขส่ง เสนอรองเลขาธิการ",
+  "page": "10-2-appeal-10-secretariat-dispatch.html",
+  "role": "appeal_subcommittee_secretariat",
+  "caseId": "คำร้อง-100040/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "102/h10_10-2-appeal-10-secretariat-dispatch_01.png",
+    "thumb": "102/h10_10-2-appeal-10-secretariat-dispatch_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:11:02.118Z"
+ },
+ "102.1.q7": {
+  "act": "102",
+  "graph": "10.2 อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล",
+  "label": "ธุรการผู้บริหาร รับเรื่อง",
+  "page": "exec-01-admin-receive.html",
+  "role": "exec_admin",
+  "caseId": "คำร้อง-100041/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "102/q7_exec-01-admin-receive_01.png",
+    "thumb": "102/q7_exec-01-admin-receive_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:11:03.186Z"
+ },
+ "102.1.r7": {
+  "act": "102",
+  "graph": "10.2 อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล",
+  "label": "รองเลขาธิการ พิจารณาเสนอเลขาธิการ",
+  "page": "exec-02-propose.html",
+  "role": "deputy_sg",
+  "caseId": "DEMO-APPEAL_TO_BOARD-PROPOSE/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "102/r7_exec-02-propose_01.png",
+    "thumb": "102/r7_exec-02-propose_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:11:04.246Z"
+ },
+ "102.1.s7": {
+  "act": "102",
+  "graph": "10.2 อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล",
+  "label": "เลขาธิการ ให้ความเห็นชอบ",
+  "page": "exec-02-propose.html",
+  "role": "secgen",
+  "caseId": "DEMO-APPEAL_TO_BOARD-APPROVE/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "102/s7_exec-02-propose_01.png",
+    "thumb": "102/s7_exec-02-propose_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:11:05.297Z"
  },
  "102.1.h12": {
   "act": "102",
   "graph": "10.2 อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล",
-  "label": "appeal-12 เลขาฯ ติดตามคดี ทำหนังสือแจ้งผล",
+  "label": "appeal-12 เลขาฯ ติดตามคดี ร่างหนังสือแจ้งผล",
   "page": "10-2-appeal-12-tracking-secretary-notice-draft.html",
   "role": "case_tracking_secretary",
   "caseId": "คำร้อง-100043/2569",
@@ -1927,12 +2149,12 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:10:52.771Z"
+  "capturedAt": "2026-12-25T06:11:06.673Z"
  },
  "102.1.h13": {
   "act": "102",
   "graph": "10.2 อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล",
-  "label": "appeal-13 นิติกรเจ้าของสำนวน แจ้งผู้อุทธรณ์",
+  "label": "appeal-13 ผู้รับผิดชอบสำนวน แจ้งผู้อุทธรณ์",
   "page": "10-2-appeal-13-case-owner-notify-appellant.html",
   "role": "original_officer",
   "caseId": "คำร้อง-100047/2569",
@@ -1946,7 +2168,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:10:53.950Z"
+  "capturedAt": "2026-12-25T06:11:07.801Z"
  },
  "103.103main.m02": {
   "act": "103",
@@ -2075,7 +2297,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:05:25.409Z"
+  "capturedAt": "2026-12-25T06:11:18.600Z"
  },
  "103.103main.m3a": {
   "act": "103",
@@ -2111,7 +2333,7 @@ window.SHOT_MANIFEST = {
     "file": "103/m3a_10-3-02-legal-director-assign__LAWYER_01.png",
     "thumb": "103/m3a_10-3-02-legal-director-assign__LAWYER_01.thumb.jpg",
     "branch": "LAWYER",
-    "label": "มอบหมายนิติกรโดยตรง ข้ามขั้น ผอ.กลุ่มงานมอบหมาย — ผอ.กลุ่มงานตรวจร่างตามเดิม",
+    "label": "มอบหมายนิติกรโดยตรง ไม่ผ่านขั้นตอนมอบหมายของ ผอ.กลุ่มงาน ทั้งนี้ ผอ.กลุ่มงานยังค",
     "group": "dir_assign_mode"
    },
    {
@@ -2119,7 +2341,7 @@ window.SHOT_MANIFEST = {
     "file": "103/m3a_10-3-02-legal-director-assign__LAWYER_02.png",
     "thumb": "103/m3a_10-3-02-legal-director-assign__LAWYER_02.thumb.jpg",
     "branch": "LAWYER",
-    "label": "มอบหมายนิติกรโดยตรง ข้ามขั้น ผอ.กลุ่มงานมอบหมาย — ผอ.กลุ่มงานตรวจร่างตามเดิม",
+    "label": "มอบหมายนิติกรโดยตรง ไม่ผ่านขั้นตอนมอบหมายของ ผอ.กลุ่มงาน ทั้งนี้ ผอ.กลุ่มงานยังค",
     "group": "dir_assign_mode"
    },
    {
@@ -2127,12 +2349,12 @@ window.SHOT_MANIFEST = {
     "file": "103/m3a_10-3-02-legal-director-assign__LAWYER_03.png",
     "thumb": "103/m3a_10-3-02-legal-director-assign__LAWYER_03.thumb.jpg",
     "branch": "LAWYER",
-    "label": "มอบหมายนิติกรโดยตรง ข้ามขั้น ผอ.กลุ่มงานมอบหมาย — ผอ.กลุ่มงานตรวจร่างตามเดิม",
+    "label": "มอบหมายนิติกรโดยตรง ไม่ผ่านขั้นตอนมอบหมายของ ผอ.กลุ่มงาน ทั้งนี้ ผอ.กลุ่มงานยังค",
     "group": "dir_assign_mode"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:10:58.216Z"
+  "capturedAt": "2026-12-25T06:11:22.534Z"
  },
  "103.103main.m3b": {
   "act": "103",
@@ -2151,7 +2373,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:10:59.364Z"
+  "capturedAt": "2026-12-25T06:11:23.537Z"
  },
  "103.103main.m04": {
   "act": "103",
@@ -2190,18 +2412,11 @@ window.SHOT_MANIFEST = {
     "label": "ค่าเริ่มต้น"
    },
    {
-    "part": 5,
-    "file": "103/m04_10-3-04-lawyer-review-complaint_05.png",
-    "thumb": "103/m04_10-3-04-lawyer-review-complaint_05.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   },
-   {
     "part": 1,
     "file": "103/m04_10-3-04-lawyer-review-complaint__NO_01.png",
     "thumb": "103/m04_10-3-04-lawyer-review-complaint__NO_01.thumb.jpg",
     "branch": "NO",
-    "label": "ไม่เสนอบอร์ด — ไป 10-3-13 ทันที",
+    "label": "ไม่เสนอคณะกรรมการ ป.ป.ท. และดำเนินการขอขยายเวลาหรือร่างคำให้การ",
     "group": "boardRoute"
    },
    {
@@ -2209,12 +2424,12 @@ window.SHOT_MANIFEST = {
     "file": "103/m04_10-3-04-lawyer-review-complaint__NO_02.png",
     "thumb": "103/m04_10-3-04-lawyer-review-complaint__NO_02.thumb.jpg",
     "branch": "NO",
-    "label": "ไม่เสนอบอร์ด — ไป 10-3-13 ทันที",
+    "label": "ไม่เสนอคณะกรรมการ ป.ป.ท. และดำเนินการขอขยายเวลาหรือร่างคำให้การ",
     "group": "boardRoute"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:11:04.628Z"
+  "capturedAt": "2026-12-25T06:11:27.944Z"
  },
  "103.103main.m07": {
   "act": "103",
@@ -2232,11 +2447,26 @@ window.SHOT_MANIFEST = {
     "label": "ค่าเริ่มต้น"
    },
    {
+    "part": 2,
+    "file": "103/m07_10-3-07-group-director-approve_02.png",
+    "thumb": "103/m07_10-3-07-group-director-approve_02.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   },
+   {
     "part": 1,
     "file": "103/m07_10-3-07-group-director-approve__APPROVE_01.png",
     "thumb": "103/m07_10-3-07-group-director-approve__APPROVE_01.thumb.jpg",
     "branch": "APPROVE",
-    "label": "เห็นชอบ (ส่งต่อ ผอ.กองกฎหมาย ลงนาม)",
+    "label": "เห็นชอบ (ลงนาม และเสนอ ผอ.กองกฎหมาย)",
+    "group": "in_decision"
+   },
+   {
+    "part": 2,
+    "file": "103/m07_10-3-07-group-director-approve__APPROVE_02.png",
+    "thumb": "103/m07_10-3-07-group-director-approve__APPROVE_02.thumb.jpg",
+    "branch": "APPROVE",
+    "label": "เห็นชอบ (ลงนาม และเสนอ ผอ.กองกฎหมาย)",
     "group": "in_decision"
    },
    {
@@ -2257,7 +2487,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:11:09.674Z"
+  "capturedAt": "2026-12-25T06:11:33.558Z"
  },
  "103.103main.m08": {
   "act": "103",
@@ -2286,7 +2516,7 @@ window.SHOT_MANIFEST = {
     "file": "103/m08_10-3-08-legal-director-sign__APPROVE_01.png",
     "thumb": "103/m08_10-3-08-legal-director-sign__APPROVE_01.thumb.jpg",
     "branch": "APPROVE",
-    "label": "เห็นชอบ ลงนามผ่านเรื่อง ส่งต่อธุรการออกเลขส่ง",
+    "label": "เห็นชอบ ลงนาม และส่งธุรการออกเลขส่ง",
     "group": "rd_decision"
    },
    {
@@ -2294,7 +2524,7 @@ window.SHOT_MANIFEST = {
     "file": "103/m08_10-3-08-legal-director-sign__APPROVE_02.png",
     "thumb": "103/m08_10-3-08-legal-director-sign__APPROVE_02.thumb.jpg",
     "branch": "APPROVE",
-    "label": "เห็นชอบ ลงนามผ่านเรื่อง ส่งต่อธุรการออกเลขส่ง",
+    "label": "เห็นชอบ ลงนาม และส่งธุรการออกเลขส่ง",
     "group": "rd_decision"
    },
    {
@@ -2302,7 +2532,7 @@ window.SHOT_MANIFEST = {
     "file": "103/m08_10-3-08-legal-director-sign__SENDBACK_01.png",
     "thumb": "103/m08_10-3-08-legal-director-sign__SENDBACK_01.thumb.jpg",
     "branch": "SENDBACK",
-    "label": "ส่งกลับ ผอ.กลุ่มงานคดี ทบทวนความเห็นชอบ / ให้นิติกรแก้ไขบันทึกความเห็น",
+    "label": "ส่งกลับนิติกร แก้ไขบันทึกความเห็น",
     "group": "rd_decision"
    },
    {
@@ -2310,12 +2540,12 @@ window.SHOT_MANIFEST = {
     "file": "103/m08_10-3-08-legal-director-sign__SENDBACK_02.png",
     "thumb": "103/m08_10-3-08-legal-director-sign__SENDBACK_02.thumb.jpg",
     "branch": "SENDBACK",
-    "label": "ส่งกลับ ผอ.กลุ่มงานคดี ทบทวนความเห็นชอบ / ให้นิติกรแก้ไขบันทึกความเห็น",
+    "label": "ส่งกลับนิติกร แก้ไขบันทึกความเห็น",
     "group": "rd_decision"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:11:15.251Z"
+  "capturedAt": "2026-12-25T06:11:39.080Z"
  },
  "103.103main.m09": {
   "act": "103",
@@ -2334,7 +2564,45 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:11:16.431Z"
+  "capturedAt": "2026-12-25T06:11:40.242Z"
+ },
+ "103.103main.q6": {
+  "act": "103",
+  "graph": "10.3 รับคำฟ้อง และคำให้การ (สายหลัก)",
+  "label": "ธุรการผู้บริหาร รับเรื่อง เลือกผู้เสนอ",
+  "page": "exec-01-admin-receive.html",
+  "role": "exec_admin",
+  "caseId": "คดีปกครอง-100402/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "103/q6_exec-01-admin-receive_01.png",
+    "thumb": "103/q6_exec-01-admin-receive_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:11:41.487Z"
+ },
+ "103.103main.r6": {
+  "act": "103",
+  "graph": "10.3 รับคำฟ้อง และคำให้การ (สายหลัก)",
+  "label": "ผู้ช่วย/รอง/เลขาธิการ ผู้ใดผู้หนึ่ง เสนอเรื่อง",
+  "page": "exec-02-propose.html",
+  "role": "deputy_sg",
+  "caseId": "DEMO-COURT_TO_BOARD-PROPOSE/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "103/r6_exec-02-propose_01.png",
+    "thumb": "103/r6_exec-02-propose_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:11:42.631Z"
  },
  "103.103main.m13": {
   "act": "103",
@@ -2367,7 +2635,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:11:18.462Z"
+  "capturedAt": "2026-12-25T06:11:44.494Z"
  },
  "103.103main.m15": {
   "act": "103",
@@ -2396,7 +2664,7 @@ window.SHOT_MANIFEST = {
     "file": "103/m15_10-3-15-group-director-review-answer__APPROVE_01.png",
     "thumb": "103/m15_10-3-15-group-director-review-answer__APPROVE_01.thumb.jpg",
     "branch": "APPROVE",
-    "label": "เห็นชอบ ร่างถูกต้อง เสนอ ผอ.กองกฎหมายตรวจสอบต่อ",
+    "label": "เห็นชอบ ลงนาม และเสนอ ผอ.กองกฎหมาย",
     "group": "rd_decision"
    },
    {
@@ -2404,7 +2672,7 @@ window.SHOT_MANIFEST = {
     "file": "103/m15_10-3-15-group-director-review-answer__APPROVE_02.png",
     "thumb": "103/m15_10-3-15-group-director-review-answer__APPROVE_02.thumb.jpg",
     "branch": "APPROVE",
-    "label": "เห็นชอบ ร่างถูกต้อง เสนอ ผอ.กองกฎหมายตรวจสอบต่อ",
+    "label": "เห็นชอบ ลงนาม และเสนอ ผอ.กองกฎหมาย",
     "group": "rd_decision"
    },
    {
@@ -2425,7 +2693,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:11:24.188Z"
+  "capturedAt": "2026-12-25T06:11:50.150Z"
  },
  "103.103main.m16": {
   "act": "103",
@@ -2454,7 +2722,7 @@ window.SHOT_MANIFEST = {
     "file": "103/m16_10-3-16-legal-director-review-answer__APPROVE_01.png",
     "thumb": "103/m16_10-3-16-legal-director-review-answer__APPROVE_01.thumb.jpg",
     "branch": "APPROVE",
-    "label": "เห็นชอบ ล็อกฉบับจริง ส่งธุรการออกเลขหนังสือส่งภายใน",
+    "label": "เห็นชอบ ลงนาม ล็อกฉบับจริง และส่งธุรการออกเลขบันทึกข้อความ",
     "group": "rd_decision"
    },
    {
@@ -2462,7 +2730,7 @@ window.SHOT_MANIFEST = {
     "file": "103/m16_10-3-16-legal-director-review-answer__APPROVE_02.png",
     "thumb": "103/m16_10-3-16-legal-director-review-answer__APPROVE_02.thumb.jpg",
     "branch": "APPROVE",
-    "label": "เห็นชอบ ล็อกฉบับจริง ส่งธุรการออกเลขหนังสือส่งภายใน",
+    "label": "เห็นชอบ ลงนาม ล็อกฉบับจริง และส่งธุรการออกเลขบันทึกข้อความ",
     "group": "rd_decision"
    },
    {
@@ -2483,12 +2751,12 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:11:30.133Z"
+  "capturedAt": "2026-12-25T06:11:55.914Z"
  },
  "103.103main.m17": {
   "act": "103",
   "graph": "10.3 รับคำฟ้อง และคำให้การ (สายหลัก)",
-  "label": "10-3-17 ธุรการ ออกเลข",
+  "label": "10-3-17 ธุรการ ออกเลขบันทึกข้อความ เลือกผู้ลงนามสองสาย",
   "page": "10-3-17-legal-admin-internal-dispatch-answer.html",
   "role": "admin_legal",
   "caseId": "DEMO-10-3-17-legal-admin-internal-dispatch-answer/2569",
@@ -2506,42 +2774,55 @@ window.SHOT_MANIFEST = {
     "thumb": "103/m17_10-3-17-legal-admin-internal-dispatch-answer_02.thumb.jpg",
     "branch": null,
     "label": "ค่าเริ่มต้น"
-   },
-   {
-    "part": 1,
-    "file": "103/m17_10-3-17-legal-admin-internal-dispatch-answer__secgen_01.png",
-    "thumb": "103/m17_10-3-17-legal-admin-internal-dispatch-answer__secgen_01.thumb.jpg",
-    "branch": "secgen",
-    "label": "เลขาธิการ ป.ป.ท. — นายอภิชาติ สุจริตกุล (เลขาธิการ คณะกรรมการ ป.ป.ท. ผู้ดูแลกองก",
-    "group": "coverSigner"
-   },
-   {
-    "part": 2,
-    "file": "103/m17_10-3-17-legal-admin-internal-dispatch-answer__secgen_02.png",
-    "thumb": "103/m17_10-3-17-legal-admin-internal-dispatch-answer__secgen_02.thumb.jpg",
-    "branch": "secgen",
-    "label": "เลขาธิการ ป.ป.ท. — นายอภิชาติ สุจริตกุล (เลขาธิการ คณะกรรมการ ป.ป.ท. ผู้ดูแลกองก",
-    "group": "coverSigner"
-   },
-   {
-    "part": 1,
-    "file": "103/m17_10-3-17-legal-admin-internal-dispatch-answer__deputy_sg_01.png",
-    "thumb": "103/m17_10-3-17-legal-admin-internal-dispatch-answer__deputy_sg_01.thumb.jpg",
-    "branch": "deputy_sg",
-    "label": "รองเลขาธิการ ป.ป.ท. — นายสุรพงษ์ วัฒนา (รองเลขาธิการ ป.ป.ท. ผู้ดูแลกองกฎหมาย) ลง",
-    "group": "coverSigner"
-   },
-   {
-    "part": 2,
-    "file": "103/m17_10-3-17-legal-admin-internal-dispatch-answer__deputy_sg_02.png",
-    "thumb": "103/m17_10-3-17-legal-admin-internal-dispatch-answer__deputy_sg_02.thumb.jpg",
-    "branch": "deputy_sg",
-    "label": "รองเลขาธิการ ป.ป.ท. — นายสุรพงษ์ วัฒนา (รองเลขาธิการ ป.ป.ท. ผู้ดูแลกองกฎหมาย) ลง",
-    "group": "coverSigner"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:11:36.378Z"
+  "capturedAt": "2026-12-25T06:11:57.352Z"
+ },
+ "103.103main.m18": {
+  "act": "103",
+  "graph": "10.3 รับคำฟ้อง และคำให้การ (สายหลัก)",
+  "label": "10-3-18 ธุรการผู้บริหาร รับเรื่อง บันทึกผลลงนามคำให้การ (เอกสารตัวจริง)",
+  "page": "10-3-18-exec-admin-sign-tracks.html",
+  "role": "exec_admin",
+  "caseId": "DEMO-10-3-18-exec-admin-sign-tracks/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "103/m18_10-3-18-exec-admin-sign-tracks_01.png",
+    "thumb": "103/m18_10-3-18-exec-admin-sign-tracks_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 2,
+    "file": "103/m18_10-3-18-exec-admin-sign-tracks_02.png",
+    "thumb": "103/m18_10-3-18-exec-admin-sign-tracks_02.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:11:58.742Z"
+ },
+ "103.103main.m19": {
+  "act": "103",
+  "graph": "10.3 รับคำฟ้อง และคำให้การ (สายหลัก)",
+  "label": "10-3-19 ผู้ช่วย/รอง/เลขาธิการ ผู้ใดผู้หนึ่ง ลงนามหนังสือ",
+  "page": "10-3-19-executive-sign-letter.html",
+  "role": "deputy_sg",
+  "caseId": "DEMO-10-3-19-executive-sign-letter/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "103/m19_10-3-19-executive-sign-letter_01.png",
+    "thumb": "103/m19_10-3-19-executive-sign-letter_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:11:59.784Z"
  },
  "103.103main.m23": {
   "act": "103",
@@ -2557,21 +2838,14 @@ window.SHOT_MANIFEST = {
     "thumb": "103/m23_10-3-23-lawyer-collect-documents_01.thumb.jpg",
     "branch": null,
     "label": "ค่าเริ่มต้น"
-   },
-   {
-    "part": 2,
-    "file": "103/m23_10-3-23-lawyer-collect-documents_02.png",
-    "thumb": "103/m23_10-3-23-lawyer-collect-documents_02.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:11:37.874Z"
+  "capturedAt": "2026-12-25T06:12:00.892Z"
  },
  "103.103stay.s01": {
   "act": "103",
-  "graph": "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (เคสลูก -B)",
+  "graph": "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (สำนวนย่อย)",
   "label": "10-3b-01 นิติกร ร่างคำชี้แจงคัดค้าน",
   "page": "10-3b-01-lawyer-draft-stay-objection.html",
   "role": "case_legal_officer",
@@ -2590,21 +2864,14 @@ window.SHOT_MANIFEST = {
     "thumb": "103/s01_10-3b-01-lawyer-draft-stay-objection_02.thumb.jpg",
     "branch": null,
     "label": "ค่าเริ่มต้น"
-   },
-   {
-    "part": 3,
-    "file": "103/s01_10-3b-01-lawyer-draft-stay-objection_03.png",
-    "thumb": "103/s01_10-3b-01-lawyer-draft-stay-objection_03.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:11:39.855Z"
+  "capturedAt": "2026-12-25T06:12:02.347Z"
  },
  "103.103stay.s1a": {
   "act": "103",
-  "graph": "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (เคสลูก -B)",
+  "graph": "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (สำนวนย่อย)",
   "label": "10-3b-01a ผอ.กลุ่มงานคดี ตรวจร่าง",
   "page": "10-3b-01a-group-director-review-stay-objection.html",
   "role": "case_group_director",
@@ -2642,11 +2909,11 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:11:43.501Z"
+  "capturedAt": "2026-12-25T06:12:05.738Z"
  },
  "103.103stay.s1b": {
   "act": "103",
-  "graph": "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (เคสลูก -B)",
+  "graph": "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (สำนวนย่อย)",
   "label": "10-3b-01b ผอ.กอง ตรวจร่าง",
   "page": "10-3b-01b-legal-director-review-stay-objection.html",
   "role": "dir_legal",
@@ -2671,7 +2938,7 @@ window.SHOT_MANIFEST = {
     "file": "103/s1b_10-3b-01b-legal-director-review-stay-objection__RETURN_01.png",
     "thumb": "103/s1b_10-3b-01b-legal-director-review-stay-objection__RETURN_01.thumb.jpg",
     "branch": "RETURN",
-    "label": "ส่งกลับ ผอ.กลุ่มงาน (ส่งกลับ ผอ.กลุ่มงานคดีทบทวนร่าง)",
+    "label": "ส่งกลับนิติกร (แก้ไขร่างคำชี้แจงคัดค้าน)",
     "group": "in_decision"
    },
    {
@@ -2679,16 +2946,16 @@ window.SHOT_MANIFEST = {
     "file": "103/s1b_10-3b-01b-legal-director-review-stay-objection__RETURN_02.png",
     "thumb": "103/s1b_10-3b-01b-legal-director-review-stay-objection__RETURN_02.thumb.jpg",
     "branch": "RETURN",
-    "label": "ส่งกลับ ผอ.กลุ่มงาน (ส่งกลับ ผอ.กลุ่มงานคดีทบทวนร่าง)",
+    "label": "ส่งกลับนิติกร (แก้ไขร่างคำชี้แจงคัดค้าน)",
     "group": "in_decision"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:11:47.128Z"
+  "capturedAt": "2026-12-25T06:12:09.150Z"
  },
  "103.103stay.s02": {
   "act": "103",
-  "graph": "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (เคสลูก -B)",
+  "graph": "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (สำนวนย่อย)",
   "label": "10-3b-02 ธุรการ ออกเลข (ส่งออก ปป0001 + บันทึกเสนอ ปป0002) พิมพ์ฉบับจริง",
   "page": "10-3b-02-legal-admin-number-stay-objection.html",
   "role": "admin_legal",
@@ -2713,7 +2980,7 @@ window.SHOT_MANIFEST = {
     "file": "103/s02_10-3b-02-legal-admin-number-stay-objection__RETURN_01.png",
     "thumb": "103/s02_10-3b-02-legal-admin-number-stay-objection__RETURN_01.thumb.jpg",
     "branch": "RETURN",
-    "label": "ส่งกลับ ผอ.กองกฎหมาย (ส่งกลับ ผอ.กองกฎหมายทบทวนร่าง — ต้องระบุเหตุผล)",
+    "label": "ส่งกลับนิติกร (แก้ไขร่างคำชี้แจงคัดค้าน)",
     "group": "in_decision"
    },
    {
@@ -2721,58 +2988,42 @@ window.SHOT_MANIFEST = {
     "file": "103/s02_10-3b-02-legal-admin-number-stay-objection__RETURN_02.png",
     "thumb": "103/s02_10-3b-02-legal-admin-number-stay-objection__RETURN_02.thumb.jpg",
     "branch": "RETURN",
-    "label": "ส่งกลับ ผอ.กองกฎหมาย (ส่งกลับ ผอ.กองกฎหมายทบทวนร่าง — ต้องระบุเหตุผล)",
+    "label": "ส่งกลับนิติกร (แก้ไขร่างคำชี้แจงคัดค้าน)",
     "group": "in_decision"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:11:50.699Z"
+  "capturedAt": "2026-12-25T06:12:12.723Z"
  },
  "103.103stay.s2a": {
   "act": "103",
-  "graph": "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (เคสลูก -B)",
-  "label": "10-3b-02a เลขาธิการ ตรวจร่าง (ไม่มอบรองเลขาธิการ)",
-  "page": "10-3b-02a-secgen-review-stay-objection.html",
-  "role": "secgen",
-  "caseId": "DEMO-10-3b-02a-secgen-review-stay-objection/2569",
+  "graph": "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (สำนวนย่อย)",
+  "label": "10-3-18 ธุรการผู้บริหาร รับเรื่อง บันทึกผลลงนามคำชี้แจง (เอกสารตัวจริง)",
+  "page": "10-3-18-exec-admin-sign-tracks.html",
+  "role": "exec_admin",
+  "caseId": "DEMO-10-3-18-exec-admin-sign-tracks-stay/2569",
   "shots": [
    {
     "part": 1,
-    "file": "103/s2a_10-3b-02a-secgen-review-stay-objection_01.png",
-    "thumb": "103/s2a_10-3b-02a-secgen-review-stay-objection_01.thumb.jpg",
+    "file": "103/s2a_10-3-18-exec-admin-sign-tracks_01.png",
+    "thumb": "103/s2a_10-3-18-exec-admin-sign-tracks_01.thumb.jpg",
     "branch": null,
     "label": "ค่าเริ่มต้น"
    },
    {
     "part": 2,
-    "file": "103/s2a_10-3b-02a-secgen-review-stay-objection_02.png",
-    "thumb": "103/s2a_10-3b-02a-secgen-review-stay-objection_02.thumb.jpg",
+    "file": "103/s2a_10-3-18-exec-admin-sign-tracks_02.png",
+    "thumb": "103/s2a_10-3-18-exec-admin-sign-tracks_02.thumb.jpg",
     "branch": null,
     "label": "ค่าเริ่มต้น"
-   },
-   {
-    "part": 1,
-    "file": "103/s2a_10-3b-02a-secgen-review-stay-objection__RETURN_01.png",
-    "thumb": "103/s2a_10-3b-02a-secgen-review-stay-objection__RETURN_01.thumb.jpg",
-    "branch": "RETURN",
-    "label": "ส่งกลับ ผอ.กองกฎหมาย (ส่งกลับ ผอ.กองกฎหมายทบทวนร่าง — ต้องระบุเหตุผล)",
-    "group": "in_decision"
-   },
-   {
-    "part": 2,
-    "file": "103/s2a_10-3b-02a-secgen-review-stay-objection__RETURN_02.png",
-    "thumb": "103/s2a_10-3b-02a-secgen-review-stay-objection__RETURN_02.thumb.jpg",
-    "branch": "RETURN",
-    "label": "ส่งกลับ ผอ.กองกฎหมาย (ส่งกลับ ผอ.กองกฎหมายทบทวนร่าง — ต้องระบุเหตุผล)",
-    "group": "in_decision"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:11:54.303Z"
+  "capturedAt": "2026-12-25T06:12:14.087Z"
  },
  "103.103stay.s03": {
   "act": "103",
-  "graph": "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (เคสลูก -B)",
+  "graph": "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (สำนวนย่อย)",
   "label": "10-3b-03 นิติกร ส่งคำชี้แจงต่อศาล",
   "page": "10-3b-03-lawyer-dispatch-stay-objection.html",
   "role": "case_legal_officer",
@@ -2794,11 +3045,11 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:11:55.820Z"
+  "capturedAt": "2026-12-25T06:12:15.515Z"
  },
  "103.103stay.s04": {
   "act": "103",
-  "graph": "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (เคสลูก -B)",
+  "graph": "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (สำนวนย่อย)",
   "label": "10-3b-04 ธุรการ รับคำสั่งศาล (ศาลให้ทุเลา/ยกคำขอ)",
   "page": "10-3b-04-legal-admin-court-order-intake.html",
   "role": "admin_legal",
@@ -2812,24 +3063,9 @@ window.SHOT_MANIFEST = {
     "label": "ค่าเริ่มต้น"
    },
    {
-    "part": 2,
-    "file": "103/s04_10-3b-04-legal-admin-court-order-intake_02.png",
-    "thumb": "103/s04_10-3b-04-legal-admin-court-order-intake_02.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   },
-   {
     "part": 1,
     "file": "103/s04_10-3b-04-legal-admin-court-order-intake__GRANTED_01.png",
     "thumb": "103/s04_10-3b-04-legal-admin-court-order-intake__GRANTED_01.thumb.jpg",
-    "branch": "GRANTED",
-    "label": "ศาลมีคำสั่งให้ทุเลาคำบังคับคดี → ส่งนิติกรร่างคำอุทธรณ์คำสั่งทุเลา",
-    "group": "in_branch"
-   },
-   {
-    "part": 2,
-    "file": "103/s04_10-3b-04-legal-admin-court-order-intake__GRANTED_02.png",
-    "thumb": "103/s04_10-3b-04-legal-admin-court-order-intake__GRANTED_02.thumb.jpg",
     "branch": "GRANTED",
     "label": "ศาลมีคำสั่งให้ทุเลาคำบังคับคดี → ส่งนิติกรร่างคำอุทธรณ์คำสั่งทุเลา",
     "group": "in_branch"
@@ -2841,22 +3077,14 @@ window.SHOT_MANIFEST = {
     "branch": "DENIED",
     "label": "ศาลยกคำขอทุเลาคำบังคับคดี → ยุติส่วนคำขอทุเลา (รอผลคดีหลัก)",
     "group": "in_branch"
-   },
-   {
-    "part": 2,
-    "file": "103/s04_10-3b-04-legal-admin-court-order-intake__DENIED_02.png",
-    "thumb": "103/s04_10-3b-04-legal-admin-court-order-intake__DENIED_02.thumb.jpg",
-    "branch": "DENIED",
-    "label": "ศาลยกคำขอทุเลาคำบังคับคดี → ยุติส่วนคำขอทุเลา (รอผลคดีหลัก)",
-    "group": "in_branch"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:12:01.562Z"
+  "capturedAt": "2026-12-25T06:12:20.026Z"
  },
  "103.103stay.s05": {
   "act": "103",
-  "graph": "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (เคสลูก -B)",
+  "graph": "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (สำนวนย่อย)",
   "label": "10-3b-05 นิติกร ร่างคำอุทธรณ์คำสั่งทุเลา",
   "page": "10-3b-05-lawyer-draft-stay-appeal.html",
   "role": "case_legal_officer",
@@ -2868,14 +3096,21 @@ window.SHOT_MANIFEST = {
     "thumb": "103/s05_10-3b-05-lawyer-draft-stay-appeal_01.thumb.jpg",
     "branch": null,
     "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 2,
+    "file": "103/s05_10-3b-05-lawyer-draft-stay-appeal_02.png",
+    "thumb": "103/s05_10-3b-05-lawyer-draft-stay-appeal_02.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:12:02.691Z"
+  "capturedAt": "2026-12-25T06:12:21.375Z"
  },
  "103.103stay.s06": {
   "act": "103",
-  "graph": "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (เคสลูก -B)",
+  "graph": "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (สำนวนย่อย)",
   "label": "10-3b-06 ผอ.กลุ่ม ตรวจร่าง เสนอ ผอ.กอง (ไม่ลงนาม)",
   "page": "10-3b-06-group-director-review-stay-appeal.html",
   "role": "case_group_director",
@@ -2889,20 +3124,35 @@ window.SHOT_MANIFEST = {
     "label": "ค่าเริ่มต้น"
    },
    {
+    "part": 2,
+    "file": "103/s06_10-3b-06-group-director-review-stay-appeal_02.png",
+    "thumb": "103/s06_10-3b-06-group-director-review-stay-appeal_02.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   },
+   {
     "part": 1,
     "file": "103/s06_10-3b-06-group-director-review-stay-appeal__RETURN_01.png",
     "thumb": "103/s06_10-3b-06-group-director-review-stay-appeal__RETURN_01.thumb.jpg",
     "branch": "RETURN",
     "label": "ส่งกลับนิติกร (ส่งกลับนิติกรแก้ไขร่าง — ต้องระบุเหตุผล)",
     "group": "in_decision"
+   },
+   {
+    "part": 2,
+    "file": "103/s06_10-3b-06-group-director-review-stay-appeal__RETURN_02.png",
+    "thumb": "103/s06_10-3b-06-group-director-review-stay-appeal__RETURN_02.thumb.jpg",
+    "branch": "RETURN",
+    "label": "ส่งกลับนิติกร (ส่งกลับนิติกรแก้ไขร่าง — ต้องระบุเหตุผล)",
+    "group": "in_decision"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:12:05.619Z"
+  "capturedAt": "2026-12-25T06:12:24.734Z"
  },
  "103.103stay.s07": {
   "act": "103",
-  "graph": "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (เคสลูก -B)",
+  "graph": "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (สำนวนย่อย)",
   "label": "10-3b-07 ผอ.กอง ลงนาม",
   "page": "10-3b-07-legal-director-sign-stay-appeal.html",
   "role": "dir_legal",
@@ -2927,7 +3177,7 @@ window.SHOT_MANIFEST = {
     "file": "103/s07_10-3b-07-legal-director-sign-stay-appeal__RETURN_01.png",
     "thumb": "103/s07_10-3b-07-legal-director-sign-stay-appeal__RETURN_01.thumb.jpg",
     "branch": "RETURN",
-    "label": "ส่งกลับ ผอ.กลุ่มงาน (ส่งกลับ ผอ.กลุ่มงานคดีทบทวน — ต้องระบุเหตุผล)",
+    "label": "ส่งกลับนิติกร (แก้ไขร่างคำอุทธรณ์คำสั่งทุเลา)",
     "group": "in_decision"
    },
    {
@@ -2935,16 +3185,16 @@ window.SHOT_MANIFEST = {
     "file": "103/s07_10-3b-07-legal-director-sign-stay-appeal__RETURN_02.png",
     "thumb": "103/s07_10-3b-07-legal-director-sign-stay-appeal__RETURN_02.thumb.jpg",
     "branch": "RETURN",
-    "label": "ส่งกลับ ผอ.กลุ่มงาน (ส่งกลับ ผอ.กลุ่มงานคดีทบทวน — ต้องระบุเหตุผล)",
+    "label": "ส่งกลับนิติกร (แก้ไขร่างคำอุทธรณ์คำสั่งทุเลา)",
     "group": "in_decision"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:12:09.206Z"
+  "capturedAt": "2026-12-25T06:12:28.056Z"
  },
  "103.103stay.s08": {
   "act": "103",
-  "graph": "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (เคสลูก -B)",
+  "graph": "10.3 ทุเลา — คัดค้านคำขอ และอุทธรณ์คำสั่งทุเลา (สำนวนย่อย)",
   "label": "10-3b-08 นิติกร ส่งคำอุทธรณ์ต่อศาลปกครอง",
   "page": "10-3b-08-lawyer-file-stay-appeal.html",
   "role": "case_legal_officer",
@@ -2966,12 +3216,12 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:12:10.657Z"
+  "capturedAt": "2026-12-25T06:12:29.437Z"
  },
  "103.103add.ai": {
   "act": "103",
   "graph": "10.3 รับเรื่องเพิ่มเติม (ศาลสั่งให้ทำเอกสารเพิ่มเติม)",
-  "label": "10-3-add-intake ธุรการ / นิติกร รับเรื่องเพิ่มเติม",
+  "label": "10-3-add-intake ธุรการ รับเรื่องเพิ่มเติม",
   "page": "10-3-add-intake.html",
   "role": "admin_legal",
   "caseId": "DEMO-10-3-add-intake/2569",
@@ -2985,12 +3235,12 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:12:11.753Z"
+  "capturedAt": "2026-12-25T06:12:30.466Z"
  },
  "103.103add.aa": {
   "act": "103",
   "graph": "10.3 รับเรื่องเพิ่มเติม (ศาลสั่งให้ทำเอกสารเพิ่มเติม)",
-  "label": "10-3-add-additional นิติกร จัดทำ บันทึกเสนอ + หนังสือนำส่ง ลงนามจริง แนบสแกน ออกเลข ส่ง",
+  "label": "10-3-add-additional นิติกร จัดทำเอกสาร",
   "page": "10-3-add-additional.html",
   "role": "case_legal_officer",
   "caseId": "DEMO-10-3-add-intake/2569",
@@ -3042,7 +3292,202 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:34:51.774Z"
+  "capturedAt": "2026-12-25T06:12:34.609Z"
+ },
+ "103.103add.ag": {
+  "act": "103",
+  "graph": "10.3 รับเรื่องเพิ่มเติม (ศาลสั่งให้ทำเอกสารเพิ่มเติม)",
+  "label": "10-3-add-additional ผอ.กลุ่มงานคดี ตรวจร่าง",
+  "page": "10-3-add-additional.html",
+  "role": "case_group_director",
+  "caseId": "DEMO-10-3-add-intake/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "103/ag_10-3-add-additional_01.png",
+    "thumb": "103/ag_10-3-add-additional_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 2,
+    "file": "103/ag_10-3-add-additional_02.png",
+    "thumb": "103/ag_10-3-add-additional_02.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 3,
+    "file": "103/ag_10-3-add-additional_03.png",
+    "thumb": "103/ag_10-3-add-additional_03.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 1,
+    "file": "103/ag_10-3-add-additional__APPROVE_01.png",
+    "thumb": "103/ag_10-3-add-additional__APPROVE_01.thumb.jpg",
+    "branch": "APPROVE",
+    "label": "เห็นชอบ ลงนาม และเสนอ ผอ.กองกฎหมาย",
+    "group": "rd_decision"
+   },
+   {
+    "part": 2,
+    "file": "103/ag_10-3-add-additional__APPROVE_02.png",
+    "thumb": "103/ag_10-3-add-additional__APPROVE_02.thumb.jpg",
+    "branch": "APPROVE",
+    "label": "เห็นชอบ ลงนาม และเสนอ ผอ.กองกฎหมาย",
+    "group": "rd_decision"
+   },
+   {
+    "part": 3,
+    "file": "103/ag_10-3-add-additional__APPROVE_03.png",
+    "thumb": "103/ag_10-3-add-additional__APPROVE_03.thumb.jpg",
+    "branch": "APPROVE",
+    "label": "เห็นชอบ ลงนาม และเสนอ ผอ.กองกฎหมาย",
+    "group": "rd_decision"
+   },
+   {
+    "part": 1,
+    "file": "103/ag_10-3-add-additional__SENDBACK_01.png",
+    "thumb": "103/ag_10-3-add-additional__SENDBACK_01.thumb.jpg",
+    "branch": "SENDBACK",
+    "label": "ส่งกลับนิติกร แก้ไขร่างเอกสาร",
+    "group": "rd_decision"
+   },
+   {
+    "part": 2,
+    "file": "103/ag_10-3-add-additional__SENDBACK_02.png",
+    "thumb": "103/ag_10-3-add-additional__SENDBACK_02.thumb.jpg",
+    "branch": "SENDBACK",
+    "label": "ส่งกลับนิติกร แก้ไขร่างเอกสาร",
+    "group": "rd_decision"
+   },
+   {
+    "part": 3,
+    "file": "103/ag_10-3-add-additional__SENDBACK_03.png",
+    "thumb": "103/ag_10-3-add-additional__SENDBACK_03.thumb.jpg",
+    "branch": "SENDBACK",
+    "label": "ส่งกลับนิติกร แก้ไขร่างเอกสาร",
+    "group": "rd_decision"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:12:41.079Z"
+ },
+ "103.103add.ad": {
+  "act": "103",
+  "graph": "10.3 รับเรื่องเพิ่มเติม (ศาลสั่งให้ทำเอกสารเพิ่มเติม)",
+  "label": "10-3-add-additional ผอ.กอง ตรวจและลงนาม",
+  "page": "10-3-add-additional.html",
+  "role": "dir_legal",
+  "caseId": "DEMO-10-3-add-intake/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "103/ad_10-3-add-additional_01.png",
+    "thumb": "103/ad_10-3-add-additional_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 2,
+    "file": "103/ad_10-3-add-additional_02.png",
+    "thumb": "103/ad_10-3-add-additional_02.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 3,
+    "file": "103/ad_10-3-add-additional_03.png",
+    "thumb": "103/ad_10-3-add-additional_03.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 1,
+    "file": "103/ad_10-3-add-additional__APPROVE_01.png",
+    "thumb": "103/ad_10-3-add-additional__APPROVE_01.thumb.jpg",
+    "branch": "APPROVE",
+    "label": "เห็นชอบ ลงนาม และส่งนิติกรดำเนินการส่งสำนักงานคดีปกครอง",
+    "group": "rd_decision"
+   },
+   {
+    "part": 2,
+    "file": "103/ad_10-3-add-additional__APPROVE_02.png",
+    "thumb": "103/ad_10-3-add-additional__APPROVE_02.thumb.jpg",
+    "branch": "APPROVE",
+    "label": "เห็นชอบ ลงนาม และส่งนิติกรดำเนินการส่งสำนักงานคดีปกครอง",
+    "group": "rd_decision"
+   },
+   {
+    "part": 3,
+    "file": "103/ad_10-3-add-additional__APPROVE_03.png",
+    "thumb": "103/ad_10-3-add-additional__APPROVE_03.thumb.jpg",
+    "branch": "APPROVE",
+    "label": "เห็นชอบ ลงนาม และส่งนิติกรดำเนินการส่งสำนักงานคดีปกครอง",
+    "group": "rd_decision"
+   },
+   {
+    "part": 1,
+    "file": "103/ad_10-3-add-additional__SENDBACK_01.png",
+    "thumb": "103/ad_10-3-add-additional__SENDBACK_01.thumb.jpg",
+    "branch": "SENDBACK",
+    "label": "ส่งกลับนิติกร แก้ไขร่างเอกสาร",
+    "group": "rd_decision"
+   },
+   {
+    "part": 2,
+    "file": "103/ad_10-3-add-additional__SENDBACK_02.png",
+    "thumb": "103/ad_10-3-add-additional__SENDBACK_02.thumb.jpg",
+    "branch": "SENDBACK",
+    "label": "ส่งกลับนิติกร แก้ไขร่างเอกสาร",
+    "group": "rd_decision"
+   },
+   {
+    "part": 3,
+    "file": "103/ad_10-3-add-additional__SENDBACK_03.png",
+    "thumb": "103/ad_10-3-add-additional__SENDBACK_03.thumb.jpg",
+    "branch": "SENDBACK",
+    "label": "ส่งกลับนิติกร แก้ไขร่างเอกสาร",
+    "group": "rd_decision"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:12:47.510Z"
+ },
+ "103.103add.as": {
+  "act": "103",
+  "graph": "10.3 รับเรื่องเพิ่มเติม (ศาลสั่งให้ทำเอกสารเพิ่มเติม)",
+  "label": "10-3-add-additional ออกเลขและส่งเอกสาร",
+  "page": "10-3-add-additional.html",
+  "role": "case_legal_officer",
+  "caseId": "DEMO-10-3-add-intake/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "103/as_10-3-add-additional_01.png",
+    "thumb": "103/as_10-3-add-additional_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 2,
+    "file": "103/as_10-3-add-additional_02.png",
+    "thumb": "103/as_10-3-add-additional_02.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 3,
+    "file": "103/as_10-3-add-additional_03.png",
+    "thumb": "103/as_10-3-add-additional_03.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:12:49.247Z"
  },
  "103.103verdict.v00": {
   "act": "103",
@@ -3063,13 +3508,6 @@ window.SHOT_MANIFEST = {
     "part": 2,
     "file": "103/v00_10-3v-00-legal-admin-verdict-intake_02.png",
     "thumb": "103/v00_10-3v-00-legal-admin-verdict-intake_02.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   },
-   {
-    "part": 3,
-    "file": "103/v00_10-3v-00-legal-admin-verdict-intake_03.png",
-    "thumb": "103/v00_10-3v-00-legal-admin-verdict-intake_03.thumb.jpg",
     "branch": null,
     "label": "ค่าเริ่มต้น"
    },
@@ -3099,7 +3537,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:08:33.751Z"
+  "capturedAt": "2026-12-25T06:12:53.013Z"
  },
  "103.103verdict.v02": {
   "act": "103",
@@ -3121,12 +3559,12 @@ window.SHOT_MANIFEST = {
     "file": "103/v02_10-3v-02-legal-director-assign__LAWYER_01.png",
     "thumb": "103/v02_10-3v-02-legal-director-assign__LAWYER_01.thumb.jpg",
     "branch": "LAWYER",
-    "label": "มอบหมายนิติกรโดยตรง ข้ามขั้น ผอ.กลุ่มงานมอบหมาย — ผอ.กลุ่มงานตรวจร่างตามเดิม",
+    "label": "มอบหมายนิติกรโดยตรง ไม่ผ่านขั้นตอนมอบหมายของ ผอ.กลุ่มงาน ทั้งนี้ ผอ.กลุ่มงานยังค",
     "group": "dir_assign_mode"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:08:40.483Z"
+  "capturedAt": "2026-12-25T06:12:55.707Z"
  },
  "103.103verdict.v03": {
   "act": "103",
@@ -3145,7 +3583,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:08:43.813Z"
+  "capturedAt": "2026-12-25T06:12:56.730Z"
  },
  "103.103verdict.v04": {
   "act": "103",
@@ -3186,14 +3624,6 @@ window.SHOT_MANIFEST = {
     "group": "in_verdictResult"
    },
    {
-    "part": 3,
-    "file": "103/v04_10-3v-04-lawyer-verdict-analysis__b1-1_03.png",
-    "thumb": "103/v04_10-3v-04-lawyer-verdict-analysis__b1-1_03.thumb.jpg",
-    "branch": "b1-1",
-    "label": "ศาลพิพากษายกฟ้อง (ระบุว่าผู้ฟ้องยื่นอุทธรณ์หรือไม่)",
-    "group": "in_verdictResult"
-   },
-   {
     "part": 1,
     "file": "103/v04_10-3v-04-lawyer-verdict-analysis__b1-2_01.png",
     "thumb": "103/v04_10-3v-04-lawyer-verdict-analysis__b1-2_01.thumb.jpg",
@@ -3205,14 +3635,6 @@ window.SHOT_MANIFEST = {
     "part": 2,
     "file": "103/v04_10-3v-04-lawyer-verdict-analysis__b1-2_02.png",
     "thumb": "103/v04_10-3v-04-lawyer-verdict-analysis__b1-2_02.thumb.jpg",
-    "branch": "b1-2",
-    "label": "ศาลพิพากษาเพิกถอนคำสั่งทางปกครอง (พิจารณาความเห็นควรอุทธรณ์)",
-    "group": "in_verdictResult"
-   },
-   {
-    "part": 3,
-    "file": "103/v04_10-3v-04-lawyer-verdict-analysis__b1-2_03.png",
-    "thumb": "103/v04_10-3v-04-lawyer-verdict-analysis__b1-2_03.thumb.jpg",
     "branch": "b1-2",
     "label": "ศาลพิพากษาเพิกถอนคำสั่งทางปกครอง (พิจารณาความเห็นควรอุทธรณ์)",
     "group": "in_verdictResult"
@@ -3232,61 +3654,18 @@ window.SHOT_MANIFEST = {
     "branch": "b1-3",
     "label": "คำพิพากษา/คำสั่งอื่น (ระบุรายละเอียด · พิจารณาความเห็นควรอุทธรณ์)",
     "group": "in_verdictResult"
-   },
-   {
-    "part": 3,
-    "file": "103/v04_10-3v-04-lawyer-verdict-analysis__b1-3_03.png",
-    "thumb": "103/v04_10-3v-04-lawyer-verdict-analysis__b1-3_03.thumb.jpg",
-    "branch": "b1-3",
-    "label": "คำพิพากษา/คำสั่งอื่น (ระบุรายละเอียด · พิจารณาความเห็นควรอุทธรณ์)",
-    "group": "in_verdictResult"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:09:03.839Z"
- },
- "103.103verdict.v05": {
-  "act": "103",
-  "graph": "10.3 คำพิพากษา และทางอุทธรณ์",
-  "label": "10-3v-05 ผอ.กลุ่มงานคดี เห็นชอบ",
-  "page": "10-3v-05-group-director-approve.html",
-  "role": "case_group_director",
-  "caseId": "คดีปกครอง-100304/2569",
-  "shots": [
-   {
-    "part": 1,
-    "file": "103/v05_10-3v-05-group-director-approve_01.png",
-    "thumb": "103/v05_10-3v-05-group-director-approve_01.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   },
-   {
-    "part": 1,
-    "file": "103/v05_10-3v-05-group-director-approve__APPROVE_01.png",
-    "thumb": "103/v05_10-3v-05-group-director-approve__APPROVE_01.thumb.jpg",
-    "branch": "APPROVE",
-    "label": "เห็นชอบ (ส่งต่อ ผอ.กองกฎหมาย กำหนดแนวทาง)",
-    "group": "in_decision"
-   },
-   {
-    "part": 1,
-    "file": "103/v05_10-3v-05-group-director-approve__SENDBACK_01.png",
-    "thumb": "103/v05_10-3v-05-group-director-approve__SENDBACK_01.thumb.jpg",
-    "branch": "SENDBACK",
-    "label": "ส่งกลับนิติกร (แก้ไขผลวิเคราะห์ / ความเห็นควรอุทธรณ์)",
-    "group": "in_decision"
-   }
-  ],
-  "errors": [],
-  "capturedAt": "2026-11-05T07:09:15.011Z"
+  "capturedAt": "2026-12-25T06:13:04.459Z"
  },
  "103.103verdict.v06": {
   "act": "103",
   "graph": "10.3 คำพิพากษา และทางอุทธรณ์",
-  "label": "10-3v-06 ผอ.กอง กำหนดแนวทาง",
+  "label": "10-3v-06 ผอ.กอง กำหนดแนวทาง มอบหมายนิติกร",
   "page": "10-3v-06-legal-director-decide.html",
   "role": "dir_legal",
-  "caseId": "คดีปกครอง-100305/2569",
+  "caseId": "คดีปกครอง-100304/2569",
   "shots": [
    {
     "part": 1,
@@ -3300,15 +3679,15 @@ window.SHOT_MANIFEST = {
     "file": "103/v06_10-3v-06-legal-director-decide__SENDBACK_01.png",
     "thumb": "103/v06_10-3v-06-legal-director-decide__SENDBACK_01.thumb.jpg",
     "branch": "SENDBACK",
-    "label": "ส่งกลับ (ส่งกลับ ผอ.กลุ่มงาน / นิติกร พร้อมเหตุผล)",
+    "label": "ส่งกลับ (ส่งกลับนิติกร พร้อมเหตุผล)",
     "group": "in_decision"
    },
    {
     "part": 1,
-    "file": "103/v06_10-3v-06-legal-director-decide__APPEAL_CONSIDER_01.png",
-    "thumb": "103/v06_10-3v-06-legal-director-decide__APPEAL_CONSIDER_01.thumb.jpg",
-    "branch": "APPEAL_CONSIDER",
-    "label": "ศาลพิพากษาเพิกถอนคำสั่งทางปกครอง / คำพิพากษา/คำสั่งอื่น → ผอ.กลุ่มงานมอบหมายนิติ",
+    "file": "103/v06_10-3v-06-legal-director-decide__APPEAL_REPLY_01.png",
+    "thumb": "103/v06_10-3v-06-legal-director-decide__APPEAL_REPLY_01.thumb.jpg",
+    "branch": "APPEAL_REPLY",
+    "label": "ศาลพิพากษายกฟ้อง (ผู้ฟ้องยื่นอุทธรณ์) → จัดทำคำแก้อุทธรณ์",
     "group": "in_branch"
    },
    {
@@ -3321,7 +3700,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:09:29.378Z"
+  "capturedAt": "2026-12-25T06:13:10.545Z"
  },
  "103.103verdict.v07": {
   "act": "103",
@@ -3347,7 +3726,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:09:32.134Z"
+  "capturedAt": "2026-12-25T06:13:11.945Z"
  },
  "103.103verdict.v08": {
   "act": "103",
@@ -3366,7 +3745,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:09:35.565Z"
+  "capturedAt": "2026-12-25T06:13:13.223Z"
  },
  "103.103verdict.v10": {
   "act": "103",
@@ -3385,7 +3764,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:09:38.984Z"
+  "capturedAt": "2026-12-25T06:13:14.453Z"
  },
  "103.103verdict.v11": {
   "act": "103",
@@ -3411,7 +3790,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:09:42.708Z"
+  "capturedAt": "2026-12-25T06:13:16.066Z"
  },
  "103.103verdict.v12": {
   "act": "103",
@@ -3446,7 +3825,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:09:54.946Z"
+  "capturedAt": "2026-12-25T06:13:20.670Z"
  },
  "103.103verdict.v13": {
   "act": "103",
@@ -3476,12 +3855,12 @@ window.SHOT_MANIFEST = {
     "file": "103/v13_10-3v-13-legal-director-sign__b1-2_01.png",
     "thumb": "103/v13_10-3v-13-legal-director-sign__b1-2_01.thumb.jpg",
     "branch": "b1-2",
-    "label": "ไม่เห็นชอบตามร่างที่เสนอ (ส่งกลับให้ ผอ.กลุ่มงานคดีทบทวน)",
+    "label": "ไม่เห็นชอบตามร่างที่เสนอ (ส่งกลับให้นิติกรแก้ไขร่างคำแก้อุทธรณ์)",
     "group": "in_decision"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:10:06.048Z"
+  "capturedAt": "2026-12-25T06:13:25.231Z"
  },
  "103.103verdict.v14": {
   "act": "103",
@@ -3500,7 +3879,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:10:08.440Z"
+  "capturedAt": "2026-12-25T06:13:26.443Z"
  },
  "103.103verdict.v15": {
   "act": "103",
@@ -3519,34 +3898,15 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:10:10.868Z"
- },
- "103.103verdict.v18": {
-  "act": "103",
-  "graph": "10.3 คำพิพากษา และทางอุทธรณ์",
-  "label": "10-3v-18 ผอ.กลุ่มงานคดี มอบหมาย",
-  "page": "10-3v-18-group-director-assign1.html",
-  "role": "case_group_director",
-  "caseId": "คดีปกครอง-100308/2569",
-  "shots": [
-   {
-    "part": 1,
-    "file": "103/v18_10-3v-18-group-director-assign1_01.png",
-    "thumb": "103/v18_10-3v-18-group-director-assign1_01.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   }
-  ],
-  "errors": [],
-  "capturedAt": "2026-11-05T07:10:12.099Z"
+  "capturedAt": "2026-12-25T06:13:27.699Z"
  },
  "103.103verdict.v19": {
   "act": "103",
   "graph": "10.3 คำพิพากษา และทางอุทธรณ์",
-  "label": "10-3v-19 นิติกร ลงทะเบียน เสนอความเห็น",
+  "label": "10-3v-19 นิติกร ทำความเห็นควรอุทธรณ์",
   "page": "10-3v-19-lawyer-register.html",
   "role": "case_legal_officer",
-  "caseId": "DEMO-10-3v-19-lawyer-register/2569",
+  "caseId": "คดีปกครอง-100308/2569",
   "shots": [
    {
     "part": 1,
@@ -3576,7 +3936,7 @@ window.SHOT_MANIFEST = {
     "file": "103/v19_10-3v-19-lawyer-register__b1-2_01.png",
     "thumb": "103/v19_10-3v-19-lawyer-register__b1-2_01.thumb.jpg",
     "branch": "b1-2",
-    "label": "เห็นควรไม่อุทธรณ์ (เสนอมติต่อบอร์ด)",
+    "label": "เห็นควรไม่อุทธรณ์ (เสนอคณะกรรมการ ป.ป.ท.)",
     "group": "in_decision"
    },
    {
@@ -3584,20 +3944,12 @@ window.SHOT_MANIFEST = {
     "file": "103/v19_10-3v-19-lawyer-register__b1-2_02.png",
     "thumb": "103/v19_10-3v-19-lawyer-register__b1-2_02.thumb.jpg",
     "branch": "b1-2",
-    "label": "เห็นควรไม่อุทธรณ์ (เสนอมติต่อบอร์ด)",
-    "group": "in_decision"
-   },
-   {
-    "part": 3,
-    "file": "103/v19_10-3v-19-lawyer-register__b1-2_03.png",
-    "thumb": "103/v19_10-3v-19-lawyer-register__b1-2_03.thumb.jpg",
-    "branch": "b1-2",
-    "label": "เห็นควรไม่อุทธรณ์ (เสนอมติต่อบอร์ด)",
+    "label": "เห็นควรไม่อุทธรณ์ (เสนอคณะกรรมการ ป.ป.ท.)",
     "group": "in_decision"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:13:14.726Z"
+  "capturedAt": "2026-12-25T06:13:34.291Z"
  },
  "103.103verdict.v20": {
   "act": "103",
@@ -3619,7 +3971,7 @@ window.SHOT_MANIFEST = {
     "file": "103/v20_10-3v-20-group-director-approve1__b1-1_01.png",
     "thumb": "103/v20_10-3v-20-group-director-approve1__b1-1_01.thumb.jpg",
     "branch": "b1-1",
-    "label": "เห็นชอบตามที่นิติกรเสนอ (พิจารณาความเห็นและส่งต่อขั้นถัดไป)",
+    "label": "เห็นชอบตามที่นิติกรเสนอ (เสนอ ผอ.กองกฎหมายพิจารณาและลงนาม)",
     "group": "in_decision"
    },
    {
@@ -3632,190 +3984,47 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-12-19T11:12:16.440Z"
+  "capturedAt": "2026-12-25T06:13:38.701Z"
  },
- "103.103verdict.v22": {
+ "103.103verdict.v21": {
   "act": "103",
   "graph": "10.3 คำพิพากษา และทางอุทธรณ์",
-  "label": "10-3v-22 ผอ.กลุ่มงานคดี ตรวจร่างคำอุทธรณ์",
-  "page": "10-3v-22-group-director-review-appeal.html",
-  "role": "case_group_director",
-  "caseId": "คดีปกครอง-100309/2569",
-  "shots": [
-   {
-    "part": 1,
-    "file": "103/v22_10-3v-22-group-director-review-appeal_01.png",
-    "thumb": "103/v22_10-3v-22-group-director-review-appeal_01.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   },
-   {
-    "part": 1,
-    "file": "103/v22_10-3v-22-group-director-review-appeal__APPROVE_01.png",
-    "thumb": "103/v22_10-3v-22-group-director-review-appeal__APPROVE_01.thumb.jpg",
-    "branch": "APPROVE",
-    "label": "เห็นชอบ ลงนามเห็นชอบ ส่งต่อ ผอ.กองกฎหมาย",
-    "group": "rd_decision"
-   },
-   {
-    "part": 1,
-    "file": "103/v22_10-3v-22-group-director-review-appeal__SENDBACK_01.png",
-    "thumb": "103/v22_10-3v-22-group-director-review-appeal__SENDBACK_01.thumb.jpg",
-    "branch": "SENDBACK",
-    "label": "ส่งกลับนิติกร แก้ไขร่างคำอุทธรณ์",
-    "group": "rd_decision"
-   }
-  ],
-  "errors": [],
-  "capturedAt": "2026-12-19T11:12:21.124Z"
- },
- "103.103verdict.v23": {
-  "act": "103",
-  "graph": "10.3 คำพิพากษา และทางอุทธรณ์",
-  "label": "10-3v-23 ผอ.กอง ลงนาม",
-  "page": "10-3v-23-legal-director-sign-appeal.html",
+  "label": "10-3v-21 ผอ.กอง พิจารณาความเห็นและลงนาม",
+  "page": "10-3v-21-legal-director-consider.html",
   "role": "dir_legal",
-  "caseId": "DEMO-10-3v-23-legal-director-sign-appeal/2569",
-  "shots": [
-   {
-    "part": 1,
-    "file": "103/v23_10-3v-23-legal-director-sign-appeal_01.png",
-    "thumb": "103/v23_10-3v-23-legal-director-sign-appeal_01.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   },
-   {
-    "part": 1,
-    "file": "103/v23_10-3v-23-legal-director-sign-appeal__b1-1_01.png",
-    "thumb": "103/v23_10-3v-23-legal-director-sign-appeal__b1-1_01.thumb.jpg",
-    "branch": "b1-1",
-    "label": "เห็นชอบตามร่างที่เสนอ (ลงนามและส่งต่อออกเลขหนังสือส่งภายนอก)",
-    "group": "in_decision"
-   },
-   {
-    "part": 1,
-    "file": "103/v23_10-3v-23-legal-director-sign-appeal__b1-2_01.png",
-    "thumb": "103/v23_10-3v-23-legal-director-sign-appeal__b1-2_01.thumb.jpg",
-    "branch": "b1-2",
-    "label": "ไม่เห็นชอบตามร่างที่เสนอ (ส่งกลับให้ ผอ.กลุ่มงานคดีทบทวนร่างคำอุทธรณ์)",
-    "group": "in_decision"
-   }
-  ],
-  "errors": [],
-  "capturedAt": "2026-11-05T07:11:36.269Z"
- },
- "103.103verdict.v24": {
-  "act": "103",
-  "graph": "10.3 คำพิพากษา และทางอุทธรณ์",
-  "label": "10-3v-24 ธุรการ ออกเลขส่ง",
-  "page": "10-3v-24-legal-admin-dispatch.html",
-  "role": "admin_legal",
-  "caseId": "DEMO-10-3v-24-legal-admin-dispatch/2569",
-  "shots": [
-   {
-    "part": 1,
-    "file": "103/v24_10-3v-24-legal-admin-dispatch_01.png",
-    "thumb": "103/v24_10-3v-24-legal-admin-dispatch_01.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   }
-  ],
-  "errors": [],
-  "capturedAt": "2026-11-05T07:11:37.483Z"
- },
- "103.103verdict.v25": {
-  "act": "103",
-  "graph": "10.3 คำพิพากษา และทางอุทธรณ์",
-  "label": "10-3v-25 นิติกร ส่งคำอุทธรณ์ (บันทึกผลศาลสูงสุดได้)",
-  "page": "10-3v-25-lawyer-send-appeal.html",
-  "role": "case_legal_officer",
-  "caseId": "DEMO-10-3v-25-lawyer-send-appeal/2569",
-  "shots": [
-   {
-    "part": 1,
-    "file": "103/v25_10-3v-25-lawyer-send-appeal_01.png",
-    "thumb": "103/v25_10-3v-25-lawyer-send-appeal_01.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   }
-  ],
-  "errors": [],
-  "capturedAt": "2026-11-05T07:11:38.537Z"
- },
- "103.103verdict.v26": {
-  "act": "103",
-  "graph": "10.3 คำพิพากษา และทางอุทธรณ์",
-  "label": "10-3v-26 ผอ.กลุ่มงานคดี เห็นชอบเสนอบอร์ด",
-  "page": "10-3v-26-group-director-board-approve.html",
-  "role": "case_group_director",
   "caseId": "คดีปกครอง-100310/2569",
   "shots": [
    {
     "part": 1,
-    "file": "103/v26_10-3v-26-group-director-board-approve_01.png",
-    "thumb": "103/v26_10-3v-26-group-director-board-approve_01.thumb.jpg",
+    "file": "103/v21_10-3v-21-legal-director-consider_01.png",
+    "thumb": "103/v21_10-3v-21-legal-director-consider_01.thumb.jpg",
     "branch": null,
     "label": "ค่าเริ่มต้น"
    },
    {
     "part": 1,
-    "file": "103/v26_10-3v-26-group-director-board-approve__APPROVE_01.png",
-    "thumb": "103/v26_10-3v-26-group-director-board-approve__APPROVE_01.thumb.jpg",
-    "branch": "APPROVE",
-    "label": "เห็นชอบ ลงนามเห็นชอบ ส่งต่อ ผอ.กองกฎหมาย (เสนอมติบอร์ด)",
-    "group": "rd_decision"
-   },
-   {
-    "part": 1,
-    "file": "103/v26_10-3v-26-group-director-board-approve__SENDBACK_01.png",
-    "thumb": "103/v26_10-3v-26-group-director-board-approve__SENDBACK_01.thumb.jpg",
-    "branch": "SENDBACK",
-    "label": "ส่งกลับนิติกร แก้ไขบันทึกเสนอบอร์ด",
-    "group": "rd_decision"
-   }
-  ],
-  "errors": [],
-  "capturedAt": "2026-12-19T11:12:25.811Z"
- },
- "103.103verdict.v27": {
-  "act": "103",
-  "graph": "10.3 คำพิพากษา และทางอุทธรณ์",
-  "label": "10-3v-27 ผอ.กอง เห็นชอบ",
-  "page": "10-3v-27-legal-director-board-approve.html",
-  "role": "dir_legal",
-  "caseId": "DEMO-10-3v-27-legal-director-board-approve/2569",
-  "shots": [
-   {
-    "part": 1,
-    "file": "103/v27_10-3v-27-legal-director-board-approve_01.png",
-    "thumb": "103/v27_10-3v-27-legal-director-board-approve_01.thumb.jpg",
-    "branch": null,
-    "label": "ค่าเริ่มต้น"
-   },
-   {
-    "part": 1,
-    "file": "103/v27_10-3v-27-legal-director-board-approve__b1-1_01.png",
-    "thumb": "103/v27_10-3v-27-legal-director-board-approve__b1-1_01.thumb.jpg",
+    "file": "103/v21_10-3v-21-legal-director-consider__b1-1_01.png",
+    "thumb": "103/v21_10-3v-21-legal-director-consider__b1-1_01.thumb.jpg",
     "branch": "b1-1",
-    "label": "เห็นชอบตามที่เสนอ (ลงนามและส่งต่อธุรการเสนอมติบอร์ด)",
+    "label": "อุทธรณ์ (นิติกรจัดทำคำอุทธรณ์)",
     "group": "in_decision"
    },
    {
     "part": 1,
-    "file": "103/v27_10-3v-27-legal-director-board-approve__b1-2_01.png",
-    "thumb": "103/v27_10-3v-27-legal-director-board-approve__b1-2_01.thumb.jpg",
-    "branch": "b1-2",
-    "label": "ไม่เห็นชอบตามที่เสนอ (ส่งกลับให้ ผอ.กลุ่มงานคดีทบทวนบันทึกเสนอบอร์ด)",
+    "file": "103/v21_10-3v-21-legal-director-consider__b1-3_01.png",
+    "thumb": "103/v21_10-3v-21-legal-director-consider__b1-3_01.thumb.jpg",
+    "branch": "b1-3",
+    "label": "ส่งกลับนิติกรทบทวน (ต้องระบุเหตุผล)",
     "group": "in_decision"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:11:47.371Z"
+  "capturedAt": "2026-12-25T06:13:43.400Z"
  },
  "103.103verdict.v28": {
   "act": "103",
   "graph": "10.3 คำพิพากษา และทางอุทธรณ์",
-  "label": "10-3v-28 ธุรการ เสนอมติตามลำดับชั้น",
+  "label": "10-3v-28 ธุรการ ออกเลขส่งและเสนอ",
   "page": "10-3v-28-legal-admin-board-propose.html",
   "role": "admin_legal",
   "caseId": "DEMO-10-3v-28-legal-admin-board-propose/2569",
@@ -3829,7 +4038,45 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:11:48.499Z"
+  "capturedAt": "2026-12-25T06:13:44.470Z"
+ },
+ "103.103verdict.q7": {
+  "act": "103",
+  "graph": "10.3 คำพิพากษา และทางอุทธรณ์",
+  "label": "ธุรการผู้บริหาร รับเรื่อง เลือกผู้เสนอ",
+  "page": "exec-01-admin-receive.html",
+  "role": "exec_admin",
+  "caseId": "DEMO-VERDICT_TO_BOARD-RECEIVE/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "103/q7_exec-01-admin-receive_01.png",
+    "thumb": "103/q7_exec-01-admin-receive_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:13:45.556Z"
+ },
+ "103.103verdict.r7": {
+  "act": "103",
+  "graph": "10.3 คำพิพากษา และทางอุทธรณ์",
+  "label": "ผู้ช่วย/รอง/เลขาธิการ ผู้ใดผู้หนึ่ง เสนอเรื่อง",
+  "page": "exec-02-propose.html",
+  "role": "deputy_sg",
+  "caseId": "DEMO-VERDICT_TO_BOARD-PROPOSE/2569",
+  "shots": [
+   {
+    "part": 1,
+    "file": "103/r7_exec-02-propose_01.png",
+    "thumb": "103/r7_exec-02-propose_01.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
+   }
+  ],
+  "errors": [],
+  "capturedAt": "2026-12-25T06:13:46.628Z"
  },
  "103.103verdict.v29": {
   "act": "103",
@@ -3848,7 +4095,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:11:49.563Z"
+  "capturedAt": "2026-12-25T06:13:47.667Z"
  },
  "103.103verdict.v32": {
   "act": "103",
@@ -3856,7 +4103,7 @@ window.SHOT_MANIFEST = {
   "label": "10-3v-32 นิติกร ร่างคำอุทธรณ์",
   "page": "10-3v-32-lawyer-draft-appeal2.html",
   "role": "case_legal_officer",
-  "caseId": "DEMO-10-3v-32-lawyer-draft-appeal2/2569",
+  "caseId": "คดีปกครอง-100309/2569",
   "shots": [
    {
     "part": 1,
@@ -3867,7 +4114,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:11:50.588Z"
+  "capturedAt": "2026-12-25T06:13:48.714Z"
  },
  "103.103verdict.v33": {
   "act": "103",
@@ -3902,7 +4149,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:11:54.938Z"
+  "capturedAt": "2026-12-25T06:13:53.087Z"
  },
  "103.103verdict.v34": {
   "act": "103",
@@ -3932,12 +4179,12 @@ window.SHOT_MANIFEST = {
     "file": "103/v34_10-3v-34-legal-director-sign-appeal2__b1-2_01.png",
     "thumb": "103/v34_10-3v-34-legal-director-sign-appeal2__b1-2_01.thumb.jpg",
     "branch": "b1-2",
-    "label": "ไม่เห็นชอบตามที่เสนอ (ส่งกลับให้ ผอ.กลุ่มงานคดีทบทวน)",
+    "label": "ไม่เห็นชอบตามที่เสนอ (ส่งกลับให้นิติกรแก้ไขร่างคำอุทธรณ์)",
     "group": "in_decision"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:11:59.335Z"
+  "capturedAt": "2026-12-25T06:13:57.939Z"
  },
  "103.103verdict.v35": {
   "act": "103",
@@ -3956,7 +4203,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:12:00.460Z"
+  "capturedAt": "2026-12-25T06:13:59.138Z"
  },
  "103.103verdict.v36": {
   "act": "103",
@@ -3972,10 +4219,17 @@ window.SHOT_MANIFEST = {
     "thumb": "103/v36_10-3v-36-lawyer-send-appeal2_01.thumb.jpg",
     "branch": null,
     "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 2,
+    "file": "103/v36_10-3v-36-lawyer-send-appeal2_02.png",
+    "thumb": "103/v36_10-3v-36-lawyer-send-appeal2_02.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:12:01.527Z"
+  "capturedAt": "2026-12-25T06:14:00.661Z"
  },
  "103.103verdict.v37": {
   "act": "103",
@@ -3994,7 +4248,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:12:02.719Z"
+  "capturedAt": "2026-12-25T06:14:01.743Z"
  },
  "103.103verdict.v40": {
   "act": "103",
@@ -4010,10 +4264,17 @@ window.SHOT_MANIFEST = {
     "thumb": "103/v40_10-3v-40-lawyer-no-appeal-intake_01.thumb.jpg",
     "branch": null,
     "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 2,
+    "file": "103/v40_10-3v-40-lawyer-no-appeal-intake_02.png",
+    "thumb": "103/v40_10-3v-40-lawyer-no-appeal-intake_02.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:12:03.862Z"
+  "capturedAt": "2026-12-25T06:14:03.222Z"
  },
  "103.103verdict.v45": {
   "act": "103",
@@ -4048,7 +4309,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:12:08.383Z"
+  "capturedAt": "2026-12-25T06:14:07.783Z"
  },
  "103.103verdict.v46": {
   "act": "103",
@@ -4078,12 +4339,12 @@ window.SHOT_MANIFEST = {
     "file": "103/v46_10-3v-46-legal-director-sign3__b1-2_01.png",
     "thumb": "103/v46_10-3v-46-legal-director-sign3__b1-2_01.thumb.jpg",
     "branch": "b1-2",
-    "label": "ไม่เห็นชอบ (ส่งกลับให้ ผอ.กลุ่มงานคดีตรวจสอบใหม่)",
+    "label": "ไม่เห็นชอบ (ส่งกลับให้นิติกรแก้ไขหนังสือ)",
     "group": "in_decision"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:12:12.884Z"
+  "capturedAt": "2026-12-25T06:14:12.234Z"
  },
  "103.103verdict.v47": {
   "act": "103",
@@ -4102,7 +4363,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:12:13.897Z"
+  "capturedAt": "2026-12-25T06:14:13.281Z"
  },
  "103.103verdict.v48": {
   "act": "103",
@@ -4121,7 +4382,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:12:14.906Z"
+  "capturedAt": "2026-12-25T06:14:14.382Z"
  },
  "pages.board-report": {
   "act": "pages",
@@ -4140,7 +4401,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:31:13.932Z"
+  "capturedAt": "2026-12-25T06:14:15.375Z"
  },
  "pages.dasdbord": {
   "act": "pages",
@@ -4180,7 +4441,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:36:19.929Z"
+  "capturedAt": "2026-12-25T06:14:28.941Z"
  },
  "pages.login": {
   "act": "pages",
@@ -4206,7 +4467,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:31:18.228Z"
+  "capturedAt": "2026-12-25T06:14:34.993Z"
  },
  "pages.notices": {
   "act": "pages",
@@ -4225,7 +4486,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:34:53.398Z"
+  "capturedAt": "2026-12-25T06:14:36.531Z"
  },
  "pages.registry": {
   "act": "pages",
@@ -4248,10 +4509,17 @@ window.SHOT_MANIFEST = {
     "thumb": "pages/registry_02.thumb.jpg",
     "branch": null,
     "label": "ค่าเริ่มต้น"
+   },
+   {
+    "part": 3,
+    "file": "pages/registry_03.png",
+    "thumb": "pages/registry_03.thumb.jpg",
+    "branch": null,
+    "label": "ค่าเริ่มต้น"
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:31:20.576Z"
+  "capturedAt": "2026-12-25T06:14:38.263Z"
  },
  "pages.search-case": {
   "act": "pages",
@@ -4277,7 +4545,7 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-05T07:35:26.727Z"
+  "capturedAt": "2026-12-25T06:14:40.089Z"
  },
  "pages.verdict-form": {
   "act": "pages",
@@ -4303,6 +4571,6 @@ window.SHOT_MANIFEST = {
    }
   ],
   "errors": [],
-  "capturedAt": "2026-11-17T04:03:20.848Z"
+  "capturedAt": "2026-12-25T06:14:41.978Z"
  }
 };

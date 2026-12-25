@@ -61,9 +61,9 @@
   <div id="lanes"></div>
 </main>
 
-<script src="assets/ecmis-app.js?v=20261101_1"></script>
-<script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-<script src="assets/ecmis-10-3.js?v=20261027_causes"></script>
+<script src="assets/ecmis-app.js?v=20261225_16"></script>
+<script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+<script src="assets/ecmis-10-3.js?v=20261225_16"></script>
 <script>
   /* คู่มือไล่ทดสอบ 10.3 — อ่านขั้นตอนจาก Activity103.*_STEPS ตอนเปิดหน้า จึงตรงกับโค้ดปัจจุบันเสมอ
      ใช้ localStorage แยก (walkthrough103_*) ไม่ยุ่งกับข้อมูลระบบนอกจากเคสทดสอบที่เลือก */
@@ -79,17 +79,16 @@
   };
 
   const LANES = [
-    { key: "main", title: "1. รับคำฟ้อง → เสนอบอร์ด", steps: "STEPS", kind: "main", note: "เริ่มที่ 02 บันทึกรับเรื่อง (หมวดคดีปกครอง)" },
-    { key: "stay", title: "2. คัดค้านคำขอทุเลาคำบังคับคดี (เคสลูก -B)", steps: "STAY_STEPS", kind: "stay", note: "ประธานฯ ลงนามบนกระดาษ — ธุรการบันทึกผลที่ 3b-02" },
+    { key: "main", title: "1. รับคำฟ้อง → เสนอคณะกรรมการ ป.ป.ท.", steps: "STEPS", kind: "main", note: "เริ่มที่ 02 บันทึกรับเรื่อง (หมวดคดีปกครอง)" },
+    { key: "stay", title: "2. คัดค้านคำขอทุเลาคำบังคับคดี (สำนวนย่อย)", steps: "STAY_STEPS", kind: "stay", note: "ประธานฯ ลงนามบนกระดาษ — ธุรการบันทึกผลที่ 3b-02" },
     { key: "court", title: "3. คำสั่งศาลเรื่องทุเลา", steps: "COURT_ORDER_STEPS", kind: "stay", note: "ต่อจากสาย 2" },
-    { key: "answer", title: "4. จัดทำและส่งคำให้การ (หลังบอร์ดมีมติ)", steps: "ANSWER_STEPS", kind: "main", note: "ผู้บริหารลงนามบนกระดาษ — ธุรการบันทึกผลที่ 3-18/3-19 และ 3-22" },
+    { key: "answer", title: "4. จัดทำและส่งคำให้การ (หลังคณะกรรมการ ป.ป.ท. มีมติ)", steps: "ANSWER_STEPS", kind: "main", note: "ผู้บริหารลงนามบนกระดาษ — ธุรการบันทึกผลที่ 3-18/3-19 และ 3-22" },
     { key: "verdict", title: "5. คำพิพากษาศาลปกครองชั้นต้น", steps: "VERDICT_STEPS", kind: "verdict", note: "แพ้คดี → นิติกรเลือกควร/ไม่ควรอุทธรณ์ที่ 10-3v-04" },
     { key: "appealReply", title: "6. ทำคำแก้อุทธรณ์ (ชนะ ผู้ฟ้องอุทธรณ์)", steps: "APPEAL_STEPS", kind: "verdict", note: "10-3v-06 เลือก ชนะคดี (ผู้ฟ้องยื่นอุทธรณ์)" },
-    { key: "consider", title: "7. พิจารณาอุทธรณ์ (แพ้คดี)", steps: "APPEAL_CONSIDER_STEPS", kind: "verdict", note: "10-3v-06 เลือก แพ้คดี → ตรงไป 10-3v-18" },
-    { key: "draft", title: "8. ร่างคำอุทธรณ์ (เห็นควรอุทธรณ์)", steps: "APPEAL_DRAFT_STEPS", kind: "verdict", note: "ต่อจาก v20 เมื่อเลือก เห็นควรอุทธรณ์" },
-    { key: "board", title: "9. เสนอบอร์ด (เห็นควรไม่อุทธรณ์)", steps: "APPEAL_BOARD_STEPS", kind: "verdict", note: "ต่อจาก v20 เมื่อเลือก เห็นควรไม่อุทธรณ์" },
-    { key: "boardYes", title: "10. บอร์ดให้อุทธรณ์", steps: "BOARD_APPROVED_APPEAL_STEPS", kind: "verdict", note: "มติบอร์ด: อุทธรณ์" },
-    { key: "boardNo", title: "11. บอร์ดไม่อุทธรณ์", steps: "BOARD_NO_APPEAL_STEPS", kind: "verdict", note: "มติบอร์ด: ไม่อุทธรณ์" },
+    { key: "consider", title: "7. พิจารณาอุทธรณ์ (แพ้คดี)", steps: "APPEAL_CONSIDER_STEPS", kind: "verdict", note: "10-3v-06 เลือก แพ้คดี → 10-3v-19 นิติกรทำความเห็น" },
+    { key: "board", title: "8. เสนอคณะกรรมการ ป.ป.ท. (เห็นควรไม่อุทธรณ์)", steps: "APPEAL_BOARD_STEPS", kind: "verdict", note: "ต่อจาก 10-3v-21 ผอ.กองพิจารณา" },
+    { key: "boardYes", title: "9. คณะกรรมการ ป.ป.ท. ให้อุทธรณ์", steps: "BOARD_APPROVED_APPEAL_STEPS", kind: "verdict", note: "มติคณะกรรมการ ป.ป.ท.: อุทธรณ์" },
+    { key: "boardNo", title: "10. คณะกรรมการ ป.ป.ท. ไม่อุทธรณ์", steps: "BOARD_NO_APPEAL_STEPS", kind: "verdict", note: "มติคณะกรรมการ ป.ป.ท.: ไม่อุทธรณ์" },
   ];
 
   const roleName = (id) => {
@@ -201,6 +200,6 @@
   render();
 </script>
     <!-- ไมค์ข้างป้ายช่องข้อความยาว + select ค้นหาได้ (หน้านี้ไม่ได้โหลด ecmis-shell.js) -->
-    <script src="assets/ecmis-input-enhance.js?v=20261027_2"></script>
+    <script src="assets/ecmis-input-enhance.js?v=20261225_16"></script>
 </body>
 </html>

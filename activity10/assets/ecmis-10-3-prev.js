@@ -36,20 +36,20 @@
   const SECTIONS = {
     review: function (c) {
       return card(
-        "ผลตรวจคำฟ้องและบันทึกเสนอบอร์ด",
+        "ผลตรวจคำฟ้องและบันทึกเสนอคณะกรรมการ ป.ป.ท.",
         box("บันทึกสรุปความเห็น (นิติกร)", c.l3OpinionText, "read-box-textarea") +
           '<div class="form-grid-2">' +
           box("ความเห็นเพิ่มเติมของ ผอ.กลุ่มงานคดี", c.l3GroupApproveNotes, "read-box-textarea") +
           box("ความเห็นเพิ่มเติมของ ผอ.กองกฎหมาย", c.l3DirectorSignNotes, "read-box-textarea") +
           "</div>" +
-          slot("บันทึกเสนอบอร์ดฉบับลงนามจริง", "pv_boardMemoSigned") +
+          slot("บันทึกเสนอคณะกรรมการ ป.ป.ท. ฉบับลงนามจริง", "pv_boardMemoSigned") +
           (c.l3BoardMemo ? '<div class="l3-split--doc"><div id="pv_boardMemo"></div></div>' : ""),
       );
     },
     dispatch: function (c) {
       const propose = c.l3ProposeTo ? (c.l3ProposeToLabel || "") + " — " + ECMIS103.signerLabel(c.l3ProposeTo) : "";
       return card(
-        "ออกเลขส่งและเสนอบอร์ด",
+        "ออกเลขส่งและเสนอคณะกรรมการ ป.ป.ท.",
         '<div class="form-grid-2">' +
           box("เลขที่หนังสือส่งภายใน", c.l3InternalDocNo, "font-monospace") +
           box("วันที่ออกเลขส่ง", c.l3InternalDocDate) +
@@ -114,18 +114,24 @@
           "</div>",
       );
     },
-    /* 2026-11-03 sheet D 3.4/3.5 — เลขหนังสือที่ธุรการออก + ผลตรวจของเลขาธิการ */
+    /* เลขที่ธุรการออก + การลงนามผ่านธุรการผู้บริหาร (ecmis-10-3-sign.js) · เลขหนังสือส่งออกมีเฉพาะสำนวนเดิม */
     stayNumbers: function (c) {
+      const no = function (n, d) { return [n, thaiDate(d)].filter(Boolean).join(" ลงวันที่ "); };
       return card(
-        "เลขหนังสือที่ธุรการออก",
+        "เลขที่บันทึกข้อความ",
         '<div class="form-grid-2">' +
-          box("หนังสือขอให้ดำเนินการแก้ต่างคดีปกครอง (ส่งออก)", [c.l3bExternalDocNo, thaiDate(c.l3bExternalDocDate)].filter(Boolean).join(" ลงวันที่ "), "font-monospace") +
-          box("บันทึกเสนอร่างคำคัดค้านคำขอทุเลา (ภายใน)", [c.l3bInternalDocNo, thaiDate(c.l3bInternalDocDate)].filter(Boolean).join(" ลงวันที่ "), "font-monospace") +
+          box("บันทึกเสนอร่างคำคัดค้านคำขอทุเลา", no(c.l3bInternalDocNo, c.l3bInternalDocDate), "font-monospace") +
+          (c.l3bExternalDocNo ? box("หนังสือขอให้ดำเนินการแก้ต่างคดีปกครอง", no(c.l3bExternalDocNo, c.l3bExternalDocDate), "font-monospace") : "") +
           "</div>",
       );
     },
-    staySecgen: function (c) {
-      return card("ผลการตรวจของเลขาธิการ ป.ป.ท.", box("เลขาธิการ", reviewLine(c.l3StaySecgenReview), "read-box-textarea"));
+    staySign: function (c) {
+      const t = (c.l3SignTracks || {}).statement;
+      if (!t) return c.l3StaySecgenReview ? card("ผลการตรวจของเลขาธิการ ป.ป.ท.", box("เลขาธิการ", reviewLine(c.l3StaySecgenReview), "read-box-textarea")) : "";
+      return card(
+        "การลงนามคำชี้แจงคัดค้าน",
+        '<div class="form-grid-2">' + box("ผู้ลงนาม", t.signerName) + box("เลขรับของธุรการผู้บริหาร", [t.receiveNo, thaiDate(t.receiveDate)].filter(Boolean).join(" วันที่ ")) + "</div>",
+      );
     },
     /* 2026-11-03 sheet D 4.1-4.4 — คำสั่งศาลเรื่องทุเลา + ร่างคำอุทธรณ์ + ผลตรวจ */
     stayCourtOrder: function (c) {
@@ -224,8 +230,8 @@
       if (document.getElementById("pv_boardMemo") && global.ECMIS103Docs) {
         const sigs = parent.l3Signatures || {};
         ECMIS103Docs.createViewer("pv_boardMemo", {
-          title: "บันทึกเสนอเข้าบอร์ดเพื่อมีมติ",
-          fileName: "บันทึกเสนอเข้าบอร์ดเพื่อมีมติ " + (parent.blackCaseNo || ""),
+          title: "บันทึกเสนอคณะกรรมการ ป.ป.ท. เพื่อมีมติ",
+          fileName: "บันทึกเสนอคณะกรรมการ ป.ป.ท. เพื่อมีมติ " + (parent.blackCaseNo || ""),
         }).render(ECMIS103Docs.boardMemoFromCase(parent, { groupSig: sigs.LAW0093, directorSig: sigs.LAW0094 }));
       }
     }
@@ -319,9 +325,9 @@
       const k = global.Activity10 ? global.Activity10.getCases().find(function (x) { return x.id === childId; }) : null;
       if (!k) return "";
       return card(
-        "คดีเดิม · คำชี้แจงคัดค้านคำขอทุเลา (เคสลูก -B)",
+        "คดีเดิม · คำชี้แจงคัดค้านคำขอทุเลา (สำนวนย่อย)",
         '<div class="form-grid-2">' +
-          box("เคสลูก", k.id, "font-monospace") +
+          box("สำนวนย่อย", k.id, "font-monospace") +
           box("สถานะ", k.status) +
           box("ส่งต่อศาล", k.l3StayDispatchMethod ? (k.l3StayDispatchMethod === "hand" ? "ส่งด้วยตนเอง " + thaiDate(k.l3StayHandDeliveryDate) : "ไปรษณีย์ " + thaiDate(k.l3StayDispatchDate)) : "") +
           box("คำสั่งศาลเรื่องทุเลา", k.statusCode === "L3B2_APPEAL_FILED" ? "ศาลให้ทุเลา — ส่งคำอุทธรณ์แล้ว" : k.statusCode === "L3B2_CLOSED" ? "ศาลยกคำขอ" : k.l3CourtStayResult === "GRANTED" ? "ศาลให้ทุเลา — อยู่ระหว่างจัดทำคำอุทธรณ์" : "") +
@@ -367,7 +373,7 @@
     const memo = document.getElementById("pv_boardMemo");
     if (memo && global.ECMIS103Docs) {
       const sigs = p.l3Signatures || {};
-      ECMIS103Docs.createViewer("pv_boardMemo", { title: "บันทึกเสนอเข้าบอร์ดเพื่อมีมติ", fileName: "บันทึกเสนอเข้าบอร์ดเพื่อมีมติ " + (p.blackCaseNo || "") })
+      ECMIS103Docs.createViewer("pv_boardMemo", { title: "บันทึกเสนอคณะกรรมการ ป.ป.ท. เพื่อมีมติ", fileName: "บันทึกเสนอคณะกรรมการ ป.ป.ท. เพื่อมีมติ " + (p.blackCaseNo || "") })
         .render(ECMIS103Docs.boardMemoFromCase(p, { groupSig: sigs.LAW0093, directorSig: sigs.LAW0094 }));
     } else if (memo) {
       memo.parentNode.remove();
@@ -389,8 +395,8 @@
     if (document.getElementById("pv_boardMemo") && global.ECMIS103Docs) {
       const sigs = caseObj.l3Signatures || {};
       ECMIS103Docs.createViewer("pv_boardMemo", {
-        title: "บันทึกเสนอเข้าบอร์ดเพื่อมีมติ",
-        fileName: "บันทึกเสนอเข้าบอร์ดเพื่อมีมติ " + (caseObj.blackCaseNo || ""),
+        title: "บันทึกเสนอคณะกรรมการ ป.ป.ท. เพื่อมีมติ",
+        fileName: "บันทึกเสนอคณะกรรมการ ป.ป.ท. เพื่อมีมติ " + (caseObj.blackCaseNo || ""),
       }).render(ECMIS103Docs.boardMemoFromCase(caseObj, { groupSig: sigs.LAW0093, directorSig: sigs.LAW0094 }));
     }
   }

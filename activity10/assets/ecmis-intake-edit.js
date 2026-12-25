@@ -344,7 +344,7 @@
     const hint = document.createElement("div");
     hint.className = "text-danger";
     hint.style.cssText = "font-size:0.85em;margin-top:4px";
-    hint.textContent = "ธุรการยังไม่ได้ระบุชื่อเรื่อง — กรุณากรอกชื่อเรื่องกล่าวหาแล้วกดบันทึก ก่อนเสนอความเห็น";
+    hint.textContent = "ธุรการยังไม่ได้ระบุชื่อเรื่อง — กรุณากรอกชื่อเรื่องกล่าวหาและบันทึกก่อนเสนอความเห็น";
     ctl.insertAdjacentElement("afterend", hint);
     ctl.addEventListener("input", () => {
       if (ctl.value.trim()) {
@@ -366,7 +366,7 @@
       ctl.scrollIntoView({ block: "center" });
       ctl.focus();
     }
-    warn("กรุณากรอกชื่อเรื่องกล่าวหา แล้วกดบันทึก ก่อนเสนอความเห็น");
+    warn("กรุณากรอกชื่อเรื่องกล่าวหา และบันทึกก่อนเสนอความเห็น");
     return false;
   }
 

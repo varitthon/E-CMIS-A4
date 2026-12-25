@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
-      ธุรการกองกฎหมาย ออกเลขส่งเสนอผู้บริหาร | E-CMIS กิจกรรมที่ 10.2
+      ธุรการกองกฎหมาย ออกเลขส่งเสนอผู้บริหาร | E-CMIS
     </title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,12 +25,12 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-2.css?v=20260903_1" />
+    <link rel="stylesheet" href="assets/ecmis-10-2.css?v=20261225_memo" />
 
     <style>
       h1,
@@ -310,6 +310,7 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -433,7 +434,7 @@
           </div>
 
           <!-- บันทึกข้อความ (Part 1) — อ่านอย่างเดียว สำเนาการ render เดียวกับ 10-2-08 -->
-          <div class="form-card">
+          <div class="form-card" data-pf-closed>
             <div class="form-card-header">
               <span
                 ><i class="fa-solid fa-file-lines text-primary me-2"></i
@@ -441,18 +442,6 @@
                 เสนอเลขาธิการ</span
               >
               <div class="d-flex gap-2">
-                <button
-                  type="button"
-                  class="btn btn-secondary"
-                  style="height: 30px; padding: 0 12px; font-size: 0.82em"
-                  onclick="toggleMemoDoc()"
-                >
-                  <i
-                    class="fa-solid fa-chevron-down me-1"
-                    id="memoDocToggleIcon"
-                  ></i
-                  ><span id="memoDocToggleText">แสดงเอกสาร</span>
-                </button>
                 <button
                   type="button"
                   class="btn btn-secondary"
@@ -465,7 +454,7 @@
                 </button>
               </div>
             </div>
-            <div class="form-card-body" id="memoDocWrap" style="display: none">
+            <div class="form-card-body" id="memoDocWrap">
               <div class="l2-doc" id="memoDoc"></div>
             </div>
           </div>
@@ -522,9 +511,9 @@
                     <input
                       type="text"
                       class="form-control font-monospace fw-bold text-primary"
-                      id="in_dispatchNo"
-                      placeholder="เช่น 2569/0452"
-                      style="border-radius: 0 6px 6px 0" data-doc-no="{BE}/" data-doc-no-date="in_dispatchDate" />
+                      data-doc-file="send" data-doc-file-folder="แฟ้มทะเบียนส่ง (ลับ) กกม. ทะเบียนส่ง" data-doc-file-name="บันทึกข้อความ รายงานผลการพิจารณากลั่นกรองการเปิดเผยข้อมูลข่าวสาร" data-doc-file-to-text="เลขาธิการคณะกรรมการ ป.ป.ท." id="in_dispatchNo"
+                      placeholder="เช่น ปป 0002/0452"
+                      style="border-radius: 0 6px 6px 0" data-doc-no="ปป 0002/" data-doc-no-date="in_dispatchDate" />
                   </div>
                 </div>
                 <div class="form-group">
@@ -546,13 +535,10 @@
                   class="form-control"
                   style="font-weight: 600; color: #1e3a8a; background: var(--bg-body)"
                 >
-                  นายสุรพงษ์ วัฒนา (รองเลขาธิการ ป.ป.ท. ผู้ดูแลกองกฎหมาย
-                  ปฏิบัติราชการแทนเลขาธิการ)
+                  นางสาวอรทัย มั่นคง (เจ้าหน้าที่ธุรการผู้บริหาร)
                 </div>
                 <div class="l2-optional" style="margin-top: 6px">
-                  ตามค่าเริ่มต้นระบบส่งเสนอรองเลขาธิการฯ ก่อนเสมอ
-                  หลังรองเลขาธิการฯ ให้ความเห็นแล้วจะส่งต่อเสนอเลขาธิการฯ
-                  โดยอัตโนมัติ เว้นแต่รองเลขาธิการฯ เลือกข้ามที่หน้าของตนเอง
+                  ธุรการผู้บริหารรับเรื่องแล้วเสนอรองเลขาธิการ ป.ป.ท. และเลขาธิการ ป.ป.ท. ตามลำดับ
                 </div>
               </div>
 
@@ -565,7 +551,7 @@
                       class="btn-mic"
                       id="btnMicDispatch"
                       onclick="toggleSpeechToText('in_dispatchNotes', this)"
-                      title="คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)"
+                      title="บันทึกข้อความด้วยเสียง"
                     >
                       <i class="fa-solid fa-microphone"></i>
                     </button>
@@ -589,8 +575,7 @@
                 class="btn btn-primary"
                 onclick="submitDispatch()"
               >
-                <i class="fa-solid fa-paper-plane me-1"></i>บันทึก และ
-                ส่งเสนอผู้บริหาร
+                <i class="fa-solid fa-paper-plane me-1"></i>บันทึกและส่งเสนอผู้บริหาร
               </button>
             </div>
           </div>
@@ -600,15 +585,14 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-2.js?v=20261022_docno"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-2.js?v=20261022_docno"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-th-datepicker.js?v=20261225_16"></script>
+    <script src="assets/ecmis-doc-file.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-2.js?v=20261225_memo"></script>
 
     <script>
       const STEP_CODE = "L2-DISPATCH";
@@ -627,9 +611,7 @@
       /* คำร้องที่รอขั้นตอนนี้ = คำร้องที่ค้าง statusCode ของขั้นก่อนหน้า */
       function loadCase() {
         const id = new URLSearchParams(window.location.search).get("id");
-        const idx = Activity102.STEPS.findIndex((s) => s.code === STEP_CODE);
-        const prev = Activity102.STEPS[idx - 1];
-        currentCase = Activity102.getCase(id, prev ? prev.statusCode : null);
+        currentCase = Activity102.getCase(id, Activity102.waitCodeOf(STEP_CODE));
 
         if (!currentCase) {
           document.getElementById("noCaseNotice").classList.remove("d-none");
@@ -655,17 +637,6 @@
       function renderMemo() {
         document.getElementById("memoDoc").innerHTML =
           ECMIS102.renderMemoDocument(currentCase);
-      }
-
-      function toggleMemoDoc() {
-        const wrap = document.getElementById("memoDocWrap");
-        const icon = document.getElementById("memoDocToggleIcon");
-        const text = document.getElementById("memoDocToggleText");
-        const showing = wrap.style.display !== "none";
-        wrap.style.display = showing ? "none" : "block";
-        icon.classList.toggle("fa-chevron-down", showing);
-        icon.classList.toggle("fa-chevron-up", !showing);
-        text.textContent = showing ? "แสดงเอกสาร" : "ซ่อนเอกสาร";
       }
 
       function populate() {
@@ -713,7 +684,7 @@
           return;
         }
         const targetLabel =
-          "นายสุรพงษ์ วัฒนา (รองเลขาธิการ ป.ป.ท. ผู้ดูแลกองกฎหมาย ปฏิบัติราชการแทนเลขาธิการ)";
+          "นางสาวอรทัย มั่นคง (เจ้าหน้าที่ธุรการผู้บริหาร)";
         const notes = document.getElementById("in_dispatchNotes").value.trim();
         const nextStatusCode = "L2_PENDING_DEPUTY_SG_OPINION";
         const nextStatus =
@@ -722,7 +693,7 @@
 
         Swal.fire({
           icon: "question",
-          title: "ยืนยันการออกเลขส่งและเสนอผู้บริหาร?",
+          title: "ยืนยันการออกเลขส่งและเสนอผู้บริหาร",
           html:
             '<div class="emd-summary">' +
             "<p><strong>เลขที่หนังสือส่ง:</strong> " +
@@ -731,9 +702,7 @@
             "<p><strong>ส่งเสนอต่อไปยัง:</strong> " +
             targetLabel +
             "</p>" +
-            "<p><strong>ขั้นตอนต่อไป:</strong> " +
-            nextStatus +
-            "</p></div>",
+            "<p><strong>ขั้นตอนต่อไป:</strong> ธุรการผู้บริหารรับเรื่อง</p></div>",
           showCancelButton: true,
           confirmButtonText: "ยืนยันออกเลขส่ง",
           cancelButtonText: "ยกเลิก",
@@ -744,6 +713,8 @@
 
           Activity102.advance(currentCase.id, STEP_CODE, {
             l2DispatchNo: dispatchNo,
+            l2InternalDocNo: dispatchNo,
+            l2InternalDocDate: ECMIS102.formatThaiDate(dispatchDate),
             l2DispatchDate: dispatchDate,
             l2DispatchTarget: targetLabel,
             l2DispatchNotes: notes,
@@ -760,11 +731,11 @@
               '<div class="emd-summary"><p><strong>เลขที่หนังสือส่ง:</strong> ' +
               dispatchNo +
               "</p>" +
-              "<p>ส่งเสนอผู้บริหาร (" +
+              "<p>ส่งเรื่องให้ (" +
               targetLabel +
               ") เรียบร้อยแล้ว</p></div>",
             confirmButtonColor: "#1e3a8a",
-            confirmButtonText: "กลับหน้าคิวงาน",
+            confirmButtonText: "กลับหน้ารายการงาน",
           }).then(ECMIS102.goInbox);
         });
       }
@@ -791,6 +762,6 @@
           dropdown.classList.remove("show");
       });
     </script>
-    <script src="assets/ecmis-doc-no.js?v=20261022_1"></script>
+    <script src="assets/ecmis-doc-no.js?v=20261225_16"></script>
   </body>
 </html>

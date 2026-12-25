@@ -3,17 +3,17 @@
 <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>ธุรการกองกฎหมาย รับผลคำวินิจฉัยชี้ขาดของอัยการสูงสุด (อสส.) | E-CMIS กิจกรรมที่ 10</title>
+ <title>ธุรการกองกฎหมาย รับคำสั่งหรือคำวินิจฉัยของอัยการ | E-CMIS</title>
  <link rel="icon" type="image/png" href="pacc_logo.png">
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
- <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2">
+ <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16">
 <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3">
  <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
- <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+ <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
  <link rel="stylesheet" href="assets/ecmis-modal.css?v=20260904_1">
 
  <style>
@@ -152,7 +152,8 @@
  .verdict-outcome-hint.pending { border-color: #fde68a; background: rgba(217,119,6,0.08); color: #92400e; }
 
  </style>
-</head>
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
+  </head>
 <body>
 
 
@@ -163,7 +164,7 @@
  <div class="topbar-left">
  <button class="btn-toggle-menu" onclick="toggleSidebar()" title="ซ่อน/แสดงเมนู"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
  <div class="breadcrumb">
- <span><i class="fa-solid fa-house" aria-hidden="true"></i> หน้าแรก</span> / <span>งานกฎหมายในทางคดี</span> / <span style="color:var(--text-title); font-weight:600;">ธุรการรับผลคำวินิจฉัยชี้ขาด อสส.</span>
+ <span><i class="fa-solid fa-house" aria-hidden="true"></i> หน้าแรก</span> / <span>งานกฎหมายในทางคดี</span> / <span style="color:var(--text-title); font-weight:600;">ธุรการกองกฎหมาย รับคำสั่งหรือคำวินิจฉัยของอัยการ</span>
  </div>
  </div>
  
@@ -213,7 +214,7 @@
  </div>
  <div class="step-item">
  <div class="step-circle">2</div>
- <div class="step-label">2. ผอ.กอง ตรวจสอบ และ สั่งการ</div>
+ <div class="step-label">2. ผอ.กอง ตรวจสอบและสั่งการ</div>
  </div>
  <div class="step-item">
  <div class="step-circle">3</div>
@@ -221,7 +222,7 @@
  </div>
  <div class="step-item">
  <div class="step-circle">4</div>
- <div class="step-label">4. นิติกรบันทึกผล และ แจ้งกองบริหารคดี</div>
+ <div class="step-label">4. นิติกรบันทึกผลและแจ้งกองบริหารคดี</div>
  </div>
  </div>
  </div>
@@ -251,7 +252,7 @@
  </div>
  <div>
  <span style="font-size: 0.82em; color: #64748b; font-weight: 600; display: block; margin-bottom: 2px;">เลขที่หนังสือส่งความเห็นแย้ง (ถึง อสส.):</span>
- <span class="font-monospace" style="font-weight: 700; color: #166534; font-size: 1.05em;" id="f_externalDispatchNo">ที่ ปปท 0014/1150</span>
+ <span class="font-monospace" style="font-weight: 700; color: #166534; font-size: 1.05em;" id="f_externalDispatchNo">ที่ ปป 0002/1150</span>
  </div>
  </div>
  </div>
@@ -309,27 +310,39 @@
  <!-- Card 2: OAG Verdict Intake Form (Admin Action) -->
  <div class="form-card" style="border: 2px solid #1e3a8a;">
  <div class="form-card-header" style="background: rgba(30,58,138,0.05);">
- <span><i class="fa-solid fa-gavel text-primary me-2"></i>บันทึกรับหนังสือคำวินิจฉัยชี้ขาดของอัยการสูงสุด (อสส.) เข้าระบบ</span>
+ <span><i class="fa-solid fa-gavel text-primary me-2"></i>ออกเลขรับและรับคำสั่งหรือคำวินิจฉัยของอัยการ</span>
  <span class="badge" style="background:#1e3a8a; color:#fff;" id="badgeStepRole">
  <i class="fa-solid fa-user-pen me-1"></i>ธุรการกองกฎหมาย
  </span>
  </div>
  <div class="form-card-body">
- 
+
+ <div class="form-group">
+ <label for="in_oagOrderType"><span>ประเภทเรื่อง <span style="color:#dc2626;">*</span></span></label>
+ <select id="in_oagOrderType" class="form-control" style="font-weight:600;" onchange="onOrderTypeChange()">
+ <option value="">เลือกประเภทเรื่อง</option>
+ <option value="VERDICT">คำวินิจฉัยชี้ขาด</option>
+ <option value="ADDITIONAL_INQUIRY">คำสั่งไต่สวนเพิ่มเติม</option>
+ </select>
+ </div>
   <div class="form-grid-2">
    <div class="form-group">
- <label>
- <span>เลขที่หนังสือคำวินิจฉัยของ อสส. <span style="color:#dc2626;">*</span></span>
+ <label for="in_oagVerdictNo">
+ <span>เลขที่หนังสือของอัยการ <span style="color:#dc2626;">*</span></span>
  </label>
- <input type="text" id="in_oagVerdictNo" class="form-control font-monospace" value="อส 0001/6789" placeholder="เช่น อส 0001/6789" style="font-weight:700; color:#1e3a8a;">
+ <input type="text" id="in_oagVerdictNo" class="form-control font-monospace" placeholder="เช่น อส 0001/6789" style="font-weight:700; color:#1e3a8a;">
  </div>
    <div class="form-group">
- <label>วันที่ลงในหนังสือ อสส. <span style="color:#dc2626;">*</span></label>
+ <label>วันที่ในหนังสือของอัยการ <span style="color:#dc2626;">*</span></label>
  <input type="date" id="in_oagVerdictDate" class="form-control font-monospace" style="font-weight:600;">
  </div>
  </div>
  <div class="form-grid-2">
-   <div class="form-group span-2">
+   <div class="form-group">
+ <label for="in_oagReceiveNo"><span>เลขรับของกองกฎหมาย <span style="color:#dc2626;">*</span></span></label>
+ <input type="text" id="in_oagReceiveNo" class="form-control font-monospace" placeholder="เช่น 2569/0031" data-doc-no="{BE}/" data-doc-no-kind="receive" data-doc-no-date="in_oagVerdictReceiveDate" data-doc-file="receive" style="font-weight:700; color:#1e3a8a;">
+ </div>
+   <div class="form-group">
  <label>วันที่กองกฎหมายลงรับเรื่อง <span style="color:#dc2626;">*</span></label>
  <input type="date" id="in_oagVerdictReceiveDate" class="form-control font-monospace" style="font-weight:600;">
  </div>
@@ -342,7 +355,7 @@
       ไม่มีข้อใดหมายถึง "อสส. ชี้ขาดให้ฟ้อง" ซึ่งเป็นผลเมื่อความเห็นแย้งของ ป.ป.ท. สำเร็จ
       ผล ฟ้อง/ยุติ (oagVerdictDecision) อนุมานจากตัวเลือกผ่าน OAG_VERDICT_OUTCOME
       หน้า 20/21/22 ใช้ค่านี้ตัดสินการแสดงผล -->
- <div class="form-group">
+ <div class="form-group" id="div_verdictCase">
  <label>
  <span>กรณีคำวินิจฉัยชี้ขาดของอัยการสูงสุด (อสส.) <span style="color:#dc2626;">*</span></span>
  </label>
@@ -377,19 +390,19 @@
  <!-- Verdict Summary Textarea with Speech-to-Text -->
  <div class="form-group">
  <label>
- <span>สรุปสาระสำคัญคำวินิจฉัยชี้ขาดของ อสส.
- <button type="button" class="btn-mic" id="btnMicSummary" onclick="toggleSpeechToText('in_oagVerdictSummary', this)" title="คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)">
+ <span><span id="lbl_oagSummary">สรุปสาระสำคัญคำวินิจฉัยชี้ขาด</span>
+ <button type="button" class="btn-mic" id="btnMicSummary" onclick="toggleSpeechToText('in_oagVerdictSummary', this)" title="บันทึกข้อความด้วยเสียง">
  <i class="fa-solid fa-microphone"></i>
  </button>
  </span>
  </label>
- <textarea id="in_oagVerdictSummary" class="form-control" rows="4" placeholder="ระบุสรุปสาระสำคัญและเหตุผลในคำวินิจฉัยชี้ขาดของอัยการสูงสุด...">อัยการสูงสุดได้พิจารณาข้อเท็จจริง พยานหลักฐาน และเหตุผลในหนังสือความเห็นแย้งของคณะกรรมการ ป.ป.ท. แล้ว มีคำวินิจฉัยชี้ขาดให้ "ฟ้องคดี" นายพิชัย เทคโนโลยี ผู้ถูกกล่าวหา ในความผิดฐานเป็นเจ้าพนักงานปฏิบัติหรือละเว้นการปฏิบัติหน้าที่โดยมิชอบ ตามประมวลกฎหมายอาญา มาตรา 157 และ พ.ร.บ.ว่าด้วยความผิดเกี่ยวกับการเสนอราคาต่อหน่วยงานของรัฐ พ.ศ. 2542 ตามความเห็นแย้งของคณะกรรมการ ป.ป.ท.</textarea>
+ <textarea id="in_oagVerdictSummary" class="form-control" rows="4" placeholder="ระบุสาระสำคัญตามหนังสือของอัยการ"></textarea>
  </div>
 
  <!-- File Upload & Preview -->
   <div class="form-grid-2">
    <div class="form-group">
- <label>แนบไฟล์หนังสือคำวินิจฉัยชี้ขาดฉบับเต็มของ อสส. (PDF, Word, Excel) <span style="color:#dc2626;">*</span></label>
+ <label>แนบไฟล์หนังสือของอัยการ (PDF, Word, Excel) <span style="color:#dc2626;">*</span></label>
  <div style="display:flex; align-items:center; gap:8px;">
  <input type="file" id="in_oagVerdictFile" class="form-control" style="padding:5px 10px;" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" onchange="toggleRemoveBtn('in_oagVerdictFile','btn_removeOagVerdictFile')">
  <button type="button" id="btn_removeOagVerdictFile" class="btn btn-secondary" style="display:none; padding:5px 10px;" onclick="removeSelectedFile('in_oagVerdictFile','btn_removeOagVerdictFile')" title="ลบไฟล์ที่แนบ">
@@ -415,12 +428,12 @@
  <div class="form-group">
  <label>
  <span>หมายเหตุธุรการ / ข้อสังเกตในการรับเรื่อง
- <button type="button" class="btn-mic" id="btnMicNotes" onclick="toggleSpeechToText('in_adminVerdictNotes', this)" title="คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)">
+ <button type="button" class="btn-mic" id="btnMicNotes" onclick="toggleSpeechToText('in_adminVerdictNotes', this)" title="บันทึกข้อความด้วยเสียง">
  <i class="fa-solid fa-microphone"></i>
  </button>
  </span>
  </label>
- <textarea id="in_adminVerdictNotes" class="form-control" rows="2" placeholder="ระบุหมายเหตุเพิ่มเติม (ถ้ามี)...">รับหนังสือคำวินิจฉัยชี้ขาดจากสำนักงานอัยการสูงสุดเรียบร้อยแล้ว เสนอ ผอ.กองกฎหมาย เพื่อโปรดตรวจสอบและสั่งการตามขั้นตอนต่อไป</textarea>
+ <textarea id="in_adminVerdictNotes" class="form-control" rows="2" placeholder="ระบุหมายเหตุเพิ่มเติม (ถ้ามี)...">-</textarea>
  </div>
 
  </div>
@@ -439,12 +452,19 @@
 
  <!-- Scripts -->
  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
- <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
- <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-export.js?v=20261002_1"></script>
-    <script src="assets/ecmis-10-1-extras.js?v=20261018_1"></script>
+ <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+ <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-th-datepicker.js?v=20261225_16"></script>
+    <script src="assets/ecmis-doc-file.js?v=20261225_16"></script>
+    <script src="assets/ecmis-doc-no.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-1-steps.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-file-preview.js?v=20261225_16"></script>
+    <script src="assets/ecmis-original-doc.js?v=20261225_16"></script>
+    <script src="assets/ecmis-export.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-1-extras.js?v=20261225_16"></script>
 
  <script>
  let currentCase = null;
@@ -458,7 +478,7 @@
  initUserProfile();
  setDefaultDates();
  loadCaseData();
- renderVerdictOutcomeHint(false);
+ document.getElementById('div_verdictCase').style.display = 'none';
  });
 
  function toggleRemoveBtn(inputId, btnId) {
@@ -546,7 +566,7 @@
 
  setElText('f_centralSarabanNo', currentCase.centralSarabanNo || '2569/5102');
  setElText('f_lawReceiveNo', currentCase.lawReceiveNo || '0028/2569');
- setElText('f_externalDispatchNo', currentCase.externalDispatchNo || 'ที่ ปปท 0014/1150');
+ setElText('f_externalDispatchNo', currentCase.externalDispatchNo || 'ที่ ปป 0002/1150');
  setElText('f_title', currentCase.title || '-');
  setElText('f_accusedPosition', currentCase.accusedPosition || '-');
  setElText('f_caseNo', currentCase.id || '-');
@@ -554,16 +574,33 @@
  setElText('f_prosecutorCaseTypeName', currentCase.prosecutorCaseTypeName || '1. อัยการมีความเห็นสั่งไม่ฟ้อง');
  setElText('f_level', currentCase.prosecutorLevelName || 'ศาลชั้นต้น');
  setElText('f_accused', currentCase.accused || 'นายพิชัย เทคโนโลยี (อดีตผู้อำนวยการสำนักสารสนเทศ)');
- setElText('f_officer', currentCase.officer || 'นายณัฐพล บัวทุม (นิติกรชำนาญการพิเศษ)');
+ setElText('f_officer', Activity10.caseOwnerOf(currentCase) || '-');
 
  const dispatchText = currentCase.dispatchMethod === 'postal_ems'
  ? `ส่งทางไปรษณีย์ EMS (หมายเลข ${currentCase.emsTrackingNo || 'ED887711223TH'})`
  : `ส่งให้อัยการสูงสุดด้วยตนเอง (เลขรับ ${currentCase.oagReceiveDocNo || 'อส 0001/4588'})`;
  setElText('f_dispatchProof', dispatchText);
 
- if (currentCase.docNo) {
- document.getElementById('in_oagVerdictNo').value = currentCase.docNo;
  }
+
+ /* เลือกประเภทเรื่อง: คำสั่งไต่สวนเพิ่มเติมยังไม่มีผลชี้ขาด จึงไม่ต้องระบุกรณีคำวินิจฉัย */
+ function isInquiryOrder() {
+ return document.getElementById('in_oagOrderType').value === 'ADDITIONAL_INQUIRY';
+ }
+
+ function onOrderTypeChange() {
+ const isInquiry = isInquiryOrder();
+ const summary = document.getElementById('in_oagVerdictSummary');
+ document.getElementById('div_verdictCase').style.display = isInquiry ? 'none' : '';
+ document.getElementById('lbl_oagSummary').textContent = isInquiry ? 'รายละเอียดที่อัยการให้ไต่สวนเพิ่มเติม' : 'สรุปสาระสำคัญคำวินิจฉัยชี้ขาด';
+ document.getElementById('in_adminVerdictNotes').value = '-';
+ ECMISSteps101.render(isInquiry ? 'inquiry' : 'verdict', 1);
+ if (!isInquiry) {
+ renderVerdictOutcomeHint(true);
+ return;
+ }
+ summary.value = 'อัยการพิจารณาสำนวนแล้ว เห็นว่ายังมีข้อเท็จจริงที่ต้องไต่สวนเพิ่มเติม ให้สอบปากคำพยานที่เกี่ยวข้องและรวบรวมเอกสารหลักฐานเพิ่มเติม แล้วส่งเอกสารไต่สวนเพิ่มเติมให้อัยการสูงสุดพิจารณา';
+ document.getElementById('lblVerdictFileName').textContent = 'หนังสือคำสั่งไต่สวนเพิ่มเติม.pdf';
  }
 
  /* "อื่นๆ" ในกรณีคำวินิจฉัยชี้ขาด — ใช้ pattern เดียวกับหน้า 02 */
@@ -655,13 +692,13 @@
  const isProsecute = selectedDecision === 'PROSECUTE';
  Swal.fire({
  icon: 'info',
- title: 'เปิดดูหนังสือคำวินิจฉัยชี้ขาดของ อสส.',
+ title: isInquiryOrder() ? 'หนังสือคำสั่งไต่สวนเพิ่มเติม' : 'หนังสือคำวินิจฉัยชี้ขาด',
  html: `
  <div class="emd-summary">
- <p><strong>เลขที่หนังสือ อสส.:</strong> ${document.getElementById('in_oagVerdictNo').value}</p>
+ <p><strong>เลขที่หนังสือของอัยการ:</strong> ${document.getElementById('in_oagVerdictNo').value}</p>
  <p><strong>วันที่ในหนังสือ:</strong> ${(window.Activity10 && Activity10.formatDisplayDate ? Activity10.formatDisplayDate(document.getElementById('in_oagVerdictDate').value) : document.getElementById('in_oagVerdictDate').value)}</p>
- <p><strong>ผลคำวินิจฉัย:</strong> <span class="${isProsecute ? 'emd-strong-ok' : 'emd-strong-bad'}">${isProsecute ? 'ชี้ขาดให้ฟ้องคดี' : 'ชี้ขาดไม่ฟ้อง/ยุติคดี'}</span></p>
- <p><strong>สถานะไฟล์:</strong> เอกสารมีลายมือชื่ออัยการสูงสุดสมบูรณ์ (พร้อมเสนอ ผอ.กอง ตรวจสอบ)</p>
+ <p><strong>ผลการพิจารณา:</strong> ${isInquiryOrder() ? 'คำสั่งไต่สวนเพิ่มเติม' : isProsecute ? 'ชี้ขาดให้ฟ้องคดี' : 'ชี้ขาดไม่ฟ้อง/ยุติคดี'}</p>
+ <p><strong>สถานะไฟล์:</strong> ลงนามแล้ว</p>
  </div>
  `,
  confirmButtonColor: '#1e3a8a',
@@ -678,18 +715,22 @@
  const summary = document.getElementById('in_oagVerdictSummary').value.trim();
  const notes = document.getElementById('in_adminVerdictNotes').value.trim();
 
- if (!verdictNo) {
- Swal.fire({
- icon: 'warning',
- title: 'กรุณากรอกเลขที่หนังสือ อสส.',
- text: 'กรุณากรอกเลขที่หนังสือคำวินิจฉัยชี้ขาดที่ได้รับจากสำนักงานอัยการสูงสุด',
- confirmButtonColor: '#1e3a8a'
- });
+ const receiveNo = document.getElementById('in_oagReceiveNo').value.trim();
+ const orderType = document.getElementById('in_oagOrderType').value;
+ const isInquiry = isInquiryOrder();
+ const missing = [
+ [orderType, 'ประเภทเรื่อง', 'in_oagOrderType'], [verdictNo, 'เลขที่หนังสือของอัยการ', 'in_oagVerdictNo'],
+ [verdictDate, 'วันที่ในหนังสือของอัยการ', 'in_oagVerdictDate'], [receiveNo, 'เลขรับของกองกฎหมาย', 'in_oagReceiveNo'],
+ [receiveDate, 'วันที่กองกฎหมายลงรับเรื่อง', 'in_oagVerdictReceiveDate'], [summary, 'สาระสำคัญตามหนังสือของอัยการ', 'in_oagVerdictSummary']
+ ].find((f) => !f[0]);
+ if (missing) {
+ Swal.fire({ icon: 'warning', title: 'ข้อมูลไม่ครบถ้วน', text: 'กรุณาระบุ' + missing[1], confirmButtonColor: '#1e3a8a' })
+ .then(() => document.getElementById(missing[2]).focus());
  return;
  }
 
  const vCaseSel = document.getElementById('in_oagVerdictCaseType');
- if (vCaseSel && vCaseSel.value === '9') {
+ if (!isInquiry && vCaseSel && vCaseSel.value === '9') {
  const vOther = document.getElementById('in_oagVerdictOtherText');
  if (!vOther || !vOther.value.trim()) {
  Swal.fire({
@@ -715,8 +756,8 @@
  }
 
  /* กันไว้อีกชั้น: หน้า 20/21/22 ตัดสินการแสดงผลจากค่านี้ ปล่อยว่างไปไม่ได้ */
- selectedDecision = resolveVerdictDecision();
- if (!selectedDecision) {
+ selectedDecision = isInquiry ? '' : resolveVerdictDecision();
+ if (!isInquiry && !selectedDecision) {
  Swal.fire({
  icon: 'warning',
  title: 'ยังไม่ได้ระบุผลต่อการดำเนินคดี',
@@ -726,18 +767,19 @@
  return;
  }
 
- const decisionText = selectedDecision === 'PROSECUTE'
+ const decisionText = isInquiry ? 'คำสั่งไต่สวนเพิ่มเติม' : selectedDecision === 'PROSECUTE'
  ? '<span style="color:#16a34a; font-weight:700;">อสส. ชี้ขาดให้ฟ้องคดี (เห็นพ้องตาม ป.ป.ท.)</span>'
  : '<span style="color:#dc2626; font-weight:700;">อสส. ชี้ขาดไม่ฟ้อง/ยุติคดี (ตามคำสั่งอัยการเดิม)</span>';
 
  Swal.fire({
  icon: 'question',
- title: 'ยืนยันการรับผลคำวินิจฉัยชี้ขาด อสส.?',
+ title: 'ยืนยันการรับคำสั่งหรือคำวินิจฉัย',
  html: `
  <div class="emd-summary">
- <p><strong>เลขที่หนังสือ อสส.:</strong> ${verdictNo}</p>
- <p><strong>ผลคำวินิจฉัยชี้ขาด:</strong> ${decisionText}</p>
- <p><strong>ขั้นตอนต่อไป:</strong> ส่งต่อ ผอ.กองกฎหมาย ตรวจสอบและสั่งการ</p>
+ <p><strong>เลขที่หนังสือของอัยการ:</strong> ${verdictNo}</p>
+ <p><strong>เลขรับของกองกฎหมาย:</strong> ${receiveNo}</p>
+ <p><strong>ผลการพิจารณา:</strong> ${decisionText}</p>
+ <p><strong>ขั้นตอนต่อไป:</strong> ผอ.กองกฎหมาย มอบหมาย ผอ.กลุ่มงานความเห็นแย้ง</p>
  </div>
  `,
  showCancelButton: true,
@@ -754,11 +796,13 @@
  : (caseTypeSel ? caseTypeSel.options[caseTypeSel.selectedIndex].text : '');
 
  const payload = {
+ oagOrderType: orderType,
+ oagReceiveNo: receiveNo,
  oagVerdictNo: verdictNo,
  oagVerdictDate: verdictDate,
  oagVerdictReceiveDate: receiveDate,
- oagVerdictCaseTypeNo: caseTypeSel ? caseTypeSel.value : '',
- oagVerdictCaseTypeName: caseTypeName,
+ oagVerdictCaseTypeNo: isInquiry ? '' : caseTypeSel ? caseTypeSel.value : '',
+ oagVerdictCaseTypeName: isInquiry ? '' : caseTypeName,
  oagVerdictDecision: selectedDecision,
  /* บรรยายตามตัวเลือกที่เลือกจริง เพราะตัวเลือกครอบคลุมอุทธรณ์/ฎีกา/ถอนฟ้อง
     ไม่ใช่แค่ ฟ้อง/ไม่ฟ้อง หน้า 20/21/22 นำข้อความนี้ไปแสดง */
@@ -768,12 +812,13 @@
  adminVerdictNotes: notes
  };
 
+ ECMISDocFile.commit('in_oagReceiveNo', currentCase.id);
  Activity10.submitLegalAdminOAGVerdictIntake(currentCase.id, payload);
 
  Swal.fire({
  icon: 'success',
- title: 'รับผลคำวินิจฉัยชี้ขาด อสส. สำเร็จ!',
- text: 'ส่งสำนวนพร้อมคำวินิจฉัยชี้ขาดให้ ผอ.กองกฎหมาย ตรวจสอบเรียบร้อยแล้ว',
+ title: 'รับคำสั่งหรือคำวินิจฉัยเรียบร้อยแล้ว',
+ text: 'ส่ง ผอ.กองกฎหมาย มอบหมาย ผอ.กลุ่มงานความเห็นแย้ง',
  timer: 1800,
  showConfirmButton: false
  }).then(() => {
@@ -787,13 +832,13 @@
  function startRecordingUI(btnEl) {
  if (!btnEl) return;
  btnEl.classList.add('recording');
- btnEl.title = 'กำลังฟังเสียง... (คลิกอีกครั้งเพื่อหยุด)';
+ btnEl.title = 'กำลังรับเสียง เลือกอีกครั้งเพื่อหยุด';
  }
 
  function stopRecordingUI(btnEl) {
  if (!btnEl) return;
  btnEl.classList.remove('recording');
- btnEl.title = 'คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)';
+ btnEl.title = 'บันทึกข้อความด้วยเสียง';
  isRecording = false;
  }
 
@@ -814,8 +859,8 @@
  if (!SpeechRecognition) {
  Swal.fire({
  icon: 'info',
- title: 'พิมพ์ด้วยเสียง',
- text: 'เบราว์เซอร์นี้ยังไม่รองรับ Web Speech API โดยตรง กรุณาใช้งานผ่าน Google Chrome หรือ Microsoft Edge',
+ title: 'บันทึกข้อความด้วยเสียง',
+ text: 'เบราว์เซอร์นี้ไม่รองรับการบันทึกข้อความด้วยเสียง กรุณาใช้งานผ่าน Google Chrome หรือ Microsoft Edge',
  confirmButtonColor: '#1e3a8a'
  });
  return;
@@ -841,7 +886,7 @@
  });
  toast.fire({
  icon: 'info',
- title: 'กำลังฟังเสียงภาษาไทย... กรุณาพูดข้อความ'
+ title: 'กำลังรับเสียงภาษาไทย กรุณาพูดข้อความ'
  });
  };
 

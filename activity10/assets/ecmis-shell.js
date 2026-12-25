@@ -20,7 +20,7 @@
     const self = document.currentScript && document.currentScript.src;
     if (!self || global.ECMIS_DEMO) return;
     const s = document.createElement('script');
-    s.src = self.replace(/ecmis-shell\.js[^/]*$/, 'ecmis-demo-case.js?v=20261014_1');
+    s.src = self.replace(/ecmis-shell\.js[^/]*$/, 'ecmis-demo-case.js?v=20261225_16');
     document.head.appendChild(s);
   })();
 
@@ -29,7 +29,7 @@
     const self = document.currentScript && document.currentScript.src;
     if (!self || global.ECMISInputEnhance) return;
     const s = document.createElement('script');
-    s.src = self.replace(/ecmis-shell\.js[^/]*$/, 'ecmis-input-enhance.js?v=20261027_2');
+    s.src = self.replace(/ecmis-shell\.js[^/]*$/, 'ecmis-input-enhance.js?v=20261225_16');
     document.head.appendChild(s);
   })();
 
@@ -50,42 +50,56 @@
 
   const NOTIF_BY_ROLE = {
     admin_legal: [
-      { title: 'ผลมติจากผู้บริหารลงนามแล้ว', text: 'สำนวน 0038/2568 ผู้บริหารลงนามแล้ว รอธุรการส่งหนังสือถึงอัยการสูงสุด', icon: 'fa-circle-exclamation', urgent: true },
+      { title: 'รอรับคำสั่งหรือคำวินิจฉัย', text: 'สำนวน คดี-100010/2569 มีคำวินิจฉัยชี้ขาดของอัยการสูงสุด รอออกเลขรับ', icon: 'fa-circle-exclamation', urgent: true },
       { title: 'คำขอเปิดเผยข้อมูลข่าวสาร', text: 'คำร้อง 100101/2569 เข้าสู่ระบบแล้ว ส่งกอง/สำนักที่รับผิดชอบ', icon: 'fa-envelope', urgent: false },
       { title: 'คดีปกครอง', text: 'คดีปกครอง 100207/2569 รอส่งพนักงานอัยการดำเนินคดีแทน', icon: 'fa-scale-balanced', urgent: false }
     ],
     legal_officer: [
       { title: 'เตือนกรอบเวลาเร่งด่วน (เหลือ 2 วัน)', text: 'สำนวน คดี-100001/2569 ครบกำหนดยกร่างความเห็น', icon: 'fa-circle-exclamation', urgent: true },
-      { title: 'ได้รับมอบหมายสำนวนใหม่', text: 'สำนวน คดี-100003/2569 รอนิติกรจัดทำความเห็นแย้ง', icon: 'fa-clipboard-list', urgent: false },
+      { title: 'ได้รับมอบหมายสำนวนใหม่', text: 'สำนวน คดี-100017/2569 รอร่างหนังสือไต่สวนเพิ่มเติม', icon: 'fa-clipboard-list', urgent: false },
       { title: 'คำขอเปิดเผยข้อมูลข่าวสาร', text: 'คำร้อง 100103/2569 รอนิติกรทำความเห็นเสนอ', icon: 'fa-envelope', urgent: false }
     ],
     dir_legal: [
       { title: 'มอบหมายสำนวนคดีใหม่', text: 'สำนวน คดี-100003/2569 รอมอบหมายกลุ่มงาน', icon: 'fa-circle-exclamation', urgent: true },
       { title: 'ตรวจพิจารณาความเห็น', text: 'สำนวน คดี-100004/2569 รอ ผอ.กอง ตรวจพิจารณาและสั่งการ', icon: 'fa-clipboard-list', urgent: false },
-      { title: 'คดีปกครอง', text: 'คดีปกครอง-100205/2569 เสนอ ผอ.กองกฎหมาย ตรวจ', icon: 'fa-landmark', urgent: false }
+      { title: 'คดีปกครอง', text: 'คดีปกครอง-100098/2569 รอ ผอ.กองกฎหมาย พิจารณาลงนาม', icon: 'fa-landmark', urgent: false }
     ],
     group_director: [
       { title: 'มอบหมายนิติกร', text: 'สำนวน คดี-100002/2569 รอ ผอ.กลุ่มงาน มอบหมายนิติกร', icon: 'fa-circle-exclamation', urgent: true },
-      { title: 'ตรวจร่างความเห็นนิติกร', text: 'สำนวน คดี-100004/2569 เสนอ ผอ.กลุ่ม ตรวจร่างความเห็น', icon: 'fa-clipboard-list', urgent: false },
-      { title: 'คดีปกครอง', text: 'คดีปกครอง-100204/2569 เสนอ ผอ.กลุ่ม ตรวจร่างคำให้การ', icon: 'fa-landmark', urgent: false }
+      { title: 'ตรวจร่างหนังสือไต่สวนเพิ่มเติม', text: 'สำนวน คดี-100018/2569 รอ ผอ.กลุ่มงาน ตรวจร่างหนังสือ', icon: 'fa-clipboard-list', urgent: false },
+      { title: 'คำขอเปิดเผยข้อมูลข่าวสาร', text: 'คำร้อง-100030/2569 รอ ผอ.กลุ่มงาน พิจารณา', icon: 'fa-envelope', urgent: false }
+    ],
+    original_officer: [
+      { title: 'รอไต่สวนเพิ่มเติม', text: 'สำนวน คดี-100021/2569 มีคำสั่งไต่สวนเพิ่มเติม', icon: 'fa-circle-exclamation', urgent: true },
+      { title: 'รอเก็บเข้าสำนวน', text: 'สำนวน คดี-100022/2569 มีคำวินิจฉัยชี้ขาดแล้ว', icon: 'fa-box-archive', urgent: false }
+    ],
+    case_bureau_admin: [
+      { title: 'รอรับเรื่อง', text: 'สำนวน คดี-100022/2569 กองกฎหมายแจ้งผลคำวินิจฉัยชี้ขาด', icon: 'fa-inbox', urgent: false }
+    ],
+    exec_admin: [
+      { title: 'เรื่องรอรับและเลือกผู้เสนอ', text: 'คดีปกครอง-100402/2569 กองกฎหมายเสนอเรื่องมาแล้ว รอเลือกผู้เสนอ', icon: 'fa-circle-exclamation', urgent: true },
+      { title: 'คำขอเปิดเผยข้อมูลข่าวสาร', text: 'คำร้อง-100062/2569 รอรับเรื่องเสนอคณะกรรมการ ป.ป.ท.', icon: 'fa-envelope', urgent: false }
+    ],
+    assist_sg: [
+      { title: 'เรื่องรอเสนอ', text: 'เรื่องที่ธุรการผู้บริหารเลือกให้เสนอแสดงในรายการงาน', icon: 'fa-clipboard-list', urgent: false }
+    ],
+    unit_admin: [
+      { title: 'รอส่งหนังสือแจ้งผู้ยื่นคำขอ', text: 'คำร้อง-100019/2569 พิจารณาเสร็จสิ้นแล้ว', icon: 'fa-envelope', urgent: true }
     ],
     deputy_sg: [
-      { title: 'รอลงนามความเห็นแย้ง', text: 'สำนวน คดี-100006/2569 เสนอผู้บริหารลงนาม', icon: 'fa-circle-exclamation', urgent: true },
-      { title: 'คำขอเปิดเผยข้อมูล', text: 'คำร้อง-100105/2569 เสนอผู้บริหารเห็นชอบมติ', icon: 'fa-envelope', urgent: false },
-      { title: 'คดีปกครอง', text: 'คดีปกครอง-100206/2569 เสนอผู้บริหารลงนามคำให้การ', icon: 'fa-landmark', urgent: false }
+      { title: 'เรื่องรอเสนอ', text: 'เรื่องที่ธุรการผู้บริหารเลือกให้เสนอแสดงในรายการงาน', icon: 'fa-clipboard-list', urgent: false }
     ],
     sub_secretariat: [
-      { title: 'รอจัดทำรายงานความเห็นเสนอคณะอนุกรรมการฯ', text: 'คำร้อง-100301/2569 ได้รับมอบหมายจาก ผอ.กลุ่มงานความเห็นแย้ง', icon: 'fa-circle-exclamation', urgent: true },
-      { title: 'รอบรรจุวาระและนัดหมายประชุม', text: 'คำร้อง-100302/2569 ผ่านการตรวจความครบถ้วนแล้ว', icon: 'fa-calendar-days', urgent: false },
-      { title: 'รอจัดทำผลมติคณะอนุกรรมการฯ', text: 'คำร้อง-100303/2569 คณะอนุกรรมการมีมติแล้ว', icon: 'fa-clipboard-list', urgent: false }
+      { title: 'รอร่างหนังสือแจ้งผล', text: 'คำร้อง-100013/2569 มีมติแล้ว รอร่างหนังสือแจ้งผล', icon: 'fa-circle-exclamation', urgent: true },
+      { title: 'รอจัดทำบันทึกเสนอคณะกรรมการ ป.ป.ท.', text: 'คำร้อง-100029/2569 รอจัดทำบันทึกเสนอ', icon: 'fa-calendar-days', urgent: false },
+      { title: 'รอดำเนินการตามมติ', text: 'คำร้อง-100063/2569 คณะกรรมการ ป.ป.ท. มีมติแล้ว', icon: 'fa-clipboard-list', urgent: false }
     ],
     subcommittee_screen: [
       { title: 'รอพิจารณาตามระเบียบวาระ', text: 'มีเรื่องเข้าวาระการประชุมกลั่นกรองการเปิดเผยข้อมูลข่าวสาร 3 เรื่อง', icon: 'fa-circle-exclamation', urgent: true },
       { title: 'เอกสารประกอบการประชุม', text: 'ฝ่ายเลขานุการฯ จัดส่งเอกสารประกอบการประชุมแล้ว', icon: 'fa-paperclip', urgent: false }
     ],
     secgen: [
-      { title: 'รอเห็นชอบและลงนามมติคณะอนุกรรมการฯ', text: 'คำร้อง-100303/2569 รองเลขาธิการ ป.ป.ท. ให้ความเห็นแล้ว', icon: 'fa-circle-exclamation', urgent: true },
-      { title: 'รอมอบหมายเรื่องใหม่', text: 'มีคำขอเปิดเผยข้อมูลข่าวสารรอมอบหมาย', icon: 'fa-envelope', urgent: false }
+      { title: 'เรื่องรอเสนอ', text: 'เรื่องที่ธุรการผู้บริหารเลือกให้เสนอแสดงในรายการงาน', icon: 'fa-clipboard-list', urgent: false }
     ],
     _default: [
       { title: 'รายการงานใหม่', text: 'มีงานกฎหมายในทางคดีเข้าระบบ', icon: 'fa-clipboard-list', urgent: false }
@@ -325,7 +339,7 @@
     if (e) e.preventDefault();
     Swal.fire({
       title: 'ออกจากระบบ?',
-      text: 'คุณต้องการออกจากระบบ E-CMIS หรือไม่',
+      text: 'ท่านต้องการออกจากระบบ E-CMIS หรือไม่',
       icon: 'question',
       showCancelButton: true,
       confirmButtonText: 'ออกจากระบบ',
@@ -434,8 +448,8 @@
       box.style.cssText = 'margin-top:10px;padding:8px 10px;border:1px dashed #94a3b8;border-radius:8px;font-size:0.85em';
       box.innerHTML = '<label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin:0;font-weight:600">'
         + '<input type="checkbox" id="act7SwitchInput" style="width:auto;margin:0" />'
-        + '<span>จำลองผลมติคณะกรรมการ ป.ป.ท. (bypass)</span></label>'
-        + '<div style="margin-top:4px;color:#64748b;font-size:0.9em">เปิด = ธุรการบันทึกผลพิจารณาของคณะกรรมการ ป.ป.ท.แทน ได้ในระบบนี้</div>';
+        + '<span>บันทึกผลมติคณะกรรมการ ป.ป.ท.</span></label>'
+        + '<div style="margin-top:4px;color:#64748b;font-size:0.9em">เปิด = ธุรการบันทึกผลพิจารณาของคณะกรรมการ ป.ป.ท. แทน ได้ในระบบนี้</div>';
       const note = body.querySelector('.profile-note');
       body.insertBefore(box, note || null);
       box.querySelector('input').addEventListener('change', function (e) {
@@ -451,10 +465,11 @@
      สลับบทบาทจากเมนูโปรไฟล์ (คลิกชื่อผู้ใช้ ไม่ต้องออกจากระบบ) — ชุดบทบาทเดียวกับ ROLE_GROUPS ใน login.html
      (แก้กลุ่มบทบาทที่นั่นแล้วต้องแก้ที่นี่คู่กัน) เปลี่ยนแล้วไปหน้ารายการงานของบทบาทใหม่ */
   const SWITCHER_GROUPS = [
-    { label: 'กิจกรรมที่ 10.1', ids: ['case_bureau_investigator', 'admin_legal', 'dir_legal', 'group_director', 'legal_officer'] },
-    { label: '10.2 — คำขอเปิดเผยข้อมูลข่าวสาร', ids: ['sub_secretariat', 'subcommittee_screen', 'deputy_sg', 'secgen'] },
-    { label: '10.2 — อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล', ids: ['case_bureau_admin', 'district_admin', 'case_bureau_director', 'appeal_subcommittee_secretariat', 'appeal_ruling_subcommittee', 'original_officer', 'case_tracking_secretary'] },
-    { label: '10.3 — คดีปกครอง', ids: ['case_group_director', 'case_legal_officer'] }
+    { label: 'ความเห็นพนักงานอัยการ (คดีอาญา)', ids: ['case_bureau_investigator', 'admin_legal', 'dir_legal', 'group_director', 'legal_officer', 'original_officer', 'case_bureau_admin'] },
+    { label: 'คำขอเปิดเผยข้อมูลข่าวสาร', ids: ['sub_secretariat', 'subcommittee_screen', 'unit_admin'] },
+    { label: 'ผู้บริหารและธุรการผู้บริหาร', ids: ['exec_admin', 'assist_sg', 'deputy_sg', 'secgen'] },
+    { label: 'อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล', ids: ['case_bureau_admin', 'district_admin', 'case_bureau_director', 'appeal_subcommittee_secretariat', 'appeal_ruling_subcommittee', 'original_officer', 'case_tracking_secretary'] },
+    { label: 'คดีปกครอง', ids: ['case_group_director', 'case_legal_officer'] }
   ];
   const ROLE_LEGACY_IDS = {
     'Kanda.R': 'admin_legal', 'Napas.S': 'dir_legal', 'Arnon.C': 'group_director',

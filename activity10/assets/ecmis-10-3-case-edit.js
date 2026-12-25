@@ -13,7 +13,7 @@
     "ศาลปกครองนครราชสีมา", "ศาลปกครองขอนแก่น", "ศาลปกครองพิษณุโลก", "ศาลปกครองระยอง",
     "ศาลปกครองนครศรีธรรมราช", "ศาลปกครองอุดรธานี", "ศาลปกครองอุบลราชธานี",
     "ศาลปกครองเพชรบุรี", "ศาลปกครองนครสวรรค์", "ศาลปกครองสุพรรณบุรี",
-    "ศาลปกครองภูเก็ต", "ศาลปกครองยะลา", "อื่นๆ",
+    "ศาลปกครองภูเก็ต", "ศาลปกครองยะลา",
   ];
   var SUMMONS_OPTIONS = ["คำสั่งเรียกให้ทำคำให้การ", "คำสั่งเรียกให้ทำคำชี้แจง"];
   var ORDERED_TO_OPTIONS = [
@@ -131,7 +131,7 @@
         input("ce_caseStatusOther", st.caseStatusOther, "text", 'placeholder="ระบุ (กรณีเลือกอื่นๆ)" style="margin-top:6px"')) +
       field("หมายเหตุ", textarea("ce_courtRemark", c.courtRemark, 2), false, true)
     );
-    var docs = section("เอกสาร (ดูอย่างเดียว)",
+    var docs = section("เอกสาร (แสดงข้อมูลเท่านั้น)",
       readOnlyBlock("เอกสารแนบ", fileRows(c.attachmentFileNames)) +
       (c.l3HasStayObjectionSummons
         ? readOnlyBlock("หมายศาลแจ้งให้ทำคำคัดค้านคำขอทุเลา", fileRows(c.stayObjectionFileNames))
@@ -140,7 +140,7 @@
     );
     return (
       '<div class="ce-hint" role="note"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>' +
-      "<span><b>แก้ไขได้:</b> ช่องในส่วน การรับเรื่อง และ ข้อมูลคดี แก้ไขได้ทันที เมื่อแก้ไขแล้วกด <b>บันทึก</b> ด้านล่าง</span></div>" +
+      "<span><b>แก้ไขได้:</b> ข้อมูลในส่วนการรับเรื่องและข้อมูลคดีสามารถแก้ไขได้ เมื่อแก้ไขแล้วให้เลือก <b>บันทึก</b> ด้านล่าง</span></div>" +
       intake + detail + docs +
       '<div class="ce-actions" id="ceActions" hidden>' +
       '<span class="ce-actions-note"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> มีการแก้ไขที่ยังไม่บันทึก</span>' +

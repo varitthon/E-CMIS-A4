@@ -39,12 +39,12 @@
     const how = !pacc ? "" : kase.paccSourceId === pacc.id ? "" : ' <span class="vr-sub">(จับคู่อัตโนมัติจากเลขสำนวน)</span>';
     const text = pacc
       ? "<strong>" + esc(pacc.id) + "</strong> · " + esc(pacc.accused || "-") + " · " + esc(pacc.title || "") + how
-      : '<span style="color:#b45309">ยังไม่ได้ผูกสำนวนเดิม — ข้อมูลสำนวน/มติ/ต้นสังกัดในการส่งออกจะว่าง</span>';
+      : '<span style="color:#b45309">ยังไม่ได้เชื่อมโยงสำนวนเดิม ข้อมูลสำนวน มติ และต้นสังกัดจะไม่ปรากฏในไฟล์ส่งออก</span>';
     return (
       '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:.88em">' +
       '<span><i class="fa-solid fa-link" style="color:#1e3a8a"></i> สำนวนเดิม: ' + text + "</span>" +
       (editable ? '<button type="button" class="btn btn-outline" style="height:30px;padding:4px 12px" data-vr-act="link">' +
-        '<i class="fa-solid fa-pen"></i>' + (pacc ? "เปลี่ยนสำนวนเดิม" : "ผูกสำนวนเดิม") + "</button>" : "") +
+        '<i class="fa-solid fa-pen"></i>' + (pacc ? "เปลี่ยนสำนวนเดิม" : "เชื่อมโยงสำนวนเดิม") + "</button>" : "") +
       "</div>"
     );
   }
@@ -52,7 +52,7 @@
   /* เลือกสำนวน ป.ป.ท. เดิม (หมวด 10.1) → บันทึกแบบเดียวกับหน้า 02 (paccSourceId / paccCaseNo / paccFiles) */
   function openLinkDialog(kase, level) {
     const db = (A().getPaccIntakeDatabase() || []).filter((p) => (p.category || "10.1") === "10.1");
-    const options = { "": "— ไม่ผูกสำนวนเดิม —" };
+    const options = { "": "— ไม่เชื่อมโยงสำนวนเดิม —" };
     db.forEach((p) => {
       options[p.id] = F().esc(p.id + " · " + (p.accused || "-") + " · " + String(p.title || "").slice(0, 60));
     });
@@ -68,7 +68,7 @@
     };
     if (!global.Swal) return;
     global.Swal.fire({
-      title: "ผูกสำนวนเดิม (สำนวน ป.ป.ท.)",
+      title: "เชื่อมโยงสำนวนเดิม (สำนวน ป.ป.ท.)",
       input: "select",
       inputOptions: options,
       inputValue: current ? current.id : "",
@@ -125,7 +125,7 @@
       linkInfoHtml(kase, editable) +
       F().latestVerdictHtml(kase) +
       '<div style="margin-top:6px">' + chips + "</div>" +
-      (editable ? "" : '<div class="vr-sub" style="margin-top:10px"><i class="fa-solid fa-eye"></i> ดูได้อย่างเดียว — ผู้บันทึกได้คือธุรการกองกฎหมาย นิติกร และนักสืบ</div>') +
+      (editable ? "" : '<div class="vr-sub" style="margin-top:10px"><i class="fa-solid fa-eye"></i> แสดงข้อมูลเท่านั้น ผู้มีสิทธิ์บันทึก ได้แก่ ธุรการกองกฎหมาย นิติกร และนักสืบ</div>') +
       "</div></div>"
     );
   }
@@ -237,7 +237,7 @@
     const q = params();
     const kase = q.id ? A().findCaseById(q.id) : null;
     if (!kase || !A().isCase101(kase)) {
-      return message(host, 'ไม่พบสำนวน 10.1 ที่ระบุ — เลือกสำนวนจาก <a href="' + BACK + '">ฐานข้อมูลคำพิพากษา</a>');
+      return message(host, 'ไม่พบสำนวนคดีอาญาที่ระบุ — เลือกสำนวนจาก <a href="' + BACK + '">ฐานข้อมูลคำพิพากษา</a>');
     }
     const level = R().levelName(q.level) ? q.level : defaultLevel(kase);
     const editable = F().canEdit();
@@ -280,7 +280,7 @@
       active: q.person,
       editable: editable,
       showStatus: true,
-      emptyHint: "ยังไม่มีรายชื่อผู้ถูกกล่าวหา — กดเพิ่มบุคคล หรือผูกสำนวนเดิม",
+      emptyHint: "ยังไม่มีรายชื่อผู้ถูกกล่าวหา กรุณาเพิ่มบุคคลหรือเชื่อมโยงสำนวนเดิม",
       canRemove: () => true,
       onAdd: (taken) => addPersons(kase, level, taken),
       onRemove: (p) => removePerson(kase, level, p),

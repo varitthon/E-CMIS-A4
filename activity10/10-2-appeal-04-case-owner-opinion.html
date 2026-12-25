@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
-      นิติกรเจ้าของสำนวน แจ้งผู้อุทธรณ์และทำความเห็น | E-CMIS กิจกรรมที่ 10.2
+      ผู้รับผิดชอบสำนวน แจ้งผู้อุทธรณ์และทำความเห็น | E-CMIS
     </title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,12 +25,12 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-2.css?v=20260904_1" />
+    <link rel="stylesheet" href="assets/ecmis-10-2.css?v=20261225_memo" />
 
     <style>
       h1, h2, h3, h4, h5, h6, .brand, .topbar { font-family: 'Prompt', sans-serif; }
@@ -74,6 +74,9 @@
       .badge { padding: 4px 10px; border-radius: 12px; font-size: 0.8em; font-weight: 600; display: inline-block; white-space: nowrap; }
       .d-none { display: none !important; }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -83,7 +86,7 @@
           <button class="btn-toggle-menu" onclick="toggleSidebar()" title="ซ่อน/แสดงเมนู"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
           <div class="breadcrumb">
             <span><i class="fa-solid fa-house" aria-hidden="true"></i> หน้าแรก</span> / <span>คำขอเปิดเผยข้อมูลข่าวสาร</span> /
-            <span style="color: var(--text-title); font-weight: 600">นิติกรเจ้าของสำนวน แจ้งผู้อุทธรณ์และทำความเห็น</span>
+            <span style="color: var(--text-title); font-weight: 600">ผู้รับผิดชอบสำนวน แจ้งผู้อุทธรณ์และทำความเห็น</span>
           </div>
         </div>
 
@@ -122,15 +125,15 @@
       <div class="content">
         <div id="statusBadges" style="display: flex; gap: 6px; margin-bottom: 14px"></div>
         <div class="stepper-card">
-          <div class="stepper-row-label"><i class="fa-solid fa-gavel"></i> Flow อุทธรณ์ (ขั้นตอนหลัก)</div>
+          <div class="stepper-row-label"><i class="fa-solid fa-gavel"></i> กระบวนงานอุทธรณ์ (ขั้นตอนหลัก)</div>
           <div class="stepper" id="stepperAppeal"></div>
           <button type="button" class="btn btn-secondary" id="stepperAccordionToggle" onclick="ECMIS102.toggleStepperAccordion()" style="margin-top: 14px; height: 32px; font-size: 0.85em">
-            <i class="fa-solid fa-chevron-down me-1" id="stepperAccordionIcon"></i>แสดงขั้นตอนก่อนยื่นอุทธรณ์ (สายเดิมที่ปิดสำนวนแล้ว)
+            <i class="fa-solid fa-chevron-down me-1" id="stepperAccordionIcon"></i>แสดงขั้นตอนก่อนยื่นอุทธรณ์
           </button>
           <div id="stepperAccordionBody" class="d-none" style="margin-top: 14px">
-            <div class="stepper-row-label"><i class="fa-solid fa-paper-plane"></i> ส่งเสนอคณะกรรมการ ป.ป.ท.</div>
+            <div class="stepper-row-label"><i class="fa-solid fa-paper-plane"></i> รับและพิจารณาคำขอ</div>
             <div class="stepper" id="stepperPart1"></div>
-            <div class="stepper-row-label"><i class="fa-solid fa-gavel"></i> หลังบอร์ดมีมติ (ก่อนยื่นอุทธรณ์)</div>
+            <div class="stepper-row-label"><i class="fa-solid fa-gavel"></i> เสนอผู้บริหารและแจ้งผล (ก่อนยื่นอุทธรณ์)</div>
             <div class="stepper" id="stepperPart2"></div>
           </div>
         </div>
@@ -139,8 +142,8 @@
           <i class="fa-solid fa-triangle-exclamation"></i>
           <div>
             <strong>ยังไม่มีคำร้องในขั้นตอนนี้</strong><br />
-            คำร้องจะมาถึงขั้นตอนนี้หลังธุรการกองบริหารคดีรับเรื่องและเลือกนิติกรเจ้าของเรื่องที่หน้า
-            <a href="10-2-appeal-01-legal-admin-intake.html">ธุรการกองบริหารคดี รับเรื่อง+เลือกนิติกร</a>
+            คำร้องจะมาถึงขั้นตอนนี้หลังธุรการกองบริหารคดีออกเลขรับและรับอุทธรณ์ที่หน้า
+            <a href="10-2-appeal-01-legal-admin-intake.html">รับอุทธรณ์</a>
           </div>
         </div>
 
@@ -191,15 +194,15 @@
                 <div class="read-box" id="f_resolutionScreening">-</div>
               </div>
               <div class="form-group">
-                <label>มติร่างเสนอบอร์ด (ก่อนเสนอบอร์ด)</label>
+                <label>มติร่างเสนอคณะกรรมการ ป.ป.ท.</label>
                 <div class="read-box" id="f_resolutionBoardDraft">-</div>
               </div>
               <div class="form-group">
-                <label>มติที่บอร์ดตอบกลับ (ใช้ปิดสำนวนเดิม)</label>
+                <label>มติที่คณะกรรมการ ป.ป.ท. ตอบกลับ (ใช้ปิดสำนวนเดิม)</label>
                 <div class="read-box" id="f_resolutionBoardReply">-</div>
               </div>
               <div class="form-group" id="otherBoardResolutionsGroup" style="border-top: 1px dashed var(--border-color); padding-top: 16px">
-                <label>มติบอร์ด ครั้งอื่นบนสำนวนเดียวกัน <span class="l2-optional">(ข้อมูลอ้างอิง)</span></label>
+                <label>มติคณะกรรมการ ป.ป.ท. ครั้งอื่นบนสำนวนเดียวกัน <span class="l2-optional">(ข้อมูลอ้างอิง)</span></label>
                 <div id="f_otherBoardResolutions"></div>
               </div>
               <div class="form-group" style="border-top: 1px dashed var(--border-color); padding-top: 16px">
@@ -237,16 +240,16 @@
                 <div class="read-box" id="f_receiveNotes">-</div>
               </div>
               <div class="form-group">
-                <label>นิติกรเจ้าของเรื่อง</label>
+                <label>ผู้รับผิดชอบสำนวน</label>
                 <div class="read-box" id="f_officer">-</div>
               </div>
               <div class="form-grid-2">
                 <div class="form-group">
-                  <label>กำหนดวันแจ้งผู้อุทธรณ์ (ภายใน 3 วันนับจากวันลงรับ)</label>
+                  <label>กำหนดวันแจ้งผู้อุทธรณ์ (ภายใน 3 วันทำการ นับแต่วันที่ได้รับหนังสืออุทธรณ์)</label>
                   <div class="read-box font-monospace" id="f_deadlineNotify">-</div>
                 </div>
                 <div class="form-group">
-                  <label>กำหนดวันทำความเห็น (ภายใน 10 วันนับจากวันลงรับ)</label>
+                  <label>กำหนดวันตรวจอุทธรณ์ (ภายใน 10 วันทำการ)</label>
                   <div class="read-box font-monospace" id="f_deadlineOpinion">-</div>
                 </div>
               </div>
@@ -255,8 +258,8 @@
 
           <div class="form-card" style="border: 2px solid #1e3a8a" id="receiptNoticeCard">
             <div class="form-card-header" style="background: rgba(30,58,138,0.05)">
-              <span><i class="fa-solid fa-envelope-circle-check text-primary me-2"></i>แจ้งผู้อุทธรณ์ว่ารับอุทธรณ์แล้ว (ชีท D 7.3)</span>
-              <span class="badge" style="background: #1e3a8a; color: #fff"><i class="fa-solid fa-user-tie me-1"></i>นิติกรเจ้าของสำนวน</span>
+              <span><i class="fa-solid fa-envelope-circle-check text-primary me-2"></i>แจ้งหนังสือรับอุทธรณ์</span>
+              <span class="badge" style="background: #1e3a8a; color: #fff"><i class="fa-solid fa-user-tie me-1"></i>ผู้รับผิดชอบสำนวน</span>
             </div>
             <div class="form-card-body">
               <div class="form-grid-2">
@@ -264,7 +267,7 @@
                   <label>ช่องทางแจ้ง <span style="color: #dc2626">*</span></label>
                   <select id="in_noticeChannel" class="form-control">
                     <option value="ส่วนกลาง">แจ้งที่ส่วนกลาง</option>
-                    <option value="เขต">แจ้งผ่านเขต</option>
+                    <option value="เขต">แจ้งผ่านหน่วยงานในสังกัด</option>
                     <option value="ไปรษณีย์">ไปรษณีย์</option>
                   </select>
                 </div>
@@ -274,8 +277,8 @@
                 </div>
               </div>
               <div class="form-group">
-                <label>เลขส่งหนังสือภายนอก <span style="color: #dc2626">*</span></label>
-                <input type="text" id="in_noticeDocNo" class="form-control font-monospace" style="font-weight: 600" placeholder="เช่น ปป 0001/2569" />
+                <label>เลขที่หนังสือส่ง <span style="color: #dc2626">*</span></label>
+                <input type="text" id="in_noticeDocNo" class="form-control font-monospace" style="font-weight: 600" data-doc-no="ปป 0002/" data-doc-no-date="in_noticeDate" data-doc-file="send" data-doc-file-folder="แฟ้มทะเบียนส่ง (ลับ) กกม. ทะเบียนส่ง" data-doc-file-name="หนังสือแจ้งรับอุทธรณ์" data-doc-file-to-text="ผู้อุทธรณ์" />
               </div>
               <div class="form-group">
                 <label><span>สำเนาหนังสือแจ้งผู้อุทธรณ์ <span style="color: #dc2626">*</span></span></label>
@@ -290,32 +293,24 @@
 
           <div class="form-card" style="border: 2px solid #1e3a8a">
             <div class="form-card-header" style="background: rgba(30,58,138,0.05)">
-              <span><i class="fa-solid fa-comment-dots text-primary me-2"></i>แจ้งผู้อุทธรณ์และบันทึกความเห็น</span>
-              <span class="badge" style="background: #1e3a8a; color: #fff"><i class="fa-solid fa-user-tie me-1"></i>นิติกรเจ้าของสำนวน</span>
+              <span><i class="fa-solid fa-comment-dots text-primary me-2"></i>ตรวจอุทธรณ์</span>
+              <span class="badge" style="background: #1e3a8a; color: #fff"><i class="fa-solid fa-user-tie me-1"></i>ผู้รับผิดชอบสำนวน</span>
             </div>
             <div class="form-card-body">
               <div class="form-group">
-                <label><span>แนบไฟล์หนังสือด่วน <span style="color: #dc2626">*</span></span></label>
-                <div class="l2-file">
-                  <i class="fa-solid fa-paperclip" style="color: #64748b"></i>
-                  <input type="file" id="in_urgentLetterFile" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" onchange="showPickedUrgentLetterFile()" multiple />
-                </div>
-                <div id="f_pickedUrgentLetterFile" class="l2-optional" style="margin-top: 6px"></div>
+                <label>รับไว้พิจารณาได้หรือไม่ <span style="color: #dc2626">*</span></label>
+                <div class="l2-choice-grid" id="checkChoices"></div>
+              </div>
+              <div class="form-group d-none" id="checkReasonGroup">
+                <label for="in_checkReason">เหตุที่ไม่ควรรับไว้พิจารณา <span style="color: #dc2626">*</span></label>
+                <select id="in_checkReason" class="form-control"></select>
               </div>
               <div class="form-group">
-                <label><span>แนบไฟล์บันทึกเสนอเรื่องเข้าที่ประชุมคณะกรรมการ ป.ป.ท. <span style="color: #dc2626">*</span></span></label>
-                <div class="l2-file">
-                  <i class="fa-solid fa-paperclip" style="color: #64748b"></i>
-                  <input type="file" id="in_boardProposalMemoFile" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" onchange="showPickedBoardProposalMemoFile()" multiple />
-                </div>
-                <div id="f_pickedBoardProposalMemoFile" class="l2-optional" style="margin-top: 6px"></div>
-              </div>
-              <div class="form-group" style="border-top: 1px dashed var(--border-color); padding-top: 16px">
-                <label>ความเห็น <span class="l2-optional">(ไม่บังคับ)</span></label>
-                <textarea id="in_opinion" class="form-control" rows="4" placeholder="ระบุความเห็นประกอบการพิจารณาอุทธรณ์..."></textarea>
+                <label for="in_opinion">สรุปข้อเท็จจริงและความเห็น <span style="color: #dc2626">*</span></label>
+                <textarea id="in_opinion" class="form-control" rows="5" placeholder="สรุปข้อเท็จจริงและความเห็นประกอบการพิจารณาอุทธรณ์..."></textarea>
               </div>
               <div class="form-group">
-                <label><span>แนบไฟล์ประกอบ <span class="l2-optional">(ไม่บังคับ)</span></span></label>
+                <label><span>สำเนาหลักฐานที่ส่งฝ่ายเลขานุการฯ <span style="color: #dc2626">*</span></span></label>
                 <div class="l2-file">
                   <i class="fa-solid fa-paperclip" style="color: #64748b"></i>
                   <input type="file" id="in_opinionFile" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" onchange="showPickedFile()" multiple />
@@ -335,12 +330,24 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-2.js?v=20261022_docno"></script>
-    <script src="assets/ecmis-10-2-intake-edit.js?v=20261101_2"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-th-datepicker.js?v=20261225_16"></script>
+    <script src="assets/ecmis-doc-file.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-file-preview.js?v=20261225_16"></script>
+    <script src="assets/ecmis-original-doc.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-2.js?v=20261225_memo"></script>
+    <script src="assets/ecmis-10-2-appeal.js?v=20261225_16"></script>
+    <script src="assets/ecmis-split.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-docs.js?v=20261225_16"></script>
+    <script src="assets/ecmis-step-doc-models.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-2-docs.js?v=20261225_16"></script>
+    <script src="assets/ecmis-step-doc.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-2-intake-edit.js?v=20261225_16"></script>
 
     <script>
       const STEP_CODE = "L2-APPEAL-CASE-OWNER-OPINION";
@@ -354,10 +361,6 @@
         ECMIS102.guardRole(STEP.role, STEP.roleTitle);
       });
 
-      /* คำร้องที่รอขั้นตอนนี้ = สถานะที่ "ขั้นก่อนหน้า" (L2-APPEAL-INTAKE / L2-APPEAL-INTAKE-DISTRICT)
-         เขียนไว้ คือ L2_PENDING_CASE_OWNER_APPEAL_OPINION — ไม่ใช่ statusCode ของ
-         STEP หน้านี้เอง (L2_PENDING_APPEAL_AGENDA ซึ่งเป็นค่าที่หน้านี้จะเขียน
-         ต่อไปให้หน้าถัดไป) */
       function loadCase() {
         const id = new URLSearchParams(window.location.search).get("id");
         currentCase = Activity102.getCase(id, "L2_PENDING_CASE_OWNER_APPEAL_OPINION");
@@ -391,25 +394,17 @@
         label.textContent = names.length ? "ไฟล์ที่เลือก: " + names.join(", ") : "";
       }
 
-      function showPickedUrgentLetterFile() {
-        const input = document.getElementById("in_urgentLetterFile");
-        const label = document.getElementById("f_pickedUrgentLetterFile");
-        const names = input.files ? Array.from(input.files).map((f) => f.name) : [];
-        label.textContent = names.length ? "ไฟล์ที่เลือก: " + names.join(", ") : "";
-      }
+      /* ผลการตรวจอุทธรณ์: รับไว้พิจารณาได้หรือไม่ */
+      const CHECK_RESULTS = [
+        { value: "ACCEPT", label: "รับไว้พิจารณาได้", color: "#16a34a" },
+        { value: "NOT_ACCEPT", label: "ไม่ควรรับไว้พิจารณา", color: "#dc2626" },
+      ];
+      let checkResult = "ACCEPT";
 
-      function showPickedBoardProposalMemoFile() {
-        const input = document.getElementById("in_boardProposalMemoFile");
-        const label = document.getElementById("f_pickedBoardProposalMemoFile");
-        const names = input.files ? Array.from(input.files).map((f) => f.name) : [];
-        label.textContent = names.length ? "ไฟล์ที่เลือก: " + names.join(", ") : "";
-      }
-
-      function addDays(dateStr, days) {
-        if (!dateStr) return "-";
-        const d = new Date(dateStr);
-        d.setDate(d.getDate() + days);
-        return d.toISOString().split("T")[0];
+      function selectCheck(value) {
+        checkResult = value;
+        document.getElementById("checkChoices").innerHTML = ECMIS102.choiceGridHtml(CHECK_RESULTS, checkResult, "selectCheck");
+        document.getElementById("checkReasonGroup").classList.toggle("d-none", checkResult !== "NOT_ACCEPT");
       }
 
       function populate() {
@@ -423,41 +418,31 @@
 
         /* ข้อมูลทั้งหมดที่หน้าก่อนหน้าบันทึกไว้ (10-2-appeal-01 — appeal-02/03 เดิมถูกตัดออกจาก flow แล้ว) */
         document.getElementById("f_receiveNo").textContent = c.l2AppealReceiveNo || "-";
-        document.getElementById("f_receiveDate").textContent = c.l2AppealReceiveDate || "-";
+        document.getElementById("f_receiveDate").textContent = ECMISAppeal.showDate(c.l2AppealReceiveDate);
         document.getElementById("f_channel").textContent = c.l2AppealChannel || "-";
         ECMIS102.renderAttachments("f_attachments", c.l2AppealAttachmentFileNames);
         document.getElementById("f_receiveNotes").textContent = c.l2AppealReceiveNotes || "-";
         document.getElementById("f_officer").textContent = c.officer || "-";
-        document.getElementById("f_deadlineNotify").textContent = addDays(c.l2AppealReceiveDate, 3);
-        document.getElementById("f_deadlineOpinion").textContent = addDays(c.l2AppealReceiveDate, 10);
-        document.getElementById("in_opinion").value = "-";
+        document.getElementById("f_deadlineNotify").textContent = ECMISAppeal.showDate(ECMISAppeal.addWorkingDays(c.l2AppealReceiveDate, 3));
+        document.getElementById("f_deadlineOpinion").textContent = ECMISAppeal.showDate(ECMISAppeal.addWorkingDays(c.l2AppealReceiveDate, 10));
+        document.getElementById("in_opinion").value = c.l2AppealCaseOwnerOpinion || "";
         document.getElementById("in_opinionFile").value = "";
         document.getElementById("f_pickedFile").textContent = "";
         document.getElementById("in_noticeDate").value = "";
         document.getElementById("in_noticeDocNo").value = "";
         document.getElementById("in_noticeFile").value = "";
         document.getElementById("f_pickedNoticeFile").textContent = "";
-        document.getElementById("in_urgentLetterFile").value = "";
-        document.getElementById("f_pickedUrgentLetterFile").textContent = "";
-        document.getElementById("in_boardProposalMemoFile").value = "";
-        document.getElementById("f_pickedBoardProposalMemoFile").textContent = "";
+        document.getElementById("in_checkReason").innerHTML = Activity102.APPEAL_NOT_ACCEPT_REASONS
+          .map((r) => '<option value="' + r.value + '">' + r.label + "</option>").join("");
+        selectCheck(c.l2AppealCheckResult || "ACCEPT");
       }
 
       function submitForm() {
-        const opinion = document.getElementById("in_opinion").value.trim() || "-";
+        const opinion = document.getElementById("in_opinion").value.trim();
         const fileInput = document.getElementById("in_opinionFile");
         const attachmentNames = fileInput.files
           ? Array.from(fileInput.files).map((f) => f.name)
           : [];
-        const urgentLetterInput = document.getElementById("in_urgentLetterFile");
-        const urgentLetterFileNames = urgentLetterInput.files
-          ? Array.from(urgentLetterInput.files).map((f) => f.name)
-          : [];
-        const boardProposalMemoInput = document.getElementById("in_boardProposalMemoFile");
-        const boardProposalMemoFileNames = boardProposalMemoInput.files
-          ? Array.from(boardProposalMemoInput.files).map((f) => f.name)
-          : [];
-
         const noticeChannel = document.getElementById("in_noticeChannel").value;
         const noticeDate = document.getElementById("in_noticeDate").value;
         const noticeDocNo = document.getElementById("in_noticeDocNo").value.trim();
@@ -467,17 +452,17 @@
           Swal.fire({
             icon: "warning",
             title: "ยังไม่ได้แจ้งผู้อุทธรณ์",
-            text: "กรุณากรอกวันที่แจ้ง เลขส่งหนังสือภายนอก และแนบสำเนาหนังสือแจ้งผู้อุทธรณ์ว่ารับอุทธรณ์แล้ว",
+            text: "กรุณากรอกวันที่แจ้ง เลขที่หนังสือส่ง และแนบสำเนาหนังสือแจ้งรับอุทธรณ์",
             confirmButtonColor: "#1e3a8a",
           });
           return;
         }
 
-        if (!urgentLetterFileNames.length || !boardProposalMemoFileNames.length) {
+        if (!opinion || !attachmentNames.length) {
           Swal.fire({
             icon: "warning",
             title: "ข้อมูลไม่ครบถ้วน",
-            text: "กรุณาแนบไฟล์หนังสือด่วน และไฟล์บันทึกเสนอเรื่องเข้าที่ประชุมคณะกรรมการ ป.ป.ท.",
+            text: "กรุณาสรุปข้อเท็จจริง และแนบสำเนาหลักฐานที่ส่งฝ่ายเลขานุการฯ",
             confirmButtonColor: "#1e3a8a",
           });
           return;
@@ -485,19 +470,19 @@
 
         ECMIS102.openSignatureModal(
           {
-            title: "ลงนามความเห็นประกอบการพิจารณาอุทธรณ์ (นิติกรเจ้าของสำนวน)",
+            title: "ลงนามความเห็นประกอบการพิจารณาอุทธรณ์ (ผู้รับผิดชอบสำนวน)",
             signer: ECMIS102.signerLabel("original_officer"),
             certId: "PACC-ORIGOFFICER-2569-102",
           },
           (image) => {
             Activity102.sign(currentCase.id, "appealCaseOwnerOpinion", image, {
-              position: "นิติกรเจ้าของสำนวน",
+              position: "ผู้รับผิดชอบสำนวน",
             });
             Activity102.advance(currentCase.id, STEP_CODE, {
               l2AppealCaseOwnerOpinion: opinion,
               l2AppealCaseOwnerAttachmentFileNames: attachmentNames,
-              l2AppealUrgentLetterFileNames: urgentLetterFileNames,
-              l2AppealBoardProposalMemoFileNames: boardProposalMemoFileNames,
+              l2AppealCheckResult: checkResult,
+              l2AppealCheckReason: checkResult === "NOT_ACCEPT" ? document.getElementById("in_checkReason").value : "",
               l2AppealReceiptNoticeChannel: noticeChannel,
               l2AppealReceiptNoticeDate: noticeDate,
               l2AppealReceiptNoticeDocNo: noticeDocNo,
@@ -512,9 +497,9 @@
               html:
                 '<div class="emd-summary">' +
                 "<p>ลงนามความเห็นและส่งต่อเรียบร้อยแล้ว</p>" +
-                "<p><strong>ขั้นตอนต่อไป:</strong> คณะอนุกรรมการวินิจฉัยอุทธรณ์พิจารณาและมีคำวินิจฉัย</p></div>",
+                "<p><strong>ขั้นตอนต่อไป:</strong> ฝ่ายเลขานุการคณะอนุกรรมการวินิจฉัยอุทธรณ์รับเรื่องเสนอคณะอนุกรรมการฯ</p></div>",
               confirmButtonColor: "#1e3a8a",
-              confirmButtonText: "กลับหน้าคิวงาน",
+              confirmButtonText: "กลับหน้ารายการงาน",
             }).then(ECMIS102.goInbox);
           },
         );
@@ -537,5 +522,6 @@
         if (dropdown && !dropdown.contains(e.target)) dropdown.classList.remove("show");
       });
     </script>
+    <script src="assets/ecmis-doc-no.js?v=20261225_16"></script>
   </body>
 </html>

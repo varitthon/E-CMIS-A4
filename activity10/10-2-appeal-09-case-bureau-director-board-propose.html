@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
-      ผอ.กองบริหารคดี ลงนามเสนอกิจกรรมที่ 7 | E-CMIS กิจกรรมที่ 10.2
+      ผอ.กองบริหารคดี พิจารณาลงนามบันทึกเสนอคำวินิจฉัยอุทธรณ์ | E-CMIS
     </title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,12 +25,12 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-2.css?v=20260904_1" />
+    <link rel="stylesheet" href="assets/ecmis-10-2.css?v=20261225_memo" />
 
     <style>
       h1, h2, h3, h4, h5, h6, .brand, .topbar { font-family: 'Prompt', sans-serif; }
@@ -74,6 +74,9 @@
       .badge { padding: 4px 10px; border-radius: 12px; font-size: 0.8em; font-weight: 600; display: inline-block; white-space: nowrap; }
       .d-none { display: none !important; }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -83,7 +86,7 @@
           <button class="btn-toggle-menu" onclick="toggleSidebar()" title="ซ่อน/แสดงเมนู"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
           <div class="breadcrumb">
             <span><i class="fa-solid fa-house" aria-hidden="true"></i> หน้าแรก</span> / <span>คำขอเปิดเผยข้อมูลข่าวสาร</span> /
-            <span style="color: var(--text-title); font-weight: 600">ผอ.กองบริหารคดี ลงนามเสนอคณะกรรมการ ป.ป.ท.</span>
+            <span style="color: var(--text-title); font-weight: 600">พิจารณาลงนามบันทึกเสนอคำวินิจฉัยอุทธรณ์</span>
           </div>
         </div>
 
@@ -122,15 +125,15 @@
       <div class="content">
         <div id="statusBadges" style="display: flex; gap: 6px; margin-bottom: 14px"></div>
         <div class="stepper-card">
-          <div class="stepper-row-label"><i class="fa-solid fa-gavel"></i> Flow อุทธรณ์ (ขั้นตอนหลัก)</div>
+          <div class="stepper-row-label"><i class="fa-solid fa-gavel"></i> กระบวนงานอุทธรณ์ (ขั้นตอนหลัก)</div>
           <div class="stepper" id="stepperAppeal"></div>
           <button type="button" class="btn btn-secondary" id="stepperAccordionToggle" onclick="ECMIS102.toggleStepperAccordion()" style="margin-top: 14px; height: 32px; font-size: 0.85em">
-            <i class="fa-solid fa-chevron-down me-1" id="stepperAccordionIcon"></i>แสดงขั้นตอนก่อนยื่นอุทธรณ์ (สายเดิมที่ปิดสำนวนแล้ว)
+            <i class="fa-solid fa-chevron-down me-1" id="stepperAccordionIcon"></i>แสดงขั้นตอนก่อนยื่นอุทธรณ์
           </button>
           <div id="stepperAccordionBody" class="d-none" style="margin-top: 14px">
-            <div class="stepper-row-label"><i class="fa-solid fa-paper-plane"></i> ส่งเสนอคณะกรรมการ ป.ป.ท.</div>
+            <div class="stepper-row-label"><i class="fa-solid fa-paper-plane"></i> รับและพิจารณาคำขอ</div>
             <div class="stepper" id="stepperPart1"></div>
-            <div class="stepper-row-label"><i class="fa-solid fa-gavel"></i> หลังบอร์ดมีมติ (ก่อนยื่นอุทธรณ์)</div>
+            <div class="stepper-row-label"><i class="fa-solid fa-gavel"></i> เสนอผู้บริหารและแจ้งผล (ก่อนยื่นอุทธรณ์)</div>
             <div class="stepper" id="stepperPart2"></div>
           </div>
         </div>
@@ -139,8 +142,8 @@
           <i class="fa-solid fa-triangle-exclamation"></i>
           <div>
             <strong>ยังไม่มีคำร้องในขั้นตอนนี้</strong><br />
-            คำร้องจะมาถึงขั้นตอนนี้หลังฝ่ายเลขาคณะอนุกรรมการวินิจฉัยอุทธรณ์เสนอบันทึกที่หน้า
-            <a href="10-2-appeal-07-secretariat-memo.html">ฝ่ายเลขาคณะอนุกรรมการวินิจฉัยอุทธรณ์ จัดทำบันทึกเสนอ</a>
+            คำร้องจะมาถึงขั้นตอนนี้หลังฝ่ายเลขานุการคณะอนุกรรมการวินิจฉัยอุทธรณ์เสนอบันทึกที่หน้า
+            <a href="10-2-appeal-07-secretariat-memo.html">ฝ่ายเลขานุการคณะอนุกรรมการวินิจฉัยอุทธรณ์ จัดทำบันทึกเสนอ</a>
           </div>
         </div>
 
@@ -148,7 +151,7 @@
           <div class="l2-note l2-note-info">
             <i class="fa-solid fa-circle-info"></i>
             <div>
-              ฝ่ายเลขาคณะอนุกรรมการวินิจฉัยอุทธรณ์เสนอบันทึกคำวินิจฉัยแล้ว ผู้อำนวยการกองบริหารคดีพิจารณา ลงนามในฐานะผู้เสนอเรื่อง และออกเลขส่งยื่นเรื่องเสนอคณะกรรมการ ป.ป.ท. ในขั้นตอนเดียวกัน
+              ฝ่ายเลขานุการคณะอนุกรรมการวินิจฉัยอุทธรณ์ทำเรื่องเสนอแล้ว ผู้อำนวยการกองบริหารคดีพิจารณาลงนาม หรือส่งกลับเพื่อแก้ไข
             </div>
           </div>
 
@@ -191,15 +194,15 @@
                 <div class="read-box" id="f_resolutionScreening">-</div>
               </div>
               <div class="form-group">
-                <label>มติร่างเสนอบอร์ด (ก่อนเสนอบอร์ด)</label>
+                <label>มติร่างเสนอคณะกรรมการ ป.ป.ท.</label>
                 <div class="read-box" id="f_resolutionBoardDraft">-</div>
               </div>
               <div class="form-group">
-                <label>มติที่บอร์ดตอบกลับ (ใช้ปิดสำนวนเดิม)</label>
+                <label>มติที่คณะกรรมการ ป.ป.ท. ตอบกลับ (ใช้ปิดสำนวนเดิม)</label>
                 <div class="read-box" id="f_resolutionBoardReply">-</div>
               </div>
               <div class="form-group" id="otherBoardResolutionsGroup" style="border-top: 1px dashed var(--border-color); padding-top: 16px">
-                <label>มติบอร์ด ครั้งอื่นบนสำนวนเดียวกัน <span class="l2-optional">(ข้อมูลอ้างอิง)</span></label>
+                <label>มติคณะกรรมการ ป.ป.ท. ครั้งอื่นบนสำนวนเดียวกัน <span class="l2-optional">(ข้อมูลอ้างอิง)</span></label>
                 <div id="f_otherBoardResolutions"></div>
               </div>
               <div class="form-group" style="border-top: 1px dashed var(--border-color); padding-top: 16px">
@@ -229,20 +232,16 @@
                 <div id="f_attachments"></div>
               </div>
               <div class="form-group">
-                <label>ความเห็นนิติกรเจ้าของสำนวน</label>
+                <label>ผลการตรวจอุทธรณ์</label>
+                <div class="read-box" id="f_checkResult">-</div>
+              </div>
+              <div class="form-group">
+                <label>สรุปข้อเท็จจริงและความเห็นของผู้รับผิดชอบสำนวน</label>
                 <div class="read-box read-box-textarea" id="f_caseOwnerOpinion">-</div>
               </div>
               <div class="form-group">
-                <label>เอกสารแนบ (นิติกร)</label>
+                <label>สำเนาหลักฐานจากผู้รับผิดชอบสำนวน</label>
                 <div id="f_caseOwnerAttachments"></div>
-              </div>
-              <div class="form-group">
-                <label>แนบไฟล์หนังสือด่วน (นิติกร)</label>
-                <div id="f_urgentLetterFiles"></div>
-              </div>
-              <div class="form-group">
-                <label>แนบไฟล์บันทึกเสนอเรื่องเข้าที่ประชุมคณะกรรมการ ป.ป.ท. (นิติกร)</label>
-                <div id="f_boardProposalMemoFiles"></div>
               </div>
               <div class="form-grid-2">
                 <div class="form-group">
@@ -255,33 +254,15 @@
                 </div>
               </div>
               <div class="form-group">
-                <label>เลขหนังสือส่งภายใน (สารบัญ)</label>
-                <div class="read-box font-monospace" id="f_memoInternalDocNo">-</div>
-              </div>
-              <div class="form-grid-2">
-                <div class="form-group">
-                  <label>เลขที่หนังสือส่ง</label>
-                  <div class="read-box font-monospace" id="f_boardDispatchDocNo">-</div>
-                </div>
-                <div class="form-group">
-                  <label>วันที่ส่ง</label>
-                  <div class="read-box" id="f_boardDispatchDate">-</div>
-                </div>
-              </div>
-              <div class="form-group">
                 <label>เอกสารแนบประกอบคำวินิจฉัย</label>
                 <div id="f_rulingAttachments"></div>
               </div>
               <div class="form-group">
-                <label>ความเห็นเพิ่มเติม (ฝ่ายเลขาคณะอนุกรรมการวินิจฉัยอุทธรณ์)</label>
-                <div class="read-box" id="f_trackingSignNotes">-</div>
+                <label>เอกสารแนบบันทึกเสนอ</label>
+                <div id="f_memoAttachments"></div>
               </div>
               <div class="form-group">
-                <label>เอกสารแนบ (ฝ่ายเลขาคณะอนุกรรมการวินิจฉัยอุทธรณ์)</label>
-                <div id="f_trackingSignAttachments"></div>
-              </div>
-              <div class="form-group">
-                <label>ลายเซ็นจากขั้นตอนก่อนหน้า</label>
+                <label>ลายมือชื่อจากขั้นตอนก่อนหน้า</label>
                 <div class="l2-doc-signblock" id="f_signatures"></div>
               </div>
             </div>
@@ -298,19 +279,19 @@
 
           <div class="form-card" style="border: 2px solid #1e3a8a">
             <div class="form-card-header" style="background: rgba(30,58,138,0.05)">
-              <span><i class="fa-solid fa-signature text-primary me-2"></i>ลงนามในฐานะผู้เสนอเรื่อง</span>
+              <span><i class="fa-solid fa-signature text-primary me-2"></i>พิจารณาลงนาม</span>
               <span class="badge" style="background: #1e3a8a; color: #fff"><i class="fa-solid fa-user-tie me-1"></i>ผอ.กองบริหารคดี</span>
             </div>
             <div class="form-card-body">
               <div class="form-group">
-                <label>หมายเหตุ <span class="l2-optional">(ไม่บังคับ)</span></label>
+                <label>ความเห็น <span class="l2-optional">(ไม่บังคับ)</span></label>
                 <textarea id="in_notes" class="form-control" rows="3" placeholder="ระบุหมายเหตุ..."></textarea>
               </div>
             </div>
             <div class="form-actions">
               <a href="01-work-inbox.html" class="btn btn-secondary">ย้อนกลับ</a>
               <button type="button" class="btn btn-primary" onclick="submitForm()">
-                <i class="fa-solid fa-paper-plane me-1"></i>ลงนามเสนอคณะกรรมการ ป.ป.ท.
+                <i class="fa-solid fa-paper-plane me-1"></i>เห็นชอบและลงนาม
               </button>
             </div>
           </div>
@@ -319,23 +300,25 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-2.js?v=20261022_docno"></script>
-    <script src="assets/ecmis-act7-bypass.js?v=20261022_actref"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-2.js?v=20261225_memo"></script>
+    <script src="assets/ecmis-10-2-appeal.js?v=20261225_16"></script>
+    <script src="assets/ecmis-split.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-docs.js?v=20261225_16"></script>
+    <script src="assets/ecmis-step-doc-models.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-2-docs.js?v=20261225_16"></script>
+    <script src="assets/ecmis-step-doc.js?v=20261225_16"></script>
+    <script src="assets/ecmis-review-decision.js?v=20261225_16"></script>
 
     <script>
       const STEP_CODE = "L2-APPEAL-BOARD-PROPOSE";
       const STEP = Activity102.stepByCode(STEP_CODE);
       let currentCase = null;
-
-      const RULING_LABELS = {
-        UPHOLD: "เห็นด้วยกับคำสั่งเดิม (ไม่เปิดเผย)",
-        REVERSE_FULL: "กลับคำสั่งเดิม (ให้เปิดเผยทั้งหมด)",
-        REVERSE_PARTIAL: "กลับคำสั่งบางส่วน (ให้เปิดเผยบางส่วน)",
-      };
 
       document.addEventListener("DOMContentLoaded", () => {
         ECMIS102.initUserProfile();
@@ -344,10 +327,6 @@
         ECMIS102.guardRole(STEP.role, STEP.roleTitle);
       });
 
-      /* คำร้องที่รอขั้นตอนนี้ = สถานะที่ "ขั้นก่อนหน้า" (L2-APPEAL-TRACKING-SIGN)
-         เขียนไว้ คือ L2_PENDING_BUREAU_DIRECTOR_BOARD_PROPOSE — ไม่ใช่ statusCode
-         ของ STEP หน้านี้เอง (L2_PENDING_APPEAL_BOARD_DISPATCH ซึ่งเป็นค่าที่หน้านี้
-         จะเขียนต่อไปให้หน้าถัดไป) */
       function loadCase() {
         const id = new URLSearchParams(window.location.search).get("id");
         currentCase = Activity102.getCase(id, "L2_PENDING_BUREAU_DIRECTOR_BOARD_PROPOSE");
@@ -364,48 +343,12 @@
       }
 
       function renderMemoDoc() {
-        const c = currentCase;
-        const rulingLabel = RULING_LABELS[c.l2AppealRulingType] || "-";
-        const section = (label, value) =>
-          '<div class="l2-doc-section"><span class="l2-doc-label">' + label +
-          '</span><div class="l2-doc-body">' + (value || "-") + "</div></div>";
-        document.getElementById("memoDoc").innerHTML =
-          '<div class="l2-doc-title">บันทึกคำวินิจฉัยอุทธรณ์คำสั่งไม่เปิดเผยข้อมูลหรือข้อเท็จจริง</div>' +
-          section("ผลคำวินิจฉัย", rulingLabel) +
-          section("เหตุผลประกอบคำวินิจฉัย", c.l2AppealRulingReason);
+        ECMISAppeal.renderRuling("memoDoc", currentCase);
       }
 
       function populate() {
         const c = currentCase;
-        document.getElementById("f_caseNo").textContent = c.id;
-        document.getElementById("f_title").textContent = c.title || "-";
-        ECMIS102.renderCaseMeta(c);
-        document.getElementById("f_requesterName").textContent = c.l2AppellantName || c.requesterName || "-";
-        document.getElementById("f_resolution").textContent = c.l2ResolutionTypeName || "-";
-        ECMIS102.renderOriginalCaseCard(c);
-
-        /* ข้อมูลทั้งหมดที่หน้าก่อนหน้าบันทึกไว้ (10-2-appeal-01, 04-07 — appeal-02/03/08
-           ถูกตัดออกจาก flow แล้ว) */
-        document.getElementById("f_receiveNo").textContent = c.l2AppealReceiveNo || "-";
-        document.getElementById("f_receiveDate").textContent = c.l2AppealReceiveDate || "-";
-        ECMIS102.renderAttachments("f_attachments", c.l2AppealAttachmentFileNames);
-        document.getElementById("f_caseOwnerOpinion").textContent = c.l2AppealCaseOwnerOpinion || "-";
-        ECMIS102.renderAttachments("f_caseOwnerAttachments", c.l2AppealCaseOwnerAttachmentFileNames);
-        ECMIS102.renderAttachments("f_urgentLetterFiles", c.l2AppealUrgentLetterFileNames);
-        ECMIS102.renderAttachments("f_boardProposalMemoFiles", c.l2AppealBoardProposalMemoFileNames);
-        document.getElementById("f_meetingDate").textContent = c.l2AppealMeetingDate || "-";
-        document.getElementById("f_agendaNo").textContent = c.l2AppealAgendaNo || "-";
-        document.getElementById("f_memoInternalDocNo").textContent = c.l2AppealMemoInternalDocNo || "-";
-        document.getElementById("f_boardDispatchDocNo").textContent = c.l2AppealBoardDispatchDocNo || "-";
-        document.getElementById("f_boardDispatchDate").textContent = c.l2AppealBoardDispatchDate || "-";
-        ECMIS102.renderAttachments("f_rulingAttachments", c.l2AppealRulingAttachmentFileNames);
-        document.getElementById("f_trackingSignNotes").textContent = c.l2AppealMemoNotes || "-";
-        ECMIS102.renderAttachments("f_trackingSignAttachments", c.l2AppealMemoAttachmentFileNames);
-        ECMIS102.renderSignatureList("f_signatures", c, [
-          { slot: "appealCaseOwnerOpinion", title: "นิติกรเจ้าของสำนวน" },
-          { slot: "appealRuling", title: "คณะอนุกรรมการวินิจฉัยอุทธรณ์" },
-          { slot: "appealSecretariatMemo", title: "ฝ่ายเลขาคณะอนุกรรมการวินิจฉัยอุทธรณ์ (บันทึกวาระ+เสนอ)" },
-        ]);
+        ECMISAppeal.renderHistory(c);
         renderMemoDoc();
 
         document.getElementById("in_notes").value = "-";
@@ -416,7 +359,7 @@
 
         ECMIS102.openSignatureModal(
           {
-            title: "ลงนามในฐานะผู้เสนอเรื่อง (ผู้อำนวยการกองบริหารคดี)",
+            title: "ลงนามบันทึกเสนอคำวินิจฉัยอุทธรณ์ (ผู้อำนวยการกองบริหารคดี)",
             signer: ECMIS102.signerLabel("case_bureau_director"),
             certId: "PACC-CASEBUREAUDIR-2569-102",
           },
@@ -426,22 +369,19 @@
             });
             Activity102.advance(currentCase.id, STEP_CODE, {
               l2AppealBoardProposeNotes: notes,
+              assignedRole: "appeal_subcommittee_secretariat",
+              officer: ECMIS102.signerLabel("appeal_subcommittee_secretariat"),
             });
-
-            const finish = () =>
-              Swal.fire({
-                icon: "success",
-                title: "ลงนามและยื่นเรื่องเรียบร้อย",
-                html:
-                  '<div class="emd-summary">' +
-                  "<p>ลงนามในฐานะผู้เสนอเรื่องเรียบร้อยแล้ว</p>" +
-                  "<p><strong>สิ้นสุดขั้นตอนในระบบนี้ชั่วคราว:</strong> รอมติจากคณะกรรมการ ป.ป.ท. ซึ่งอยู่นอกสโคปของระบบนี้</p></div>",
-                confirmButtonColor: "#1e3a8a",
-                confirmButtonText: "กลับหน้าคิวงาน",
-              }).then(ECMIS102.goInbox);
-            /* P12 (B4): สวิตช์ ON → ป๊อปอัปจำลองมติบอร์ดต่อคำอุทธรณ์หลังยื่นเรื่อง
-               [บันทึกผลทันที] → L2_PENDING_APPEAL_NOTICE_DRAFT / [ภายหลัง] → ค้าง L2_APPEAL_SUBMITTED_TO_BOARD */
-            if (!promptAct7AfterOutbound(currentCase.id, "B4", finish)) finish();
+            Swal.fire({
+              icon: "success",
+              title: "ลงนามเรียบร้อย",
+              html:
+                '<div class="emd-summary">' +
+                "<p>ลงนามบันทึกเสนอคำวินิจฉัยอุทธรณ์เรียบร้อยแล้ว</p>" +
+                "<p><strong>ขั้นตอนต่อไป:</strong> ฝ่ายเลขานุการฯ ออกเลขส่งเสนอรองเลขาธิการ ป.ป.ท.</p></div>",
+              confirmButtonColor: "#1e3a8a",
+              confirmButtonText: "กลับหน้ารายการงาน",
+            }).then(ECMIS102.goInbox);
           },
         );
       }
@@ -461,6 +401,29 @@
       document.addEventListener("click", (e) => {
         const dropdown = document.getElementById("profileDropdown");
         if (dropdown && !dropdown.contains(e.target)) dropdown.classList.remove("show");
+      });
+    </script>
+    <!-- ผลการพิจารณา เห็นชอบ | ส่งกลับ (assets/ecmis-review-decision.js) -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        ECMISReviewDecision.mount({
+          approveTitle: "เห็นชอบ",
+          approveSub: "ลงนามบันทึกเสนอ ส่งฝ่ายเลขานุการฯ ออกเลขส่ง",
+          sendBackTitle: "ส่งกลับฝ่ายเลขานุการฯ",
+          sendBackSub: "แก้ไขบันทึกเสนอคำวินิจฉัยอุทธรณ์",
+          hideOnSendBack: ["in_notes"],
+          onApprove: submitForm,
+          onSendBack: (reason) => {
+            Activity102.unsign(currentCase.id, "appealSecretariatMemo");
+            Activity102.advance(currentCase.id, STEP_CODE, Object.assign({
+              status: "ฝ่ายเลขานุการฯ แก้ไขบันทึกเสนอคำวินิจฉัยอุทธรณ์ (ส่งกลับจาก ผอ.กองบริหารคดี)",
+              statusCode: "L2_PENDING_APPEAL_MEMO",
+              assignedRole: "appeal_subcommittee_secretariat",
+              officer: ECMIS102.signerLabel("appeal_subcommittee_secretariat"),
+            }, Activity10.sendBackPatch("ผอ.กองบริหารคดี", reason, "L2_PENDING_APPEAL_MEMO")));
+          },
+          doneText: "ส่งเรื่องกลับให้ฝ่ายเลขานุการฯ แก้ไขแล้ว",
+        });
       });
     </script>
   </body>

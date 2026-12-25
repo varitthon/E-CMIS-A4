@@ -72,7 +72,7 @@
   function draw(host) {
     host.innerHTML = rows.length
       ? rows.map(rowHTML).join("")
-      : '<div class="read-box" style="text-align:left">ยังไม่มีคำขอขยายเวลา — กด "เพิ่มคำขอขยายเวลา"</div>';
+      : '<div class="read-box" style="text-align:left">ยังไม่มีคำขอขยายเวลา — เลือก "เพิ่มคำขอขยายเวลา"</div>';
   }
 
   function validate() {

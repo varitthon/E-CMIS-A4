@@ -2,7 +2,7 @@
    รูปแบบเดียวกับ 10-3-09: ช่องกรอกเองได้ + ปุ่ม "# ออกเลขส่ง" / "# ออกเลขรับ" ที่เติมเลขให้
 
    ใช้แบบประกาศบน <input>:
-     data-doc-no="ปป 0003/"      รูปแบบเลข — {BE} = ปี พ.ศ., {N} = เลขลำดับ 4 หลัก (ไม่มี {N} = ต่อท้าย)
+     data-doc-no="ปป 0002/"      รูปแบบเลข — {BE} = ปี พ.ศ., {N} = เลขลำดับ 4 หลัก (ไม่มี {N} = ต่อท้าย)
      data-doc-no-kind="receive"  ปุ่ม "ออกเลขรับ" (ค่าตั้งต้น = "ออกเลขส่ง")
      data-doc-no-date="in_x"     ช่องวันที่ที่เติมวันนี้ให้เมื่อยังว่าง (input date หรือ read-box)
 
@@ -60,10 +60,12 @@
     fire(input);
     fillDate(input.dataset.docNoDate);
     if (global.Swal) {
+      /* หน้าที่ตั้งค่าแฟ้มได้ (ecmis-doc-file.js) บอกแฟ้มที่เก็บด้วย */
+      const filing = global.ECMISDocFile ? global.ECMISDocFile.read(input.id) : null;
       global.Swal.fire({
         icon: "success",
         title: input.dataset.docNoKind === "receive" ? "ออกเลขรับเรียบร้อยแล้ว" : "ออกเลขส่งเรียบร้อยแล้ว",
-        text: "เลขที่ " + input.value,
+        text: "เลขที่ " + input.value + (filing ? " · แฟ้ม: " + filing.folder : ""),
         timer: 1500,
         showConfirmButton: false,
       });
@@ -75,8 +77,8 @@
     input.dataset.docNoReady = "1";
     const isReceive = input.dataset.docNoKind === "receive";
     const label = isReceive ? "ออกเลขรับ" : "ออกเลขส่ง";
-    if (!input.placeholder) input.placeholder = "กรอกเองหรือกด" + label;
-    else if (input.placeholder.indexOf("กด" + label) < 0) input.placeholder += " (กรอกเองหรือกด" + label + ")";
+    if (!input.placeholder) input.placeholder = "ระบุเลข หรือเลือก “" + label + "”";
+    else if (input.placeholder.indexOf(label) < 0) input.placeholder += " หรือเลือก “" + label + "”";
     input.style.borderRadius = "";
 
     const row = document.createElement("div");

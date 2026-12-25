@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ผอ.กลุ่มงานคดี ตรวจร่างคำอุทธรณ์คำสั่งทุเลาคำบังคับคดี (เสนอ ผอ.กอง · ไม่ลงนาม) | E-CMIS กิจกรรมที่ 10.3</title>
+    <title>ผอ.กลุ่มงานคดี ตรวจร่างคำอุทธรณ์คำสั่งทุเลาคำบังคับคดี (เสนอ ผอ.กอง · ไม่ลงนาม) | E-CMIS</title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,13 +23,13 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261022_m2325" />
-    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261022_stamp" />
+    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261225_16" />
 
     <style>
       #stayDocView.l3-split-preview {
@@ -294,6 +294,7 @@
         max-height: 760px;
       }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -400,8 +401,8 @@
           >
             <i class="fa-solid fa-circle-info"></i>
             <div>
-              <strong>เคสนี้เป็นสาขาคู่ขนานของคดีหลัก</strong><br />
-              เดินสถานะแยกต่างหากจากคดีหลัก
+              <strong>สำนวนนี้ดำเนินการคู่ขนานกับคดีหลัก</strong><br />
+              มีสถานะแยกต่างหากจากคดีหลัก
               <span class="font-monospace" id="f_parentCaseId">-</span>
               ไม่กระทบขั้นตอนของคดีหลักที่กำลังดำเนินอยู่
             </div>
@@ -522,14 +523,19 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-3.js?v=20261027_causes"></script>
-    <script src="assets/ecmis-10-3-prev.js?v=20261022_7"></script>
-    <script src="assets/ecmis-10-3-docs.js?v=20261022_rm181922"></script>
-    <script src="assets/ecmis-wetsign.js?v=20261022_rm181922"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-step-doc-models.js?v=20261225_16"></script>
+    <script src="assets/ecmis-step-doc.js?v=20261225_16"></script>
+    <script src="assets/ecmis-file-preview.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-prev.js?v=20261225_16"></script>
+    <script src="assets/ecmis-split.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-docs.js?v=20261225_16"></script>
+    <script src="assets/ecmis-wetsign.js?v=20261225_16"></script>
 
     <script>
       /* 2026-11-03 sheet D 4.3 — ผอ.กลุ่มงานคดี ตรวจร่างและเสนอ ผอ.กอง (ไม่ต้องลงนาม)
@@ -601,7 +607,7 @@
         ECMIS103.setText("f_forwardTo", back ? ECMIS103.signerLabel(SENDBACK.assignedRole) : ECMIS103.signerLabel(STEP.nextRole));
         document.getElementById("btnSubmit").innerHTML = back
           ? '<i class="fa-solid fa-rotate-left me-1"></i>ส่งกลับนิติกร'
-          : '<i class="fa-solid fa-circle-check me-1"></i>ตรวจแล้ว และ เสนอ ผอ.กองกฎหมาย';
+          : '<i class="fa-solid fa-circle-check me-1"></i>ตรวจแล้วและเสนอ ผอ.กองกฎหมาย';
       }
 
       function fillDraftView(c) {
@@ -646,7 +652,7 @@
         const forwardTo = ECMIS103.signerLabel(back ? SENDBACK.assignedRole : STEP.nextRole);
         Swal.fire({
           icon: back ? "warning" : "question",
-          title: back ? "ยืนยันส่งกลับแก้ไข?" : "ยืนยันตรวจร่างและเสนอ ผอ.กองกฎหมาย?",
+          title: back ? "ยืนยันส่งกลับแก้ไข" : "ยืนยันตรวจร่างและเสนอ ผอ.กองกฎหมาย",
           html: `
  <div class="emd-summary">
  <p><strong>คดี:</strong> ${esc(currentCase.id)} (${esc(currentCase.blackCaseNo || "-")})</p>
@@ -672,7 +678,7 @@
           Activity103.advance(currentCase.id, STEP_CODE, back ? sendBackPatch(review) : approvePatch(review));
           Swal.fire({
             icon: "success",
-            title: back ? "ส่งกลับแก้ไขสำเร็จ!" : "ตรวจและส่งต่อสำเร็จ!",
+            title: back ? "ส่งกลับแก้ไขเรียบร้อยแล้ว" : "ตรวจและส่งต่อเรียบร้อยแล้ว",
             text: (back ? "ส่งกลับให้ " : "ส่งต่อให้ ") + forwardTo + " เรียบร้อยแล้ว",
             timer: 2000,
             showConfirmButton: false,

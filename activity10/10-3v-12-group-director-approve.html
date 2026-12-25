@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ผอ.กลุ่มงานคดี เห็นชอบร่างคำแก้อุทธรณ์ | E-CMIS กิจกรรมที่ 10.3</title>
+    <title>ผอ.กลุ่มงานคดี เห็นชอบร่างคำแก้อุทธรณ์ | E-CMIS</title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,12 +23,12 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261022_m2325" />
+    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261225_16" />
 
     <style>
       h1,
@@ -291,6 +291,8 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -584,12 +586,17 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-3.js?v=20261027_causes"></script>
-    <script src="assets/ecmis-10-3-prev.js?v=20261022_7"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-split.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-docs.js?v=20261225_16"></script>
+    <script src="assets/ecmis-step-doc-models.js?v=20261225_16"></script>
+    <script src="assets/ecmis-step-doc.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-prev.js?v=20261225_16"></script>
     <script src="assets/ecmis-capture.js"></script>
 
     <script>
@@ -722,6 +729,7 @@
           document.getElementById("in_approveNotes").value.trim() || "-";
 
         if (decision === "REJECT") {
+          if (!ECMIS103.requireReason("in_approveNotes")) return;
           ECMIS103.openSignatureModal(
             {
               title: "ลงนามยืนยันไม่เห็นชอบ",
@@ -730,12 +738,12 @@
             },
             (image) => {
               Activity103.sign(currentCase.id, STEP_CODE, image);
-              Activity103.advance(currentCase.id, STEP_CODE, {
+              Activity103.sendBackToLawyer(currentCase, STEP_CODE, {
+                by: "ผอ.กลุ่มงานคดี",
+                reason: notes,
                 status: "นิติกรแก้ไขร่างคำแก้อุทธรณ์ (ส่งกลับแก้ไข)",
                 statusCode: "L7_PENDING_LAWYER_DRAFT",
-                l7GroupRejectNotes: notes,
-                assignedRole: "case_legal_officer",
-                officer: "นายกิตติศักดิ์ แสงทอง (นิติกร กลุ่มงานคดี)",
+                extra: { l7GroupRejectNotes: null, l7DirectorRejectNotes: null },
               });
               doneAndBack(
                 "ลงนามและส่งร่างคำแก้อุทธรณ์กลับไปยังนิติกรเพื่อแก้ไขเรียบร้อยแล้ว",

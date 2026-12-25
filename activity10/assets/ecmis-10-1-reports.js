@@ -162,7 +162,7 @@
     const types = [["", "ทุกประเภทมติ"]].concat(A().BOARD_RESOLUTION_TYPES.map((t) => [t.code, t.name]));
     $("boardReportPanel").innerHTML =
       bar(
-        "รายงานผลตามมติคณะกรรมการ ป.ป.ท. (10.1.8)",
+        "รายงานผลตามมติคณะกรรมการ ป.ป.ท.",
         sel("p4BoardFy", 'data-p4-filter="board.fy"', [["", "ทุกปีงบประมาณ"]].concat(fys.map((y) => [y, "ปีงบประมาณ " + y])), state.board.fy) +
           sel("p4BoardType", 'data-p4-filter="board.type"', types, state.board.type) +
           sel("p4BoardMeeting", 'data-p4-filter="board.meetingNo"', [["", "ทุกครั้งที่ประชุม"]].concat(meetings.map((m) => [m, "ครั้งที่ " + m])), state.board.meetingNo) +
@@ -358,7 +358,7 @@
     const fys = reportFiscalYears();
     return (
       bar(
-        "รายงานวิเคราะห์คำพิพากษา (10.1.11)",
+        "รายงานวิเคราะห์คำพิพากษา",
         sel("p4RptType", 'data-p4-filter="report.type"', REPORT_TYPES, state.report.type) +
           sel("p4RptFy", 'data-p4-filter="report.fy"', [["", "ทุกปีงบประมาณ"]].concat(fys.map((y) => [y, "ปีงบประมาณ " + y])), state.report.fy) +
           btn("rpt-print", "พิมพ์", "fa-print", "btn-primary") +
@@ -377,7 +377,7 @@
     const kinds = [["", "ทุกประเภท"]].concat(A().REGISTRY_KINDS.map((k) => [k.code, k.name]));
     $("registryPanel").innerHTML =
       bar(
-        "สารบบคำวินิจฉัย/คำพิพากษา (10.1.10)",
+        "สารบบคำวินิจฉัย/คำพิพากษา",
         sel("p4RegKind", 'data-p4-filter="registry.kind"', kinds, state.registry.kind) +
           '<input id="p4RegQ" data-p4-filter="registry.q" type="search" placeholder="ค้นหา เลขสำนวน / ผู้ถูกกล่าวหา / ผู้กล่าวหา" value="' + esc(state.registry.q) + '" style="min-width:260px">',
       ) + '<div id="p4RegBody"></div>' + reportBarHtml();
@@ -408,7 +408,7 @@
     global.Swal.fire({
       icon: "info",
       title: "บันทึกเป็น PDF",
-      text: 'ในหน้าต่างพิมพ์ ให้เลือกเครื่องพิมพ์เป็น "บันทึกเป็น PDF" (Save as PDF) แล้วกดบันทึก',
+      text: 'ในหน้าต่างพิมพ์ ให้เลือกเครื่องพิมพ์เป็น "บันทึกเป็น PDF" (Save as PDF) แล้วเลือกบันทึก',
       confirmButtonText: "เปิดหน้าต่างพิมพ์",
       confirmButtonColor: "#1e3a8a",
     }).then((r) => {

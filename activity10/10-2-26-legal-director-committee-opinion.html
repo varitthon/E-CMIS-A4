@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
-      ผอ.กองกฎหมาย พิจารณาและให้ความเห็น | E-CMIS กิจกรรมที่ 10.2
+      ผอ.กองกฎหมาย พิจารณาและให้ความเห็น | E-CMIS
     </title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,12 +25,12 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css" />
-    <link rel="stylesheet" href="assets/ecmis-10-2.css?v=20260904_1" />
+    <link rel="stylesheet" href="assets/ecmis-10-2.css?v=20261225_memo" />
 
     <style>
       h1, h2, h3, h4, h5, h6, .brand, .topbar { font-family: 'Prompt', sans-serif; }
@@ -70,6 +70,7 @@
       .badge { padding: 4px 10px; border-radius: 12px; font-size: 0.8em; font-weight: 600; display: inline-block; white-space: nowrap; }
       .d-none { display: none !important; }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -118,9 +119,9 @@
       <div class="content">
         <div id="statusBadges" style="display: flex; gap: 6px; margin-bottom: 14px"></div>
         <div class="stepper-card">
-          <div class="stepper-row-label"><i class="fa-solid fa-paper-plane"></i> ส่งเสนอคณะกรรมการ ป.ป.ท.</div>
+          <div class="stepper-row-label"><i class="fa-solid fa-inbox"></i> รับและพิจารณาคำขอ</div>
           <div class="stepper" id="stepperPart1"></div>
-          <div class="stepper-row-label"><i class="fa-solid fa-gavel"></i> หลังบอร์ดมีมติ</div>
+          <div class="stepper-row-label"><i class="fa-solid fa-paper-plane"></i> เสนอผู้บริหารและแจ้งผล</div>
           <div class="stepper" id="stepperPart2"></div>
         </div>
 
@@ -128,8 +129,8 @@
           <i class="fa-solid fa-triangle-exclamation"></i>
           <div>
             <strong>ยังไม่มีคำร้องในขั้นตอนนี้</strong><br />
-            คำร้องจะมาถึงขั้นตอนนี้หลังผู้อำนวยการกลุ่มงานความเห็นแย้งอนุมัติที่หน้า
-            <a href="10-2-27-group-director-committee-approve.html">ผอ.กลุ่มงานความเห็นแย้ง พิจารณาอนุมัติ</a>
+            คำร้องจะมาถึงขั้นตอนนี้หลังผู้อำนวยการกลุ่มงานความเห็นแย้งตรวจร่างหนังสือที่หน้า
+            <a href="10-2-27-group-director-committee-approve.html">ผอ.กลุ่มงานความเห็นแย้ง ตรวจร่างหนังสือ</a>
           </div>
         </div>
 
@@ -139,15 +140,7 @@
             <div>
               เอกสารฉบับนี้จัดทำและลงนามโดยฝ่ายเลขานุการฯ ในฐานะผู้เสนอเรื่องแล้ว และแสดงแบบ<strong>อ่านอย่างเดียว</strong>
               บทบาทนี้ให้ความเห็นและลงนามได้เฉพาะช่อง <strong>๕. ความเห็นผู้อำนวยการกองกฎหมาย</strong> เท่านั้น
-              หลังลงนามแล้วธุรการกองกฎหมายจะเป็นผู้ออกเลขส่งเสนอรองเลขาธิการ ป.ป.ท. ต่อไป
-            </div>
-          </div>
-
-          <div id="sendBackNotice" class="l2-note l2-note-warn d-none">
-            <i class="fa-solid fa-rotate-left"></i>
-            <div>
-              <strong>คำร้องนี้ถูกส่งกลับจาก ผอ.กลุ่มงานความเห็นแย้ง</strong><br />
-              เหตุผล: <span id="sendBackReasonText"></span>
+              หลังลงนามแล้วธุรการกองกฎหมายจะเป็นผู้ออกเลขส่งและเสนอคณะกรรมการ ป.ป.ท. ต่อไป
             </div>
           </div>
 
@@ -184,7 +177,7 @@
               <a href="01-work-inbox.html" class="btn btn-secondary">ย้อนกลับ</a>
               <div class="d-flex gap-2">
                 <button type="button" class="btn btn-secondary" onclick="sendBack()">
-                  <i class="fa-solid fa-rotate-left me-1"></i>ส่งกลับ ผอ.กลุ่มงานความเห็นแย้ง
+                  <i class="fa-solid fa-rotate-left me-1"></i>ส่งกลับฝ่ายเลขานุการฯ
                 </button>
                 <button type="button" class="btn btn-primary" onclick="submitForm()">
                   <i class="fa-solid fa-pen-nib me-1"></i>ให้ความเห็นและลงนาม
@@ -197,12 +190,13 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-2.js?v=20261022_docno"></script>
-    <script src="assets/ecmis-review-decision.js?v=20261021_3"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-2.js?v=20261225_memo"></script>
+    <script src="assets/ecmis-review-decision.js?v=20261225_16"></script>
 
     <script>
       const STEP_CODE = "L2-COMMITTEE-DIRECTOR-OPINION";
@@ -241,24 +235,19 @@
         renderMemoDoc();
         document.getElementById("committeeSheet").innerHTML =
           ECMIS102.renderCommitteeAttachSheet(currentCase);
-        if (currentCase.l2CommitteeGroupApproveSendBackReason) {
-          document.getElementById("sendBackNotice").classList.remove("d-none");
-          document.getElementById("sendBackReasonText").textContent =
-            currentCase.l2CommitteeGroupApproveSendBackReason;
-        }
       }
 
       /* ส่งกลับ — เรียกจากการ์ดผลการพิจารณา (assets/ecmis-review-decision.js)
          ซึ่งรับเหตุผล ยืนยัน และแจ้งผลให้แล้ว */
       function sendBack(reason) {
         Activity102.unsign(currentCase.id, "committeeGroupApprove");
-        Activity102.advance(currentCase.id, STEP_CODE, {
-          statusCode: "L2_PENDING_COMMITTEE_DIRECTOR_OPINION",
-          status: "ผอ.กองกฎหมายพิจารณาให้ความเห็น",
-          assignedRole: "group_director",
-          officer: ECMIS102.signerLabel("group_director"),
-          l2CommitteeDirectorSendBackReason: reason,
-        });
+        Activity102.unsign(currentCase.id, "committeeMemoProposer");
+        Activity102.advance(currentCase.id, STEP_CODE, Object.assign({
+          status: "ฝ่ายเลขานุการฯ แก้ไขบันทึกเสนอคณะกรรมการ ป.ป.ท. (ส่งกลับจาก ผอ.กองกฎหมาย)",
+          statusCode: "L2_PENDING_COMMITTEE_MEMO_DRAFT",
+          assignedRole: "sub_secretariat",
+          officer: ECMIS102.signerLabel("sub_secretariat"),
+        }, Activity10.sendBackPatch("ผอ.กองกฎหมาย", reason, "L2_PENDING_COMMITTEE_MEMO_DRAFT")));
       }
 
       function submitForm() {
@@ -291,9 +280,9 @@
               title: "ให้ความเห็นและลงนามเรียบร้อย",
               html:
                 '<div class="emd-summary">' +
-                "<p><strong>ขั้นตอนต่อไป:</strong> ธุรการกองกฎหมาย ออกเลขส่งเสนอรองเลขาธิการ ป.ป.ท.</p></div>",
+                "<p><strong>ขั้นตอนต่อไป:</strong> ธุรการกองกฎหมายออกเลขส่งและเสนอคณะกรรมการ ป.ป.ท.</p></div>",
               confirmButtonColor: "#1e3a8a",
-              confirmButtonText: "กลับหน้าคิวงาน",
+              confirmButtonText: "กลับหน้ารายการงาน",
             }).then(ECMIS102.goInbox);
           },
         );
@@ -322,13 +311,13 @@
         ECMISReviewDecision.mount({
           approveTitle: "เห็นชอบ",
           approveSub: "ให้ความเห็นและลงนาม ส่งต่อธุรการ",
-          sendBackTitle: "ส่งกลับ ผอ.กลุ่มงานความเห็นแย้ง",
-          sendBackSub: "ทบทวนการอนุมัติ",
+          sendBackTitle: "ส่งกลับฝ่ายเลขานุการฯ",
+          sendBackSub: "แก้ไขบันทึกเสนอคณะกรรมการ ป.ป.ท.",
           hideOnSendBack: ["in_opinion"],
           hide: ['button[onclick="sendBack()"]'],
           onApprove: submitForm,
           onSendBack: sendBack,
-          doneText: "ส่งกลับให้ ผอ.กลุ่มงานความเห็นแย้ง พิจารณาใหม่แล้ว",
+          doneText: "ส่งกลับให้ฝ่ายเลขานุการฯ แก้ไขแล้ว",
         });
       });
     </script>

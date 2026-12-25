@@ -2,7 +2,8 @@
  * E-CMIS กิจกรรมที่ 10.2 — คำขอเปิดเผยข้อมูลข่าวสาร (มติคณะอนุกรรมการกลั่นกรอง)
  * Shared runtime for the 10-2-*.html step pages.
  *
- * Covers LAW0037–LAW0047 of the AS-IS swimlane. Everything the step pages have
+ * ครอบคลุมคำขอเปิดเผยข้อมูลข่าวสารและอุทธรณ์คำสั่งไม่เปิดเผย ตามผัง userflow V1.0.26
+ * (10.2-1 ถึง 10.2-4). Everything the step pages have
  * in common lives here instead of being copy-pasted per page the way the 10.1
  * pages do it: the workflow table, signature routing, the signature pad modal
  * and the Thai speech-to-text button.
@@ -14,653 +15,406 @@
   "use strict";
 
   /* ------------------------------------------------------------------ FLOW
-     One entry per step. `status`/`statusCode` are what the PREVIOUS page
-     writes onto the case, so 01-work-inbox.html can route it to whoever
-     acts next. */
+     หนึ่งแถวต่อหนึ่งขั้นตอน ตามผัง userflow V1.0.26 (คำขอ 10.2-1 ถึง 10.2-3 และอุทธรณ์ 10.2-4)
+       waits              สถานะที่รอให้หน้านี้ดำเนินการ — ROUTES สร้างจากช่องนี้ทั้งหมด ไม่ขึ้นกับลำดับแถว
+                          และไม่ต้องเติม/ลบด้วยมืออีก (ตัวแรก = สถานะหลักของขั้น)
+       status/statusCode  สถานะปลายทางตามปกติเมื่อหน้านี้บันทึกแล้ว (หน้าที่มีทางแยกส่งค่าอื่นทับใน patch)
+       part               1 = แถบขั้นตอนช่วงพิจารณาคำขอ, 2 = ช่วงหลังเสนอผู้บริหาร, 3 = อุทธรณ์
+       needsAgenda        มีเฉพาะคำขอที่บรรจุวาระ · caseState / intakeChannel มีเฉพาะสำนวนที่ค่าตรงกัน
+     หน้าที่ตัดออก 2026-12-25 (ไฟล์เดิมส่งต่อไปหน้าที่แทน): ผอ.กลุ่มตรวจประเด็น, ธุรการรับทราบมติ,
+     หนังสือแจ้งผลชุดไม่อนุญาต/ชุดคดีแล้วเสร็จ และ ผอ.กลุ่มตรวจหนังสือแจ้งผล
+     (สำนวนที่ค้างสถานะเดิมย้ายใน migrateRemovedDirectorSteps ของ ecmis-activity10.js) */
+  const ROLE_SECRETARIAT = "ฝ่ายเลขานุการคณะอนุกรรมการพิจารณากลั่นกรองการเปิดเผยข้อมูลข่าวสาร";
+  const ROLE_APPEAL_SECRETARIAT = "ฝ่ายเลขานุการคณะอนุกรรมการวินิจฉัยอุทธรณ์";
   const STEPS = [
+    /* ------------------------------------------- 10.2-1 รับและพิจารณาคำขอ */
     {
       code: "LAW0037",
       seq: 6,
+      part: 1,
       page: "02-board-intake.html",
       role: "admin_legal",
       roleTitle: "เจ้าหน้าที่ธุรการกองกฎหมาย",
-      /* LAW0038 (10-2-01 ผอ.กองกฎหมาย สั่งการ) ถูกตัดออก 2026-10-14 แล้วนำกลับมา 2026-10-21
-         (เรื่องเข้าใหม่ต้องผ่าน ผอ.กองกฎหมาย มอบหมายก่อน) */
-      status: "ผอ.กองกฎหมายพิจารณาสั่งการ",
+      waits: [],
+      status: "ผอ.กองกฎหมายมอบหมายฝ่ายเลขานุการฯ",
       statusCode: "L2_PENDING_DIRECTOR_ASSIGN",
-      label: "ธุรการกองกฎหมาย ลงทะเบียนรับเรื่องและเสนอ ผอ.กองกฎหมาย",
+      label: "ธุรการกองกฎหมาย ออกเลขรับและลงทะเบียนรับเรื่อง",
       stepName: "ธุรการ ลงทะเบียนรับเรื่อง",
     },
     {
       code: "LAW0038",
       seq: 7,
+      part: 1,
       page: "10-2-01-legal-director-assign.html",
       role: "dir_legal",
       roleTitle: "ผู้อำนวยการกองกฎหมาย",
-      status: "ผอ.กลุ่มงานความเห็นแย้งตรวจประเด็นกฎหมาย",
-      statusCode: "L2_PENDING_GROUP_ASSIGN",
-      label: "ผอ.กองกฎหมาย พิจารณาสั่งการและมอบหมายงาน",
-      stepName: "ผอ.กอง สั่งการ",
-    },
-    {
-      code: "LAW0039",
-      seq: 8,
-      page: "10-2-02-group-director-assign.html",
-      role: "group_director",
-      roleTitle: "ผู้อำนวยการกลุ่มงานความเห็นแย้ง",
-      status: "ฝ่ายเลขานุการฯ จัดทำรายงานความเห็น",
+      waits: ["L2_PENDING_DIRECTOR_ASSIGN"],
+      status: "ฝ่ายเลขานุการฯ ตรวจสอบและทำความเห็น",
       statusCode: "L2_PENDING_SECRETARIAT_OPINION",
-      label: "ผอ.กลุ่มงานความเห็นแย้ง ตรวจสอบประเด็นกฎหมายและมอบหมาย",
-      stepName: "ผอ.กลุ่มงาน มอบหมาย",
+      label: "ผอ.กองกฎหมาย มอบหมายฝ่ายเลขานุการฯ",
+      stepName: "ผอ.กอง มอบหมาย",
     },
     {
       code: "LAW0040",
       seq: 9,
+      part: 1,
       page: "10-2-03-secretariat-opinion.html",
       role: "sub_secretariat",
-      roleTitle: "ฝ่ายเลขานุการคณะอนุกรรมการพิจารณากลั่นกรองการเปิดเผยข้อมูลข่าวสาร",
-      /* บรรจุวาระ → รอเลขานุการฯ บันทึกมติที่ 10-2-06; ไม่บรรจุวาระ → หน้า 10-2-03 เขียน statusCode ของสาขาเอง */
+      roleTitle: ROLE_SECRETARIAT,
+      waits: ["L2_PENDING_SECRETARIAT_OPINION"],
+      /* บรรจุวาระ → รอบันทึกมติ (10-2-06); ไม่บรรจุวาระ → หน้านี้ส่ง L2_PENDING_NOTICE_DRAFT เอง */
       status: "ฝ่ายเลขานุการฯ บันทึกมติที่ประชุมคณะอนุกรรมการฯ",
       statusCode: "L2_PENDING_SUBCOMMITTEE",
-      label: "ฝ่ายเลขานุการฯ จัดทำรายงานความเห็นและบรรจุวาระ (หรือไม่บรรจุวาระ)",
-      stepName: "เลขานุการฯ จัดทำความเห็น/บรรจุวาระ",
+      label: "ฝ่ายเลขานุการฯ ตรวจสอบและทำความเห็น (บรรจุวาระ หรือไม่บรรจุวาระ)",
+      stepName: "เลขานุการฯ ทำความเห็น/บรรจุวาระ",
     },
     {
       code: "LAW0044",
       seq: 13,
+      part: 1,
       page: "10-2-06-subcommittee-resolution.html",
       role: "sub_secretariat",
-      roleTitle: "ฝ่ายเลขานุการคณะอนุกรรมการพิจารณากลั่นกรองการเปิดเผยข้อมูลข่าวสาร",
-      /* 2026-11-01 เลขานุการฯ บันทึกมติแทนคณะอนุกรรมการฯ และทำบันทึกผลมติเลขา (รวม 10-2-07) ในหน้าเดียว */
-      status: "ผอ.กองกฎหมายพิจารณาให้ความเห็น (๕)",
+      roleTitle: ROLE_SECRETARIAT,
+      waits: ["L2_PENDING_SUBCOMMITTEE"],
+      status: "ผอ.กองกฎหมายพิจารณาลงนามบันทึกผลมติ",
       statusCode: "L2_PENDING_DIRLEGAL_OPINION",
-      label: "ฝ่ายเลขานุการฯ บันทึกมติที่ประชุมคณะอนุกรรมการฯ และทำบันทึกผลมติเลขา (ออกเลขและลงนามในฐานะผู้เสนอเรื่อง)",
-      stepName: "เลขานุการฯ บันทึกมติ+บันทึกผลมติเลขา",
+      label: "ฝ่ายเลขานุการฯ บันทึกมติที่ประชุมคณะอนุกรรมการฯ และจัดทำบันทึกผลมติเสนอเลขาธิการ",
+      stepName: "เลขานุการฯ บันทึกมติ+บันทึกผลมติ",
+      needsAgenda: true,
     },
-    /* 2026-11-01 ตัด 10-2-04 (ผอ.กลุ่มงาน ตรวจครบถ้วน), 10-2-05 (บรรจุวาระ), 10-2-33 (ธุรการรับเรื่อง)
-       และ 10-2-07 (บันทึกผลมติเลขา): 10-2-05 รวมเข้า 10-2-03 (เลือกบรรจุวาระ/ไม่บรรจุวาระ — ไม่บรรจุ
-       ข้ามไปสาขาเลย) และ 10-2-07 รวมเข้า 10-2-06 ซึ่งเลขานุการฯ เป็นผู้บันทึกมติแทนคณะอนุกรรมการฯ */
     {
       code: "LAW0045.1",
       seq: 15,
+      part: 1,
       page: "10-2-08-legal-director-propose.html",
       role: "dir_legal",
       roleTitle: "ผู้อำนวยการกองกฎหมาย",
-      /* เดิมหน้านี้ "ลงนามในฐานะผู้เสนอเรื่อง" ซึ่งผิดจากต้นฉบับจริง — ที่ถูกคือ
-         ผอ.กองกฎหมายให้ "๕. ความเห็นผู้อำนวยการกองกฎหมาย" (บล็อกที่ 1 จาก 3
-         บล็อกความเห็นในหน้า 2 ของเอกสาร) แล้วลงนามกำกับความเห็นของตัวเอง
-         เท่านั้น ไม่ใช่ลงนามแทนผู้เสนอเรื่อง */
-      status: "ธุรการกองกฎหมายออกเลขส่งเสนอผู้บริหาร",
+      waits: ["L2_PENDING_DIRLEGAL_OPINION"],
+      status: "ธุรการกองกฎหมายออกเลขส่งและเสนอรองเลขาธิการ",
       statusCode: "L2_PENDING_DISPATCH",
-      label: "ผอ.กองกฎหมาย ให้ความเห็น (๕) และลงนาม",
-      stepName: "ผอ.กอง ให้ความเห็น+ลงนาม",
+      label: "ผอ.กองกฎหมาย พิจารณาลงนามบันทึกผลมติ (ให้ความเห็นข้อ ๕)",
+      stepName: "ผอ.กอง ลงนามบันทึกผลมติ",
+      needsAgenda: true,
     },
     {
-      /* ขั้นตอนนี้ไม่มีรหัส LAW ในผัง AS-IS10.2-swimlane-split.drawio เดิม
-         (ผังเดิมข้ามจากผู้เสนอเรื่องไปที่ LAW0047 รองเลขาธิการฯ ลงนามเห็นชอบ
-         โดยตรง) เพิ่มขั้นนี้ใหม่ตามคำขอ ให้สอดคล้องกับรูปแบบของกิจกรรม 10.1
-         ที่มีขั้นธุรการออกเลขส่งคั่นระหว่างผู้อำนวยการลงนามกับส่งเสนอผู้บริหาร
-         (ดู 09-legal-admin-dispatch.html) — ธุรการเลือกได้ว่าจะส่งต่อให้
-         รองเลขาธิการ (ปฏิบัติราชการแทนเลขาธิการ, ข้อ ๖) หรือเลขาธิการโดยตรง
-         (ข้อ ๗) ตามหลักการมอบอำนาจที่ระบุไว้ใน ROLES ของ secgen — ค่า default
-         ของ step นี้คือสาย DEPUTY (auto-reduce ใช้อ้างอิง ROUTES ด้านล่าง) สาย
-         SECGEN เป็น route ที่เติมด้วยมือ */
       code: "L2-DISPATCH",
       seq: 16,
+      part: 1,
       page: "10-2-09-legal-admin-dispatch.html",
       role: "admin_legal",
       roleTitle: "เจ้าหน้าที่ธุรการกองกฎหมาย",
-      status: "รองเลขาธิการ ป.ป.ท. ผู้ดูแลกองกฎหมาย พิจารณาให้ความเห็น (๖) และลงนาม",
+      waits: ["L2_PENDING_DISPATCH"],
+      /* ธุรการผู้บริหารรับเรื่องก่อน (จุดเสนอ DISCLOSURE_TO_SECGEN ของ ecmis-exec-route.js) */
+      status: "รองเลขาธิการพิจารณามีความเห็นและเสนอเลขาธิการ",
       statusCode: "L2_PENDING_DEPUTY_SG_OPINION",
-      label: "ธุรการกองกฎหมาย ออกเลขส่งและเสนอผู้บริหาร (เลือกรองเลขาธิการหรือเลขาธิการ)",
+      label: "ธุรการกองกฎหมาย ออกเลขส่งและเสนอรองเลขาธิการ",
       stepName: "ธุรการ ออกเลขส่ง",
+      needsAgenda: true,
     },
     {
-      /* ๖. ความเห็นรองเลขาธิการคณะกรรมการ ป.ป.ท. — เกิดขึ้นเฉพาะคำร้องที่
-         ธุรการเลือกส่งต่อรองเลขาธิการ (ปฏิบัติราชการแทนเลขาธิการ) ที่ 10-2-09
-         ลงนามแล้วจบสาย (ไม่ต้องผ่านเลขาธิการอีกในกรณีมอบอำนาจ) */
       code: "L2-DEPUTY-SG-OPINION",
       seq: 17,
+      part: 2,
       page: "10-2-32-deputy-sg-opinion-sign.html",
       role: "deputy_sg",
       roleTitle: "รองเลขาธิการ ป.ป.ท. ผู้ดูแลกองกฎหมาย",
-      status: "เลขาธิการ ป.ป.ท. ตอบกลับแล้ว",
-      statusCode: "L2_DEPUTY_SG_RESOLVED",
-      label: "รองเลขาธิการ ป.ป.ท. ผู้ดูแลกองกฎหมาย ให้ความเห็น (๖) และลงนาม (ปฏิบัติราชการแทนเลขาธิการ)",
-      stepName: "รองเลขาธิการฯ ให้ความเห็น+ลงนาม",
-      approvalBranch: ["DEPUTY"],
+      waits: ["L2_PENDING_DEPUTY_SG_OPINION"],
+      status: "เลขาธิการพิจารณาให้ความเห็นชอบ",
+      statusCode: "L2_PENDING_SECGEN_OPINION",
+      label: "รองเลขาธิการ พิจารณามีความเห็น (ข้อ ๖) และเสนอเลขาธิการ",
+      stepName: "รองเลขาธิการ มีความเห็นและเสนอเลขาธิการ",
+      needsAgenda: true,
     },
     {
-      /* ๗. ความเห็นเลขาธิการคณะกรรมการ ป.ป.ท. — เกิดขึ้นเฉพาะคำร้องที่ธุรการ
-         เลือกส่งต่อเลขาธิการโดยตรง (ไม่ผ่านการมอบอำนาจ) ที่ 10-2-09 อ้างอิง
-         นิยามบทบาท secgen ใน assets/ecmis-app.js (โมดูลกิจกรรมที่ 7.1) ที่ระบุ
-         ว่า "เลขาธิการฯ เป็นชั้นอนุมัติเดียว ไม่มีสายลำดับชั้นต่อจากนี้" — เป็น
-         เพียงบล็อกความเห็น+ลงนามตามต้นฉบับจริงเท่านั้น (ไม่มี UI เลือกมติ/
-         สถานะคดี/แนบไฟล์เพิ่มเติม — เอกสารต้นฉบับไม่มีช่องเหล่านี้ มติยังคง
-         ยึดตามที่คณะอนุกรรมการฯ บันทึกไว้ที่ 10-2-06 เสมอ ไม่มีการเขียนทับ) */
       code: "L2-SECGEN-OPINION",
       seq: 18,
+      part: 2,
       page: "10-2-31-secgen-opinion-sign.html",
       role: "secgen",
       roleTitle: "เลขาธิการ คณะกรรมการ ป.ป.ท. ผู้ดูแลกองกฎหมาย",
-      status: "เลขาธิการ ป.ป.ท. ตอบกลับแล้ว",
+      waits: ["L2_PENDING_SECGEN_OPINION"],
+      status: "ฝ่ายเลขานุการฯ ตรวจสถานะคดีและดำเนินการตามมติ",
       statusCode: "L2_SECGEN_RESOLVED",
-      label: "เลขาธิการ ป.ป.ท. ผู้ดูแลกองกฎหมาย ให้ความเห็น (๗) และลงนาม",
-      stepName: "เลขาธิการฯ ให้ความเห็น+ลงนาม",
-      approvalBranch: ["SECGEN"],
+      label: "เลขาธิการ ให้ความเห็นชอบ (ข้อ ๗)",
+      stepName: "เลขาธิการ ให้ความเห็นชอบ",
+      needsAgenda: true,
     },
 
-    /* ---------------------------------------------------------- PART 2
-       LAW0049 เป็นต้นไป — รับผลจากสายการเห็นชอบ (๕ ผอ.กองกฎหมาย → ๖ รองเลขาธิการ
-       หรือ ๗ เลขาธิการ) แล้วแจ้งผลผู้ยื่นคำขอ ผังแยก 3 เส้นทางตามมติที่คณะ
-       อนุกรรมการฯ บันทึกไว้ตั้งแต่ 10-2-06 เสมอ (c.l2ResolutionType — สายการ
-       เห็นชอบข้างต้นไม่เขียนทับค่านี้): DISCLOSE/PARTIAL ไปเส้นทางร่วม
-       (10-2-11 ถึง 10-2-14, ไฟล์ชื่อมีคำว่า disclose-partial ยกเว้น 10-2-12
-       ที่เป็น partial ล้วนเพราะเกิดเฉพาะ PARTIAL), DENY ไปอีกเส้นทางที่มีรอบเสนอคณะกรรมการฯ ซ้อนอยู่
-       (10-2-15 ถึง 10-2-20) เพราะไม่เปิดเผยข้อมูลต้องผ่านมติคณะกรรมการเต็มคณะ
-       ไม่ใช่แค่เลขาธิการที่ได้รับมอบอำนาจ
-
-       ตาราง ROUTES ด้านล่างสร้างจากลำดับ index ในอาเรย์นี้โดยอัตโนมัติ ซึ่งเดิน
-       ตามเส้นทางหลัก (DISCLOSE/PARTIAL) ได้พอดี ส่วนจุดที่แยกสาขา (หลัง
-       L2-RECEIVE-OUTCOME และหลัง L2-NOTICE-DRAFT) แต่ละหน้าจะกำหนด statusCode
-       จริงตอนบันทึกเอง (ไม่ใช้ค่า default ของ step) แล้วเติม ROUTES ที่ขาดไว้
-       ด้วยมือถัดจากตารางนี้ — ดูคอมเมนต์ตรง const ROUTES ด้านล่าง
-
-       includeIf: จำกัดว่าขั้นตอนนี้จะขึ้นในแถบขั้นตอน (stepper) ของคำร้องที่มี
-       l2ResolutionType อยู่ในลิสต์นี้เท่านั้น (ไม่ระบุ = ขึ้นทุกคำร้อง) */
-    {
-      code: "L2-RECEIVE-OUTCOME",
-      seq: 18,
-      page: "10-2-10-legal-admin-receive-outcome.html",
-      role: "admin_legal",
-      roleTitle: "เจ้าหน้าที่ธุรการกองกฎหมาย",
-      status: "ฝ่ายเลขานุการฯ จัดทำหนังสือแจ้งมติ",
-      statusCode: "L2_PENDING_NOTICE_DRAFT",
-      label: "ธุรการกองกฎหมาย รับทราบมติเลขาธิการ ป.ป.ท. ผู้ดูแลกองกฎหมายและส่งต่อ",
-      stepName: "ธุรการ รับทราบมติ",
-    },
-    {
-      code: "L2-DENY-MEMO",
-      seq: 22,
-      page: "10-2-15-secretariat-deny-memo.html",
-      role: "sub_secretariat",
-      roleTitle: "ฝ่ายเลขานุการคณะอนุกรรมการพิจารณากลั่นกรองการเปิดเผยข้อมูลข่าวสาร",
-      status: "ผอ.กองกฎหมายพิจารณาเสนอเลขาธิการคณะกรรมการ ป.ป.ท.",
-      statusCode: "L2_PENDING_DENY_PROPOSE",
-      label: "[ไม่อนุญาต] ฝ่ายเลขานุการฯ จัดทำบันทึกและมติไม่อนุญาตเปิดเผยข้อมูล ลงนาม และออกเลขหนังสือส่งภายใน",
-      stepName: "[ไม่อนุญาต] เลขานุการฯ จัดทำบันทึกมติ",
-      includeIf: ["DENY"],
-    },
-    {
-      /* เดิม step นี้ทำทั้งลงนามและ "ส่ง" กิจกรรมที่ 7 ในหน้าเดียว — แก้ตามที่
-         ตรวจสอบ pattern ของ LAW0045.1/L2-DISPATCH ข้างบนแล้วพบว่าทุกจุดที่ส่ง
-         เรื่องออกไปกิจกรรมที่ 7 ธุรการกองกฎหมายจะเป็นผู้กดส่งเสมอ (ผอ.กองกฎหมาย
-         ลงนามในฐานะผู้เสนอเรื่องเท่านั้น) จึงแยกเป็น 2 ขั้นเหมือนคู่ 10-2-08/09 */
-      code: "L2-DENY-PROPOSE",
-      seq: 23,
-      page: "10-2-16-legal-director-deny-propose.html",
-      role: "dir_legal",
-      roleTitle: "ผู้อำนวยการกองกฎหมาย",
-      status: "ธุรการกองกฎหมายออกเลขส่งเสนอเลขาธิการคณะกรรมการ ป.ป.ท.",
-      statusCode: "L2_PENDING_DENY_DISPATCH_COMMITTEE",
-      label: "[ไม่อนุญาต] ผอ.กองกฎหมาย ลงนามในฐานะผู้เสนอเรื่อง (มติไม่อนุญาตเปิดเผยข้อมูล)",
-      stepName: "[ไม่อนุญาต] ผอ.กอง ลงนามเสนอ",
-      includeIf: ["DENY"],
-    },
-    {
-      /* คู่กับ L2-DISPATCH (10-2-09) ข้างบน — ธุรการกองกฎหมายเป็นผู้ออกเลขส่ง
-         เดิมขั้นนี้ส่งเรื่องต่อไปกิจกรรมที่ 7 (คณะกรรมการ ป.ป.ท. เต็มคณะ) อีกรอบ
-         แต่แก้ให้ตรงกับผังเดิม (drawio หน้า 3, LAW0049–LAW0052) ซึ่งไม่มีรอบเสนอ
-         คณะกรรมการซ้ำ — ธุรการกองกฎหมายออกเลขส่งหนังสือแจ้งมติแล้วมอบหมายให้
-         กอง/สำนักเจ้าของสำนวนไปดำเนินการแจ้งผู้ยื่นคำขอและแจ้งสิทธิ์อุทธรณ์เอง
-         (LAW0052) เป็นขั้นตอนสุดท้ายของ flow นี้ — เดิมมี L2-DENY-RECEIVE/
-         L2-DENY-NOTICE-DRAFT/L2-DENY-REDACTION/L2-DENY-DISPATCH ต่อจากนี้อีก 4
-         ขั้น (10-2-18 ถึง 21) ซึ่งสร้างขึ้นสำหรับรอบเสนอคณะกรรมการซ้ำที่ตัดออกแล้ว
-         จึงลบทั้ง 4 ขั้นและไฟล์ที่เกี่ยวข้องออกจากระบบ */
-      code: "L2-DENY-DISPATCH-COMMITTEE",
-      seq: 24,
-      page: "10-2-17-legal-admin-deny-dispatch-committee.html",
-      role: "admin_legal",
-      roleTitle: "เจ้าหน้าที่ธุรการกองกฎหมาย",
-      status: "สิ้นสุด — มอบหมายกอง/สำนักเจ้าของสำนวนแล้ว",
-      statusCode: "L2_CASE_CLOSED_DENY_ASSIGNED",
-      label: "[ไม่อนุญาต] ธุรการกองกฎหมาย ออกเลขส่งและมอบหมายกอง/สำนักเจ้าของสำนวนดำเนินการแจ้งผล",
-      stepName: "[ไม่อนุญาต] ธุรการ ส่งมอบกอง",
-      includeIf: ["DENY"],
-    },
-
-    /* ---------------------------------------------------------- FLOW 3
-       DISCLOSE/PARTIAL + คดีเสร็จสิ้นแล้ว (l2CaseState === "CLOSED") — เดิมไม่มี
-       ไฟล์ของสายนี้เลย (ดู docs/10-2-flow-by-board-resolution.md) ทุกคำร้อง
-       DISCLOSE/PARTIAL เดินสาย "อยู่ระหว่างไต่สวน" (L2-NOTICE-DRAFT ฯลฯ ด้านบน)
-       เหมือนกันหมด — เพิ่มสายนี้แบบย่อ (จบด้วยมอบหมายกอง/สำนักเจ้าของสำนวน) ตาม
-       รูปแบบเดียวกับสาย DENY ด้านบน แทนที่จะสร้างครบ 11 ขั้นของผังเดิม
-       (LAW0058–LAW0068) เพราะมีรอบเสนอคณะกรรมการฯ ซ้ำแบบเดียวกับที่สาย DENY
-       ตัดออกไปแล้ว */
-    {
-      code: "L2-CLOSE-MEMO",
-      seq: 25,
-      page: "10-2-22-secretariat-close-memo.html",
-      role: "sub_secretariat",
-      roleTitle: "ฝ่ายเลขานุการคณะอนุกรรมการพิจารณากลั่นกรองการเปิดเผยข้อมูลข่าวสาร",
-      status: "ผอ.กองกฎหมายพิจารณาเสนอเลขาธิการคณะกรรมการ ป.ป.ท.",
-      statusCode: "L2_PENDING_CLOSE_PROPOSE",
-      label: "[คดีเสร็จสิ้นแล้ว] ฝ่ายเลขานุการฯ จัดทำบันทึกและมติเปิดเผยข้อมูล ลงนาม และออกเลขหนังสือส่งภายใน",
-      stepName: "[คดีเสร็จสิ้นแล้ว] เลขานุการฯ จัดทำบันทึกมติ",
-      includeIf: ["DISCLOSE", "PARTIAL"],
-      caseState: ["CLOSED"],
-    },
-    {
-      code: "L2-CLOSE-PROPOSE",
-      seq: 26,
-      page: "10-2-23-legal-director-close-propose.html",
-      role: "dir_legal",
-      roleTitle: "ผู้อำนวยการกองกฎหมาย",
-      status: "ธุรการกองกฎหมายออกเลขส่งเสนอเลขาธิการคณะกรรมการ ป.ป.ท.",
-      statusCode: "L2_PENDING_CLOSE_DISPATCH_COMMITTEE",
-      label: "[คดีเสร็จสิ้นแล้ว] ผอ.กองกฎหมาย ลงนามในฐานะผู้เสนอเรื่อง",
-      stepName: "[คดีเสร็จสิ้นแล้ว] ผอ.กอง ลงนามเสนอ",
-      includeIf: ["DISCLOSE", "PARTIAL"],
-      caseState: ["CLOSED"],
-    },
-    {
-      code: "L2-CLOSE-DISPATCH-COMMITTEE",
-      seq: 27,
-      page: "10-2-24-legal-admin-close-dispatch.html",
-      role: "admin_legal",
-      roleTitle: "เจ้าหน้าที่ธุรการกองกฎหมาย",
-      status: "สิ้นสุด — มอบหมายกอง/สำนักเจ้าของสำนวนแล้ว",
-      statusCode: "L2_CASE_CLOSED_DISCLOSE_ASSIGNED",
-      label: "[คดีเสร็จสิ้นแล้ว] ธุรการกองกฎหมาย ออกเลขส่งและมอบหมายกอง/สำนักเจ้าของสำนวนดำเนินการแจ้งผล",
-      stepName: "[คดีเสร็จสิ้นแล้ว] ธุรการ ส่งมอบกอง",
-      includeIf: ["DISCLOSE", "PARTIAL"],
-      caseState: ["CLOSED"],
-    },
-
-    /* ---------------------------------------------------------- FLOW 2 PART 1
-       DISCLOSE/PARTIAL + อยู่ระหว่างไต่สวน (l2CaseState === "INVESTIGATING") —
-       เดิม 10-2-10 ส่งตรงไป L2-NOTICE-DRAFT (10-2-11) เลย ตอนนี้เพิ่มรอบเสนอ
-       กิจกรรมที่ 7 อีกครั้งก่อน (บันทึกเสนอเลขาธิการ + ผอ.กองกฎหมายให้ความเห็น
-       แล้วธุรการกองกฎหมายออกเลขส่งเสนอรองเลขาธิการ ป.ป.ท. ต่อทันที — ตัดขั้นตอน
-       รองเลขาธิการฯ/เลขาธิการฯ ให้ความเห็นแยกออกแล้ว ดูเหตุผลที่
-       docs/10-2-flow2-part1-committee-referral.md) ตามเอกสารต้นแบบใน
-       docs/10.2 mockup/Part 1 - new 2/ และ Part 2 - new 1/ ผ่าน
-       L2_READY_FOR_BOARD_ROUND2 (holding, รอผลจริงจากกิจกรรมที่ 7) แล้วจบที่
-       L2-RECEIVE-BOARD-ROUND2 (10-2-30) ซึ่งส่งต่อเข้า L2-NOTICE-DRAFT (10-2-11)
-       ที่ใช้ร่วมกับทุกสาย DISCLOSE/PARTIAL อยู่แล้ว */
+    /* ---------- 10.2-2 เสนอคณะกรรมการ ป.ป.ท. เฉพาะคดีที่ยังไม่แล้วเสร็จ
+       แยกตามสถานะคดีอย่างเดียว ไม่แยกตามมติ (มติไม่อนุญาตก็เข้าคณะกรรมการ ป.ป.ท.)
+       ทางแยก "คดีแล้วเสร็จ ?" อยู่ที่หน้า 10-2-25 — แล้วเสร็จ: ส่ง L2_PENDING_NOTICE_DRAFT เอง */
     {
       code: "L2-COMMITTEE-MEMO-DRAFT",
       seq: 28,
+      part: 2,
       page: "10-2-25-secretariat-committee-memo-draft.html",
       role: "sub_secretariat",
-      roleTitle: "ฝ่ายเลขานุการคณะอนุกรรมการพิจารณากลั่นกรองการเปิดเผยข้อมูลข่าวสาร",
-      status: "ผอ.กลุ่มงานความเห็นแย้งพิจารณาอนุมัติ",
+      roleTitle: ROLE_SECRETARIAT,
+      waits: ["L2_SECGEN_RESOLVED", "L2_PENDING_COMMITTEE_MEMO_DRAFT"],
+      status: "ผอ.กลุ่มงานความเห็นแย้งตรวจร่างหนังสือ",
       statusCode: "L2_PENDING_COMMITTEE_DIRECTOR_OPINION",
-      label: "[อยู่ระหว่างไต่สวน] ฝ่ายเลขานุการฯ จัดทำมติคณะอนุกรรมการกลั่นกรองและบันทึกเสนอเลขาธิการ ลงนามในฐานะผู้เสนอเรื่อง",
-      stepName: "[อยู่ระหว่างไต่สวน] เลขานุการฯ จัดทำมติ+บันทึก",
-      includeIf: ["DISCLOSE", "PARTIAL"],
+      label: "ฝ่ายเลขานุการฯ ตรวจสถานะคดี และทำเรื่องเสนอคณะกรรมการ ป.ป.ท. (คดียังไม่แล้วเสร็จ)",
+      stepName: "เลขานุการฯ ทำเรื่องเสนอคณะกรรมการ ป.ป.ท.",
+      needsAgenda: true,
       caseState: ["INVESTIGATING"],
     },
-    /* ขั้นตอนใหม่ — ผอ.กลุ่มงานความเห็นแย้งอนุมัติก่อน แล้วจึงส่งต่อ ผอ.กองกฎหมาย
-       (10-2-26) statusCode ขาเข้า "L2_PENDING_COMMITTEE_DIRECTOR_OPINION" คือค่า
-       เดิมที่ 10-2-25 ส่งออกอยู่แล้ว (ไม่เปลี่ยน) — 10-2-26 เปลี่ยนไปรอ
-       "L2_PENDING_COMMITTEE_DIRECTOR_OPINION_APPROVED" แทน (hardcode ทั้งคู่ ไม่ใช้
-       auto-derive เพราะ 25/26/29 ใช้ hardcoded lookup ไม่ใช่ prev-lookup ทั่วไป) */
     {
       code: "L2-COMMITTEE-GROUP-APPROVE",
       seq: 29,
+      part: 2,
       page: "10-2-27-group-director-committee-approve.html",
       role: "group_director",
       roleTitle: "ผู้อำนวยการกลุ่มงานความเห็นแย้ง",
-      status: "ผอ.กองกฎหมายพิจารณาให้ความเห็น",
+      waits: ["L2_PENDING_COMMITTEE_DIRECTOR_OPINION"],
+      status: "ผอ.กองกฎหมายพิจารณาลงนาม",
       statusCode: "L2_PENDING_COMMITTEE_DIRECTOR_OPINION_APPROVED",
-      label: "[อยู่ระหว่างไต่สวน] ผอ.กลุ่มงานความเห็นแย้ง พิจารณาอนุมัติ",
-      stepName: "[อยู่ระหว่างไต่สวน] ผอ.กลุ่มงาน อนุมัติ",
-      includeIf: ["DISCLOSE", "PARTIAL"],
+      label: "ผอ.กลุ่มงานความเห็นแย้ง ตรวจร่างหนังสือ",
+      stepName: "ผอ.กลุ่มงาน ตรวจร่างหนังสือ",
+      needsAgenda: true,
       caseState: ["INVESTIGATING"],
     },
     {
       code: "L2-COMMITTEE-DIRECTOR-OPINION",
-      seq: 29,
+      seq: 30,
+      part: 2,
       page: "10-2-26-legal-director-committee-opinion.html",
       role: "dir_legal",
       roleTitle: "ผู้อำนวยการกองกฎหมาย",
-      status: "ธุรการกองกฎหมายออกเลขส่งเสนอรองเลขาธิการ ป.ป.ท.",
+      waits: ["L2_PENDING_COMMITTEE_DIRECTOR_OPINION_APPROVED"],
+      status: "ธุรการกองกฎหมายออกเลขส่งและเสนอคณะกรรมการ ป.ป.ท.",
       statusCode: "L2_PENDING_COMMITTEE_DISPATCH",
-      label: "[อยู่ระหว่างไต่สวน] ผอ.กองกฎหมาย พิจารณาและให้ความเห็นในบันทึกเสนอเลขาธิการ",
-      stepName: "[อยู่ระหว่างไต่สวน] ผอ.กอง ให้ความเห็น",
-      includeIf: ["DISCLOSE", "PARTIAL"],
+      label: "ผอ.กองกฎหมาย พิจารณาลงนาม",
+      stepName: "ผอ.กอง พิจารณาลงนาม",
+      needsAgenda: true,
       caseState: ["INVESTIGATING"],
     },
     {
       code: "L2-COMMITTEE-DISPATCH",
       seq: 32,
+      part: 2,
       page: "10-2-29-legal-admin-committee-dispatch.html",
       role: "admin_legal",
       roleTitle: "เจ้าหน้าที่ธุรการกองกฎหมาย",
-      /* สถานะรอ — บอร์ด (กิจกรรมที่ 7 รอบ 2) ยังไม่มีมติ; "มติบอร์ด ตอบกลับแล้ว" ใช้กับ L2_BOARD_RESOLVED_ROUND2 */
-      status: "รอมติคณะกรรมการ ป.ป.ท. (รอบ 2)",
+      waits: ["L2_PENDING_COMMITTEE_DISPATCH"],
+      /* ธุรการผู้บริหารรับเรื่อง → ผู้บริหารผู้ใดผู้หนึ่งเสนอ (จุดเสนอ DISCLOSURE_TO_BOARD) → รอมติ */
+      status: "รอมติคณะกรรมการ ป.ป.ท.",
       statusCode: "L2_READY_FOR_BOARD_ROUND2",
-      label: "[อยู่ระหว่างไต่สวน] ธุรการกองกฎหมาย ออกเลขส่งเสนอรองเลขาธิการ ป.ป.ท.",
-      stepName: "[อยู่ระหว่างไต่สวน] ธุรการ ส่งเสนอบอร์ด",
-      includeIf: ["DISCLOSE", "PARTIAL"],
+      label: "ธุรการกองกฎหมาย ออกเลขส่งและเสนอคณะกรรมการ ป.ป.ท.",
+      stepName: "ธุรการ ออกเลขส่งเสนอคณะกรรมการ ป.ป.ท.",
+      needsAgenda: true,
       caseState: ["INVESTIGATING"],
     },
     {
-      /* Part 2 ของรอบเสนอกิจกรรมที่ 7 ครั้งที่ 2 (เดิมทำเครื่องหมายว่ายังไม่ได้
-         สร้าง — ดู docs/10-2-flow2-part1-committee-referral.md) เพิ่มเข้ามาเป็น
-         ขั้นสุดท้ายของรอบนี้ ก่อนส่งต่อเข้า L2-NOTICE-DRAFT (10-2-11) ที่ใช้ร่วมกัน
-         ทุกสาย DISCLOSE/PARTIAL อยู่แล้ว — mirrors L2-RECEIVE-OUTCOME (10-2-10) แต่
-         ตัดการเลือก resolution/case state ออกเพราะค่าล็อกไว้ตั้งแต่ 10-2-06 แล้ว
-         ไม่มีการแยกสาขาใหม่ที่ขั้นนี้ */
       code: "L2-RECEIVE-BOARD-ROUND2",
       seq: 33,
+      part: 2,
       page: "10-2-30-legal-admin-receive-board-round2.html",
-      role: "admin_legal",
-      roleTitle: "เจ้าหน้าที่ธุรการกองกฎหมาย",
-      status: "ฝ่ายเลขานุการฯ จัดทำหนังสือแจ้งมติ",
+      role: "sub_secretariat",
+      roleTitle: ROLE_SECRETARIAT,
+      waits: ["L2_READY_FOR_BOARD_ROUND2", "L2_BOARD_RESOLVED_ROUND2"],
+      status: "ฝ่ายเลขานุการฯ ทำหนังสือแจ้งมติ",
       statusCode: "L2_PENDING_NOTICE_DRAFT",
-      label: "[อยู่ระหว่างไต่สวน] ธุรการกองกฎหมาย รับมติคณะกรรมการ ป.ป.ท.",
-      stepName: "[อยู่ระหว่างไต่สวน] ธุรการ รับมติ",
-      includeIf: ["DISCLOSE", "PARTIAL"],
+      label: "ฝ่ายเลขานุการฯ บันทึกผลมติคณะกรรมการ ป.ป.ท.",
+      stepName: "เลขานุการฯ บันทึกผลมติคณะกรรมการ ป.ป.ท.",
+      needsAgenda: true,
       caseState: ["INVESTIGATING"],
     },
-    /* 2026-11-03 ตัด 10-2-35/36 (ผอ.กอง / ผอ.กลุ่ม รับทราบมติบอร์ด) ตามที่ผู้ใช้ขอ — เก็บไฟล์ไว้ที่
-       _backup-remove-10-2-35-36-20261103 แล้ว 10-2-30 ส่งต่อ 10-2-11 โดยตรง */
 
-    /* ย้ายมาจากตำแหน่งเดิม (ติดกับ 10-2-10 โดยตรง) มาไว้ท้าย FLOW 2 PART 1
-       ด้านบน — ตามลำดับเวลาจริงตอนนี้ INVESTIGATING ต้องผ่านรอบเสนอกิจกรรมที่ 7
-       (10-2-25 ถึง 10-2-30) ก่อน แล้วจึงมาถึงหน้าแจ้งมติชุดนี้ทีหลัง การจัดลำดับใน
-       STEPS มีผลต่อลำดับที่แสดงในแถบขั้นตอน (renderStepperV2 ใช้ตำแหน่งในอาเรย์
-       กำหนดว่าอันไหน "เสร็จแล้ว/กำลังทำ/รอ") จึงต้องย้ายมาไว้ท้ายให้ตรงกับลำดับ
-       เวลาจริง แม้ routing (ROUTES) จะยังทำงานถูกต้องอยู่แล้วก็ตาม */
+    /* ---------- 10.2-3 แจ้งผลการพิจารณา — ชุดเดียว ใช้กับทุกมติ ทุกสถานะคดี และกรณีไม่บรรจุวาระ */
     {
       code: "L2-NOTICE-DRAFT",
-      seq: 18,
+      seq: 34,
+      part: 2,
       page: "10-2-11-secretariat-disclose-partial-notice-draft.html",
       role: "sub_secretariat",
-      roleTitle: "ฝ่ายเลขานุการคณะอนุกรรมการพิจารณากลั่นกรองการเปิดเผยข้อมูลข่าวสาร",
-      status: "ผอ.กลุ่มงานความเห็นแย้งให้ความเห็นหนังสือแจ้งมติ",
-      statusCode: "L2_PENDING_NOTICE_GROUPDIR_REVIEW",
-      label: "[เปิดเผย/บางส่วน] ฝ่ายเลขานุการฯ จัดทำหนังสือแจ้งมติเสนอกอง/สำนักที่ส่งคำร้อง",
-      stepName: "[เปิดเผย/บางส่วน] เลขานุการฯ ร่างหนังสือแจ้งมติ",
-      includeIf: ["DISCLOSE", "PARTIAL"],
-      caseState: ["INVESTIGATING"],
-    },
-    {
-      code: "L2-NOTICE-GROUPDIR-REVIEW",
-      seq: 19,
-      page: "10-2-37-group-director-notice-review.html",
-      role: "group_director",
-      roleTitle: "ผู้อำนวยการกลุ่มงานความเห็นแย้ง",
-      status: "ผอ.กองกฎหมายตรวจและลงนามหนังสือแจ้งมติ",
+      roleTitle: ROLE_SECRETARIAT,
+      waits: ["L2_PENDING_NOTICE_DRAFT"],
+      status: "ผอ.กองกฎหมายพิจารณาลงนามหนังสือแจ้งมติ/ข้อหารือ",
       statusCode: "L2_PENDING_NOTICE_SIGN",
-      label: "[เปิดเผย/บางส่วน] ผอ.กลุ่มงานความเห็นแย้ง ให้ความเห็นและลงนามหนังสือแจ้งมติ",
-      stepName: "[เปิดเผย/บางส่วน] ผอ.กลุ่มงาน ให้ความเห็น",
-      includeIf: ["DISCLOSE", "PARTIAL"],
-      caseState: ["INVESTIGATING"],
+      label: "ฝ่ายเลขานุการฯ ทำหนังสือแจ้งมติ หรือทำบันทึกตอบข้อหารือ",
+      stepName: "เลขานุการฯ ทำหนังสือแจ้งมติ",
     },
     {
       code: "L2-NOTICE-SIGN",
-      seq: 20,
+      seq: 35,
+      part: 2,
       page: "10-2-13-legal-director-disclose-partial-notice-sign.html",
       role: "dir_legal",
       roleTitle: "ผู้อำนวยการกองกฎหมาย",
-      status: "ธุรการกองกฎหมายออกเลขส่งและแจ้งผลกอง/สำนักที่ส่งคำร้อง",
+      waits: ["L2_PENDING_NOTICE_SIGN"],
+      status: "ธุรการกองกฎหมายออกเลขส่งและส่งสำนัก/กองที่ส่งคำร้อง",
       statusCode: "L2_PENDING_NOTICE_DISPATCH",
-      label: "[เปิดเผย/บางส่วน] ผอ.กองกฎหมาย ตรวจและลงนามหนังสือแจ้งมติกอง/สำนักที่ส่งคำร้อง",
-      stepName: "[เปิดเผย/บางส่วน] ผอ.กอง ลงนามแจ้งมติ",
-      includeIf: ["DISCLOSE", "PARTIAL"],
-      caseState: ["INVESTIGATING"],
+      label: "ผอ.กองกฎหมาย พิจารณาลงนามหนังสือแจ้งมติ/ข้อหารือ",
+      stepName: "ผอ.กอง ลงนามหนังสือแจ้งมติ",
     },
     {
       code: "L2-NOTICE-DISPATCH",
-      seq: 21,
+      seq: 36,
+      part: 2,
       page: "10-2-14-legal-admin-disclose-partial-notice-dispatch.html",
       role: "admin_legal",
       roleTitle: "เจ้าหน้าที่ธุรการกองกฎหมาย",
-      status: "สิ้นสุด — แจ้งผลกอง/สำนักที่ส่งคำร้องแล้ว",
+      waits: ["L2_PENDING_NOTICE_DISPATCH"],
+      status: "ธุรการสำนัก/กองรับผลและส่งหนังสือแจ้งผู้ยื่นคำขอ",
+      statusCode: "L2_PENDING_UNIT_NOTIFY",
+      label: "ธุรการกองกฎหมาย ออกเลขส่ง และส่งสำนัก/กองที่ส่งคำร้อง",
+      stepName: "ธุรการ ส่งสำนัก/กอง",
+    },
+    {
+      code: "L2-UNIT-NOTIFY",
+      seq: 37,
+      part: 2,
+      page: "10-2-38-unit-admin-notify.html",
+      role: "unit_admin",
+      roleTitle: "เจ้าหน้าที่ธุรการสำนัก/กองผู้รับผิดชอบสำนวน",
+      waits: ["L2_PENDING_UNIT_NOTIFY"],
+      status: "สิ้นสุด — ส่งหนังสือแจ้งผู้ยื่นคำขอแล้ว",
       statusCode: "L2_CASE_CLOSED_NOTICE_SENT",
-      label: "[เปิดเผย/บางส่วน] ธุรการกองกฎหมาย ออกเลขส่งและแจ้งผลกอง/สำนักที่ส่งคำร้อง",
-      stepName: "[เปิดเผย/บางส่วน] ธุรการ ส่งแจ้งผล",
-      includeIf: ["DISCLOSE", "PARTIAL"],
-      caseState: ["INVESTIGATING"],
+      label: "ธุรการสำนัก/กอง รับผล ออกเลขส่ง และจัดส่งหนังสือถึงผู้ยื่นคำขอ",
+      stepName: "ธุรการสำนัก/กอง แจ้งผู้ยื่นคำขอ",
     },
 
-    /* ---------------------------------------------------------- FLOW 4
-       อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล (Flow 4, drawio หน้า 6 "อุทธรณ์คำสั่ง"
-       LAW0069-079) — เริ่มหลังสาย DENY ปิดสำนวนที่ L2-DENY-DISPATCH-COMMITTEE
-       (10-2-17, L2_CASE_CLOSED_DENY_ASSIGNED) หรือสาย PARTIAL (อนุญาตบางส่วน)
-       ปิดสำนวนแล้ว (10-2-14/10-2-24) แล้วผู้ยื่นคำขอใช้สิทธิ์อุทธรณ์ (ดู canFileAppeal)
-       ดูรายละเอียดแผนเต็มที่ docs/10-2-flow4-appeal-plan.md */
+    /* ---------- 10.2-4 อุทธรณ์คำสั่งไม่เปิดเผย — เริ่มเมื่อผู้ยื่นคำขอยื่นอุทธรณ์ (ดู canFileAppeal) */
     {
-      /* จุดเริ่มต้นทางที่ 1: สาย "ส่วนกลาง" (ผัง TO-BE) — ธุรการกองบริหารคดีรับเรื่อง
-         และเลือกนิติกรเอง (default เจ้าของสำนวนเดิมจากข้อมูลสำนวน) ส่งตรงถึง appeal-04
-         เหมือนสายเขต — ขั้น ผอ.กองบริหารคดี (appeal-02) / ผอ.กลุ่มงานติดตามคดี
-         (appeal-03) มอบหมายถูกตัดออกแล้ว (ผู้ใช้ขอ 19/10) */
-      code: "L2-APPEAL-INTAKE",
-      seq: 40,
-      page: "10-2-appeal-01-legal-admin-intake.html",
-      role: "case_bureau_admin",
-      roleTitle: "ธุรการกองบริหารคดี",
-      status: "นิติกรเจ้าของสำนวนแจ้งผู้อุทธรณ์และทำความเห็น",
-      statusCode: "L2_PENDING_CASE_OWNER_APPEAL_OPINION",
-      label: "[อุทธรณ์] ธุรการกองบริหารคดี รับเรื่องอุทธรณ์และบันทึกเข้าสู่ระบบ (สายส่วนกลาง)",
-      stepName: "[อุทธรณ์] ธุรการส่วนกลาง รับเรื่อง",
-      includeIf: ["DENY", "PARTIAL"],
-      intakeChannel: ["CENTRAL"],
-    },
-    {
-      /* จุดเริ่มต้นทางที่ 2: สาย "เขต" (ผัง TO-BE) — เจ้าหน้าที่เขตรับเรื่องแล้วส่งตรง
-         ถึงนิติกรเจ้าของสำนวนได้เลย ไม่ต้องผ่าน ผอ.กองบริหารคดี/ผอ.กลุ่มงานติดตามคดี
-         มอบหมาย — statusCode ชี้ตรงไปที่ precondition ของ appeal-04 เหมือนสายส่วนกลาง */
       code: "L2-APPEAL-INTAKE-DISTRICT",
-      seq: 41,
+      seq: 39,
+      part: 3,
       page: "10-2-appeal-01b-district-intake.html",
       role: "district_admin",
-      roleTitle: "เจ้าหน้าที่เขต",
-      status: "นิติกรเจ้าของสำนวนแจ้งผู้อุทธรณ์และทำความเห็น",
-      statusCode: "L2_PENDING_CASE_OWNER_APPEAL_OPINION",
-      label: "[อุทธรณ์] เจ้าหน้าที่เขต รับเรื่องอุทธรณ์และบันทึกเข้าสู่ระบบ (สายเขต)",
-      stepName: "[อุทธรณ์] ธุรการเขต รับเรื่อง",
-      includeIf: ["DENY", "PARTIAL"],
+      roleTitle: "เจ้าหน้าที่หน่วยงานในสังกัด",
+      waits: ["L2_PENDING_APPEAL_INTAKE_DISTRICT"],
+      status: "ธุรการกองบริหารคดีออกเลขรับและรับอุทธรณ์",
+      statusCode: "L2_PENDING_APPEAL_INTAKE",
+      label: "หน่วยงานในสังกัด รับอุทธรณ์และส่งต่อสำนักงาน ป.ป.ท. (ส่วนกลาง)",
+      stepName: "หน่วยงานในสังกัด รับและส่งต่อ",
       intakeChannel: ["DISTRICT"],
     },
     {
-      /* เดิมส่งต่อฝ่ายเลขาฯ ให้จัดทำวาระ (appeal-05) ก่อนเข้าคณะอนุกรรมการฯ — สลับ
-         ลำดับตามที่ผู้ใช้ขอ ให้คณะอนุกรรมการฯ วินิจฉัยก่อน แล้วฝ่ายเลขาฯ ค่อยบันทึก
-         วันที่ประชุม/เลขที่วาระรวมกับการเสนอบันทึกทีเดียวที่ appeal-07 (ดู
-         L2-APPEAL-SECRETARIAT-MEMO ด้านล่าง) จึง statusCode ชี้ตรงไปที่ precondition
-         ของ appeal-06 (เดิมเป็นผลผลิตของ appeal-05 ที่ถูกรวมเข้า appeal-07 แล้ว) */
+      code: "L2-APPEAL-INTAKE",
+      seq: 40,
+      part: 3,
+      page: "10-2-appeal-01-legal-admin-intake.html",
+      role: "case_bureau_admin",
+      roleTitle: "ธุรการกองบริหารคดี",
+      waits: ["L2_PENDING_APPEAL_INTAKE"],
+      status: "ผู้รับผิดชอบสำนวนแจ้งรับอุทธรณ์และตรวจอุทธรณ์",
+      statusCode: "L2_PENDING_CASE_OWNER_APPEAL_OPINION",
+      label: "ธุรการกองบริหารคดี ออกเลขรับและรับอุทธรณ์",
+      stepName: "ธุรการ กบค. รับอุทธรณ์",
+    },
+    {
       code: "L2-APPEAL-CASE-OWNER-OPINION",
-      seq: 43,
+      seq: 42,
+      part: 3,
       page: "10-2-appeal-04-case-owner-opinion.html",
       role: "original_officer",
-      roleTitle: "นิติกร/นักสืบเจ้าของเรื่อง (เจ้าของสำนวนเดิม)",
+      roleTitle: "ผู้รับผิดชอบสำนวน",
+      waits: ["L2_PENDING_CASE_OWNER_APPEAL_OPINION"],
+      status: "ฝ่ายเลขานุการฯ รับเรื่องและเสนอคณะอนุกรรมการฯ",
+      statusCode: "L2_PENDING_APPEAL_SECRETARIAT_RECEIVE",
+      label: "ผู้รับผิดชอบสำนวน แจ้งหนังสือรับอุทธรณ์และตรวจอุทธรณ์",
+      stepName: "ผู้รับผิดชอบสำนวน ตรวจอุทธรณ์",
+    },
+    {
+      code: "L2-APPEAL-SECRETARIAT-RECEIVE",
+      seq: 43,
+      part: 3,
+      page: "10-2-appeal-05-secretariat-receive.html",
+      role: "appeal_subcommittee_secretariat",
+      roleTitle: ROLE_APPEAL_SECRETARIAT,
+      waits: ["L2_PENDING_APPEAL_SECRETARIAT_RECEIVE"],
       status: "คณะอนุกรรมการวินิจฉัยอุทธรณ์พิจารณาและมีคำวินิจฉัย",
       statusCode: "L2_PENDING_APPEAL_RULING",
-      label: "[อุทธรณ์] นิติกรเจ้าของสำนวน แจ้งผู้อุทธรณ์และทำความเห็น",
-      stepName: "[อุทธรณ์] นิติกร บันทึกความเห็น",
-      includeIf: ["DENY", "PARTIAL"],
+      label: "ฝ่ายเลขานุการฯ รับเรื่อง เสนอคณะอนุกรรมการวินิจฉัยอุทธรณ์",
+      stepName: "เลขานุการฯ รับเรื่องเสนออนุฯ",
     },
     {
       code: "L2-APPEAL-RULING",
       seq: 44,
+      part: 3,
       page: "10-2-appeal-06-subcommittee-ruling.html",
       role: "appeal_ruling_subcommittee",
       roleTitle: "คณะอนุกรรมการวินิจฉัยอุทธรณ์คำสั่งไม่เปิดเผยข้อมูลหรือข้อเท็จจริง",
-      status: "ฝ่ายเลขาคณะอนุกรรมการวินิจฉัยอุทธรณ์จัดทำบันทึกเสนอคณะกรรมการ ป.ป.ท.",
+      waits: ["L2_PENDING_APPEAL_RULING"],
+      status: "ฝ่ายเลขานุการฯ ทำเรื่องเสนอคณะกรรมการ ป.ป.ท.",
       statusCode: "L2_PENDING_APPEAL_MEMO",
-      label: "[อุทธรณ์] คณะอนุกรรมการวินิจฉัยอุทธรณ์ พิจารณาและมีคำวินิจฉัย",
-      stepName: "[อุทธรณ์] คณะอนุกรรมการฯ วินิจฉัย",
-      includeIf: ["DENY", "PARTIAL"],
+      label: "คณะอนุกรรมการวินิจฉัยอุทธรณ์ พิจารณาและมีคำวินิจฉัย",
+      stepName: "คณะอนุกรรมการฯ มีคำวินิจฉัย",
     },
     {
-      /* เดิมส่งต่อ ผอ.กลุ่มงานติดตามคดี (appeal-08) ลงนามรับรอง ก่อนถึง ผอ.กองบริหารคดี
-         — ตัดขั้นแทรกนั้นออก (ผู้ใช้ขอ) ส่งตรงถึง ผอ.กองบริหารคดี เลย จึงเปลี่ยน
-         statusCode ให้ตรงกับ precondition ของ appeal-09 (เดิมเป็นผลผลิตของ appeal-08)
-
-         รวมขั้น "เลขาฯ จัดทำวาระ" (appeal-05 เดิม) เข้ากับขั้นนี้ด้วย (ผู้ใช้ขอ) —
-         ฝ่ายเลขาฯ คนเดียวกัน (appeal_subcommittee_secretariat) กรอกวันที่ประชุม/
-         เลขที่วาระ พร้อมกับเสนอบันทึกคำวินิจฉัยในหน้าเดียว/ลายเซ็นเดียว แทนที่จะ
-         แยก 2 หน้า 2 ลายเซ็น — role/precondition (L2_PENDING_APPEAL_MEMO จาก
-         appeal-06) ไม่เปลี่ยน เพราะเดิม appeal-05 อยู่ *ก่อน* appeal-06 แต่ตอนนี้ค่า
-         วันที่ประชุม/เลขที่วาระถูกบันทึก *หลัง* คณะอนุกรรมการฯ วินิจฉัยแล้วแทน */
       code: "L2-APPEAL-SECRETARIAT-MEMO",
       seq: 45,
+      part: 3,
       page: "10-2-appeal-07-secretariat-memo.html",
       role: "appeal_subcommittee_secretariat",
-      roleTitle: "ฝ่ายเลขาคณะอนุกรรมการวินิจฉัยอุทธรณ์",
-      status: "ผอ.กองบริหารคดีพิจารณาและลงนามเสนอคณะกรรมการ ป.ป.ท.",
+      roleTitle: ROLE_APPEAL_SECRETARIAT,
+      waits: ["L2_PENDING_APPEAL_MEMO"],
+      status: "ผอ.กองบริหารคดีพิจารณาลงนาม",
       statusCode: "L2_PENDING_BUREAU_DIRECTOR_BOARD_PROPOSE",
-      label: "[อุทธรณ์] ฝ่ายเลขาคณะอนุกรรมการวินิจฉัยอุทธรณ์ บันทึกวาระการประชุมและจัดทำบันทึกเสนอคณะกรรมการ ป.ป.ท.",
-      stepName: "[อุทธรณ์] เลขาฯ บันทึกวาระ+เสนอบันทึก",
-      includeIf: ["DENY", "PARTIAL"],
+      label: "ฝ่ายเลขานุการฯ ทำเรื่องเสนอคณะกรรมการ ป.ป.ท.",
+      stepName: "เลขานุการฯ ทำเรื่องเสนอ",
     },
     {
-      /* เดิมลงนามเสนอ (appeal-09) แล้วส่งต่อธุรการให้ออกเลขส่งแยกหน้า (appeal-10)
-         — ตัดขั้นแยกนั้นออก (ผู้ใช้ขอ) รวมการออกเลขส่ง/วันที่ส่งเข้ามาในฟอร์มนี้
-         เลย จบที่สถานะรอมติบอร์ดตรง ๆ (เดิมเป็นผลผลิตของ appeal-10) — เป็น
-         black-box รอเหตุการณ์ภายนอก [H2] จึงต้องลบ/เติม ROUTES ด้วยมือ (ดูด้านล่าง)
-         appeal-11 (ธุรการบันทึกมติบอร์ด) ก็ตัดออกด้วย — [H2] ใส่ค่ามติบอร์ดตรง ๆ ใน
-         PATCH แล้ว route เข้า case_tracking_secretary (appeal-12) ทันที */
       code: "L2-APPEAL-BOARD-PROPOSE",
       seq: 48,
+      part: 3,
       page: "10-2-appeal-09-case-bureau-director-board-propose.html",
       role: "case_bureau_director",
       roleTitle: "ผู้อำนวยการกองบริหารคดี",
-      status: "รอมติบอร์ดตอบกลับ",
-      statusCode: "L2_APPEAL_SUBMITTED_TO_BOARD",
-      label: "[อุทธรณ์] ผู้อำนวยการกองบริหารคดี พิจารณา ลงนามในฐานะผู้เสนอเรื่อง และออกเลขส่งเสนอคณะกรรมการ ป.ป.ท.",
-      stepName: "[อุทธรณ์] ผอ.กองบริหารคดี ลงนามเสนอ+ออกเลขส่ง",
-      includeIf: ["DENY", "PARTIAL"],
+      waits: ["L2_PENDING_BUREAU_DIRECTOR_BOARD_PROPOSE"],
+      status: "ฝ่ายเลขานุการฯ ออกเลขส่งและเสนอรองเลขาธิการ",
+      statusCode: "L2_PENDING_APPEAL_DISPATCH",
+      label: "ผอ.กองบริหารคดี พิจารณาลงนาม",
+      stepName: "ผอ.กบค. พิจารณาลงนาม",
     },
     {
-      /* code ตั้งชื่อ "L2-APPEAL-NOTICE-DRAFT-2" (ไม่ใช่ L2-NOTICE-DRAFT) กันชนกับ
-         step ของ Flow 2 (สาย DISCLOSE/PARTIAL หลัก) ที่ใช้ statusCode คนละชุดกัน
-         อยู่แล้วแต่ชื่อ code คล้ายกัน — ดู docs/10-2-flow4-appeal-plan.md หัวข้อ 8.5 */
+      code: "L2-APPEAL-DISPATCH",
+      seq: 49,
+      part: 3,
+      page: "10-2-appeal-10-secretariat-dispatch.html",
+      role: "appeal_subcommittee_secretariat",
+      roleTitle: ROLE_APPEAL_SECRETARIAT,
+      waits: ["L2_PENDING_APPEAL_DISPATCH"],
+      /* ธุรการผู้บริหารรับเรื่อง → รองเลขาธิการ → เลขาธิการ (จุดเสนอ APPEAL_TO_BOARD) → รอมติ
+         สถานะนี้ไม่มีหน้ารับช่วง — บันทึกมติผ่านจุดเชื่อม B4 ของ ecmis-act7-bypass.js */
+      status: "รอมติคณะกรรมการ ป.ป.ท. ต่อคำอุทธรณ์",
+      statusCode: "L2_APPEAL_SUBMITTED_TO_BOARD",
+      label: "ฝ่ายเลขานุการฯ ออกเลขส่งและเสนอรองเลขาธิการ",
+      stepName: "เลขานุการฯ ออกเลขส่ง",
+    },
+    {
       code: "L2-APPEAL-NOTICE-DRAFT-2",
       seq: 51,
+      part: 3,
       page: "10-2-appeal-12-tracking-secretary-notice-draft.html",
       role: "case_tracking_secretary",
       roleTitle: "เลขานุการกลุ่มงานบริหารติดตามคดี",
-      status: "นิติกรเจ้าของสำนวนแจ้งผลผู้อุทธรณ์",
+      waits: ["L2_PENDING_APPEAL_NOTICE_DRAFT"],
+      status: "ผู้รับผิดชอบสำนวนแจ้งคำวินิจฉัยถึงผู้อุทธรณ์",
       statusCode: "L2_PENDING_APPEAL_CASE_OWNER_NOTIFY",
-      label: "[อุทธรณ์] เลขานุการกลุ่มงานบริหารติดตามคดี จัดทำหนังสือแจ้งผลมติ",
-      stepName: "[อุทธรณ์] เลขาฯติดตามคดี จัดทำหนังสือแจ้งผล",
-      includeIf: ["DENY", "PARTIAL"],
+      label: "เลขานุการกลุ่มงานบริหารติดตามคดี ร่างหนังสือแจ้งผลและแจ้งคำวินิจฉัยถึงผู้รับผิดชอบสำนวน",
+      stepName: "เลขานุการติดตามคดี ร่างหนังสือแจ้งผล",
     },
     {
-      /* LAW0082 + LAW0083 พับรวม — ผู้อุทธรณ์ (LAW0083) ไม่ใช่ผู้ใช้งานระบบ จึงพับ
-         เป็นข้อความ read-only แสดงกำหนดรับทราบผล 5 วัน ในหน้านี้แทน ไม่มีหน้าแยก
-         ดู docs/10-2-flow4-appeal-plan.md หัวข้อ 8.4.3 — terminal จริง จบทั้ง
-         sheet 6+7 ของ Flow 4 */
       code: "L2-APPEAL-CASE-OWNER-NOTIFY",
       seq: 52,
+      part: 3,
       page: "10-2-appeal-13-case-owner-notify-appellant.html",
       role: "original_officer",
-      roleTitle: "นิติกร/นักสืบเจ้าของเรื่อง (เจ้าของสำนวนเดิม)",
+      roleTitle: "ผู้รับผิดชอบสำนวน",
+      waits: ["L2_PENDING_APPEAL_CASE_OWNER_NOTIFY"],
       status: "สิ้นสุด — แจ้งผลผู้อุทธรณ์แล้ว",
       statusCode: "L2_APPEAL_CASE_CLOSED_NOTIFIED",
-      label: "[อุทธรณ์] นิติกรเจ้าของสำนวน แจ้งผลคำวินิจฉัยให้ผู้อุทธรณ์ทราบ",
-      stepName: "[อุทธรณ์] นิติกร แจ้งผลผู้อุทธรณ์",
-      includeIf: ["DENY", "PARTIAL"],
+      label: "ผู้รับผิดชอบสำนวน แจ้งคำวินิจฉัยถึงผู้อุทธรณ์",
+      stepName: "ผู้รับผิดชอบสำนวน แจ้งผู้อุทธรณ์",
     },
   ];
 
-  /* pending statusCode -> page that clears it. Built from STEPS so the table
-     above stays the single source of truth for the routing. */
-  const ROUTES = STEPS.reduce(function (acc, step, i) {
-    const prev = STEPS[i - 1];
-    if (prev) acc[prev.statusCode] = step.page;
+  /* สถานะที่รอ → หน้าที่ดำเนินการ */
+  const ROUTES = STEPS.reduce(function (acc, step) {
+    step.waits.forEach(function (code) { acc[code] = step.page; });
     return acc;
   }, {});
-
-  /* เส้นทางหลังจากรับมติกลับมา (LAW0049+) แยกสาขาตาม c.l2ResolutionType ซึ่ง
-     ตาราง STEPS ข้างบน (อาเรย์เรียงเส้นเดียว) แทนไม่ได้ทั้งหมด — auto-reduce
-     ด้านบนครอบคลุมเฉพาะเส้นทาง DISCLOSE/PARTIAL (ตำแหน่งอยู่ติดกันในอาเรย์)
-     จึงเติมสาขา DENY ที่ไม่ได้อยู่ติดกันด้วยมือ 2 จุดนี้:
-       1) L2-RECEIVE-OUTCOME (10-2-10) เมื่อเลือก DENY จะข้ามไป L2-DENY-MEMO
-          (10-2-15) แทนที่จะไปตามค่า default (L2-NOTICE-DRAFT, 10-2-11)
-       2) L2-NOTICE-DISPATCH (10-2-14) เป็นสถานะปิดคำร้อง (จบสาขา DISCLOSE/
-          PARTIAL) auto-reduce จะสร้าง route เข้า L2-DENY-MEMO (10-2-15) โดย
-          บังเอิญเพราะอยู่ติดกันในอาเรย์ — ต้องลบทิ้งไม่ให้คำร้องที่ปิดแล้ว
-          ขึ้นปุ่ม "ดำเนินการ" ในคิวงานของฝ่ายเลขานุการฯ อีก
-     ทุกหน้าที่แยกสาขาเอง (10-2-10, 10-2-11) ต้องส่ง statusCode ที่ตรงกับค่า
-     เหล่านี้ตรง ๆ ใน patch ของ Activity102.advance() ไม่ใช้ค่า default ของ step */
-  ROUTES["L2_PENDING_DENY_MEMO"] = "10-2-15-secretariat-deny-memo.html";
-  delete ROUTES["L2_CASE_CLOSED_NOTICE_SENT"];
-
-  /* สาย DISCLOSE/PARTIAL + คดีเสร็จสิ้นแล้ว (Flow 3) ไม่ได้อยู่ติดกับ Flow 2 ใน
-     อาเรย์ (คั่นด้วยสาย DENY ทั้งหมด) จึงต้องเติม route เข้าเองแบบเดียวกับ
-     L2_PENDING_DENY_MEMO ด้านบน — และลบ route ที่ auto-reduce สร้างผิดจาก
-     ตำแหน่งติดกันบังเอิญระหว่างขั้นสุดท้ายของสาย DENY กับขั้นแรกของสาย CLOSE */
-  ROUTES["L2_PENDING_CLOSE_MEMO"] = "10-2-22-secretariat-close-memo.html";
-  delete ROUTES["L2_CASE_CLOSED_DENY_ASSIGNED"];
-
-  /* สาย DISCLOSE/PARTIAL + อยู่ระหว่างไต่สวน รอบ 2 (Flow 2 Part 1, ใหม่) ไม่ได้
-     อยู่ติดกับสาย CLOSED ใน STEPS (คั่นด้วยสาย DENY/CLOSED ทั้งหมด) เติม route
-     เข้าเองแบบเดียวกับด้านบน และลบ route ที่ auto-reduce สร้างผิดจากตำแหน่ง
-     ติดกันบังเอิญระหว่างขั้นสุดท้ายของสาย CLOSE กับขั้นแรกของรอบนี้ */
-  ROUTES["L2_PENDING_COMMITTEE_MEMO_DRAFT"] = "10-2-25-secretariat-committee-memo-draft.html";
-  delete ROUTES["L2_CASE_CLOSED_DISCLOSE_ASSIGNED"];
-
-  /* จุดแยกสาขา ๖/๗ หลัง L2-DISPATCH (10-2-09) — ธุรการเลือกส่งต่อรองเลขาธิการ
-     (ปฏิบัติราชการแทน, DEPUTY) หรือเลขาธิการโดยตรง (SECGEN) ตำแหน่งในอาเรย์คือ
-     L2-DISPATCH → L2-DEPUTY-SG-OPINION (10-2-32) → L2-SECGEN-OPINION (10-2-31)
-     → L2-RECEIVE-OUTCOME (10-2-10) เรียงติดกัน auto-reduce จึงเดินสาย DEPUTY
-     (ค่า default ของ L2-DISPATCH) ได้ถูกต้องเอง (L2_PENDING_DEPUTY_SG_OPINION →
-     10-2-32) แต่สาย SECGEN กับจุดต่อจาก DEPUTY ต้องเติม/แก้ด้วยมือ 2 จุด:
-       1) L2_PENDING_SECGEN_OPINION ไม่ใช่ค่า default ของ step ไหนเลย (10-2-09
-          set ค่านี้เองเมื่อธุรการเลือกสาย SECGEN) จึงไม่มี route มาก่อน
-       2) L2_DEPUTY_SG_RESOLVED ถูก auto-reduce ชี้ไป 10-2-31 ผิดจากตำแหน่ง
-          ติดกันบังเอิญ (L2-DEPUTY-SG-OPINION อยู่ติดกับ L2-SECGEN-OPINION ใน
-          อาเรย์) ทั้งที่ควรไปต่อที่ 10-2-10 เหมือนกับสาย SECGEN */
-  ROUTES["L2_PENDING_SECGEN_OPINION"] = "10-2-31-secgen-opinion-sign.html";
-  ROUTES["L2_DEPUTY_SG_RESOLVED"] = "10-2-10-legal-admin-receive-outcome.html";
-
-  /* L2-NOTICE-DRAFT (10-2-11 ถึง 10-2-14) ย้ายไปอยู่ท้ายอาเรย์ STEPS แล้ว
-     (ดูเหตุผลที่คอมเมนต์ตรงนั้น) — ตอนนี้ตำแหน่งจริงในอาเรย์คือต่อจาก
-     L2-RECEIVE-BOARD-ROUND2 (10-2-30) พอดี ทำให้ auto-reduce สร้าง route
-     "L2_PENDING_NOTICE_DRAFT" → 10-2-11 ให้ถูกต้องเองแล้ว ไม่ต้องเติมด้วยมืออีก
-     (เดิมตอนที่ 10-2-30 ยังไม่มี ต้องเติม/ลบ route ตรงนี้ด้วยมือเพราะ 10-2-29 กับ
-     10-2-11 อยู่ติดกันในอาเรย์บังเอิญ — ดูประวัติการแก้ไขถ้าต้องย้อนดู) */
-
-  /* L2_BOARD_RESOLVED_ROUND2 — สถานะคั่นกลางแบบเดียวกับที่ L2_BOARD_RESOLVED
-     เคยเป็น (ก่อนเลิกใช้ ดูคอมเมนต์ L2-SECGEN-OPINION ด้านบน) แต่จุดนี้ยังคง
-     กล่องดำจริง (กิจกรรมที่ 7 รอบ 2 = คณะกรรมการ ป.ป.ท. เต็มคณะ ไม่ใช่แค่
-     เลขาธิการฯ ชั้นเดียวแบบรอบแรก) จึงยังไม่มีหน้าของตัวเอง ต้องเติม route
-     ด้วยมือเหมือนเดิม: L2_READY_FOR_BOARD_ROUND2
-     (L2-COMMITTEE-DISPATCH, 10-2-29 — เพิ่งออกเลขส่งยังไม่รู้ผล) เข้าคิวงานเดียวกัน
-     กับ L2_BOARD_RESOLVED_ROUND2 นี้โดยอัตโนมัติอยู่แล้ว (auto-reduce จากตำแหน่ง
-     ติดกันในอาเรย์ STEPS ระหว่าง 10-2-29 กับ 10-2-30) ต่างกันแค่ข้อความสถานะ */
-  ROUTES["L2_BOARD_RESOLVED_ROUND2"] = "10-2-30-legal-admin-receive-board-round2.html";
-
-  /* Flow 4 (อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล, docs/10-2-flow4-appeal-plan.md) —
-     L2-APPEAL-INTAKE (10-2-appeal-01) ต่อท้ายอาเรย์ STEPS หลัง L2-NOTICE-DISPATCH
-     (10-2-14) ซึ่งเป็นสถานะปิดสำนวนของ Flow 2 (ROUTES["L2_CASE_CLOSED_NOTICE_SENT"]
-     ถูกลบทิ้งแล้วด้านบนตั้งแต่ auto-reduce แรก จึงไม่ชนกัน) — L2_PENDING_APPEAL_INTAKE
-     ไม่มี step ไหนใน STEPS ผลิตออกมาโดยอัตโนมัติ (ยังไม่มีปุ่ม "ยื่นอุทธรณ์" จากคำร้อง
-     ที่ปิดสายเดิม ตามค่าเริ่มต้นที่เสนอไว้ในแผน) ต้องเติม route เข้าเองตรงนี้ */
-  ROUTES["L2_PENDING_APPEAL_INTAKE"] = "10-2-appeal-01-legal-admin-intake.html";
-  /* จุดเริ่มต้นทางที่ 2 (สายเขต) — เหตุการณ์ภายนอกแบบเดียวกับ L2_PENDING_APPEAL_INTAKE
-     ด้านบน แต่แยกค่าคนละสถานะ ให้ H3 เลือกได้ว่าจะจำลองว่าคำร้องเข้าทางไหน (ดู
-     docs/10-2-full-test-flow.md หัวข้อ 7 — [H3] มี variant ส่วนกลาง/เขต) */
-  ROUTES["L2_PENDING_APPEAL_INTAKE_DISTRICT"] = "10-2-appeal-01b-district-intake.html";
-
-  /* L2-APPEAL-BOARD-RESOLUTION (10-2-appeal-11) ต่อท้าย L2-APPEAL-BOARD-DISPATCH
-     (10-2-appeal-10) ในอาเรย์พอดี — auto-reduce ด้านบนจึงสร้าง route ผิดโดยบังเอิญ:
-     ROUTES["L2_APPEAL_SUBMITTED_TO_BOARD"] ไปชี้ที่ appeal-11 ทั้งที่สถานะนี้ต้องเป็น
-     black-box รอผลจริง (ไม่มี route) จนกว่าจะมีสถานะคั่นกลาง L2_APPEAL_BOARD_RESOLVED
-     ("มติบอร์ดตอบกลับแล้ว") เกิดขึ้นก่อน (ดู APPEAL_STATUS_CODES.push ด้านบน และ
-     docs/10-2-flow4-appeal-plan.md หัวข้อ 8.4.1) จึงต้องลบ route ที่ผิดทิ้ง แล้วเติม
-     route ที่ถูกต้องเข้าเอง */
-  delete ROUTES["L2_APPEAL_SUBMITTED_TO_BOARD"];
-  /* appeal-11 (ธุรการบันทึกมติบอร์ด) ถูกตัดออก — [H2] เขียนค่ามติบอร์ดลง case
-     ตรง ๆ แล้ว route เข้า L2_PENDING_APPEAL_NOTICE_DRAFT (precondition ของ
-     appeal-12) ทันที ไม่มี step ไหนใน STEPS ผลิตสถานะนี้ออกมาเองอีกต่อไป
-     (เดิมเป็นผลผลิตของ appeal-11 ที่ถูกลบ) จึงต้องเติม route นี้ด้วยมือ */
-  ROUTES["L2_PENDING_APPEAL_NOTICE_DRAFT"] = "10-2-appeal-12-tracking-secretary-notice-draft.html";
 
   function stepByCode(code) {
     return STEPS.find(function (s) { return s.code === code; }) || null;
@@ -670,20 +424,16 @@
     return STEPS.find(function (s) { return s.page === page; }) || null;
   }
 
-  /* คำร้องที่อยู่ในสาย Flow 4 (อุทธรณ์คำสั่งไม่เปิดเผยข้อมูล) — เดินจาก STEPS
-     โดยตรง (code ขึ้นต้นด้วย "L2-APPEAL") ไม่ hardcode รายการ statusCode เอง
-     เพื่อให้ STEPS ยังเป็น single source of truth เดียว — เพิ่ม step ใหม่ของ
-     Flow 4 ใน STEPS (เช่น appeal-11 เป็นต้นไป) แล้วฟังก์ชันนี้จะครอบคลุมเองอัตโนมัติ */
-  const APPEAL_STATUS_CODES = STEPS.filter(function (s) {
-    return s.code.indexOf("L2-APPEAL") === 0;
-  }).map(function (s) { return s.statusCode; });
+  /* สถานะหลักที่ขั้นนี้รออยู่ — หน้าใช้หาสำนวนเมื่อเปิดโดยไม่ระบุ ?id= */
+  function waitCodeOf(stepCode) {
+    const step = stepByCode(stepCode);
+    return (step && step.waits[0]) || "";
+  }
 
-  /* L2_PENDING_APPEAL_NOTICE_DRAFT ไม่ได้มาจาก step ไหนใน STEPS โดยตรงอีกต่อไป
-     (เดิมเป็นผลผลิตของ appeal-11 ที่ถูกลบ, [H2] เขียนค่านี้ตรง ๆ แทน) เติมเข้า
-     APPEAL_STATUS_CODES ด้วยมือให้ isAppealCase()/แบดจ์ "อุทธรณ์" ยังครอบคลุม
-     คำร้องที่อยู่สถานะนี้ (สถานะคั่นกลาง "มติบอร์ดตอบกลับแล้ว" L2_APPEAL_BOARD_RESOLVED
-     เดิมเลิกใช้แล้วพร้อมกับ appeal-11) */
-  APPEAL_STATUS_CODES.push("L2_PENDING_APPEAL_NOTICE_DRAFT");
+  /* สำนวนที่อยู่ในสายอุทธรณ์ — ทุกสถานะที่ขั้นอุทธรณ์รอหรือเขียนออก */
+  const APPEAL_STATUS_CODES = STEPS.filter(function (s) { return s.part === 3; })
+    .reduce(function (acc, s) { return acc.concat(s.waits, s.statusCode); }, [])
+    .filter(function (code, i, all) { return all.indexOf(code) === i; });
 
   function isAppealCase(kase) {
     if (!kase) return false;
@@ -704,15 +454,34 @@
     { value: "INVESTIGATING", label: "อยู่ระหว่างไต่สวน", color: "#1e3a8a" },
   ];
 
-  /* มติคณะกรรมการ ป.ป.ท. (กิจกรรมที่ 7) ต่อคำอุทธรณ์ — sheet 7 "แจ้งผลอุทธรณ์"
-     (LAW0080) ดู docs/10-2-flow4-appeal-plan.md หัวข้อ 8.2 — แยกจาก
-     RESOLUTION_TYPES ด้านบนเพราะเป็นคนละบริบท (RESOLUTION_TYPES มี "อื่นๆ" ซึ่ง
-     ไม่เข้ากับมติบอร์ดที่ทางเข้าตามผังเดิมมีแค่ 3 ทางตายตัวเท่านั้น) */
+  /* มติคณะกรรมการ ป.ป.ท. ต่อคำอุทธรณ์ — ตัวเลือกเดียวกับจุดเชื่อม B4 ใน ecmis-act7-bypass.js */
   const BOARD_APPEAL_RESOLUTION_TYPES = [
+    { value: "NOT_ACCEPT", label: "ไม่รับไว้พิจารณา", color: "#64748b" },
+    { value: "DENY", label: "ยกอุทธรณ์ (ไม่เปิดเผยข้อมูล)", color: "#dc2626" },
     { value: "DISCLOSE", label: "ให้เปิดเผยข้อมูลทั้งหมด", color: "#16a34a" },
     { value: "PARTIAL", label: "ให้เปิดเผยข้อมูลบางส่วน", color: "#d97706" },
-    { value: "DENY", label: "ไม่เปิดเผยข้อมูล", color: "#dc2626" },
   ];
+
+  /* คำวินิจฉัยของคณะอนุกรรมการวินิจฉัยอุทธรณ์ (หน้า 06) และมติของคณะกรรมการที่สอดคล้องกัน */
+  const APPEAL_RULING_TYPES = [
+    { value: "NOT_ACCEPT", label: "ไม่รับไว้พิจารณา", color: "#64748b", board: "NOT_ACCEPT" },
+    { value: "UPHOLD", label: "ยกอุทธรณ์", color: "#dc2626", board: "DENY" },
+    { value: "REVERSE_FULL", label: "ให้เปิดเผยทั้งหมด", color: "#16a34a", board: "DISCLOSE" },
+    { value: "REVERSE_PARTIAL", label: "ให้เปิดเผยบางส่วน", color: "#d97706", board: "PARTIAL" },
+  ];
+  const APPEAL_NOT_ACCEPT_REASONS = [
+    { value: "NO_RIGHT", label: "ไม่มีสิทธิอุทธรณ์" },
+    { value: "OVERDUE", label: "ยื่นพ้นกำหนด" },
+    { value: "FINAL", label: "เคยมีมติถึงที่สุดแล้ว" },
+  ];
+  /* ข้อความคำวินิจฉัยของสำนวน (กรณีไม่รับไว้พิจารณา ต่อท้ายด้วยเหตุผล) */
+  function appealRulingText(kase) {
+    const type = kase && kase.l2AppealRulingType;
+    if (!type) return "";
+    const label = labelOf(APPEAL_RULING_TYPES, type);
+    const reason = labelOf(APPEAL_NOT_ACCEPT_REASONS, kase.l2AppealNotAcceptReason);
+    return type === "NOT_ACCEPT" && kase.l2AppealNotAcceptReason ? label + " (" + reason + ")" : label;
+  }
 
   /* กริดปุ่มเลือกมติ/สถานะคดี — ใช้ร่วมกันทุกหน้าที่ต้องเลือกค่าเหล่านี้
      (10-2-06, 10-2-31, 10-2-32) แทนที่จะก็อปโค้ดซ้ำ handlerName คือชื่อ
@@ -785,28 +554,28 @@
   function renderCommitteeMemoDoc(kase, showDirLegalOpinion) {
     const c = kase;
     const sigs = signState(c);
-    const row = (label, value) =>
-      '<div class="l2-doc-row"><span class="l2-doc-label">' + label +
-      '</span><span class="l2-doc-value">' + (value || "") + "</span></div>";
     const section = (label, value) =>
       '<div class="l2-doc-section"><span class="l2-doc-label">' + label +
       '</span><div class="l2-doc-body">' + (value || "") + "</div></div>";
     const sigSlot = (slot, role) => {
       const s = sigs[slot];
       const img = s && s.image
-        ? '<img class="l2-sig-img" src="' + s.image + '" alt="ลายเซ็น" />'
+        ? '<img class="l2-sig-img" src="' + s.image + '" alt="ลายมือชื่อ" />'
         : '<div class="l2-sig-placeholder">รอลงนาม</div>';
-      const when = s && s.signedAt ? '<div class="l2-sign-when">' + s.signedAt + "</div>" : "";
+      const when = s && s.signedAt ? '<div class="l2-sign-when">' + Activity10.formatDisplayDate(s.signedAt) + "</div>" : "";
       return '<div class="l2-sig-slot">' + img + '<div class="l2-sig-name">(ชื่อ-สกุล)</div><div class="l2-sig-role">' + role + "</div>" + when + "</div>";
     };
 
     let html =
-      '<div class="l2-doc-title">มติการประชุมคณะอนุกรรมการพิจารณากลั่นกรองการเปิดเผยข้อมูลข่าวสารฯ ครั้งที่ ' + (c.l2MeetingNo || "......") + "</div>" +
-      row("ส่วนราชการ", (c.l2CommitteeMemoDivisionName || "") + (c.l2CommitteeMemoDivisionPhone ? " โทร. " + c.l2CommitteeMemoDivisionPhone : "")) +
-      row("ที่ / วันที่", (c.l2CommitteeMemoDocNo || "รอออกเลข") + " / " + (c.l2CommitteeMemoDocDate || "-")) +
-      row("เรียน", c.l2CommitteeMemoAddressedTo) +
+      memoHeader({
+        division: c.l2CommitteeMemoDivisionName, phone: c.l2CommitteeMemoDivisionPhone,
+        docNo: c.l2CommitteeDispatchDocNo || c.l2CommitteeMemoDocNo,
+        docDate: c.l2CommitteeDispatchDocDate ? formatThaiDate(c.l2CommitteeDispatchDocDate) : c.l2CommitteeMemoDocDate || "-",
+        subject: "มติการประชุมคณะอนุกรรมการพิจารณากลั่นกรองการเปิดเผยข้อมูลข่าวสารฯ ครั้งที่ " + (c.l2MeetingNo || "......"),
+        to: c.l2CommitteeMemoAddressedTo,
+      }) +
       section("๑. เรื่องเดิม", c.l2CommitteeMemoBackground) +
-      section("๒. ข้อเท็จจริง", "การประชุมครั้งที่ " + (c.l2MeetingNo || "......") + " เมื่อวัน " + (c.l2CommitteeMemoDocDate || "-") +
+      section("๒. ข้อเท็จจริง", "การประชุมครั้งที่ " + (c.l2MeetingNo || "......") + " เมื่อวันที่ " + (formatThaiDate(c.l2MeetingDate) || c.l2CommitteeMemoDocDate || "-") +
         " ณ ห้องประชุม " + (c.l2CommitteeMemoMeetingVenue || "") + "<br /><br />" + (c.l2CommitteeMemoResolutionText || "")) +
       section("๓. ข้อกฎหมาย ระเบียบ ประกาศ และคำสั่ง", c.l2CommitteeMemoLegalBasis) +
       section("๔. ข้อพิจารณา", c.l2CommitteeMemoConsiderations) +
@@ -820,10 +589,8 @@
     return html;
   }
 
-  /* มติคณะกรรมการ ป.ป.ท. (view) — ค่าที่ธุรการบันทึกไว้ที่ 10-2-30 หลังได้รับแจ้ง
-     กลับจากกิจกรรมที่ 7 จริง ใช้ร่วมกันตั้งแต่ 10-2-35/36 (ผอ.กอง/ผอ.กลุ่มงาน
-     รับทราบ) ไปจนถึง 10-2-11 เป็นต้นไป (ถ้ามี — คำร้องที่ไม่ได้เดินสายรอบเสนอ
-     กิจกรรมที่ 7 ซ้ำจะไม่มีค่านี้เลย จึง return "" ให้ผู้เรียกซ่อนการ์ดไปเอง) */
+  /* มติคณะกรรมการ ป.ป.ท. (view) — ค่าที่บันทึกไว้ในหน้า 10-2-30 หรือผ่านจุดเชื่อม B2
+     คำขอที่ไม่ได้เสนอคณะกรรมการไม่มีค่านี้ จึงคืน "" ให้ผู้เรียกซ่อนการ์ดเอง */
   function renderBoardResolutionCard(kase) {
     const c = kase;
     if (!c.l2BoardResolutionRound2Text) return "";
@@ -845,14 +612,67 @@
     );
   }
 
-  /* หนังสือแจ้งมติผู้ยื่นคำขอ (view) — ใช้ร่วมกันตั้งแต่ 10-2-37 (ผอ.กลุ่มงาน
-     ให้ความเห็น) ถึง 10-2-13/10-2-14 (ผอ.กองกฎหมายลงนาม/ธุรการออกเลขส่ง) ความเห็น
-     และลายเซ็นของ ผอ.กลุ่มงานความเห็นแย้ง (noticeGroupDirReview) ยังคงใช้เดินเรื่อง
-     ในระบบตามปกติที่ 10-2-37 แต่ตามต้นฉบับจริงไม่ปรากฏบนเอกสารฉบับพิมพ์ จึงไม่แสดง
-     ในฟังก์ชันนี้ — ไม่รวมบล็อกลายเซ็นผู้อำนวยการกองกฎหมาย (noticeApprover) เพราะ
-     เป็นลายเซ็นของหน้าตัวเองที่ 10-2-13 จัดการเองอยู่แล้ว */
+  /* ผลสุดท้ายของคำขอ — ถ้ามีมติคณะกรรมการ ป.ป.ท. ให้ใช้มตินั้น มิฉะนั้นใช้มติคณะอนุกรรมการที่เลขาธิการเห็นชอบ */
+  function finalResolutionOf(kase) {
+    const c = kase || {};
+    return c.l2BoardResolutionRound2Type
+      ? { type: c.l2BoardResolutionRound2Type, name: c.l2BoardResolutionRound2TypeName || "", byBoard: true }
+      : { type: c.l2ResolutionType || "", name: c.l2ResolutionTypeName || "", byBoard: false };
+  }
+
+  /* คำขอที่ไม่บรรจุวาระ — แจ้งผลด้วยบันทึกตอบข้อหารือ ไม่มีมติ */
+  function isConsultReply(kase) {
+    return !!kase && kase.l2AgendaIncluded === false;
+  }
+
+  function noticeResultHtml(c) {
+    if (isConsultReply(c)) return "";
+    const result = finalResolutionOf(c);
+    const meeting =
+      "สำนักงาน ป.ป.ท. โดยคณะอนุกรรมการพิจารณากลั่นกรองการเปิดเผยข้อมูลข่าวสารของคณะกรรมการ ป.ป.ท. พิจารณาแล้วในการประชุมครั้งที่ " +
+      (c.l2MeetingNo || "......") + " เมื่อวันที่ " + (formatThaiDate(c.l2MeetingDate) || "...............") +
+      " เห็นว่า " + (c.l2CommitteeOpinion || "");
+    const board = result.byBoard
+      ? '<div class="l2-doc-body">คณะกรรมการ ป.ป.ท. พิจารณาแล้วมีมติ' + result.name +
+        (c.l2BoardApprovalRefRound2 ? " ตามหนังสือที่ " + c.l2BoardApprovalRefRound2 : "") +
+        (c.l2BoardApprovalDateRound2 ? " ลงวันที่ " + formatThaiDate(c.l2BoardApprovalDateRound2) : "") + "</div>"
+      : "";
+    return '<div class="l2-doc-body">' + meeting + "</div>" + board;
+  }
+
+  /* หัวบันทึกข้อความ — แบบเดียวกับ ECMIS103Docs.memo() ของงาน 10.1 และ 10.3
+     ครุฑซ้าย ชื่อแบบกึ่งกลาง ที่กับวันที่อยู่บรรทัดเดียวกัน และใช้เลขไทย
+     d = { division, phone, docNo, docDate, subject, to } รับข้อความธรรมดาเท่านั้น */
+  const MEMO_THAI_DIGITS = "๐๑๒๓๔๕๖๗๘๙";
+  const MEMO_WAIT_NO = "รอออกเลข";
+  function memoText(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+      .replace(/(&[a-z]+;)|\d/g, function (m, entity) { return entity || MEMO_THAI_DIGITS[Number(m)]; });
+  }
+  function memoHeader(d) {
+    const key = (label) => '<span class="l2-memo-key">' + label + "</span> ";
+    const dot = (value) => '<span class="l2-memo-dot">' + (memoText(value) || "&nbsp;") + "</span> ";
+    const line = (label, value) => '<div class="l2-memo-line">' + key(label) + dot(value) + "</div>";
+    const division = [d.division, d.phone ? "โทร. " + d.phone : ""].filter(Boolean).join(" ");
+    return (
+      '<table class="l2-memo-head"><tr>' +
+      '<td style="width:36%"><img class="l2-memo-garuda" src="garuda.png" width="57" height="57" alt="ตราครุฑ" /></td>' +
+      '<td class="l2-memo-title" style="width:28%;text-align:center"><strong>บันทึกข้อความ</strong></td>' +
+      '<td style="width:36%"></td></tr></table>' +
+      line("ส่วนราชการ", division) +
+      '<div class="l2-memo-line">' + key("ที่") + dot(d.docNo || MEMO_WAIT_NO) + key("วันที่") + dot(d.docDate) + "</div>" +
+      line("เรื่อง", d.subject) +
+      '<div class="l2-memo-to">เรียน&nbsp;&nbsp;' + memoText(d.to) + "</div>"
+    );
+  }
+
+  /* หนังสือแจ้งมติ / บันทึกตอบข้อหารือ (view) ถึงสำนัก/กองที่ส่งคำร้อง — ใช้ร่วมกันหน้า 11, 13 และ 14
+     เลขที่และวันที่ออกในหน้า 14; ไม่รวมลายเซ็นผู้อำนวยการกองกฎหมาย เพราะหน้า 13 วางเอง */
   function renderNoticeDoc(kase) {
     const c = kase;
+    const consult = isConsultReply(c);
+    const result = finalResolutionOf(c);
     const row = (label, value) =>
       '<div class="l2-doc-row"><span class="l2-doc-label">' + label +
       '</span><span class="l2-doc-value">' + (value || "") + "</span></div>";
@@ -860,24 +680,24 @@
     const section = (label, value) =>
       '<div class="l2-doc-section"><span class="l2-doc-label" style="display: block; text-indent: 2.5em">' + label +
       '</span><div class="l2-doc-body">' + (value || "") + "</div></div>";
+    const subject = consult
+      ? "ตอบข้อหารือเกี่ยวกับคำขอเปิดเผยข้อมูลข่าวสาร"
+      : "แจ้งมติการประชุมคณะอนุกรรมการพิจารณากลั่นกรองการเปิดเผยข้อมูลข่าวสารฯ" + (c.l2MeetingNo ? " ครั้งที่ " + c.l2MeetingNo : "");
+    const owner = result.byBoard
+      ? "คณะกรรมการ ป.ป.ท."
+      : "คณะอนุกรรมการพิจารณากลั่นกรองการเปิดเผยข้อมูลข่าวสารของคณะกรรมการ ป.ป.ท.";
 
     return (
-      '<div class="l2-doc-title">บันทึกข้อความ</div>' +
-      row("ส่วนราชการ", c.l2DivisionName) +
-      row("โทร.", c.l2DivisionPhone) +
-      row("ที่", c.l2NoticeDocNo) +
-      row("วันที่", formatThaiDate(c.l2NoticeDocDate)) +
-      row("เรื่อง", "แจ้งมติการประชุมคณะอนุกรรมการพิจารณากลั่นกรองการเปิดเผยข้อมูลข่าวสารฯ" + (c.l2MeetingNo ? " ครั้งที่ " + c.l2MeetingNo : "")) +
-      row("เรียน", c.l2NoticeRecipient) +
+      memoHeader({
+        division: c.l2DivisionName, phone: c.l2DivisionPhone, docNo: c.l2NoticeDocNo,
+        docDate: formatThaiDate(c.l2NoticeDocDate), subject: subject, to: c.l2NoticeRecipient,
+      }) +
       para("ตามที่ " + (c.requesterName || "ผู้ยื่นคำขอ") + " ได้ยื่นคำขอเปิดเผยข้อมูลข่าวสาร เรื่อง " + (c.title || "") + " นั้น") +
-      para(
-        "สำนักงาน ป.ป.ท. โดยคณะอนุกรรมการพิจารณากลั่นกรองการเปิดเผยข้อมูลข่าวสารของคณะกรรมการ ป.ป.ท. พิจารณาแล้วในการประชุมครั้งที่ " +
-        (c.l2MeetingNo || "......") + " เมื่อวันที่ " + (formatThaiDate(c.l2MeetingDate) || "...............") +
-        " เห็นว่า " + (c.l2CommitteeOpinion || "")) +
-      section("มติที่ประชุม",
-        "คณะอนุกรรมการพิจารณากลั่นกรองการเปิดเผยข้อมูลข่าวสารของคณะกรรมการ ป.ป.ท. มีมติ" + (c.l2ResolutionTypeName || "") + " ดังนี้<br />" +
-        (c.l2NoticeBody || "")) +
-      (c.l2ResolutionType === "PARTIAL" && c.l2NoticeAppointmentDate
+      noticeResultHtml(c) +
+      (consult
+        ? section("ความเห็น", c.l2NoticeBody)
+        : section("มติที่ประชุม", owner + " มีมติ" + result.name + " ดังนี้<br />" + (c.l2NoticeBody || ""))) +
+      (result.type === "PARTIAL" && c.l2NoticeAppointmentDate
         ? row("นัดหมายตรวจดู/คัดถ่ายเอกสาร", formatThaiDate(c.l2NoticeAppointmentDate))
         : "") +
       para("ทั้งนี้ ฝ่ายเลขานุการ คณะอนุกรรมการพิจารณากลั่นกรองฯ ขอส่งคืนต้นฉบับเอกสารมาพร้อมหนังสือฉบับนี้ เพื่อดำเนินการในส่วนที่เกี่ยวข้องต่อไป") +
@@ -901,12 +721,8 @@
      หน้า 1 ลงท้ายด้วยลายเซ็นผู้เสนอเรื่อง ("อนุกรรมการและเลขานุการ คณะอนุกรรมการ
      พิจารณากลั่นกรองฯ" — ฝ่ายเลขานุการฯ ผู้จัดทำบันทึกเอง ไม่ใช่ ผอ.กองกฎหมาย)
      หน้า 2 มี 3 บล็อกความเห็น+ลายเซ็นเรียงกัน: ๕.ผอ.กองกฎหมาย → ๖.รองเลขาธิการ
-     คณะกรรมการ ป.ป.ท. → ๗.เลขาธิการคณะกรรมการ ป.ป.ท. — แต่ธุรการเลือกได้ว่าจะส่ง
-     ต่อให้รองเลขาธิการ (ปฏิบัติราชการแทน) หรือเลขาธิการโดยตรงที่ 10-2-09 (ดู
-     l2ApprovalBranch) จึงมีแค่ข้อ ๕ ที่เกิดขึ้นเสมอ ส่วนข้อ ๖/๗ เกิดขึ้นเพียง
-     ข้อใดข้อหนึ่งต่อคำร้อง — SIGN_CHAIN นี้ใช้กับหน้า 10-2-07/08/09 เท่านั้น
-     (จุดที่ยังไม่ถึงจุดแยกสาขา) ส่วนข้อ ๖/๗ แต่ละหน้าเรนเดอร์เองผ่าน
-     renderMemoDocument() ด้านล่าง ไม่ได้อยู่ในอาเรย์นี้ */
+     คณะกรรมการ ป.ป.ท. → ๗.เลขาธิการคณะกรรมการ ป.ป.ท. ครบทั้ง 3 ข้อทุกคำขอ
+     SIGN_CHAIN นี้ใช้กับหน้า 10-2-08/09 ส่วนข้อ ๖/๗ เรนเดอร์ใน renderMemoDocument() */
   const SIGN_CHAIN = [
     {
       slot: "proposer",
@@ -948,7 +764,7 @@
       const color = done ? "#16a34a" : active ? "#d97706" : "#94a3b8";
       const when =
         done && sigs[link.slot].signedAt
-          ? '<div class="l2-sign-when">' + sigs[link.slot].signedAt + "</div>"
+          ? '<div class="l2-sign-when">' + Activity10.formatDisplayDate(sigs[link.slot].signedAt) + "</div>"
           : "";
       return (
         '<div class="l2-sign-node" style="border-color:' + color + '">' +
@@ -967,26 +783,20 @@
   /* ------------------------------------------------------------ MEMO DOCUMENT
      บันทึกเสนอเลขาธิการฯ (Part 1) เต็มรูปแบบ 2 หน้า ตามต้นฉบับจริง docs/10.2
      mockup/Part 2 - new 1/มติการประชุมอนุกรรมการฯ ที่นำเสนอเลขาธิก.docx — ใช้
-     ร่วมกันทุกหน้า Part 1 (10-2-07 ถึง 10-2-10, 10-2-31, 10-2-32) แทนที่จะก็อป
-     โครงเอกสารซ้ำในแต่ละไฟล์ (เสี่ยงเพี้ยนไปคนละแบบ) ก่อนธุรการเลือกสาย ๖/๗ ที่
-     10-2-09 (kase.l2ApprovalBranch ยังไม่มีค่า) แสดงทั้งบล็อก ๖ และ ๗ ว่างไว้ก่อน
-     (ตรงกับฟอร์มกระดาษเปล่าที่มีทั้งสองช่องเสมอ) หลังเลือกแล้วแสดงเฉพาะสายที่ถูก
-     เลือกจริง */
+     ร่วมกันทุกหน้าที่แสดงบันทึกผลมติ (10-2-08, 09, 31, 32) ข้อ ๖ (รองเลขาธิการ) และ
+     ข้อ ๗ (เลขาธิการ) เป็นคนละขั้นที่ต้องผ่านทั้งคู่ จึงแสดงทั้งสองช่องเสมอ */
   function renderMemoDocument(kase) {
     const c = kase;
     const sigs = signState(c);
-    const row = (label, value) =>
-      '<div class="l2-doc-row"><span class="l2-doc-label">' + label +
-      '</span><span class="l2-doc-value">' + (value || "") + "</span></div>";
     const section = (label, value) =>
       '<div class="l2-doc-section"><span class="l2-doc-label">' + label +
       '</span><div class="l2-doc-body">' + (value || "-") + "</div></div>";
     const sigBlock = (slot, position) => {
       const s = sigs[slot];
       const img = s && s.image
-        ? '<img class="l2-sig-img" src="' + s.image + '" alt="ลายเซ็น" />'
+        ? '<img class="l2-sig-img" src="' + s.image + '" alt="ลายมือชื่อ" />'
         : '<div class="l2-sig-placeholder">รอลงนาม</div>';
-      const when = s && s.signedAt ? '<div class="l2-sign-when">' + s.signedAt + "</div>" : "";
+      const when = s && s.signedAt ? '<div class="l2-sign-when">' + Activity10.formatDisplayDate(s.signedAt) + "</div>" : "";
       return (
         '<div class="l2-sig-slot">' + img +
         '<div class="l2-sig-name">(ชื่อ-สกุล)</div>' +
@@ -995,14 +805,10 @@
     };
 
     let html =
-      '<div class="l2-doc-title">บันทึกข้อความ</div>' +
-      row("ส่วนราชการ", c.l2DivisionName) +
-      row("โทร.", c.l2DivisionPhone) +
-      row("ที่", c.l2InternalDocNo) +
-      row("วันที่", formatThaiDate(c.l2DocDate)) +
-      row("เรื่อง", c.l2Subject) +
-      row("เรียน", c.l2AddressedTo) +
-      '<hr class="l2-doc-divider" />' +
+      memoHeader({
+        division: c.l2DivisionName, phone: c.l2DivisionPhone, docNo: c.l2InternalDocNo,
+        docDate: formatThaiDate(c.l2DocDate), subject: c.l2Subject, to: c.l2AddressedTo,
+      }) +
       section("๑. เรื่องเดิม", c.l2Background) +
       section(
         "๒. ข้อเท็จจริง",
@@ -1028,21 +834,15 @@
       sigBlock("dirLegalOpinion", "ผู้อำนวยการกองกฎหมาย") +
       "</div>";
 
-    const branch = c.l2ApprovalBranch;
-    if (!branch || branch === "DEPUTY") {
-      html +=
-        section("๖. ความเห็นรองเลขาธิการคณะกรรมการ ป.ป.ท.", c.l2DeputySgOpinion) +
-        '<div class="l2-doc-signblock">' +
-        sigBlock("deputySgOpinion", "รองเลขาธิการคณะกรรมการ ป.ป.ท.") +
-        "</div>";
-    }
-    if (!branch || branch === "SECGEN") {
-      html +=
-        section("๗. ความเห็นเลขาธิการคณะกรรมการ ป.ป.ท.", c.l2SecgenOpinion) +
-        '<div class="l2-doc-signblock">' +
-        sigBlock("secgenOpinion", "เลขาธิการคณะกรรมการ ป.ป.ท.") +
-        "</div>";
-    }
+    html +=
+      section("๖. ความเห็นรองเลขาธิการคณะกรรมการ ป.ป.ท.", c.l2DeputySgOpinion) +
+      '<div class="l2-doc-signblock">' +
+      sigBlock("deputySgOpinion", "รองเลขาธิการคณะกรรมการ ป.ป.ท.") +
+      "</div>" +
+      section("๗. ความเห็นเลขาธิการคณะกรรมการ ป.ป.ท.", c.l2SecgenOpinion) +
+      '<div class="l2-doc-signblock">' +
+      sigBlock("secgenOpinion", "เลขาธิการคณะกรรมการ ป.ป.ท.") +
+      "</div>";
     return html;
   }
 
@@ -1117,6 +917,12 @@
     RESOLUTION_TYPES: RESOLUTION_TYPES,
     CASE_STATES: CASE_STATES,
     BOARD_APPEAL_RESOLUTION_TYPES: BOARD_APPEAL_RESOLUTION_TYPES,
+    APPEAL_RULING_TYPES: APPEAL_RULING_TYPES,
+    APPEAL_NOT_ACCEPT_REASONS: APPEAL_NOT_ACCEPT_REASONS,
+    appealRulingText: appealRulingText,
+    finalResolutionOf: finalResolutionOf,
+    isConsultReply: isConsultReply,
+    waitCodeOf: waitCodeOf,
     isAppealCase: isAppealCase,
     SIGN_CHAIN: SIGN_CHAIN,
     stepByCode: stepByCode,
@@ -1194,11 +1000,28 @@
       };
     },
 
+    /* คำขอที่ส่งผลถึงสำนัก/กองผู้รับผิดชอบสำนวนแล้ว (10-2-38)
+       สำนวนตัวอย่างเดิมที่ปิดก่อนมีขั้นนี้ (L2_CASE_CLOSED* ที่ยังไม่มี l2UnitNotice) ยังบันทึกการส่งได้ */
+    isUnitNoticeCase: function (kase) {
+      const code = String((kase && kase.statusCode) || "");
+      return !!kase && Activity102.isDisclosureCase(kase) && !isAppealCase(kase) &&
+        (code === "L2_PENDING_UNIT_NOTIFY" || code.indexOf("L2_CASE_CLOSED") === 0);
+    },
+    canUnitNotify: function (kase) {
+      return Activity102.isUnitNoticeCase(kase) && !kase.l2UnitNotice;
+    },
+    /* สำนัก/กองที่ส่งคำร้อง ซึ่งเป็นผู้แจ้งผู้ยื่นคำขอ */
+    noticeUnitOf: function (kase) {
+      const c = kase || {};
+      return c.l2NoticeAssignedDept || c.l2DenyAssignedDept || c.l2CloseAssignedDept || c.sourceUnit || "";
+    },
+
     /* ยื่นอุทธรณ์ (10.2.1.1(2)) — คำขอที่จบด้วย DENY/PARTIAL และปิดสำนวนแล้ว */
     canFileAppeal: function (kase) {
       if (!kase || !Activity102.isDisclosureCase(kase)) return false;
       if (String(kase.category || "") === "10.2.2") return false;
-      if (kase.l2ResolutionType !== "DENY" && kase.l2ResolutionType !== "PARTIAL") return false;
+      const result = finalResolutionOf(kase).type;
+      if (result !== "DENY" && result !== "PARTIAL") return false;
       if (isAppealCase(kase) || kase.l2AppealFiledAt) return false;
       return String(kase.statusCode || "").indexOf("L2_CASE_CLOSED") === 0;
     },
@@ -1206,12 +1029,16 @@
       if (!Activity102.canFileAppeal(kase)) return null;
       const src = f || {};
       const clean = function (v) { return String(v == null ? "" : v).trim(); };
+      /* ยื่นที่ใด: หน่วยงานในสังกัดรับแล้วส่งต่อส่วนกลาง · ส่วนกลางเข้าธุรการกองบริหารคดี */
+      const place = by === "district_admin"
+        ? { status: "หน่วยงานในสังกัดรับอุทธรณ์", statusCode: "L2_PENDING_APPEAL_INTAKE_DISTRICT", assignedRole: "district_admin", officer: "นายกิตติพงษ์ ดูแลเขต" }
+        : { status: "ธุรการกองบริหารคดีออกเลขรับและรับอุทธรณ์", statusCode: "L2_PENDING_APPEAL_INTAKE", assignedRole: "case_bureau_admin", officer: "นางนิชาดา ธุรการกิจ" };
       return {
-        status: "ธุรการกองบริหารคดีรับเรื่องอุทธรณ์และลงทะเบียนรับ",
-        statusCode: "L2_PENDING_APPEAL_INTAKE",
+        status: place.status,
+        statusCode: place.statusCode,
         statusBadge: "bg-primary text-white",
-        assignedRole: "case_bureau_admin",
-        officer: "นางนิชาดา ธุรการกิจ",
+        assignedRole: place.assignedRole,
+        officer: place.officer,
         l2AppellantName: clean(src.appellantName) || clean(kase.requesterName),
         l2AppellantAgency: clean(src.appellantAgency),
         l2AppealFiledFromStatus: kase.statusCode,
@@ -1319,13 +1146,9 @@
        DB: tbl_law_criminal_dispatch_recipient (type 9) — ไม่เพิ่มคอลัมน์ใหม่
        คืน patch {internalNotices} หรือ null เมื่อขั้นนั้นไม่ได้ส่งหน่วยภายใน/ไม่มีหน่วยปลายทาง */
     DISPATCH_NOTICE_STEPS: {
-      "L2-DENY-DISPATCH-COMMITTEE": {
-        unit: "l2DenyAssignedDept", date: "l2DenyAssignDate", detail: "l2DenyAssignNotes",
-        docNo: "l2DenyMemoDocNo", subject: "แจ้งผลการพิจารณาไม่อนุญาตเปิดเผยข้อมูล",
-      },
-      "L2-CLOSE-DISPATCH-COMMITTEE": {
-        unit: "l2CloseAssignedDept", date: "l2CloseAssignDate", detail: "l2CloseAssignNotes",
-        docNo: "l2CloseMemoDocNo", subject: "แจ้งผลการพิจารณายุติ/ปิดเรื่องคำขอเปิดเผยข้อมูล",
+      "L2-NOTICE-DISPATCH": {
+        unit: "l2NoticeAssignedDept", date: "l2NoticeDocDate", detail: "l2NoticeDispatchNotes",
+        docNo: "l2NoticeDocNo", subject: "แจ้งผลการพิจารณาคำขอเปิดเผยข้อมูลข่าวสาร",
       },
     },
     buildDispatchNoticePatch: function (kase, stepCode, patch, by, when) {
@@ -1385,6 +1208,7 @@
     advance: function (caseId, stepCode, patch) {
       const step = stepByCode(stepCode);
       if (!step) return null;
+      if (global.ECMISDocFile) global.ECMISDocFile.commitAll(caseId, stepCode); /* แฟ้ม/ชื่อเอกสารของเลขที่ออกในหน้านี้ */
       const next = Object.assign(
         {
           status: step.status,
@@ -1510,8 +1334,8 @@
     if (badge) {
       badge.innerHTML =
         mode === "hand"
-          ? '<i class="fa-solid fa-check me-1"></i> เซ็นมือ'
-          : '<i class="fa-solid fa-check me-1"></i> ลายเซ็นดิจิทัล';
+          ? '<i class="fa-solid fa-check me-1"></i> ลงลายมือชื่อ'
+          : '<i class="fa-solid fa-check me-1"></i> ลายมือชื่อดิจิทัล';
     }
     if (boxCanvas) boxCanvas.classList.toggle("is-visible", mode === "hand");
     if (boxCert) boxCert.classList.toggle("is-visible", mode === "cert");
@@ -1619,32 +1443,32 @@
         '<div class="text-muted emd-fs-sm">เลือกได้เพียง 1 วิธีต่อการลงนามหนึ่งครั้ง</div>' +
         "</div>" +
         '<div id="swal-sig-mode-badge" class="badge rounded-pill bg-light text-primary border px-2 py-1 emd-fs-sm">' +
-        '<i class="fa-solid fa-check me-1"></i> เซ็นมือ</div>' +
+        '<i class="fa-solid fa-check me-1"></i> ลงลายมือชื่อ</div>' +
         "</div>" +
         '<div class="row g-3 mb-3">' +
         '<div class="col-6">' +
         '<div id="swal-card-hand" class="p-3 rounded-3 border d-flex gap-3 align-items-start h-100 emd-sig-card is-active">' +
         '<div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0 emd-sig-ico is-primary">' +
         '<i class="fa-solid fa-pen fa-lg"></i></div>' +
-        '<div><div class="fw-bold text-dark emd-sig-card-title">1. เซ็นมือ</div>' +
-        '<div class="text-muted emd-sig-card-desc">ใช้เมาส์หรือทัชแพดลากลายเซ็น</div></div>' +
+        '<div><div class="fw-bold text-dark emd-sig-card-title">1. ลงลายมือชื่อ</div>' +
+        '<div class="text-muted emd-sig-card-desc">ใช้เมาส์หรือแผ่นสัมผัสเขียนลายมือชื่อ</div></div>' +
         "</div></div>" +
         '<div class="col-6">' +
         '<div id="swal-card-cert" class="p-3 rounded-3 border d-flex gap-3 align-items-start h-100 emd-sig-card">' +
         '<div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0 emd-sig-ico">' +
         '<i class="fa-solid fa-shield-halved fa-lg"></i></div>' +
-        '<div><div class="fw-bold text-dark emd-sig-card-title">2. ลายเซ็นดิจิทัล</div>' +
-        '<div class="text-muted emd-sig-card-desc">ประทับลายเซ็นอัตโนมัติด้วยใบรับรองอิเล็กทรอนิกส์ที่มีอยู่</div></div>' +
+        '<div><div class="fw-bold text-dark emd-sig-card-title">2. ลายมือชื่อดิจิทัล</div>' +
+        '<div class="text-muted emd-sig-card-desc">ประทับลายมือชื่ออัตโนมัติด้วยใบรับรองอิเล็กทรอนิกส์ที่มีอยู่</div></div>' +
         "</div></div>" +
         "</div>" +
         '<div id="swal-box-canvas" class="border rounded-3 p-3 mb-3 bg-white emd-sig-panel is-visible">' +
         '<div class="d-flex align-items-center justify-content-between mb-2">' +
         "<div>" +
-        '<div class="fw-bold emd-sig-label">เซ็นชื่อในกรอบด้านล่าง</div>' +
-        '<div class="text-muted emd-fs-sm">กดเมาส์ค้างแล้วลาก หรือใช้นิ้วบนอุปกรณ์ระบบสัมผัส</div>' +
+        '<div class="fw-bold emd-sig-label">ลงลายมือชื่อในกรอบด้านล่าง</div>' +
+        '<div class="text-muted emd-fs-sm">กดเมาส์ค้างและลากเพื่อเขียน หรือใช้นิ้วบนอุปกรณ์ระบบสัมผัส</div>' +
         "</div>" +
         '<button type="button" class="btn btn-sm btn-outline-secondary border px-2 py-1 rounded-2 emd-fs-sm" id="swal-sig-clear">' +
-        '<i class="fa-solid fa-eraser me-1"></i> ล้างลายเซ็น</button>' +
+        '<i class="fa-solid fa-eraser me-1"></i> ล้างลายมือชื่อ</button>' +
         "</div>" +
         '<div class="sig-canvas-wrapper emd-sig-pad">' +
         '<canvas id="swal-sig-canvas" width="640" height="170" class="emd-sig-canvas"></canvas>' +
@@ -1654,7 +1478,7 @@
         '<i class="fa-solid fa-circle-check text-success fa-lg"></i>' +
         "<strong>Certificate: " + certId + "</strong></div>" +
         "<div>ผู้ถือใบรับรอง: <strong>" + signerFull + "</strong></div>" +
-        '<div class="mt-1 text-success emd-fs-sm">ระบบจะประทับลายเซ็นอิเล็กทรอนิกส์ลงในเอกสารโดยอัตโนมัติ</div>' +
+        '<div class="mt-1 text-success emd-fs-sm">ระบบจะประทับลายมือชื่ออิเล็กทรอนิกส์ลงในเอกสารโดยอัตโนมัติ</div>' +
         "</div></div>",
       showCancelButton: true,
       confirmButtonText: '<i class="fa-solid fa-pen me-1"></i> ลงนาม',
@@ -1688,7 +1512,7 @@
   function stopRecordingUI(btnEl) {
     if (btnEl) {
       btnEl.classList.remove("recording");
-      btnEl.title = "คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)";
+      btnEl.title = "บันทึกข้อความด้วยเสียง";
     }
     isRecording = false;
   }
@@ -1799,8 +1623,8 @@
     if (!SpeechRecognition) {
       Swal.fire({
         icon: "info",
-        title: "พิมพ์ด้วยเสียง",
-        text: "เบราว์เซอร์นี้ยังไม่รองรับ Web Speech API โดยตรง กรุณาใช้งานผ่าน Google Chrome หรือ Microsoft Edge",
+        title: "บันทึกข้อความด้วยเสียง",
+        text: "เบราว์เซอร์นี้ไม่รองรับการบันทึกข้อความด้วยเสียง กรุณาใช้งานผ่าน Google Chrome หรือ Microsoft Edge",
         confirmButtonColor: "#1e3a8a",
       });
       return;
@@ -1818,7 +1642,7 @@
         activeRecognition = recognition;
         if (btnEl) {
           btnEl.classList.add("recording");
-          btnEl.title = "กำลังฟังเสียง... (คลิกอีกครั้งเพื่อหยุด)";
+          btnEl.title = "กำลังรับเสียง เลือกอีกครั้งเพื่อหยุด";
         }
         Swal.mixin({
           toast: true,
@@ -1826,7 +1650,7 @@
           showConfirmButton: false,
           timer: 3000,
           timerProgressBar: true,
-        }).fire({ icon: "info", title: "กำลังฟังเสียงภาษาไทย... กรุณาพูดข้อความ" });
+        }).fire({ icon: "info", title: "กำลังรับเสียงภาษาไทย กรุณาพูดข้อความ" });
       };
 
       recognition.onresult = function (event) {
@@ -1916,7 +1740,7 @@
         return (
           '<div class="l2-note l2-note-info" style="margin-bottom: 8px">' +
           "<i class=\"fa-solid fa-gavel\"></i><div>" +
-          "<strong>" + (r.activity || "-") + "</strong> — " + (r.date || "-") + "<br />" +
+          "<strong>" + (r.activity || "-") + "</strong> — " + Activity10.formatDisplayDate(r.date) + "<br />" +
           (r.resolution || "-") +
           (r.detail ? '<div style="margin-top: 4px; opacity: 0.85">' + r.detail + "</div>" : "") +
           "</div></div>"
@@ -1985,11 +1809,11 @@
         const sig = sigs[s.slot];
         const img =
           sig && sig.image
-            ? '<img class="l2-sig-img" src="' + sig.image + '" alt="ลายเซ็น" />'
+            ? '<img class="l2-sig-img" src="' + sig.image + '" alt="ลายมือชื่อ" />'
             : '<div class="l2-sig-placeholder">รอลงนาม</div>';
         const when =
           sig && sig.signedAt
-            ? '<div class="l2-sign-when">' + sig.signedAt + "</div>"
+            ? '<div class="l2-sign-when">' + Activity10.formatDisplayDate(sig.signedAt) + "</div>"
             : "";
         return (
           '<div class="l2-sig-slot">' +
@@ -2266,6 +2090,25 @@
     return docxScriptPromise;
   }
 
+  /* รูปครุฑเป็น data URI — ไฟล์ Word อ้างไฟล์รูปในเว็บไม่ได้
+     เปิดหน้าแบบ file:// เบราว์เซอร์ไม่ให้อ่านรูป จึงคืน "" แล้วส่งออกโดยไม่มีครุฑ */
+  function garudaDataUrl() {
+    return fetch("garuda.png")
+      .then(function (res) { return res.blob(); })
+      .then(function (blob) {
+        return new Promise(function (resolve, reject) {
+          const reader = new FileReader();
+          reader.onload = function () { resolve(reader.result); };
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+      })
+      .catch(function (err) {
+        console.warn("อ่านรูปครุฑไม่ได้ ส่งออกโดยไม่มีรูป:", err);
+        return "";
+      });
+  }
+
   function exportDocx(pageId, fileName) {
     const el = document.getElementById(pageId);
     if (!el) return;
@@ -2276,14 +2119,19 @@
       didOpen: function () { Swal.showLoading(); },
     });
 
-    loadDocxLib()
-      .then(function (lib) {
+    Promise.all([loadDocxLib(), garudaDataUrl()])
+      .then(function (loaded) {
+        const lib = loaded[0];
         const asBlob = lib && lib.asBlob;
         if (typeof asBlob !== "function") throw new Error("html-docx-js ไม่พร้อมใช้งาน");
 
         const html =
-          "<!DOCTYPE html><html><head><meta charset='utf-8'></head><body>" +
-          el.innerHTML +
+          "<!DOCTYPE html><html><head><meta charset='utf-8'><style>" +
+          ".l2-memo-head{width:100%}.l2-memo-title{font-size:18.5pt}.l2-memo-key{font-weight:bold;font-size:14pt}" +
+          "</style></head><body>" +
+          el.innerHTML.replace(/<img[^>]*src="garuda\.png"[^>]*>/g, function (img) {
+            return loaded[1] ? img.replace("garuda.png", loaded[1]) : "";
+          }) +
           "</body></html>";
         const blob = asBlob(html);
 
@@ -2303,7 +2151,7 @@
         Swal.fire({
           icon: "error",
           title: "ส่งออก DOCX ไม่สำเร็จ",
-          text: "กรุณาลองใหม่อีกครั้ง หรือใช้ปุ่มพิมพ์แทน",
+          text: "กรุณาดำเนินการอีกครั้ง หรือใช้คำสั่งพิมพ์แทน",
           confirmButtonColor: "#1e3a8a",
         });
       });
@@ -2395,45 +2243,23 @@
     return title ? name + " (" + title + ")" : name;
   }
 
-  /* แถบขั้นตอน — สร้างจากตาราง STEPS จึงไม่ต้องเขียนซ้ำในทุกหน้า
-     kase (ไม่บังคับ): เมื่อส่งมา จะกรองขั้นตอนที่มี includeIf ออกถ้า
-     kase.l2ResolutionType ไม่อยู่ในลิสต์นั้น — ใช้กับหน้า Part 2 (10-2-10
-     เป็นต้นไป) ที่แยกสาขา DISCLOSE/PARTIAL/DENY เพื่อไม่ให้แถบขั้นตอนของ
-     คำร้องสาขาหนึ่งไปโชว์ขั้นตอนของอีกสาขาที่คำร้องนั้นไม่มีวันผ่าน
-     หน้าเดิม (10-2-01 ถึง 10-2-09) ไม่ส่ง kase มา จึงยังเห็นครบทุกขั้นเหมือนเดิม */
-  function renderStepper(containerId, currentCode, kase) {
-    const el = document.getElementById(containerId);
-    if (!el) return;
-    /* หน้า Part 1 (10-2-01 ถึง 10-2-10, ขั้นตอนที่ไม่มี includeIf) ยังไม่ทราบ
-       ว่าจะไปเส้นทางไหนของ Part 2 (หรือทราบแล้วจาก l2ResolutionType แต่ยังไม่
-       ควรโชว์ล่วงหน้า) จึงตัดขั้นตอน Part 2 ทั้งหมด (มี includeIf) ออกจากแถบ
-       เสมอ ไม่ว่าคำร้องจะมีมติแล้วหรือไม่ — โชว์ตามสาขาจริงเฉพาะตอนอยู่ในหน้า
-       Part 2 เอง (currentCode มี includeIf) เท่านั้น */
-    const curStep = stepByCode(currentCode);
-    const onPart1 = !curStep || !curStep.includeIf;
-    const branch = kase && kase.l2ResolutionType;
-    /* คำร้องเก่าก่อนเพิ่มฟีเจอร์สถานะคดี (100010-100016 เป็นต้น) ไม่มี l2CaseState
-       เลย — ให้ถือว่าเป็น "อยู่ระหว่างไต่สวน" (พฤติกรรมเดิมก่อนแยกสาย Flow 3) */
-    const caseState = (kase && kase.l2CaseState) || "INVESTIGATING";
-    const visible = STEPS.filter(function (s) {
-      /* ตัด L2-DEPUTY-SG-OPINION (10-2-32), L2-SECGEN-OPINION (10-2-31) และ
-         L2-RECEIVE-OUTCOME (10-2-10, "ธุรการ รับมติ") ออกจากแถบขั้นตอนของหน้า
-         Part 1 ทั้งหมดตามที่ขอ — เหลือแถบสิ้นสุดที่ L2-DISPATCH (10-2-09,
-         "ธุรการ ออกเลขส่ง") */
-      if (
-        onPart1 &&
-        (s.code === "L2-DEPUTY-SG-OPINION" ||
-          s.code === "L2-SECGEN-OPINION" ||
-          s.code === "L2-RECEIVE-OUTCOME")
-      )
-        return false;
-      if (!s.includeIf) return true;
-      if (onPart1) return false;
-      if (s.caseState && s.caseState.indexOf(caseState) === -1) return false;
-      return branch && s.includeIf.indexOf(branch) > -1;
+  /* ขั้นตอนที่สำนวนนี้ผ่านจริง — กรองตามการบรรจุวาระ สถานะคดี และช่องทางยื่นอุทธรณ์ */
+  function stepsOf(kase, parts) {
+    const c = kase || {};
+    const caseState = c.l2CaseState || "INVESTIGATING";
+    const intakeChannel = c.l2AppealIntakeChannel || "CENTRAL";
+    return STEPS.filter(function (s) {
+      if (parts.indexOf(s.part) < 0) return false;
+      if (s.needsAgenda && isConsultReply(c)) return false;
+      if (s.caseState && s.caseState.indexOf(caseState) < 0) return false;
+      return !s.intakeChannel || s.intakeChannel.indexOf(intakeChannel) > -1;
     });
-    const curIdx = visible.findIndex(function (s) { return s.code === currentCode; });
-    el.innerHTML = visible.map(function (step, i) {
+  }
+
+  /* รายการวงกลมของแถบขั้นตอน — doneAll = ผ่านครบทุกขั้นแล้ว */
+  function stepItemsHtml(steps, currentCode, doneAll) {
+    const curIdx = doneAll ? steps.length : steps.findIndex(function (s) { return s.code === currentCode; });
+    return steps.map(function (step, i) {
       const cls = i < curIdx ? "completed" : i === curIdx ? "active" : "";
       const inner = i < curIdx ? '<i class="fa-solid fa-check"></i>' : String(i + 1);
       return (
@@ -2445,114 +2271,28 @@
     }).join("");
   }
 
-  /* Part 1 (แถวบน, ส่งเสนอผู้บริหาร — จบที่ L2-DISPATCH 10-2-09) กับ Part 2 (แถวล่าง,
-     เริ่มที่ขั้นตอนเลขาพิจารณา L2-DEPUTY-SG-OPINION แล้วแยกสาขาตาม l2ResolutionType)
-     — ตัดจาก STEPS ด้วยรหัสขั้นตอน ไม่ใช้ index ตายตัว เพราะเมื่อเพิ่ม/ลบขั้นตอน
-     ก่อนจุดแบ่ง (เช่น 10-2-33/34) index จะเลื่อนแล้วแถวล่างเริ่มผิดที่ */
-  const PART2_START = STEPS.findIndex(function (s) { return s.code === "L2-DEPUTY-SG-OPINION"; });
-  const PART1_STEPS = STEPS.slice(0, PART2_START);
-  const PART2_STEPS = STEPS.slice(PART2_START);
+  /* แถบเดียว (หน้า 10-2-01 ถึง 10-2-09) — เฉพาะช่วงพิจารณาคำขอ */
+  function renderStepper(containerId, currentCode, kase) {
+    const el = document.getElementById(containerId);
+    if (el) el.innerHTML = stepItemsHtml(stepsOf(kase, [1]), currentCode);
+  }
 
-  /* แถบขั้นตอนแบบ 2 แถวสำหรับหน้า 10-2-10 ถึง 10-2-17 — แถวบนคงที่ (Part 1
-     ส่งเสนอเลขาธิการ ป.ป.ท. ผู้ดูแลกองกฎหมายเสร็จสิ้นเสมอ เพราะถึงหน้านี้ได้
-     แปลว่าผ่าน Part 1 มาแล้ว) แถวล่างเริ่มที่ขั้นตอน Part 2 เฉพาะสาขาของคำร้องนี้
-     (เริ่มที่ L2-SECGEN-OPINION, 10-2-31 ซึ่งเป็น step จริงใน STEPS แล้ว — เดิม
-     เคยเป็น node สังเคราะห์ "บอร์ดมีมติ..." ที่ไม่มีหน้าของตัวเอง ดูประวัติการ
-     แก้ไขถ้าต้องย้อนดู) และปิดท้ายด้วยสถานะคดี (l2CaseState) ถ้ามีค่า */
+  /* แถบขั้นตอนแบบ 2 แถว (หน้า 10-2-11 เป็นต้นไป) — แถวบนคือช่วงพิจารณาคำขอที่ผ่านแล้ว
+     แถวล่างคือช่วงหลังเสนอผู้บริหาร; หน้าอุทธรณ์ส่ง appealPartId มา จึงได้แถวที่ 3 ของตัวเอง */
   function renderStepperV2(part1ContainerId, part2ContainerId, currentCode, kase, appealPartId) {
     const el1 = document.getElementById(part1ContainerId);
     const el2 = document.getElementById(part2ContainerId);
     if (!el1 || !el2) return;
     const elAppeal = appealPartId ? document.getElementById(appealPartId) : null;
-
-    el1.innerHTML = PART1_STEPS.map(function (step) {
-      return (
-        '<div class="step-item completed" title="' + step.label + '">' +
-        '<div class="step-circle"><i class="fa-solid fa-check"></i></div>' +
-        '<div class="step-label">' + step.stepName + "</div>" +
-        "</div>"
-      );
-    }).join("");
-
-    const branch = kase && kase.l2ResolutionType;
-    /* คำร้องเก่าก่อนเพิ่มฟีเจอร์สถานะคดีไม่มี l2CaseState — ถือว่าเป็น
-       "อยู่ระหว่างไต่สวน" (พฤติกรรมเดิมก่อนแยกสาย Flow 3) เหมือนกับที่
-       renderStepper (แถบเดี่ยวเดิม) ทำไว้ด้านบน */
-    const caseState = (kase && kase.l2CaseState) || "INVESTIGATING";
-    /* จุดแยกสาขา ๖/๗ (L2-DEPUTY-SG-OPINION/L2-SECGEN-OPINION) มีแค่สายเดียวที่
-       เกิดขึ้นจริงต่อคำร้อง เลือกไว้แล้วที่ 10-2-09 (kase.l2ApprovalBranch) —
-       ก่อนถึง 10-2-09 ค่านี้ยังไม่มี จึงโชว์ทั้งคู่ไปก่อน (renderStepper แถบเดี่ยว
-       ของ Part 1 ตัดทั้งสองออกไปแล้วอยู่ดี ไม่มีผลจนกว่าจะถึง Part 2) */
-    const approvalBranch = kase && kase.l2ApprovalBranch;
-    /* จุดเริ่มต้นอุทธรณ์ 2 ทาง (ส่วนกลาง/เขต) — คำร้องแต่ละใบเดินแค่สายเดียว
-       (l2AppealIntakeChannel ถูกตั้งตอน H3 จำลองการยื่นอุทธรณ์) ยังไม่มีค่านี้
-       (คำร้องเก่ายังไม่ผ่านฟีเจอร์นี้) ให้ถือว่าเป็นสายส่วนกลาง (ค่าเริ่มต้นเดิม
-       ก่อนแยกสาย) เหมือนที่ caseState default เป็น INVESTIGATING ด้านบน */
-    const intakeChannel = (kase && kase.l2AppealIntakeChannel) || "CENTRAL";
-    const visible = PART2_STEPS.filter(function (s) {
-      if (s.approvalBranch && approvalBranch && s.approvalBranch.indexOf(approvalBranch) === -1) return false;
-      if (s.caseState && s.caseState.indexOf(caseState) === -1) return false;
-      if (s.intakeChannel && s.intakeChannel.indexOf(intakeChannel) === -1) return false;
-      if (!s.includeIf) return true;
-      return branch && s.includeIf.indexOf(branch) > -1;
-    });
-    const curIdx = visible.findIndex(function (s) { return s.code === currentCode; });
-    /* คำร้องที่ถูกยื่นอุทธรณ์ (H3) เริ่มกระบวนการใหม่ทั้งหมดตั้งแต่ appeal-01 —
-       ไม่ใช่ขั้นตอนต่อเนื่องจากสาย DENY ที่ปิดสำนวนไปแล้ว (10-2-10/15/16/17)
-       เดิมคั่นด้วยเส้นแบ่งในแถวเดียวกัน — ถ้าหน้านี้ส่ง appealPartId มา (13 หน้า
-       appeal-0X) จะแยกออกเป็นแถวของตัวเองต่างหากแทน (renderStepperAppealSplit) */
-    const appealStartIdx = visible.findIndex(function (s) { return s.code.indexOf("L2-APPEAL") === 0; });
-    const useSplitAppealRow = elAppeal && appealStartIdx > -1;
-
-    const dividerHtml =
-      '<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-start;' +
-      'padding-top:2px;margin:0 4px;position:relative;z-index:2;flex:0 0 auto" title="เริ่มกระบวนการอุทธรณ์ใหม่">' +
-      '<div style="width:2px;height:36px;background:repeating-linear-gradient(to bottom,#7c3aed 0,#7c3aed 4px,transparent 4px,transparent 8px);margin-bottom:6px"></div>' +
-      '<div style="font-size:0.7em;font-weight:700;color:#7c3aed;white-space:nowrap"><i class="fa-solid fa-caret-right" aria-hidden="true"></i> เริ่ม Flow อุทธรณ์</div>' +
-      "</div>";
-
-    function stepItemHtml(step, i, displayNo) {
-      const cls = i < curIdx ? "completed" : i === curIdx ? "active" : "";
-      const inner = i < curIdx ? '<i class="fa-solid fa-check"></i>' : String(displayNo);
-      /* ตัด prefix "[เปิดเผย/บางส่วน]"/"[ไม่อนุญาต]" ฯลฯ ออกจากป้ายที่แสดงในแถบนี้
-         เท่านั้น (แถวนี้แยกสาขาอยู่แล้วด้วย visible ข้างบน จึงไม่จำเป็นต้องย้ำ) —
-         ไม่แตะ step.stepName ที่ renderStepper (แถบเดี่ยวเดิม) ยังใช้ค่าดิบอยู่ */
-      const shortLabel = step.stepName.replace(/^\[[^\]]*\]\s*/, "");
-      return (
-        '<div class="step-item ' + cls + '" title="' + step.label + '">' +
-        '<div class="step-circle">' + inner + "</div>" +
-        '<div class="step-label">' + shortLabel + "</div>" +
-        "</div>"
-      );
-    }
-
+    el1.innerHTML = stepItemsHtml(stepsOf(kase, [1]), currentCode, true);
     const endNode = kase && kase.l2CaseState
       ? '<div class="step-item completed" title="สถานะคดีที่เกี่ยวข้อง">' +
         '<div class="step-circle"><i class="fa-solid fa-flag-checkered"></i></div>' +
         '<div class="step-label">สถานะคดี: ' + labelOf(CASE_STATES, kase.l2CaseState) + "</div>" +
         "</div>"
       : "";
-
-    if (useSplitAppealRow) {
-      /* หน้า appeal-0X — แยก Flow อุทธรณ์ออกเป็นแถวหลักของตัวเอง (นับเลข 1 ใหม่)
-         ส่วนขั้นตอนก่อนอุทธรณ์ (Part 2 เดิม สาย DENY ที่ปิดสำนวนไปแล้ว) เหลือไว้ใน
-         el2 ให้หน้าไปห่อด้วย accordion พับเก็บเอง (ดู toggleStepperAccordion) */
-      const preAppeal = visible.slice(0, appealStartIdx);
-      const appealSteps = visible.slice(appealStartIdx);
-      el2.innerHTML = preAppeal.map(function (step, i) { return stepItemHtml(step, i, i + 1); }).join("") + endNode;
-      elAppeal.innerHTML = appealSteps
-        .map(function (step, i) { return stepItemHtml(step, appealStartIdx + i, i + 1); })
-        .join("");
-      return;
-    }
-
-    const stepsHtml = visible.map(function (step, i) {
-      const isAppealStep = step.code.indexOf("L2-APPEAL") === 0;
-      const displayNo = appealStartIdx > -1 && isAppealStep ? i - appealStartIdx + 1 : i + 1;
-      const prefix = appealStartIdx > -1 && i === appealStartIdx ? dividerHtml : "";
-      return prefix + stepItemHtml(step, i, displayNo);
-    }).join("");
-    el2.innerHTML = stepsHtml + endNode;
+    el2.innerHTML = stepItemsHtml(stepsOf(kase, [2]), currentCode, !!elAppeal) + endNode;
+    if (elAppeal) elAppeal.innerHTML = stepItemsHtml(stepsOf(kase, [3]), currentCode);
   }
 
   /* พับ/กางแถบขั้นตอนก่อนอุทธรณ์ (accordion body) — ใช้ร่วมกันทุกหน้า appeal-0X */
@@ -2565,12 +2305,12 @@
   }
 
   /* แบดจ์คู่ "มติ" + "สถานะคดี" — โชว์ให้ชัดว่าคำร้องนี้เป็นสาย/สถานะไหน
-     (l2ResolutionType จาก 10-2-06, l2CaseState จาก 10-2-06 เบื้องต้นแล้วยืนยัน/
-     แก้ไขจริงที่ 10-2-10 เมื่อรับมติจากกิจกรรมที่ 7) ใช้ร่วมกันทุกหน้า Part 2 */
+     (มติล่าสุดจาก finalResolutionOf, l2CaseState จาก 10-2-06 และยืนยันที่ 10-2-25)
+     คำขอที่ไม่บรรจุวาระไม่มีมติ จึงแสดงป้าย "ไม่บรรจุวาระ" แทน */
   function renderStatusBadges(containerId, kase) {
     const el = document.getElementById(containerId);
     if (!el || !kase) return;
-    const resValue = kase.l2ResolutionType;
+    const resValue = finalResolutionOf(kase).type;
     const caseStateValue = kase.l2CaseState || "INVESTIGATING";
     const resLabel = labelOf(RESOLUTION_TYPES, resValue);
     const resColor = colorOf(RESOLUTION_TYPES, resValue);
@@ -2579,6 +2319,10 @@
     const chip = (label, color) =>
       '<span class="badge" style="background:' + color + ';color:#fff">' + label + "</span>";
     const appealChip = isAppealCase(kase) ? chip("อุทธรณ์", "#7c3aed") : "";
+    if (isConsultReply(kase)) {
+      el.innerHTML = chip("ไม่บรรจุวาระ", "#d97706");
+      return;
+    }
     el.innerHTML = resValue ? appealChip + chip(resLabel, resColor) + chip(csLabel, csColor) : "";
   }
 
@@ -2628,6 +2372,7 @@
     renderCommitteeMemoDoc: renderCommitteeMemoDoc,
     renderBoardResolutionCard: renderBoardResolutionCard,
     renderNoticeDoc: renderNoticeDoc,
+    memoHeader: memoHeader,
     mockOpenFile: mockOpenFile,
     renderCaseMeta: renderCaseMeta,
     currentUnit: currentUnit,

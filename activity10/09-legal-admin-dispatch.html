@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
-      ธุรการกองกฎหมาย ออกเลขส่งและส่งต่อผู้บริหาร | E-CMIS กิจกรรมที่ 10
+      ธุรการกองกฎหมาย ออกเลขส่งและเสนอคณะกรรมการ ป.ป.ท. | E-CMIS
     </title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,10 +21,13 @@
       href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css?v=20260904_1" />
 
     <style>
@@ -571,7 +574,7 @@
           <div class="breadcrumb">
             <i class="fa-solid fa-house me-1"></i> หน้าแรก / งานกฎหมายในทางคดี /
             <strong style="color: var(--text-title)"
-              >ธุรการ ออกเลขส่งและส่งต่อผู้บริหาร</strong
+              >ธุรการ ออกเลขส่งและเสนอคณะกรรมการ ป.ป.ท.</strong
             >
           </div>
         </div>
@@ -774,7 +777,7 @@
               >
                 <div style="font-weight: 700; color: #1e3a8a; font-size: 0.9em">
                   <i class="fa-solid fa-user-tie me-1 text-primary"></i
-                  >ผู้ตรวจพิจารณา และ สั่งการ:
+                  >ผู้ตรวจพิจารณาและสั่งการ:
                   <span id="f_dirName"
                     >นายนภัส สอนดี (ผู้อำนวยการกองกฎหมาย)</span
                   >
@@ -798,7 +801,7 @@
                 <span class="fw-bold text-success ms-1" id="f_dirEndorsement"
                   ><i class="fa-solid fa-check-circle me-1"></i
                   >เห็นชอบตามความเห็นที่เสนอ
-                  และมอบหมายธุรการส่งเสนอผู้บริหาร</span
+                  และมอบหมายธุรการเสนอคณะกรรมการ ป.ป.ท.</span
                 >
               </div>
               <div style="margin-bottom: 6px">
@@ -811,7 +814,7 @@
                   >ส่งเสนอ:</span
                 >
                 <span class="fw-bold text-navy ms-1" id="f_dirForwardTarget"
-                  >เลขาธิการ ป.ป.ท. (ผ่าน รองเลขาธิการ ป.ป.ท.)</span
+                  >คณะกรรมการ ป.ป.ท.</span
                 >
               </div>
               <div
@@ -827,7 +830,7 @@
               >
                 ได้ตรวจพิจารณาแล้ว เห็นชอบตามร่างความเห็นแย้งของนิติกรและ
                 ผอ.กลุ่มงานความเห็นแย้ง
-                มอบหมายให้ธุรการกองกฎหมายดำเนินการออกเลขหนังสือนำส่งและจัดทำบันทึกเสนอผู้บริหารตามระเบียบต่อไป
+                มอบหมายให้ธุรการกองกฎหมายดำเนินการออกเลขหนังสือนำส่งและจัดทำบันทึกเสนอคณะกรรมการ ป.ป.ท.ตามระเบียบต่อไป
               </div>
               <div
                 id="f_legalDirectorSignatureBox"
@@ -856,7 +859,12 @@
         </div>
 
         <!-- Card 2: Legal Admin Dispatch Form Container -->
-        <div id="dispatchCardContainer">
+        <div
+          class="l3-split l3-split--doc"
+          data-prev-step="ออกเลขส่งและเสนอคณะกรรมการ ป.ป.ท."
+          data-prev-step-current
+        >
+        <div class="l3-split-form" id="dispatchCardContainer">
           <div class="form-card" style="border: 2px solid #1e3a8a">
             <div
               class="form-card-header"
@@ -864,7 +872,7 @@
             >
               <span
                 ><i class="fa-solid fa-stamp text-primary me-2"></i
-                >แบบฟอร์มออกเลขส่งกองกฎหมายและส่งเสนอผู้บริหาร
+                >แบบฟอร์มออกเลขส่งและเสนอคณะกรรมการ ป.ป.ท.
                 (ธุรการกองกฎหมาย)</span
               >
               <span class="badge" style="background: #1e3a8a; color: #fff"
@@ -884,7 +892,6 @@
                 />
               </div>
 
-              <div class="form-grid-2">
                 <div class="form-group">
                   <label
                     >เลขที่หนังสือส่งกองกฎหมาย (ปี พ.ศ./เลขส่ง)
@@ -904,6 +911,7 @@
                         font-weight: 700;
                         color: #64748b;
                         font-size: 0.88em;
+                        white-space: nowrap;
                       "
                       >เลขส่ง กม.</span
                     >
@@ -911,9 +919,14 @@
                       type="text"
                       class="form-control font-monospace fw-bold text-primary"
                       id="in_adminDispatchNo"
-                      value="2569/0452"
-                      placeholder="เช่น 2569/0452"
-                      style="border-radius: 0 6px 6px 0" data-doc-no="{BE}/" data-doc-no-date="in_adminDispatchDate" />
+                      placeholder="เช่น ปป 0002/0452"
+                      style="border-radius: 0 6px 6px 0"
+                      data-doc-no="ปป 0002/"
+                      data-doc-no-date="in_adminDispatchDate"
+                      data-doc-file="send"
+                      data-doc-file-folder="แฟ้มทะเบียนส่ง (สำนวนคดี) กกม. ทะเบียนส่ง"
+                      data-doc-file-to="in_adminDispatchTarget"
+                    />
                   </div>
                 </div>
                 <div class="form-group">
@@ -927,7 +940,6 @@
                     id="in_adminDispatchDate"
                   />
                 </div>
-              </div>
 
               <div class="form-group">
                 <label
@@ -938,8 +950,8 @@
                   class="form-control"
                   style="font-weight: 600; color: #1e3a8a"
                 >
-                  <option value="นายสุรพงษ์ วัฒนา (รองเลขาธิการ ป.ป.ท.)">
-                    นายสุรพงษ์ วัฒนา (รองเลขาธิการ ป.ป.ท.)
+                  <option value="นางสาวอรทัย มั่นคง (เจ้าหน้าที่ธุรการผู้บริหาร)">
+                    นางสาวอรทัย มั่นคง (เจ้าหน้าที่ธุรการผู้บริหาร)
                   </option>
                 </select>
               </div>
@@ -955,7 +967,7 @@
                       onclick="
                         toggleSpeechToText('in_adminDispatchNotes', this)
                       "
-                      title="คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)"
+                      title="บันทึกข้อความด้วยเสียง"
                     >
                       <i class="fa-solid fa-microphone"></i>
                     </button>
@@ -982,25 +994,34 @@
                 class="btn btn-primary"
                 onclick="submitAdminDispatch()"
               >
-                <i class="fa-solid fa-paper-plane me-1"></i>บันทึก และ
-                ส่งรองเลขาธิการ
+                <i class="fa-solid fa-paper-plane me-1"></i>บันทึกและส่งธุรการผู้บริหาร
               </button>
             </div>
           </div>
+        </div>
+        <!-- เอกสารที่กำลังออกเลข (renderDispatchDoc) — เลขที่/วันที่ขึ้นในเอกสารทันทีที่กรอก -->
+        <div id="dispatchDocPreview"></div>
         </div>
       </div>
     </div>
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-1-extras.js?v=20261018_1"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-1-extras.js?v=20261225_16"></script>
+    <script src="assets/ecmis-th-datepicker.js?v=20261225_16"></script>
+    <script src="assets/ecmis-split.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-docs.js?v=20261225_16"></script>
+    <script src="assets/ecmis-doc-file.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-1-steps.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-original-doc.js?v=20261225_16"></script>
 
     <script>
       let currentCase = null;
@@ -1041,7 +1062,7 @@
       function handleLogout() {
         Swal.fire({
           title: "ออกจากระบบ",
-          text: "คุณต้องการออกจากระบบหรือไม่",
+          text: "ท่านต้องการออกจากระบบหรือไม่",
           icon: "question",
           showCancelButton: true,
           confirmButtonText: "ออกจากระบบ",
@@ -1065,7 +1086,8 @@
       }
 
       function setDefaultDate() {
-        const today = new Date().toISOString().split("T")[0];
+        /* วันที่ตามเวลาท้องถิ่น — toISOString() เป็น UTC ช่วงเที่ยงคืนถึง 7 โมงจะได้วันก่อนหน้า */
+        const today = new Date().toLocaleDateString("sv-SE");
         const dateInput = document.getElementById("in_adminDispatchDate");
         if (dateInput) dateInput.value = today;
       }
@@ -1086,6 +1108,92 @@
         if (!currentCase) return;
 
         renderCaseDetails();
+        initDispatchDoc();
+      }
+
+      /* ---------- เอกสารที่กำลังออกเลข ---------- */
+      function dispatchDocModel() {
+        const c = currentCase;
+        const field = (id) => (document.getElementById(id) || {}).value || "";
+        const personOf = (roleId) => {
+          const role = (ECMIS.ROLES || []).find((r) => r.id === roleId);
+          return role ? role.name : "";
+        };
+        const signed = (image) => (image ? { image: image } : null);
+        /* ขั้นนี้ทุกคนพิจารณาแล้ว — ไม่มีภาพลายเซ็นให้บอกว่าลงนามแล้ว ไม่ใช่ "รอลงนาม" */
+        const waitText = "ลงนามแล้ว";
+        /* สำนวนที่ส่งแล้วเก็บวันที่แบบ วว-ดด-ปปปป (พ.ศ.) → แปลงเป็น ISO ให้ตัวแสดงวันที่แบบยาว */
+        const sentDate = /^(\d{2})-(\d{2})-(\d{4})$/.exec(c.adminDispatchDate || "");
+        const docDate =
+          field("in_adminDispatchDate") ||
+          (sentDate ? `${sentDate[3] - 543}-${sentDate[2]}-${sentDate[1]}` : "");
+        const shown = (id) => document.getElementById(id).textContent.trim();
+        const para = (text) => "<p>" + ECMIS103Docs.esc(text) + "</p>";
+        const owner = Activity10.caseOwnerOf(c) || "นายณัฐพล บัวทุม (นิติกรชำนาญการพิเศษ)";
+        const ownerParts = /^(.*?)\s*(?:\((.*)\))?$/.exec(owner) || [];
+        return ECMIS103Docs.memo({
+          division: "กองกฎหมาย สำนักงาน ป.ป.ท.",
+          docNo: field("in_adminDispatchNo") || c.adminDispatchNo || "",
+          docDate: ECMIS103Docs.thaiLongDate(docDate),
+          subject: c.title || "-",
+          to: "คณะกรรมการ ป.ป.ท. (ผ่านเลขาธิการคณะกรรมการ ป.ป.ท.)",
+          sections: [
+            {
+              heading: "1. เรื่องเดิม",
+              html: para(
+                (c.source || "สำนักงานอัยการ") + " มีหนังสือที่ " + (c.docNo || "-") +
+                  " แจ้งความเห็นของพนักงานอัยการ (" + (c.prosecutorCaseTypeName || "-").replace(/^\d+\.\s*/, "") + ")",
+              ),
+            },
+            {
+              heading: "2. ความเห็นของนิติกร",
+              html: para(
+                c.legalOpinionDraft ||
+                  c.legalOpinion ||
+                  "จากการตรวจพิจารณาสำนวนการไต่สวนข้อเท็จจริงของ ป.ป.ท. พบว่าพยานหลักฐานและเส้นทางการเงินมีความเชื่อมโยงชัดเจน จึงเห็นควรทำความเห็นแย้งเสนอคณะกรรมการ ป.ป.ท. เพื่อพิจารณามีมติ",
+              ),
+            },
+          ],
+          closing: field("in_adminDispatchNotes") || c.adminDispatchNotes || "จึงเรียนมาเพื่อโปรดพิจารณา",
+          proposer: { sig: signed(c.officerOpinionSignature), name: ownerParts[1] || "", position: ownerParts[2] || "นิติกร", waitText: waitText },
+          opinions: [
+            {
+              no: "3",
+              title: "ความเห็นผู้อำนวยการกลุ่มงานความเห็นแย้ง",
+              text: c.groupDirectorEndorsement || "เห็นชอบตามความเห็นของนิติกร",
+              sig: signed(c.groupDirectorApprovalSignature),
+              waitText: waitText,
+              name: personOf("group_director"),
+              position: "ผู้อำนวยการกลุ่มงานความเห็นแย้ง",
+            },
+            {
+              no: "4",
+              title: "ความเห็นผู้อำนวยการกองกฎหมาย",
+              text: shown("f_dirEndorsement"),
+              sig: signed(c.legalDirectorApprovalSignature),
+              waitText: waitText,
+              name: personOf("dir_legal"),
+              position: "ผู้อำนวยการกองกฎหมาย",
+            },
+          ],
+        });
+      }
+
+      function initDispatchDoc() {
+        const docName = "บันทึกเสนอความเห็น";
+        const viewer = ECMIS103Docs.createViewer("dispatchDocPreview", {
+          title: docName,
+          fileName: docName + " " + currentCase.id,
+        });
+        const render = () => viewer.render(dispatchDocModel());
+        ["in_adminDispatchNo", "in_adminDispatchDate", "in_adminDispatchNotes"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener("input", render);
+          el.addEventListener("change", render);
+        });
+        ECMISDocFile.setDefaults("in_adminDispatchNo", { name: docName + " " + currentCase.id });
+        render();
       }
 
       function renderCaseDetails() {
@@ -1123,17 +1231,17 @@
         setElText(
           "f_dirEndorsement",
           currentCase.legalDirectorEndorsement ||
-            "เห็นชอบตามความเห็นที่เสนอ และมอบหมายธุรการส่งเสนอผู้บริหาร",
+            "เห็นชอบตามความเห็นที่เสนอ และมอบหมายธุรการเสนอคณะกรรมการ ป.ป.ท.",
         );
         setElText(
           "f_dirForwardTarget",
           currentCase.legalDirectorForwardTarget ||
-            "เลขาธิการ ป.ป.ท. (ผ่าน รองเลขาธิการ ป.ป.ท.)",
+            "คณะกรรมการ ป.ป.ท.",
         );
         setElText(
           "f_dirApprovalNotes",
           currentCase.legalDirectorApprovalNotes ||
-            "ได้ตรวจพิจารณาแล้ว เห็นชอบตามร่างความเห็นแย้งของนิติกรและ ผอ.กลุ่มงานความเห็นแย้ง มอบหมายให้ธุรการกองกฎหมายดำเนินการออกเลขหนังสือนำส่งและจัดทำบันทึกเสนอผู้บริหารตามระเบียบต่อไป",
+            "ได้ตรวจพิจารณาแล้ว เห็นชอบตามร่างความเห็นแย้งของนิติกรและ ผอ.กลุ่มงานความเห็นแย้ง มอบหมายให้ธุรการกองกฎหมายดำเนินการออกเลขหนังสือนำส่งและจัดทำบันทึกเสนอคณะกรรมการ ป.ป.ท.ตามระเบียบต่อไป",
         );
         if (currentCase.legalDirectorApprovalSignature) {
           const sigBox = document.getElementById("f_legalDirectorSignatureBox");
@@ -1156,33 +1264,44 @@
             "dispatchCardContainer",
           );
           if (cardContainer) {
+            ECMISPrevStep.setTag(cardContainer, "ออกเลขส่งแล้ว");
+            const esc = ECMIS103Docs.esc;
+            const filed = (currentCase.docFiling || {}).in_adminDispatchNo || {};
             cardContainer.innerHTML = `
  <div class="form-card" style="border: 2px solid #16a34a;">
  <div class="form-card-header" style="background: rgba(22,163,74,0.05);">
  <span><i class="fa-solid fa-circle-check text-success me-2"></i>สถานะการออกเลขส่ง (ธุรการกองกฎหมาย)</span>
- <span class="badge" style="background:#16a34a; color:#fff;"><i class="fa-solid fa-lock me-1"></i>ส่งเสนอผู้บริหารแล้ว</span>
+ <span class="badge" style="background:#16a34a; color:#fff;"><i class="fa-solid fa-lock me-1"></i>ออกเลขส่งแล้ว</span>
  </div>
  <div class="form-card-body">
   <div class="form-grid-2">
    <div class="form-group">
  <label>เลขที่หนังสือส่งกองกฎหมาย</label>
- <div class="read-box font-monospace fw-bold text-primary">${currentCase.adminDispatchNo || "2569/0452"}</div>
+ <div class="read-box font-monospace fw-bold text-primary">${esc(currentCase.adminDispatchNo || "ปป 0002/0452")}</div>
  </div>
    <div class="form-group">
  <label>วันที่ออกหนังสือส่ง</label>
- <div class="read-box font-monospace text-secondary">${currentCase.adminDispatchedDate || "ดำเนินการเรียบร้อยแล้ว"}</div>
+ <div class="read-box font-monospace text-secondary">${currentCase.adminDispatchDate || currentCase.adminDispatchedDate || "-"}</div>
  </div>
  </div>
  <div class="form-grid-2">
    <div class="form-group">
- <label>ส่งเสนอผู้บริหาร</label>
- <div class="read-box fw-bold text-navy">${currentCase.adminDispatchTarget || "นายสุรพงษ์ วัฒนา (รองเลขาธิการ ป.ป.ท.)"}</div>
+ <label>เสนอต่อ</label>
+ <div class="read-box fw-bold text-navy">${esc(currentCase.adminDispatchTarget || "คณะกรรมการ ป.ป.ท.")}</div>
  </div>
+   <div class="form-group">
+ <label>แฟ้ม</label>
+ <div class="read-box">${esc(filed.folder || "-")}</div>
+ </div>
+ </div>
+ <div class="form-group">
+ <label>ชื่อเอกสาร</label>
+ <div class="read-box">${esc(filed.name || "-")}</div>
  </div>
 
  <div class="form-group">
  <label>บันทึกข้อความนำส่ง</label>
- <div class="read-box read-box-textarea font-monospace">${currentCase.adminDispatchNotes || "-"}</div>
+ <div class="read-box read-box-textarea font-monospace">${esc(currentCase.adminDispatchNotes || "-")}</div>
  </div>
  <div class="form-group">
  <label>สถานะปัจจุบัน</label>
@@ -1190,7 +1309,7 @@
  </div>
  </div>
  <div class="form-actions">
- <a href="01-work-inbox.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left me-1"></i>กลับหน้าคิวงาน</a>
+ <a href="01-work-inbox.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left me-1"></i>กลับหน้ารายการงาน</a>
  </div>
  </div>
  `;
@@ -1213,23 +1332,25 @@
           .value.trim();
 
         if (!dispatchNo) {
-          Swal.fire({
-            icon: "warning",
-            title: "กรุณากรอกเลขที่หนังสือส่ง",
-            text: "กรุณาระบุเลขที่หนังสือส่งกองกฎหมาย",
-            confirmButtonColor: "#1e3a8a",
-          });
+          ECMISPageFrame.warn("in_adminDispatchNo", "กรุณาเลือก “ออกเลขส่ง” หรือระบุเลขที่หนังสือส่ง");
           return;
         }
+        if (!dispatchDate) {
+          ECMISPageFrame.warn("in_adminDispatchDate", "กรุณาเลือกวันที่ออกหนังสือส่ง");
+          return;
+        }
+        const filing = ECMISDocFile.read("in_adminDispatchNo");
 
         Swal.fire({
           icon: "question",
-          title: "ยืนยันการออกเลขส่ง\nและส่งต่อผู้บริหาร",
+          title: "ยืนยันการออกเลขส่ง\nและเสนอคณะกรรมการ ป.ป.ท.",
           html: `
  <div class="emd-summary">
- <p><strong>เลขหนังสือส่ง:</strong> ${dispatchNo}</p>
+ <p><strong>เลขหนังสือส่ง:</strong> ${ECMIS103Docs.esc(dispatchNo)}</p>
+ <p><strong>แฟ้ม:</strong> ${ECMIS103Docs.esc(filing.folder)}</p>
+ <p><strong>ชื่อเอกสาร:</strong> ${ECMIS103Docs.esc(filing.name)}</p>
  <p><strong>ผู้รับมอบหมาย:</strong> ${target}</p>
- <p><strong>สถานะต่อไป:</strong> เสนอผู้บริหารลงนามหนังสือความเห็น</p>
+ <p><strong>สถานะต่อไป:</strong> ธุรการผู้บริหารรับเรื่องและเลือกผู้เสนอ</p>
  </div>
  `,
           showCancelButton: true,
@@ -1245,11 +1366,15 @@
               target,
               notes,
             );
+            Activity10.updateCase(currentCase.id, {
+              adminDispatchDate: Activity10.formatDisplayDate(dispatchDate),
+            });
+            ECMISDocFile.commit("in_adminDispatchNo", currentCase.id);
 
             Swal.fire({
               icon: "success",
               title: "บันทึกเรียบร้อย",
-              text: "ส่งเรื่องเสนอผู้บริหาร (รองเลขาธิการ ป.ป.ท.) เรียบร้อยแล้ว",
+              text: "ส่งเรื่องให้ธุรการผู้บริหารเรียบร้อยแล้ว",
               timer: 1600,
               showConfirmButton: false,
             }).then(() => {
@@ -1263,13 +1388,13 @@
       function startRecordingUI(btnEl) {
         if (!btnEl) return;
         btnEl.classList.add("recording");
-        btnEl.title = "กำลังฟังเสียง... (คลิกอีกครั้งเพื่อหยุด)";
+        btnEl.title = "กำลังรับเสียง เลือกอีกครั้งเพื่อหยุด";
       }
 
       function stopRecordingUI(btnEl) {
         if (!btnEl) return;
         btnEl.classList.remove("recording");
-        btnEl.title = "คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)";
+        btnEl.title = "บันทึกข้อความด้วยเสียง";
         isRecording = false;
       }
 
@@ -1293,8 +1418,8 @@
         if (!SpeechRecognition) {
           Swal.fire({
             icon: "info",
-            title: "พิมพ์ด้วยเสียง",
-            text: "เบราว์เซอร์นี้ยังไม่รองรับ Web Speech API โดยตรง กรุณาใช้งานผ่าน Google Chrome หรือ Microsoft Edge",
+            title: "บันทึกข้อความด้วยเสียง",
+            text: "เบราว์เซอร์นี้ไม่รองรับการบันทึกข้อความด้วยเสียง กรุณาใช้งานผ่าน Google Chrome หรือ Microsoft Edge",
             confirmButtonColor: "#1e3a8a",
           });
           return;
@@ -1320,7 +1445,7 @@
             });
             toast.fire({
               icon: "info",
-              title: "กำลังฟังเสียงภาษาไทย... กรุณาพูดข้อความ",
+              title: "กำลังรับเสียงภาษาไทย กรุณาพูดข้อความ",
             });
           };
 
@@ -1350,6 +1475,6 @@
         }
       }
     </script>
-    <script src="assets/ecmis-doc-no.js?v=20261022_1"></script>
+    <script src="assets/ecmis-doc-no.js?v=20261225_16"></script>
   </body>
 </html>

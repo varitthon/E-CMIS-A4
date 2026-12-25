@@ -127,7 +127,7 @@
      ปุ่มที่มีแต่ไอคอน (ปฏิทิน / ไมค์ / ลบไฟล์) คงไว้ เพราะไม่มีข้อความอื่นให้กด; ลูกศรพับ/กางคงไว้
      ใช้ textContent (ไม่ใช่ innerText) เพราะปุ่มในส่วนที่พับอยู่มี innerText ว่าง */
   const ICON_TARGETS =
-    "button, a.btn, .vr-chip, summary, .acc-section--sub > [data-acc-head], .vr-card-h, .case-search-filter-title";
+    "button, a.btn, .vr-chip, summary, .acc-section--sub > [data-acc-head], .vr-card-h";
   const KEEP_ICON = /chevron|caret|acc-chev/;
   function stripIcons(root) {
     const scope = root && root.querySelectorAll ? root : null;

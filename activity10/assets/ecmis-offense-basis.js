@@ -101,7 +101,7 @@ function renderOffenseBasisList() {
   syncOffenseBasisFromDom();
   if (!offenseBasisRows.length) {
     listEl.innerHTML =
-      '<div style="font-size:0.85em; color:#94a3b8; padding:6px 0;">ยังไม่ได้ระบุฐานความผิด — กด "เพิ่มมาตรา" เพื่อเริ่มกรอก</div>';
+      '<div style="font-size:0.85em; color:#94a3b8; padding:6px 0;">ยังไม่ได้ระบุฐานความผิด — เลือก "เพิ่มมาตรา" เพื่อเริ่มกรอก</div>';
     return;
   }
   listEl.innerHTML = offenseBasisRows

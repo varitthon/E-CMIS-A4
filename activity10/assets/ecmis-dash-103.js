@@ -3,7 +3,7 @@
    และเคสลูกคำขอทุเลาฯ l3ParentCaseId) จาก Activity10.getCases() (localStorage)
 
    มุมมอง
-   - นิติกร (Activity10.isAssignedOnlyRole: case_legal_officer / legal_officer) = "ภาพรวมของฉัน"
+   - นิติกร (Activity10.isAssignedOnlyRole: case_legal_officer / legal_officer) = "ภาพรวมงานในความรับผิดชอบ"
      สำนวน "ของฉัน" = Activity10.isAssignedTo(kase, role, ชื่อผู้ใช้) (เทียบชื่อกับ officer,
      assignedOfficer, l3GroupAssignTarget, assignedLawyers; หรือถึงขั้นบทบาทนี้แต่ยังไม่ระบุชื่อ)
      หรือชื่อผู้ใช้ปรากฏเป็นผู้บันทึก (by) ใน l3StatusHistory
@@ -14,7 +14,7 @@
      L3B_CLOSED หรือ isCompleted) หรือ Activity103.effectiveStatus(kase).caseStatus === "FINAL"
      (รวม *_SUPREME_JUDGED)
    - นิติกร: งานเข้าใหม่ = ยังไม่ปิด และสำนวนอยู่ที่บทบาทนิติกร (assignedRole ตรงบทบาทผู้ใช้)
-     โดย officer เป็นชื่อผู้ใช้หรือยังไม่ระบุชื่อ; กำลังดำเนินการ = สำนวนของฉันที่ยังไม่ปิดและอยู่ที่ผู้อื่น
+     โดย officer เป็นชื่อผู้ใช้หรือยังไม่ระบุชื่อ; กำลังดำเนินการ = สำนวนในความรับผิดชอบที่ยังไม่แล้วเสร็จและอยู่ระหว่างดำเนินการโดยผู้อื่น
    - กอง: งานเข้าใหม่ = ยังไม่ปิด ยังไม่มีร่างเอกสารใดๆ (l3DocDraft ว่าง) และยังอยู่ขั้นแรกของสาย
      (l3StepSeq <= 1); กำลังดำเนินการ = ยังไม่ปิดและเริ่มงานแล้ว (มีร่าง หรือผ่านขั้นแรกแล้ว)
 
@@ -384,12 +384,12 @@
   /* ------------------------------------------------------------------ RENDER */
   function renderHeader(ctx) {
     const title = document.querySelector("#d103Title span");
-    if (title) title.textContent = ctx.lawyer ? "ภาพรวมของฉัน" : "ภาพรวมของกอง";
+    if (title) title.textContent = ctx.lawyer ? "ภาพรวมงานในความรับผิดชอบ" : "ภาพรวมของกอง";
     const sub = document.getElementById("d103Subtitle");
     if (sub) {
       sub.textContent = ctx.lawyer
-        ? "สำนวนคดีปกครอง (10.3) ที่มอบหมายให้ " + (ctx.userName || "นิติกร")
-        : "สำนวนคดีปกครอง (10.3) ทั้งหมดของกองกฎหมาย";
+        ? "สำนวนคดีปกครอง ที่มอบหมายให้ " + (ctx.userName || "นิติกร")
+        : "สำนวนคดีปกครอง ทั้งหมดของกองกฎหมาย";
     }
   }
 
@@ -434,7 +434,7 @@
       bind();
       render();
     } catch (e) {
-      console.error("แดชบอร์ด 10.3 แสดงผลไม่สำเร็จ", e);
+      console.error("แดชบอร์ดคดีปกครองแสดงผลไม่สำเร็จ", e);
     }
   }
 

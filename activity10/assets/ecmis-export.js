@@ -53,7 +53,7 @@
       global.Swal.fire({
         icon: "error",
         title: title,
-        text: "ไม่สามารถโหลดไลบรารีส่งออก (อาจไม่ได้เชื่อมต่ออินเทอร์เน็ต) กรุณาลองใหม่ หรือใช้ปุ่มพิมพ์แทน",
+        text: "ไม่สามารถโหลดไลบรารีส่งออก (อาจไม่ได้เชื่อมต่ออินเทอร์เน็ต) กรุณาดำเนินการอีกครั้ง หรือใช้คำสั่งพิมพ์แทน",
         confirmButtonColor: "#1e3a8a",
       });
     }
@@ -101,7 +101,7 @@
     const w = global.open("", "_blank", "width=900,height=700");
     if (!w) {
       if (global.Swal)
-        global.Swal.fire({ icon: "warning", title: "เบราว์เซอร์บล็อกหน้าต่างพิมพ์", text: "กรุณาอนุญาต pop-up แล้วลองใหม่", confirmButtonColor: "#1e3a8a" });
+        global.Swal.fire({ icon: "warning", title: "เบราว์เซอร์บล็อกหน้าต่างพิมพ์", text: "กรุณาอนุญาตการเปิดหน้าต่างใหม่ แล้วดำเนินการอีกครั้ง", confirmButtonColor: "#1e3a8a" });
       return false;
     }
     w.document.open();

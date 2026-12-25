@@ -16,7 +16,7 @@
   // v65: ตัด appeal-02/03 (ธุรการเลือกนิติกรเอง) + อุทธรณ์ได้ทั้ง DENY/PARTIAL
   // (เพิ่มคำร้อง-100050/2569 สาย PARTIAL ที่ปิดสำนวนแล้ว ไว้ทดสอบปุ่ม "ยื่นอุทธรณ์")
   // v66: เปลี่ยนคำในข้อมูลตัวอย่าง คำร้องขอเปิดเผย→คำขอเปิดเผย, ทุเลาการบังคับ→ทุเลาคำบังคับ (2026-12-19)
-  const DATA_VERSION = "v66_terms";
+  const DATA_VERSION = "v68_closing_receive";
   const STORAGE_KEY = "ecmis_act10_cases_" + DATA_VERSION;
 
   function getDateWithOffset(daysOffset) {
@@ -26,7 +26,116 @@
   }
 
   // Initial Cases in Legal Inbox (ตัวอย่างสำนวนที่ครอบคลุมทุกบทบาทในการทำงาน)
+  /* ผู้ถืองานขณะเรื่องอยู่ที่ธุรการผู้บริหาร (ดู EXEC_POINT_BY_STATUS) */
+  const EXEC_ADMIN_NAME = "นางสาวอรทัย มั่นคง (เจ้าหน้าที่ธุรการผู้บริหาร)";
+  /* สำนวนตัวอย่างสายคำสั่งไต่สวนเพิ่มเติม (ขั้น 23–27) — ใช้โครงเดียวกัน ต่างที่ขั้นและข้อมูลที่ทำแล้ว */
+  function additionalInquirySeed(seq, subject, step, inquiry) {
+    return Object.assign(
+      {
+        id: "คดี-1000" + seq + "/2569",
+        title: "ไต่สวนเพิ่มเติมตามคำสั่งพนักงานอัยการ " + subject,
+        category: "10.1",
+        categoryName: "คดีอาญาทุจริตและคดีประพฤติมิชอบ",
+        prosecutorCaseTypeNo: "1",
+        prosecutorCaseTypeName: "1. อัยการมีความเห็นสั่งไม่ฟ้อง",
+        source: "สำนักงานอัยการพิเศษฝ่ายคดีปราบปรามการทุจริต 1",
+        accuser: "สำนักงาน ป.ป.ท.",
+        accused: "นายวีระ มั่นงาน",
+        accusedPosition: "อดีตผู้อำนวยการกองช่าง",
+        statusBadge: "bg-secondary text-white",
+        caseOwner: "นายณัฐพล บัวทุม (นิติกรชำนาญการพิเศษ)",
+        lawReceiveNo: "00" + (Number(seq) + 20) + "/2569",
+        paccCaseNo: "00" + (Number(seq) + 60) + "/2568",
+        blackNo: "อ. 1" + seq + "/2569",
+        redNo: "อ. 4" + seq + "/2569",
+        courtOrder: "คำสั่งไม่ฟ้องพนักงานอัยการ",
+        statuteLimitation: "15 ปี (หมดอายุความ 20 พ.ค. 2585)",
+        slaTotalDays: 15,
+        slaDaysRemaining: 13,
+        slaAlert: "sla-normal",
+        dateReceived: getDateWithOffset(-2),
+        dueDate: getDateWithOffset(13),
+        docType: "คำสั่งไต่สวนเพิ่มเติมของอัยการสูงสุด",
+        docNo: "อส 0001/69" + seq,
+        centralSarabanNo: "2569/52" + seq,
+        finalOpinionType: "เห็นควรทำความเห็นแย้งคำสั่งไม่ฟ้องของพนักงานอัยการ",
+        externalDispatchNo: "ที่ ปป 0002/12" + seq,
+        oagOrderType: "ADDITIONAL_INQUIRY",
+        oagVerdictNo: "อส 0001/69" + seq,
+        oagVerdictDate: getDateWithOffset(-3),
+        oagVerdictReceiveDate: getDateWithOffset(-2),
+        oagVerdictDecision: "",
+        oagVerdictDecisionText: "คำสั่งไต่สวนเพิ่มเติม",
+        oagVerdictSummary:
+          "ให้สอบปากคำกรรมการตรวจรับพัสดุเพิ่มเติม และรวบรวมเอกสารการเบิกจ่ายเงินงวดสุดท้าย",
+        oagVerdictFile: "คำสั่งไต่สวนเพิ่มเติม_อส0001_69" + seq + ".pdf",
+        directorOagVerdictNotes: "มอบหมาย ผอ.กลุ่มงานความเห็นแย้ง ดำเนินการตามคำสั่งไต่สวนเพิ่มเติม",
+        groupDirectorOagVerdictNotes: "มอบหมายนิติกรร่างหนังสือถึงสำนักที่ต้องไต่สวนเพิ่มเติม",
+        inquiry: Object.assign({ round: 1 }, inquiry),
+      },
+      step,
+    );
+  }
+  const SEED_INQUIRY_LETTER = {
+    unit: "สำนักงาน ป.ป.ท. เขต 1",
+    subject: "ขอให้ไต่สวนเพิ่มเติมตามคำสั่งอัยการสูงสุด",
+    issues:
+      "1. สอบปากคำกรรมการตรวจรับพัสดุเพิ่มเติม\n2. รวบรวมเอกสารการเบิกจ่ายเงินงวดสุดท้าย",
+    dueDate: getDateWithOffset(30),
+    notes: "-",
+    draftedDate: getDateWithOffset(-1),
+  };
+  const SEED_INQUIRY_GROUP = { group: { notes: "เห็นชอบตามร่าง", date: getDateWithOffset(-1) } };
+  const SEED_INQUIRY_SIGNED = Object.assign({}, SEED_INQUIRY_LETTER, SEED_INQUIRY_GROUP, {
+    director: { notes: "ลงนามแล้ว", date: getDateWithOffset(0), signature: null },
+  });
+  const ADDITIONAL_INQUIRY_CASES = [
+    additionalInquirySeed("17", "คดีทุจริตจัดซื้อเครื่องสูบน้ำ", {
+      statusCode: "PENDING_OFFICER_INQUIRY_LETTER", assignedRole: "legal_officer", workflowStep: 23,
+      status: "นิติกร ร่างหนังสือไต่สวนเพิ่มเติม", officer: "นายณัฐพล บัวทุม (นิติกรชำนาญการพิเศษ)",
+    }, {}),
+    additionalInquirySeed("18", "คดีทุจริตจ้างปรับปรุงถนนสายหลัก", {
+      statusCode: "PENDING_GROUP_INQUIRY_REVIEW", assignedRole: "group_director", workflowStep: 24,
+      status: "ผอ.กลุ่ม ตรวจหนังสือไต่สวนเพิ่มเติม", officer: "นายอานนท์ ชินประชา (ผู้อำนวยการกลุ่มงานความเห็นแย้ง)",
+    }, SEED_INQUIRY_LETTER),
+    additionalInquirySeed("19", "คดีทุจริตจ้างก่อสร้างศูนย์พัฒนาเด็กเล็ก", {
+      statusCode: "PENDING_DIRECTOR_INQUIRY_SIGN", assignedRole: "dir_legal", workflowStep: 25,
+      status: "ผอ.กอง ลงนามหนังสือไต่สวนเพิ่มเติม", officer: "นายนภัส สอนดี (ผู้อำนวยการกองกฎหมาย)",
+    }, Object.assign({}, SEED_INQUIRY_LETTER, SEED_INQUIRY_GROUP)),
+    additionalInquirySeed("20", "คดีทุจริตจัดซื้อครุภัณฑ์การแพทย์", {
+      statusCode: "PENDING_INQUIRY_DISPATCH", assignedRole: "admin_legal", workflowStep: 26,
+      status: "ธุรการ ออกเลขส่ง", officer: "นางกานดา รักษ์ธรรม (เจ้าหน้าที่ธุรการกองกฎหมาย)",
+    }, SEED_INQUIRY_SIGNED),
+    additionalInquirySeed("21", "คดีทุจริตเงินอุดหนุนอาหารกลางวัน", {
+      statusCode: "PENDING_CASE_OWNER_INQUIRY", assignedRole: "original_officer", workflowStep: 27,
+      status: "ผู้รับผิดชอบสำนวน ไต่สวนเพิ่มเติม", officer: "นายสมชาย ใจซื่อ (ผู้รับผิดชอบสำนวนไต่สวน)",
+    }, Object.assign({}, SEED_INQUIRY_SIGNED, { dispatchNo: "ปป 0002/4521", dispatchDate: getDateWithOffset(0), dispatchNotes: "-" })),
+  ];
+  /* แจ้งผลคำวินิจฉัยชี้ขาดแล้ว รอกองบริหารคดีและผู้รับผิดชอบสำนวนรับเรื่อง (หน้า 28) */
+  const CLOSING_RECEIVE_CASE = additionalInquirySeed("22", "", {
+    title: "แจ้งผลคำวินิจฉัยชี้ขาดของอัยการสูงสุด คดีทุจริตจัดซื้อชุดกีฬา",
+    statusCode: "COMPLETED_OAG_RESOLVED", assignedRole: null, workflowStep: 23, isCompleted: true,
+    status: "คดีถึงที่สุดแล้ว", statusBadge: "bg-success text-white",
+    officer: "นายณัฐพล บัวทุม (นิติกรชำนาญการพิเศษ)",
+    docType: "คำวินิจฉัยชี้ขาดของอัยการสูงสุด (อสส.)",
+    inquiry: null,
+    oagOrderType: "VERDICT",
+    oagVerdictDecision: "PROSECUTE",
+    oagVerdictDecisionText: "คำวินิจฉัยชี้ขาด",
+    oagVerdictSummary: "อัยการสูงสุดมีคำวินิจฉัยชี้ขาดให้ฟ้องคดีผู้ถูกกล่าวหาตามความเห็นแย้งของคณะกรรมการ ป.ป.ท.",
+    oagVerdictFile: "หนังสือคำวินิจฉัยชี้ขาด_อสส_อส0001_6922.pdf",
+    directorOagVerdictNotes: "มอบหมาย ผอ.กลุ่มงานความเห็นแย้ง ดำเนินการต่อ",
+    groupDirectorOagVerdictNotes: "มอบหมายนิติกรบันทึกผลและแจ้งผู้เกี่ยวข้อง",
+    finalCaseResolutionSummary: "อสส. ชี้ขาดให้ฟ้องคดีตามความเห็นแย้งของ ป.ป.ท.",
+    caseClosedNotifyDocNo: "ปป 0002/1422",
+    caseClosedNotifyDate: getDateWithOffset(0),
+    caseClosedNotifyTarget: "กองบริหารคดี (กบค.)",
+    caseClosedNotifyCaseOwner: "นายสมชาย ใจซื่อ (ผู้รับผิดชอบสำนวนไต่สวน)",
+    officerCaseClosedNotes: "-",
+  }, {});
   const INITIAL_CASES = [
+    ...ADDITIONAL_INQUIRY_CASES,
+    CLOSING_RECEIVE_CASE,
     {
       id: "คดี-100010/2569",
       title:
@@ -64,12 +173,12 @@
       docNo: "อส 0001/6789",
       centralSarabanNo: "2569/5102",
       finalOpinionType: "เห็นควรทำความเห็นแย้งคำสั่งไม่ฟ้องของพนักงานอัยการ",
-      externalDispatchNo: "ที่ ปปท 0014/1150",
+      externalDispatchNo: "ที่ ปป 0002/1150",
       dispatchMethod: "postal_ems",
       emsTrackingNo: "ED887711223TH",
       signedPresidentName:
-        "นายสุรพงษ์ วัฒนา (รองเลขาธิการ ป.ป.ท. ปฏิบัติราชการแทนเลขาธิการ ป.ป.ท.)",
-      signedDocFile: "หนังสือความเห็นแย้ง_ฉบับลงนามสมบูรณ์_ปปท0014_1150.pdf",
+        "นายวิชัย ยุติธรรม (ประธานกรรมการ ป.ป.ท.)",
+      signedDocFile: "หนังสือความเห็นแย้ง_ฉบับลงนามสมบูรณ์_ปป0002_1150.pdf",
     },
     {
       id: "คดี-100011/2569",
@@ -89,7 +198,7 @@
       officer: "นายนภัส สอนดี",
       officerPosition: "ผู้อำนวยการกองกฎหมาย",
       assignedRole: "dir_legal",
-      status: "ผอ.กอง ตรวจสอบคำวินิจฉัย อสส. และ สั่งการ",
+      status: "ผอ.กอง ตรวจสอบคำวินิจฉัย อสส. และสั่งการ",
       statusCode: "PENDING_DIRECTOR_OAG_VERDICT_REVIEW",
       statusBadge: "bg-warning text-dark",
       lawReceiveNo: "0029/2569",
@@ -107,7 +216,7 @@
       docType: "คำวินิจฉัยชี้ขาดของอัยการสูงสุด (อสส.)",
       docNo: "อส 0001/6801",
       centralSarabanNo: "2569/5115",
-      externalDispatchNo: "ที่ ปปท 0014/1180",
+      externalDispatchNo: "ที่ ปป 0002/1180",
       oagVerdictNo: "อส 0001/6801",
       oagVerdictDate: getDateWithOffset(0),
       oagVerdictReceiveDate: getDateWithOffset(0),
@@ -134,7 +243,7 @@
       officer: "นายอานนท์ ชินประชา",
       officerPosition: "ผู้อำนวยการกลุ่มงานความเห็นแย้ง",
       assignedRole: "group_director",
-      status: "ผอ.กลุ่มงาน ตรวจสอบคำวินิจฉัย อสส. และ มอบหมายนิติกร",
+      status: "ผอ.กลุ่มงาน ตรวจสอบคำวินิจฉัย อสส. และมอบหมายนิติกร",
       statusCode: "PENDING_GROUP_OAG_VERDICT_REVIEW",
       statusBadge: "bg-info text-dark",
       lawReceiveNo: "0030/2569",
@@ -152,7 +261,7 @@
       docType: "คำวินิจฉัยชี้ขาดของอัยการสูงสุด (อสส.)",
       docNo: "อส 0001/6810",
       centralSarabanNo: "2569/5120",
-      externalDispatchNo: "ที่ ปปท 0014/1195",
+      externalDispatchNo: "ที่ ปป 0002/1195",
       oagVerdictNo: "อส 0001/6810",
       oagVerdictDate: getDateWithOffset(-1),
       oagVerdictReceiveDate: getDateWithOffset(-1),
@@ -181,7 +290,7 @@
       officer: "นายณัฐพล บัวทุม",
       officerPosition: "นิติกรชำนาญการพิเศษ",
       assignedRole: "legal_officer",
-      status: "นิติกรบันทึกผล และ แจ้งกองบริหารคดี",
+      status: "นิติกรบันทึกผลและแจ้งกองบริหารคดี",
       statusCode: "PENDING_OFFICER_FINAL_NOTIFICATION",
       statusBadge: "bg-primary text-white",
       lawReceiveNo: "0031/2569",
@@ -199,7 +308,7 @@
       docType: "คำวินิจฉัยชี้ขาดของอัยการสูงสุด (อสส.)",
       docNo: "อส 0001/6822",
       centralSarabanNo: "2569/5135",
-      externalDispatchNo: "ที่ ปปท 0014/1210",
+      externalDispatchNo: "ที่ ปป 0002/1210",
       oagVerdictNo: "อส 0001/6822",
       oagVerdictDate: getDateWithOffset(-1),
       oagVerdictReceiveDate: getDateWithOffset(-1),
@@ -254,10 +363,10 @@
       finalOpinionType: "เห็นควรทำความเห็นแย้งคำสั่งไม่ฟ้องของพนักงานอัยการ",
       finalDispatchRound2No: "0095/2569",
       finalDispatchRound2Date: getDateWithOffset(-1),
-      externalDispatchNo: "ที่ ปปท 0014/1288",
+      externalDispatchNo: "ที่ ปป 0002/1288",
       signedPresidentName:
-        "นายสุรพงษ์ วัฒนา (รองเลขาธิการ ป.ป.ท. ปฏิบัติราชการแทนเลขาธิการ ป.ป.ท.)",
-      signedDocFile: "หนังสือความเห็นแย้ง_ฉบับลงนามสมบูรณ์_ปปท0014_1288.pdf",
+        "นายวิชัย ยุติธรรม (ประธานกรรมการ ป.ป.ท.)",
+      signedDocFile: "หนังสือความเห็นแย้ง_ฉบับลงนามสมบูรณ์_ปป0002_1288.pdf",
       adminVerifiedDate: getDateWithOffset(0),
       adminVerificationNotes:
         "ตรวจสอบหนังสือความเห็นแย้งฉบับลงนามสมบูรณ์และเลขส่งภายนอกเรียบร้อยแล้ว มอบนิติกรเจ้าของสำนวนจัดส่งให้อัยการสูงสุด (อสส.) ต่อไป",
@@ -303,10 +412,10 @@
       finalOpinionType: "เห็นชอบตามคำสั่งไม่ฟ้องของพนักงานอัยการ",
       finalDispatchRound2No: "0096/2569",
       finalDispatchRound2Date: getDateWithOffset(-1),
-      externalDispatchNo: "ที่ ปปท 0014/1290",
+      externalDispatchNo: "ที่ ปป 0002/1290",
       signedPresidentName:
-        "นายสุรพงษ์ วัฒนา (รองเลขาธิการ ป.ป.ท. ปฏิบัติราชการแทนเลขาธิการ ป.ป.ท.)",
-      signedDocFile: "หนังสือแจ้งมติเห็นชอบ_ฉบับลงนามสมบูรณ์_ปปท0014_1290.pdf",
+        "นายวิชัย ยุติธรรม (ประธานกรรมการ ป.ป.ท.)",
+      signedDocFile: "หนังสือแจ้งมติเห็นชอบ_ฉบับลงนามสมบูรณ์_ปป0002_1290.pdf",
       adminVerifiedDate: getDateWithOffset(0),
       adminVerificationNotes:
         "ตรวจสอบหนังสือแจ้งมติเห็นชอบฉบับลงนามสมบูรณ์และเลขส่งภายนอกเรียบร้อยแล้ว มอบนิติกรเจ้าของสำนวนจัดส่งให้อัยการต้นทางทางไปรษณีย์ EMS ต่อไป",
@@ -314,7 +423,7 @@
     {
       id: "คดี-100007/2569",
       title:
-        "พิจารณาความเห็นแย้งคำสั่งไม่ฟ้องคดีทุจริตโครงการก่อสร้างอาคารเอนกประสงค์เทศบาล",
+        "พิจารณาคำสั่งไม่ฟ้องคดีทุจริตโครงการก่อสร้างอาคารเอนกประสงค์เทศบาล",
       category: "10.1",
       categoryName: "คดีอาญาทุจริตและคดีประพฤติมิชอบ",
       prosecutorCaseTypeNo: "1",
@@ -329,9 +438,9 @@
       officer: "นางกานดา รักษ์ธรรม",
       officerPosition: "เจ้าหน้าที่ธุรการชำนาญงาน",
       assignedRole: "admin_legal",
-      status: "ผู้บริหารลงนามแล้ว (รอธุรการตรวจรับ)",
-      statusCode: "PENDING_ADMIN_SIGNED_RECEIVE",
-      statusBadge: "bg-warning text-dark",
+      status: "ธุรการ รอผลจากอัยการ",
+      statusCode: "DISPATCHED_TO_PROSECUTOR",
+      statusBadge: "bg-secondary text-white",
       lawReceiveNo: "0022/2569",
       paccCaseNo: "0052/2568",
       blackNo: "อ. 135/2569",
@@ -343,19 +452,31 @@
       slaAlert: "sla-normal",
       dateReceived: getDateWithOffset(-3),
       dueDate: getDateWithOffset(12),
-      workflowStep: 17,
+      workflowStep: 18,
       docType: "คำสั่งไม่ฟ้องของพนักงานอัยการ",
       docNo: "อส 0031/2569",
       centralSarabanNo: "2569/4520",
       finalDispatchRound2No: "0088/2569",
       finalDispatchRound2Date: getDateWithOffset(-1),
-      externalDispatchNo: "ที่ ปปท 0014/1245",
+      finalOpinionType: "เห็นชอบตามคำสั่งไม่ฟ้องของพนักงานอัยการ",
+      externalDispatchNo: "ที่ ปป 0002/1245",
+      dispatchMethod: "postal_ems",
+      emsTrackingNo: "ED887711245TH",
+      officerDispatchedDate: getDateWithOffset(0),
+      dispatchRecipients: [
+        {
+          key: "prosecutor",
+          name: "สำนักงานอัยการพิเศษฝ่ายคดีปราบปรามการทุจริต 3",
+          method: "postal_ems",
+          trackingNo: "ED887711245TH",
+          sentDate: getDateWithOffset(0),
+          savedAt: getDateWithOffset(0),
+        },
+      ],
       signedPresidentName:
-        "นายสุรพงษ์ วัฒนา (รองเลขาธิการ ป.ป.ท. ปฏิบัติราชการแทนเลขาธิการ ป.ป.ท.)",
-      signedDocFile: "หนังสือความเห็นแย้ง_ฉบับลงนามสมบูรณ์_ปปท0014_1245.pdf",
+        "นายวิชัย ยุติธรรม (ประธานกรรมการ ป.ป.ท.)",
+      signedDocFile: "หนังสือแจ้งมติเห็นชอบ_ฉบับลงนามสมบูรณ์_ปป0002_1245.pdf",
       signedExecutiveDate: getDateWithOffset(0),
-      executiveSignNotesRound2:
-        "ผู้บริหารลงนามหนังสือความเห็นแย้งฉบับสมบูรณ์เรียบร้อยแล้ว ส่งคืนธุรการกองกฎหมายเพื่อตรวจรับและออกเลขส่งภายนอก",
     },
     {
       id: "คดี-100005/2569",
@@ -399,7 +520,7 @@
       signedDate: "21 ส.ค. 2569",
       signedExecutiveOrder: "เห็นชอบ",
       signedDocFile: "หนังสือผลมติ_2569_006.pdf",
-      adminDispatchNo: "2569/0410",
+      adminDispatchNo: "ปป 0002/0410",
       adminDispatchDate: "20 ส.ค. 2569",
       centralSarabanNo: "2569/4502",
       boardMeetingNo: "14/2569",
@@ -450,7 +571,7 @@
       signedDate: "23 ส.ค. 2569",
       signedExecutiveOrder: "เห็นชอบ",
       signedDocFile: "หนังสือผลมติ_2569_007.pdf",
-      adminDispatchNo: "2569/0415",
+      adminDispatchNo: "ปป 0002/0415",
       adminDispatchDate: "22 ส.ค. 2569",
       centralSarabanNo: "2569/4508",
       boardMeetingNo: "15/2569",
@@ -501,7 +622,7 @@
       signedDate: "24 ส.ค. 2569",
       signedExecutiveOrder: "เห็นชอบ",
       signedDocFile: "หนังสือผลมติ_2569_008.pdf",
-      adminDispatchNo: "2569/0420",
+      adminDispatchNo: "ปป 0002/0420",
       adminDispatchDate: "23 ส.ค. 2569",
       centralSarabanNo: "2569/4515",
       boardMeetingNo: "15/2569",
@@ -552,7 +673,7 @@
       signedDate: "25 ส.ค. 2569",
       signedExecutiveOrder: "เห็นชอบ",
       signedDocFile: "หนังสือผลมติ_2569_009.pdf",
-      adminDispatchNo: "2569/0425",
+      adminDispatchNo: "ปป 0002/0425",
       adminDispatchDate: "24 ส.ค. 2569",
       centralSarabanNo: "2569/4522",
       boardMeetingNo: "16/2569",
@@ -1416,14 +1537,17 @@
       l2BoardApprovalRef: "ปป 0001/ว.136",
       l2BoardApprovalDate: getDateWithOffset(-9),
       l2ReceiveNotes: "",
-      l2DenyMemoText:
-        "ด้วยคณะอนุกรรมการพิจารณากลั่นกรองการเปิดเผยข้อมูลข่าวสารได้พิจารณาคำร้องแล้วเห็นว่าการสอบสวนวินัยยังไม่ถึงที่สุด จึงเรียนมาเพื่อโปรดพิจารณาเสนอที่ประชุมคณะกรรมการ ป.ป.ท. ต่อไป",
-      l2DenyCommitteeDispatchDate: getDateWithOffset(-6),
-      l2DenyCommitteeDispatchNotes: "",
-      statusCode: "L2_PENDING_DENY_DISPATCH_COMMITTEE",
-      status: "ธุรการกองกฎหมายออกเลขส่งเสนอเลขาธิการคณะกรรมการ ป.ป.ท.",
-      assignedRole: "admin_legal",
-      officer: "นางกานดา รักษ์ธรรม",
+      l2NoticeRecipient: "กองปราบปรามการทุจริตในภาครัฐ 2",
+      l2NoticeAssignedDept: "กองปราบปรามการทุจริตในภาครัฐ 2",
+      l2NoticeDraftDate: getDateWithOffset(-3),
+      l2NoticeDocNo: "ปป 0002/4512",
+      l2NoticeDocDate: getDateWithOffset(-1),
+      l2NoticeDispatchDate: getDateWithOffset(-1),
+      l2NoticeBody: "<p>ไม่อนุญาตเปิดเผย เนื่องจากการสอบสวนวินัยยังไม่ถึงที่สุด</p>",
+      statusCode: "L2_PENDING_UNIT_NOTIFY",
+      status: "ธุรการสำนัก/กองส่งหนังสือแจ้งผู้ยื่นคำขอ",
+      assignedRole: "unit_admin",
+      officer: "นางสาวสุภาวดี แก้วกล้า",
     },
     {
       id: "คำร้อง-100020/2569",
@@ -1544,7 +1668,7 @@
         "คณะอนุกรรมการพิจารณากลั่นกรองฯ ชี้มูลเบื้องต้นว่าการสอบสวนวินัยยังไม่ถึงที่สุด หากเปิดเผยอาจกระทบกระบวนการทางวินัยที่ยังไม่สิ้นสุด",
       l2ResolutionAtBoardDraft: "ไม่อนุญาตเปิดเผย (ยืนตามชี้มูล)",
       l2ResolutionAtBoardDraftDetail:
-        "รองเลขาธิการ ป.ป.ท. ตรวจร่างและให้ความเห็นยืนยันมติชี้มูลเดิม ก่อนเสนอเลขาธิการ ป.ป.ท. ลงนามส่งเสนอบอร์ด",
+        "รองเลขาธิการ ป.ป.ท. ตรวจร่างและให้ความเห็นยืนยันมติชี้มูลเดิม ก่อนเสนอเลขาธิการ ป.ป.ท. ลงนามส่งเสนอคณะกรรมการ ป.ป.ท.",
       l2ResolutionAtBoardReply: "ไม่อนุญาตเปิดเผย",
       l2ResolutionAtBoardReplyDetail:
         "คณะกรรมการ ป.ป.ท. มีมติยืนตามร่างที่เสนอ ไม่อนุญาตเปิดเผยข้อมูล พร้อมมอบหมายกองปราบปรามการทุจริตในภาครัฐ 2 เป็นเจ้าของสำนวนต่อ",
@@ -1621,14 +1745,14 @@
         "ฝ่ายเลขานุการ คณะอนุกรรมการพิจารณากลั่นกรองฯ ขอส่งคืนต้นฉบับเอกสารมาพร้อมหนังสือฉบับนี้ เพื่อดำเนินการในส่วนที่เกี่ยวข้องต่อไป",
       l2AppealReceiveNo: "ปป 0002/5123",
       l2AppealReceiveDate: getDateWithOffset(-2),
-      l2AppealChannel: "เขต (เขต 3)",
+      l2AppealChannel: "หน่วยงานในสังกัด (เขต 3)",
       l2AppealReceiveNotes: "-",
       l2AppealAttachmentFileNames: ["หนังสืออุทธรณ์.pdf"],
       l2AppealSystemNo: "อธ-100033/2569",
       l2AppealSummary:
         "ผู้อุทธรณ์เห็นว่าเอกสารการเบิกจ่ายงบประมาณดังกล่าวไม่ได้เกี่ยวข้องโดยตรงกับสำนวนที่อยู่ระหว่างไต่สวนของหน่วยงานอื่น จึงขอให้ทบทวนมติไม่อนุญาตเปิดเผยข้อมูล",
       statusCode: "L2_PENDING_CASE_OWNER_APPEAL_OPINION",
-      status: "นิติกรเจ้าของสำนวนแจ้งผู้อุทธรณ์และทำความเห็น",
+      status: "ผู้รับผิดชอบสำนวนแจ้งผู้อุทธรณ์และทำความเห็น",
       assignedRole: "original_officer",
       officer: "นายสมชาย ใจซื่อ",
     },
@@ -1663,7 +1787,7 @@
       l2AppealSummary:
         "ผู้อุทธรณ์เห็นว่าการสอบสวนวินัยดังกล่าวมีผลถึงที่สุดแล้วในทางปฏิบัติ จึงไม่มีเหตุผลที่จะระงับการเปิดเผยข้อมูลอีกต่อไป",
       statusCode: "L2_PENDING_CASE_OWNER_APPEAL_OPINION",
-      status: "นิติกรเจ้าของสำนวนแจ้งผู้อุทธรณ์และทำความเห็น",
+      status: "ผู้รับผิดชอบสำนวนแจ้งผู้อุทธรณ์และทำความเห็น",
       assignedRole: "original_officer",
       officer: "นายสมชาย ใจซื่อ",
     },
@@ -1688,7 +1812,7 @@
         "ฝ่ายเลขานุการ คณะอนุกรรมการพิจารณากลั่นกรองฯ ขอส่งคืนต้นฉบับเอกสารมาพร้อมหนังสือฉบับนี้ เพื่อดำเนินการในส่วนที่เกี่ยวข้องต่อไป",
       l2AppealReceiveNo: "ปป 0002/5115",
       l2AppealReceiveDate: getDateWithOffset(-8),
-      l2AppealChannel: "เขต (เขต 5)",
+      l2AppealChannel: "หน่วยงานในสังกัด (เขต 5)",
       l2AppealReceiveNotes: "-",
       l2AppealAttachmentFileNames: ["หนังสืออุทธรณ์.pdf"],
       l2AppealSystemNo: "อธ-100035/2569",
@@ -1699,7 +1823,7 @@
       l2AppealDeadlineOpinion: getDateWithOffset(2),
       l2AppealTrackingDirectorNotes: "-",
       statusCode: "L2_PENDING_CASE_OWNER_APPEAL_OPINION",
-      status: "นิติกรเจ้าของสำนวนแจ้งผู้อุทธรณ์และทำความเห็น",
+      status: "ผู้รับผิดชอบสำนวนแจ้งผู้อุทธรณ์และทำความเห็น",
       assignedRole: "original_officer",
       officer: "นายสมชาย ใจซื่อ",
     },
@@ -1738,12 +1862,12 @@
       l2AppealDeadlineOpinion: getDateWithOffset(-2),
       l2AppealTrackingDirectorNotes: "-",
       l2AppealCaseOwnerOpinion:
-        "นิติกรเจ้าของสำนวนเห็นว่าการสอบสวนวินัยดังกล่าวได้ข้อยุติแล้วในทางปฏิบัติ ไม่ขัดข้องหากจะเปิดเผยข้อมูลตามที่ผู้อุทธรณ์ร้องขอ",
+        "ผู้รับผิดชอบสำนวนเห็นว่าการสอบสวนวินัยดังกล่าวได้ข้อยุติแล้วในทางปฏิบัติ ไม่ขัดข้องหากจะเปิดเผยข้อมูลตามที่ผู้อุทธรณ์ร้องขอ",
       l2AppealCaseOwnerAttachmentFileNames: [],
-      statusCode: "L2_PENDING_BUREAU_DIRECTOR_BOARD_PROPOSE",
-      status: "ผอ.กองบริหารคดีพิจารณาและลงนามเสนอคณะกรรมการ ป.ป.ท.",
-      assignedRole: "case_bureau_director",
-      officer: "นางปัทมา บริหารกิจ",
+      statusCode: "L2_PENDING_APPEAL_SECRETARIAT_RECEIVE",
+      status: "ฝ่ายเลขานุการฯ รับเรื่องเสนอคณะอนุกรรมการวินิจฉัยอุทธรณ์",
+      assignedRole: "appeal_subcommittee_secretariat",
+      officer: "นางสาวมาลี เสรีกิจ",
     },
     {
       id: "คำร้อง-100037/2569",
@@ -1766,7 +1890,7 @@
         "ฝ่ายเลขานุการ คณะอนุกรรมการพิจารณากลั่นกรองฯ ขอส่งคืนต้นฉบับเอกสารมาพร้อมหนังสือฉบับนี้ เพื่อดำเนินการในส่วนที่เกี่ยวข้องต่อไป",
       l2AppealReceiveNo: "ปป 0002/5108",
       l2AppealReceiveDate: getDateWithOffset(-15),
-      l2AppealChannel: "เขต (เขต 2)",
+      l2AppealChannel: "หน่วยงานในสังกัด (เขต 2)",
       l2AppealReceiveNotes: "-",
       l2AppealAttachmentFileNames: ["หนังสืออุทธรณ์.pdf"],
       l2AppealSystemNo: "อธ-100037/2569",
@@ -1777,7 +1901,7 @@
       l2AppealDeadlineOpinion: getDateWithOffset(-5),
       l2AppealTrackingDirectorNotes: "-",
       l2AppealCaseOwnerOpinion:
-        "นิติกรเจ้าของสำนวนเห็นว่าเอกสารดังกล่าวไม่กระทบต่อการไต่สวนของหน่วยงานอื่นแล้ว ไม่ขัดข้องหากจะเปิดเผยข้อมูลตามที่ผู้อุทธรณ์ร้องขอ",
+        "ผู้รับผิดชอบสำนวนเห็นว่าเอกสารดังกล่าวไม่กระทบต่อการไต่สวนของหน่วยงานอื่นแล้ว ไม่ขัดข้องหากจะเปิดเผยข้อมูลตามที่ผู้อุทธรณ์ร้องขอ",
       l2AppealCaseOwnerAttachmentFileNames: [],
       l2AppealMeetingDate: getDateWithOffset(3),
       l2AppealAgendaNo: "2/2569",
@@ -1821,7 +1945,7 @@
       l2AppealDeadlineOpinion: getDateWithOffset(-8),
       l2AppealTrackingDirectorNotes: "-",
       l2AppealCaseOwnerOpinion:
-        "นิติกรเจ้าของสำนวนเห็นว่าการสอบสวนวินัยดังกล่าวได้ข้อยุติแล้วในทางปฏิบัติ ไม่ขัดข้องหากจะเปิดเผยข้อมูลตามที่ผู้อุทธรณ์ร้องขอ",
+        "ผู้รับผิดชอบสำนวนเห็นว่าการสอบสวนวินัยดังกล่าวได้ข้อยุติแล้วในทางปฏิบัติ ไม่ขัดข้องหากจะเปิดเผยข้อมูลตามที่ผู้อุทธรณ์ร้องขอ",
       l2AppealCaseOwnerAttachmentFileNames: [],
       l2AppealMeetingDate: getDateWithOffset(-1),
       l2AppealAgendaNo: "1/2569",
@@ -1856,7 +1980,7 @@
         "ฝ่ายเลขานุการ คณะอนุกรรมการพิจารณากลั่นกรองฯ ขอส่งคืนต้นฉบับเอกสารมาพร้อมหนังสือฉบับนี้ เพื่อดำเนินการในส่วนที่เกี่ยวข้องต่อไป",
       l2AppealReceiveNo: "ปป 0002/5085",
       l2AppealReceiveDate: getDateWithOffset(-21),
-      l2AppealChannel: "เขต (เขต 7)",
+      l2AppealChannel: "หน่วยงานในสังกัด (เขต 7)",
       l2AppealReceiveNotes: "-",
       l2AppealAttachmentFileNames: ["หนังสืออุทธรณ์.pdf"],
       l2AppealSystemNo: "อธ-100039/2569",
@@ -1867,7 +1991,7 @@
       l2AppealDeadlineOpinion: getDateWithOffset(-11),
       l2AppealTrackingDirectorNotes: "-",
       l2AppealCaseOwnerOpinion:
-        "นิติกรเจ้าของสำนวนเห็นว่าเอกสารดังกล่าวไม่กระทบต่อการไต่สวนของหน่วยงานอื่นแล้ว ไม่ขัดข้องหากจะเปิดเผยข้อมูลตามที่ผู้อุทธรณ์ร้องขอ",
+        "ผู้รับผิดชอบสำนวนเห็นว่าเอกสารดังกล่าวไม่กระทบต่อการไต่สวนของหน่วยงานอื่นแล้ว ไม่ขัดข้องหากจะเปิดเผยข้อมูลตามที่ผู้อุทธรณ์ร้องขอ",
       l2AppealCaseOwnerAttachmentFileNames: [],
       l2AppealMeetingDate: getDateWithOffset(-4),
       l2AppealAgendaNo: "1/2569",
@@ -1918,7 +2042,7 @@
       l2AppealDeadlineOpinion: getDateWithOffset(-13),
       l2AppealTrackingDirectorNotes: "-",
       l2AppealCaseOwnerOpinion:
-        "นิติกรเจ้าของสำนวนเห็นว่าการสอบสวนวินัยดังกล่าวได้ข้อยุติแล้วในทางปฏิบัติ ไม่ขัดข้องหากจะเปิดเผยข้อมูลตามที่ผู้อุทธรณ์ร้องขอ",
+        "ผู้รับผิดชอบสำนวนเห็นว่าการสอบสวนวินัยดังกล่าวได้ข้อยุติแล้วในทางปฏิบัติ ไม่ขัดข้องหากจะเปิดเผยข้อมูลตามที่ผู้อุทธรณ์ร้องขอ",
       l2AppealCaseOwnerAttachmentFileNames: [],
       l2AppealMeetingDate: getDateWithOffset(-6),
       l2AppealAgendaNo: "1/2569",
@@ -1931,13 +2055,10 @@
       l2AppealMemoAttachmentFileNames: [],
       l2AppealTrackingSignNotes: "-",
       l2AppealTrackingSignAttachmentFileNames: [],
-      l2AppealMemoInternalDocNo: "ปป 0002/5511",
-      l2AppealBoardDispatchDocNo: "ปป 0002/5255",
-      l2AppealBoardDispatchDate: getDateWithOffset(-5),
-      statusCode: "L2_PENDING_BUREAU_DIRECTOR_BOARD_PROPOSE",
-      status: "ผอ.กองบริหารคดีพิจารณาและลงนามเสนอคณะกรรมการ ป.ป.ท.",
-      assignedRole: "case_bureau_director",
-      officer: "นางปัทมา บริหารกิจ",
+      statusCode: "L2_PENDING_APPEAL_DISPATCH",
+      status: "ฝ่ายเลขานุการฯ ออกเลขส่งเสนอรองเลขาธิการ",
+      assignedRole: "appeal_subcommittee_secretariat",
+      officer: "นางสาวมาลี เสรีกิจ",
     },
     {
       id: "คำร้อง-100041/2569",
@@ -1971,7 +2092,7 @@
       l2AppealDeadlineOpinion: getDateWithOffset(-19),
       l2AppealTrackingDirectorNotes: "-",
       l2AppealCaseOwnerOpinion:
-        "นิติกรเจ้าของสำนวนเห็นว่าข้อมูลดังกล่าวเข้าข้อยกเว้นบางส่วนเท่านั้น ควรพิจารณาเปิดเผยบางส่วนตามที่ผู้อุทธรณ์ร้องขอ",
+        "ผู้รับผิดชอบสำนวนเห็นว่าข้อมูลดังกล่าวเข้าข้อยกเว้นบางส่วนเท่านั้น ควรพิจารณาเปิดเผยบางส่วนตามที่ผู้อุทธรณ์ร้องขอ",
       l2AppealCaseOwnerAttachmentFileNames: [],
       l2AppealMeetingDate: getDateWithOffset(-12),
       l2AppealAgendaNo: "2/2569",
@@ -1984,18 +2105,17 @@
       l2AppealMemoAttachmentFileNames: [],
       l2AppealTrackingSignNotes: "-",
       l2AppealTrackingSignAttachmentFileNames: [],
-      /* เดิม statusCode นี้คือ L2_PENDING_APPEAL_BOARD_DISPATCH (รอ appeal-10
-         ออกเลขส่งแยกหน้า) — appeal-10 ถูกตัดออกจาก flow แล้ว (รวมเข้า appeal-07)
-         จึงไม่มีสถานะนี้อีกต่อไป ปรับให้สอดคล้องกับ flow ใหม่: appeal-07 ออกเลขส่ง
-         ให้แล้ว เหลือรอ ผอ.กองบริหารคดี ลงนามเสนอที่ appeal-09 เท่านั้น (เหมือน
-         คำร้อง-100040/2569 ด้านบน) */
-      l2AppealMemoInternalDocNo: "ปป 0002/5498",
       l2AppealBoardDispatchDocNo: "ปป 0002/5228",
-      l2AppealBoardDispatchDate: getDateWithOffset(-11),
-      statusCode: "L2_PENDING_BUREAU_DIRECTOR_BOARD_PROPOSE",
-      status: "ผอ.กองบริหารคดีพิจารณาและลงนามเสนอคณะกรรมการ ป.ป.ท.",
-      assignedRole: "case_bureau_director",
-      officer: "นางปัทมา บริหารกิจ",
+      l2AppealBoardDispatchDate: getDateWithOffset(-1),
+      statusCode: "L2_APPEAL_SUBMITTED_TO_BOARD",
+      execRoute: {
+        point: "APPEAL_TO_BOARD",
+        stage: "RECEIVE",
+        resume: { status: "รอมติคณะกรรมการ ป.ป.ท.", assignedRole: "case_bureau_admin", officer: "นางนิชาดา ธุรการกิจ" },
+      },
+      status: "ธุรการผู้บริหาร รับเรื่อง",
+      assignedRole: "exec_admin",
+      officer: EXEC_ADMIN_NAME,
     },
     {
       id: "คำร้อง-100042/2569",
@@ -2030,7 +2150,7 @@
       l2AppealDeadlineOpinion: getDateWithOffset(-34),
       l2AppealTrackingDirectorNotes: "-",
       l2AppealCaseOwnerOpinion:
-        "นิติกรเจ้าของสำนวนเห็นว่าโครงการดังกล่าวตรวจรับงานเสร็จสิ้นแล้ว ไม่ขัดข้องหากจะเปิดเผยข้อมูลตามที่ผู้อุทธรณ์ร้องขอ",
+        "ผู้รับผิดชอบสำนวนเห็นว่าโครงการดังกล่าวตรวจรับงานเสร็จสิ้นแล้ว ไม่ขัดข้องหากจะเปิดเผยข้อมูลตามที่ผู้อุทธรณ์ร้องขอ",
       l2AppealCaseOwnerAttachmentFileNames: [],
       l2AppealMeetingDate: getDateWithOffset(-27),
       l2AppealAgendaNo: "3/2569",
@@ -2049,7 +2169,7 @@
       l2AppealBoardDispatchDocNo: "ปป 0002/5241",
       l2AppealBoardDispatchDate: getDateWithOffset(-14),
       statusCode: "L2_APPEAL_SUBMITTED_TO_BOARD",
-      status: "รอมติบอร์ดตอบกลับ",
+      status: "รอมติคณะกรรมการ ป.ป.ท. ตอบกลับ",
       assignedRole: "case_bureau_admin",
       officer: "นางนิชาดา ธุรการกิจ",
     },
@@ -2085,7 +2205,7 @@
       l2AppealDeadlineOpinion: getDateWithOffset(-44),
       l2AppealTrackingDirectorNotes: "-",
       l2AppealCaseOwnerOpinion:
-        "นิติกรเจ้าของสำนวนเห็นว่าการสอบข้อเท็จจริงดังกล่าวได้ข้อยุติแล้ว ไม่ขัดข้องหากจะเปิดเผยข้อมูลตามที่ผู้อุทธรณ์ร้องขอ",
+        "ผู้รับผิดชอบสำนวนเห็นว่าการสอบข้อเท็จจริงดังกล่าวได้ข้อยุติแล้ว ไม่ขัดข้องหากจะเปิดเผยข้อมูลตามที่ผู้อุทธรณ์ร้องขอ",
       l2AppealCaseOwnerAttachmentFileNames: [],
       l2AppealMeetingDate: getDateWithOffset(-37),
       l2AppealAgendaNo: "4/2569",
@@ -2153,7 +2273,7 @@
       l2AppealDeadlineOpinion: getDateWithOffset(-49),
       l2AppealTrackingDirectorNotes: "-",
       l2AppealCaseOwnerOpinion:
-        "นิติกรเจ้าของสำนวนเห็นว่าข้อมูลบางส่วนเข้าข้อยกเว้นตามกฎหมาย ควรพิจารณาเปิดเผยเฉพาะส่วนที่ไม่กระทบกระบวนการตรวจสอบ",
+        "ผู้รับผิดชอบสำนวนเห็นว่าข้อมูลบางส่วนเข้าข้อยกเว้นตามกฎหมาย ควรพิจารณาเปิดเผยเฉพาะส่วนที่ไม่กระทบกระบวนการตรวจสอบ",
       l2AppealCaseOwnerAttachmentFileNames: [],
       l2AppealMeetingDate: getDateWithOffset(-42),
       l2AppealAgendaNo: "5/2569",
@@ -2219,7 +2339,7 @@
       l2AppealDeadlineOpinion: getDateWithOffset(-54),
       l2AppealTrackingDirectorNotes: "-",
       l2AppealCaseOwnerOpinion:
-        "นิติกรเจ้าของสำนวนเห็นว่าการสอบสวนวินัยดังกล่าวยังไม่ถึงที่สุด เห็นควรยืนตามมติเดิม",
+        "ผู้รับผิดชอบสำนวนเห็นว่าการสอบสวนวินัยดังกล่าวยังไม่ถึงที่สุด เห็นควรยืนตามมติเดิม",
       l2AppealCaseOwnerAttachmentFileNames: [],
       l2AppealMeetingDate: getDateWithOffset(-47),
       l2AppealAgendaNo: "6/2569",
@@ -2282,7 +2402,7 @@
       l2AppealDeadlineOpinion: getDateWithOffset(-59),
       l2AppealTrackingDirectorNotes: "-",
       l2AppealCaseOwnerOpinion:
-        "นิติกรเจ้าของสำนวนเห็นว่าการตรวจสอบดังกล่าวได้ข้อยุติแล้ว ไม่ขัดข้องหากจะเปิดเผยข้อมูลตามที่ผู้อุทธรณ์ร้องขอ",
+        "ผู้รับผิดชอบสำนวนเห็นว่าการตรวจสอบดังกล่าวได้ข้อยุติแล้ว ไม่ขัดข้องหากจะเปิดเผยข้อมูลตามที่ผู้อุทธรณ์ร้องขอ",
       l2AppealCaseOwnerAttachmentFileNames: [],
       l2AppealMeetingDate: getDateWithOffset(-52),
       l2AppealAgendaNo: "7/2569",
@@ -2342,7 +2462,7 @@
       l2AppealDeadlineOpinion: getDateWithOffset(-64),
       l2AppealTrackingDirectorNotes: "-",
       l2AppealCaseOwnerOpinion:
-        "นิติกรเจ้าของสำนวนเห็นว่าการตรวจสอบดังกล่าวได้ข้อยุติแล้ว ไม่ขัดข้องหากจะเปิดเผยข้อมูลตามที่ผู้อุทธรณ์ร้องขอ",
+        "ผู้รับผิดชอบสำนวนเห็นว่าการตรวจสอบดังกล่าวได้ข้อยุติแล้ว ไม่ขัดข้องหากจะเปิดเผยข้อมูลตามที่ผู้อุทธรณ์ร้องขอ",
       l2AppealCaseOwnerAttachmentFileNames: [],
       l2AppealMeetingDate: getDateWithOffset(-57),
       l2AppealAgendaNo: "8/2569",
@@ -2370,7 +2490,7 @@
       l2AppealNoticeDraftNotes: "-",
       l2AppealNoticeDraftAttachmentFileNames: [],
       statusCode: "L2_PENDING_APPEAL_CASE_OWNER_NOTIFY",
-      status: "นิติกรเจ้าของสำนวนแจ้งผลผู้อุทธรณ์",
+      status: "ผู้รับผิดชอบสำนวนแจ้งผลผู้อุทธรณ์",
       assignedRole: "original_officer",
       officer: "นายสมชาย ใจซื่อ",
     },
@@ -2407,7 +2527,7 @@
       l2AppealDeadlineOpinion: getDateWithOffset(-69),
       l2AppealTrackingDirectorNotes: "-",
       l2AppealCaseOwnerOpinion:
-        "นิติกรเจ้าของสำนวนเห็นว่าการตรวจสอบดังกล่าวได้ข้อยุติแล้ว ไม่ขัดข้องหากจะเปิดเผยข้อมูลตามที่ผู้อุทธรณ์ร้องขอ",
+        "ผู้รับผิดชอบสำนวนเห็นว่าการตรวจสอบดังกล่าวได้ข้อยุติแล้ว ไม่ขัดข้องหากจะเปิดเผยข้อมูลตามที่ผู้อุทธรณ์ร้องขอ",
       l2AppealCaseOwnerAttachmentFileNames: [],
       l2AppealMeetingDate: getDateWithOffset(-62),
       l2AppealAgendaNo: "9/2569",
@@ -2701,7 +2821,7 @@
       officer: "นายนภัส สอนดี",
     },
     {
-      id: "คำร้อง-100033/2569",
+      id: "คำร้อง-100061/2569",
       category: "10.2.1",
       categoryName: "การขอเปิดเผยข้อมูลข่าวสาร",
       title: "คำขอเปิดเผยรายงานความคืบหน้าการไต่สวนกรณีทุจริตจัดจ้างที่ปรึกษา",
@@ -2750,7 +2870,7 @@
       officer: "นางกานดา รักษ์ธรรม",
     },
     {
-      id: "คำร้อง-100034/2569",
+      id: "คำร้อง-100062/2569",
       category: "10.2.1",
       categoryName: "การขอเปิดเผยข้อมูลข่าวสาร",
       title: "คำขอเปิดเผยเอกสารการไต่สวนกรณีทุจริตเบิกจ่ายค่าเช่ารถยนต์ราชการ",
@@ -2798,12 +2918,17 @@
         },
       },
       statusCode: "L2_READY_FOR_BOARD_ROUND2",
-      status: "รอมติคณะกรรมการ ป.ป.ท. (รอบ 2)",
-      assignedRole: "admin_legal",
-      officer: "นางกานดา รักษ์ธรรม",
+      execRoute: {
+        point: "DISCLOSURE_TO_BOARD",
+        stage: "RECEIVE",
+        resume: { status: "รอมติคณะกรรมการ ป.ป.ท.", assignedRole: "admin_legal", officer: "นางกานดา รักษ์ธรรม" },
+      },
+      status: "รอมติคณะกรรมการ ป.ป.ท.",
+      assignedRole: "exec_admin",
+      officer: EXEC_ADMIN_NAME,
     },
     {
-      id: "คำร้อง-100038/2569",
+      id: "คำร้อง-100064/2569",
       category: "10.2.1",
       categoryName: "การขอเปิดเผยข้อมูลข่าวสาร",
       title: "คำขอเปิดเผยเอกสารสัญญาจัดซื้อจัดจ้างที่อยู่ระหว่างไต่สวนทุจริต",
@@ -2851,12 +2976,12 @@
         },
       },
       statusCode: "L2_READY_FOR_BOARD_ROUND2",
-      status: "รอมติคณะกรรมการ ป.ป.ท. (รอบ 2)",
+      status: "รอมติคณะกรรมการ ป.ป.ท.",
       assignedRole: "admin_legal",
       officer: "นางกานดา รักษ์ธรรม",
     },
     {
-      id: "คำร้อง-100035/2569",
+      id: "คำร้อง-100063/2569",
       category: "10.2.1",
       categoryName: "การขอเปิดเผยข้อมูลข่าวสาร",
       title: "คำขอเปิดเผยเอกสารการไต่สวนกรณีทุจริตจัดซื้อครุภัณฑ์สำนักงาน",
@@ -3090,7 +3215,7 @@
       workflowStep: 7,
       officer: "นางกานดา รักษ์ธรรม (เจ้าหน้าที่ธุรการกองกฎหมาย)",
       assignedRole: "admin_legal",
-      status: "รอเสนอบอร์ด",
+      status: "รอเสนอคณะกรรมการ ป.ป.ท.",
       statusCode: "L3_READY_FOR_BOARD",
       statusBadge: "bg-primary text-white",
       l3Step: "LAW0095",
@@ -3619,7 +3744,7 @@
          ใส่ไว้ที่สถานะ L3V_TO_APPEAL_REPLY ให้ทันทีเพื่อรอทดสอบ Part 7
          (10-3v-08 เป็นต้นไป) — ดู docs/10.3 mockup/implementation-plan-part7.md
          ยังไม่มีหน้ารองรับ (Part 7 ยังไม่ implement) จึงเป็น black box ไปก่อน */
-      id: "คดีปกครอง-100307/2569",
+      id: "คดีปกครอง-100313/2569",
       title:
         "ผลคำพิพากษาศาลปกครองชั้นต้น คดีหมายเลขดำที่ อ. 307/2569 หมายเลขแดงที่ อ. 361/2569 (นางสาวรัตนา ทองสุข ฟ้อง อธิบดีกรมที่ดิน)",
       category: "10.3",
@@ -3847,7 +3972,7 @@
       workflowStep: 3,
       assignedRole: "case_group_director",
       officer: "นายพิชัย เรืองศรี (ผู้อำนวยการกลุ่มงานคดี)",
-      status: "รอเสนอมติอุทธรณ์ต่อบอร์ด",
+      status: "รอเสนอมติอุทธรณ์ต่อคณะกรรมการ ป.ป.ท.",
       statusCode: "L8_TO_BOARD_PROPOSE",
       statusBadge: "bg-primary text-white",
       l3Step: "LAW0127",
@@ -3875,7 +4000,7 @@
       l8GroupAssignDate: getDateWithOffset(-12),
       l8GroupAssignTarget: "นายกิตติศักดิ์ แสงทอง (นิติกร กลุ่มงานคดี)",
       l8RelatedCaseNo: "-",
-      l8OpinionAttachments: ["บันทึกเสนอบอร์ด_คดี100310.pdf"],
+      l8OpinionAttachments: ["บันทึกเสนอคณะกรรมการ ป.ป.ท._คดี100310.pdf"],
       l8ProposedBranch: "BOARD",
       l8GroupApproveNotes: "เห็นชอบตามที่นิติกรเสนอ",
     },
@@ -3919,7 +4044,7 @@
       workflowStep: 3,
       assignedRole: "admin_legal",
       officer: "นางกานดา รักษ์ธรรม (เจ้าหน้าที่ธุรการกองกฎหมาย)",
-      status: "รอธุรการรับหนังสือแจ้งมติบอร์ดเห็นชอบให้อุทธรณ์",
+      status: "รอธุรการรับหนังสือแจ้งมติคณะกรรมการ ป.ป.ท. เห็นชอบให้อุทธรณ์",
       statusCode: "L9_BOARD_APPROVED_APPEAL",
       statusBadge: "bg-primary text-white",
       l3Step: "LAW0127",
@@ -3948,7 +4073,7 @@
       l8GroupAssignDate: getDateWithOffset(-24),
       l8GroupAssignTarget: "นายกิตติศักดิ์ แสงทอง (นิติกร กลุ่มงานคดี)",
       l8RelatedCaseNo: "-",
-      l8OpinionAttachments: ["บันทึกเสนอบอร์ด_คดี100311.pdf"],
+      l8OpinionAttachments: ["บันทึกเสนอคณะกรรมการ ป.ป.ท._คดี100311.pdf"],
       l8ProposedBranch: "BOARD",
       l8GroupApproveNotes: "เห็นชอบตามที่นิติกรเสนอ",
       l9GroupApproveNotes: "เห็นชอบตามบันทึกที่นิติกรเสนอ",
@@ -3959,7 +4084,7 @@
       l9BoardMeetingDate: getDateWithOffset(-5),
       l9BoardResolutionNo: "มติที่ 12/2569",
       l9BoardDecision: "APPEAL",
-      l9BoardNotes: "บอร์ดเห็นชอบให้อุทธรณ์คำพิพากษาต่อศาลปกครองสูงสุด",
+      l9BoardNotes: "คณะกรรมการ ป.ป.ท. เห็นชอบให้อุทธรณ์คำพิพากษาต่อศาลปกครองสูงสุด",
     },
     {
       /* เดินผ่าน Part 9 ครบแล้ว (ธุรการส่งมติที่ 10-3v-28) จำลองว่าบอร์ดมีมติ
@@ -4000,7 +4125,7 @@
       workflowStep: 3,
       assignedRole: "admin_legal",
       officer: "นางกานดา รักษ์ธรรม (เจ้าหน้าที่ธุรการกองกฎหมาย)",
-      status: "รอธุรการรับหนังสือแจ้งมติบอร์ดเห็นชอบไม่อุทธรณ์",
+      status: "รอธุรการรับหนังสือแจ้งมติคณะกรรมการ ป.ป.ท. เห็นชอบไม่อุทธรณ์",
       statusCode: "L9_BOARD_APPROVED_NO_APPEAL",
       statusBadge: "bg-primary text-white",
       l3Step: "LAW0127",
@@ -4029,7 +4154,7 @@
       l8GroupAssignDate: getDateWithOffset(-22),
       l8GroupAssignTarget: "นายกิตติศักดิ์ แสงทอง (นิติกร กลุ่มงานคดี)",
       l8RelatedCaseNo: "-",
-      l8OpinionAttachments: ["บันทึกเสนอบอร์ด_คดี100312.pdf"],
+      l8OpinionAttachments: ["บันทึกเสนอคณะกรรมการ ป.ป.ท._คดี100312.pdf"],
       l8ProposedBranch: "BOARD",
       l8GroupApproveNotes: "เห็นชอบตามที่นิติกรเสนอ",
       l9GroupApproveNotes: "เห็นชอบตามบันทึกที่นิติกรเสนอ",
@@ -4040,7 +4165,7 @@
       l9BoardMeetingDate: getDateWithOffset(-5),
       l9BoardResolutionNo: "มติที่ 12/2569",
       l9BoardDecision: "NO_APPEAL",
-      l9BoardNotes: "บอร์ดเห็นชอบไม่อุทธรณ์ตามที่นิติกรเสนอ",
+      l9BoardNotes: "คณะกรรมการ ป.ป.ท. เห็นชอบไม่อุทธรณ์ตามที่นิติกรเสนอ",
     },
     {
       id: "คดีปกครอง-100401/2569",
@@ -4078,7 +4203,7 @@
       workflowStep: 3,
       officer: "นายกิตติศักดิ์ แสงทอง (นิติกร กลุ่มงานคดี)",
       assignedRole: "admin_legal",
-      status: "รอเสนอบอร์ด",
+      status: "รอเสนอคณะกรรมการ ป.ป.ท.",
       statusCode: "L3_READY_FOR_BOARD",
       statusBadge: "bg-primary text-white",
       l3Step: "LAW0095",
@@ -4091,7 +4216,7 @@
         "เห็นควรเสนอคณะกรรมการ ป.ป.ท. มีมติมอบอำนาจให้ผู้อำนวยการกองกฎหมายขอขยายระยะเวลายื่นคำให้การ และมอบหมายพนักงานอัยการ สำนักงานคดีปกครอง เป็นผู้แก้ต่างคดี",
       l3OpinionAttachments: [],
       l3GroupApproveNotes: "เห็นชอบตามที่นิติกรเสนอ",
-      l3InternalDocNo: "ปป 0003/4512",
+      l3InternalDocNo: "ปป 0002/4512",
       l3InternalDocDate: "1 ก.ย. 2569",
       l3DispatchNotes: "เสนอคณะกรรมการ ป.ป.ท. พิจารณา",
       l3IncomingBoardReport: {
@@ -4140,9 +4265,19 @@
       dateReceived: "2026-08-28",
       dueDate: "2026-09-12",
       workflowStep: 3,
-      officer: "นายกิตติศักดิ์ แสงทอง (นิติกร กลุ่มงานคดี)",
-      assignedRole: "admin_legal",
-      status: "รอเสนอบอร์ด",
+      officer: EXEC_ADMIN_NAME,
+      assignedRole: "exec_admin",
+      execRoute: {
+        point: "COURT_TO_BOARD",
+        stage: "RECEIVE",
+        resume: {
+          status: "รอเสนอคณะกรรมการ ป.ป.ท.",
+          statusBadge: "bg-primary text-white",
+          assignedRole: "admin_legal",
+          officer: "นายกิตติศักดิ์ แสงทอง (นิติกร กลุ่มงานคดี)",
+        },
+      },
+      status: "รอเสนอคณะกรรมการ ป.ป.ท.",
       statusCode: "L3_READY_FOR_BOARD",
       statusBadge: "bg-primary text-white",
       l3Step: "LAW0095",
@@ -4155,7 +4290,7 @@
         "เห็นควรเสนอคณะกรรมการ ป.ป.ท. มีมติมอบอำนาจให้ผู้อำนวยการกองกฎหมายจัดทำและยื่นคำชี้แจงต่อศาลปกครองเชียงใหม่ภายในกำหนด",
       l3OpinionAttachments: [],
       l3GroupApproveNotes: "เห็นชอบ ให้เร่งดำเนินการเนื่องจากศาลกำหนด 15 วัน",
-      l3InternalDocNo: "ปป 0003/4538",
+      l3InternalDocNo: "ปป 0002/4538",
       l3InternalDocDate: "2 ก.ย. 2569",
       l3DispatchNotes: "เรื่องเร่งด่วน เสนอคณะกรรมการ ป.ป.ท. พิจารณา",
       l3IncomingBoardReport: {
@@ -4386,7 +4521,7 @@
       accusedPosition: "กองตรวจราชการ",
       section: "-",
       courtOrder: "คำร้องขอข้อมูลข่าวสารตาม พ.ร.บ. ข้อมูลข่าวสารฯ",
-      statuteLimitation: "SLA 15 วันทำการ",
+      statuteLimitation: "กรอบเวลา 15 วันทำการ",
       dateReceived: getDateWithOffset(-1),
       dueDate: getDateWithOffset(14),
       paccCaseNo: "0055/2569",
@@ -4412,7 +4547,7 @@
       accusedPosition: "กองกฎหมาย",
       section: "-",
       courtOrder: "คำร้องขอข้อมูลข่าวสารตาม พ.ร.บ. ข้อมูลข่าวสารฯ",
-      statuteLimitation: "SLA 15 วันทำการ",
+      statuteLimitation: "กรอบเวลา 15 วันทำการ",
       dateReceived: getDateWithOffset(-4),
       dueDate: getDateWithOffset(11),
       paccCaseNo: "0058/2569",
@@ -4438,7 +4573,7 @@
       accusedPosition: "",
       section: "-",
       courtOrder: "คำอุทธรณ์คำสั่งไม่เปิดเผยข้อมูลข่าวสาร",
-      statuteLimitation: "SLA 30 วัน",
+      statuteLimitation: "กรอบเวลา 30 วัน",
       dateReceived: getDateWithOffset(-6),
       dueDate: getDateWithOffset(24),
       paccCaseNo: "0062/2569",
@@ -4736,10 +4871,6 @@
       statusCode: "L7_PENDING_GROUP_ASSIGN",
       status: "ผอ.กลุ่มงานพิจารณามอบหมายนิติกร (คำแก้อุทธรณ์)",
     },
-    L8_PENDING_DIRECTOR_ASSIGN1: {
-      statusCode: "L8_PENDING_GROUP_ASSIGN1",
-      status: "ผอ.กลุ่มงานพิจารณามอบหมายนิติกรลงทะเบียน",
-    },
     L9A_PENDING_GROUP_APPROVE: {
       statusCode: "L9A_PENDING_LAWYER_DRAFT",
       status: "นิติกรร่างคำอุทธรณ์",
@@ -4772,6 +4903,13 @@
   };
   /* 2026-10-22 ตัด 10-3-18 / 10-3-19 / 10-3-22 — ฉบับลงนามจริงแนบครบที่ 10-3-13
      เคสที่ค้างรอบันทึกผลลงนาม/รวบรวมฉบับจริง ไปนิติกรรวบรวมเอกสาร (10-3-23) ทันที คงนิติกรเจ้าของสำนวน */
+  /* 2026-12-25 ตัด 10-3b-02a — คำชี้แจงคัดค้านเข้าสายลงนามผ่านธุรการผู้บริหาร (ecmis-10-3-sign.js) */
+  REMOVED_DIRECTOR_STATUS.L3B_PENDING_SECGEN_REVIEW = {
+    statusCode: "L3B_PENDING_STATEMENT_SIGN",
+    status: "รอลงนามคำชี้แจงคัดค้านคำขอทุเลา",
+    assignedRole: "exec_admin",
+    keepOfficer: true,
+  };
   const TO_LAWYER_COLLECT = {
     statusCode: "L3_PENDING_LAWYER_COLLECT_DOCS",
     status: "นิติกรส่งเอกสารถึงสำนักงานคดีปกครอง และแนบหลักฐานการส่ง",
@@ -4788,9 +4926,117 @@
   });
   REMOVED_DIRECTOR_STATUS.L3_PENDING_LAWYER_TRACK_STATUS = REMOVED_DIRECTOR_STATUS.L3_PENDING_LAWYER_POST_TO_PROSECUTOR;
 
+  /* 2026-12-25 ตัดหน้า 17 — ผังให้ธุรการผู้บริหารออกเลขส่งหลังประธานลงนาม แล้วส่งนิติกร (หน้า 18) โดยตรง */
+  REMOVED_DIRECTOR_STATUS.PENDING_ADMIN_SIGNED_RECEIVE = {
+    statusCode: "PENDING_OFFICER_EXTERNAL_DISPATCH",
+    status: "นิติกร ส่งหนังสือถึงพนักงานอัยการ",
+    assignedRole: "legal_officer",
+    workflowStep: 18,
+    fixOfficer: true,
+  };
+
+  /* 2026-12-25 คดีปกครอง — ตัด 10-3v-05/18/22-27 ตามผัง: ผอ.กองกฎหมายมอบหมายนิติกรและพิจารณาความเห็นเอง
+     ชุดคำอุทธรณ์เหลือชุดเดียว (10-3v-32 ถึง 36) ข้อมูล l10* ของชุดเดิมจึงย้ายเป็น l9a* */
+  const L8_TO_LAWYER_OPINION = {
+    statusCode: "L8_PENDING_LAWYER_REGISTER",
+    status: "นิติกรพิจารณาความเห็นควรอุทธรณ์",
+    assignedRole: "case_legal_officer",
+    holder: "lawyer",
+  };
+  const L8_TO_DIRECTOR_CONSIDER = {
+    statusCode: "L8_PENDING_DIRECTOR_CONSIDER",
+    status: "ผอ.กองกฎหมายพิจารณาความเห็นและลงนาม",
+    assignedRole: "dir_legal",
+    officer: "นายนภัส สอนดี (ผู้อำนวยการกองกฎหมาย)",
+  };
+  const l10To = (name, status, rest) =>
+    Object.assign({ statusCode: "L9A_" + name, status: status, keepOfficer: true, renameL10: true }, rest);
+  Object.assign(REMOVED_DIRECTOR_STATUS, {
+    L3V_PENDING_GROUP_APPROVE: {
+      statusCode: "L3V_PENDING_DIRECTOR_DECIDE",
+      status: "ผอ.กองกฎหมายกำหนดแนวทาง (คำพิพากษา)",
+      assignedRole: "dir_legal",
+      officer: "นายนภัส สอนดี (ผู้อำนวยการกองกฎหมาย)",
+    },
+    L3V_TO_APPEAL_CONSIDER: L8_TO_LAWYER_OPINION,
+    L8_PENDING_DIRECTOR_ASSIGN1: L8_TO_LAWYER_OPINION,
+    L8_PENDING_GROUP_ASSIGN1: L8_TO_LAWYER_OPINION,
+    L8_TO_BOARD_PROPOSE: L8_TO_DIRECTOR_CONSIDER,
+    L9_PENDING_DIRECTOR_APPROVE: L8_TO_DIRECTOR_CONSIDER,
+    L8_TO_APPEAL_DRAFT: {
+      statusCode: "L9A_PENDING_LAWYER_DRAFT",
+      status: "นิติกรร่างคำอุทธรณ์",
+      assignedRole: "case_legal_officer",
+      holder: "lawyer",
+    },
+    L10_PENDING_DIRECTOR_SIGN: l10To("PENDING_DIRECTOR_SIGN", "ผอ.กองกฎหมายลงนามคำอุทธรณ์", {}),
+    L10_PENDING_DOC_NO: l10To("PENDING_DOC_NO", "ธุรการออกเลขหนังสือ (คำอุทธรณ์)", {}),
+    L10_PENDING_LAWYER_SEND: l10To("PENDING_LAWYER_SEND", "นิติกรส่งคำอุทธรณ์", {}),
+    L10_SENT_TO_PROSECUTOR: l10To("SENT_TO_PROSECUTOR", "ส่งคำอุทธรณ์แล้ว", {}),
+    L10_SUPREME_JUDGED: l10To("SUPREME_JUDGED", "ศาลปกครองสูงสุดมีคำพิพากษา", {}),
+  });
+  const lawyerHolder = (c) => ({
+    officer: c.l8GroupAssignTarget || c.l3GroupAssignTarget || "นายกิตติศักดิ์ แสงทอง (นิติกร กลุ่มงานคดี)",
+  });
+  /* l10xxx ของชุดคำอุทธรณ์เดิม → l9axxx (ไม่ทับค่าที่มีอยู่แล้ว) */
+  function l10Fields(c) {
+    const moved = { l9aDraftText: c.l9aDraftText || c.l8VerdictIssues || "-" };
+    Object.keys(c).forEach((key) => {
+      const target = key.replace(/^l10(?=[A-Z])/, "l9a");
+      if (target !== key && c[target] == null) moved[target] = c[key];
+    });
+    return moved;
+  }
+
+  /* 2026-12-25 คำขอเปิดเผยข้อมูล — ตัดหน้า 02/10/37 และชุดหนังสือที่ซ้ำ (15-17, 22-24) ตามผัง
+     เรื่องที่ค้างในชุดที่ซ้ำกลับมาทำหนังสือแจ้งมติชุดเดียว (10-2-11) */
+  const L2_TO_NOTICE_DRAFT = {
+    statusCode: "L2_PENDING_NOTICE_DRAFT",
+    status: "ฝ่ายเลขานุการฯ ทำหนังสือแจ้งมติ",
+    assignedRole: "sub_secretariat",
+    officer: SECRETARIAT,
+  };
+  Object.assign(REMOVED_DIRECTOR_STATUS, {
+    L2_PENDING_GROUP_ASSIGN: {
+      statusCode: "L2_PENDING_SECRETARIAT_OPINION",
+      status: "ฝ่ายเลขานุการฯ ทำความเห็น",
+      assignedRole: "sub_secretariat",
+      officer: SECRETARIAT,
+    },
+    L2_DEPUTY_SG_RESOLVED: {
+      statusCode: "L2_SECGEN_RESOLVED",
+      status: "ฝ่ายเลขานุการฯ ตรวจสถานะคดี",
+      assignedRole: "sub_secretariat",
+      officer: SECRETARIAT,
+    },
+    L2_PENDING_DENY_MEMO: L2_TO_NOTICE_DRAFT,
+    L2_PENDING_DENY_PROPOSE: L2_TO_NOTICE_DRAFT,
+    L2_PENDING_DENY_DISPATCH_COMMITTEE: L2_TO_NOTICE_DRAFT,
+    L2_PENDING_CLOSE_MEMO: L2_TO_NOTICE_DRAFT,
+    L2_PENDING_CLOSE_PROPOSE: L2_TO_NOTICE_DRAFT,
+    L2_PENDING_CLOSE_DISPATCH_COMMITTEE: L2_TO_NOTICE_DRAFT,
+    L2_PENDING_NOTICE_GROUPDIR_REVIEW: {
+      statusCode: "L2_PENDING_NOTICE_SIGN",
+      status: "ผอ.กองกฎหมายลงนามหนังสือแจ้งมติ",
+      assignedRole: "dir_legal",
+      officer: "นายนภัส สอนดี (ผู้อำนวยการกองกฎหมาย)",
+    },
+  });
+  /* ขั้นที่ผังเปลี่ยนผู้รับงาน แต่รหัสสถานะเดิม */
+  const L2_HOLDER_BY_STATUS = {
+    L2_SECGEN_RESOLVED: { assignedRole: "sub_secretariat", officer: SECRETARIAT },
+    L2_BOARD_RESOLVED_ROUND2: { assignedRole: "sub_secretariat", officer: SECRETARIAT },
+    L2_PENDING_COMMITTEE_DIRECTOR_OPINION: { assignedRole: "group_director", officer: G1_DIRECTOR },
+  };
+
   function migrateRemovedDirectorSteps(cases) {
     let changed = false;
     const migrated = cases.map((c) => {
+      const holder = c && L2_HOLDER_BY_STATUS[c.statusCode];
+      if (holder && c.assignedRole !== holder.assignedRole) {
+        changed = true;
+        return Object.assign({}, c, holder);
+      }
       const wet = c && WET_SIGN_REASSIGN[c.statusCode];
       if (wet && (c.assignedRole !== "admin_legal" || wet.statusCode)) {
         changed = true;
@@ -4803,7 +5049,7 @@
       if (!to) return c;
       changed = true;
       const isCourt = /^L(3V?|7|8|9A|9B)_/.test(c.statusCode);
-      const { keepOfficer, fixOfficer, ...target } = to;
+      const { keepOfficer, fixOfficer, holder: toHolder, renameL10, ...target } = to;
       return Object.assign(
         {},
         c,
@@ -4811,8 +5057,10 @@
           ? { assignedRole: "case_group_director", officer: G3_DIRECTOR }
           : {},
         fixOfficer && (!c.officer || NON_OFFICER_HOLDER.test(c.officer))
-          ? { officer: DEFAULT_LEGAL_OFFICER }
+          ? { officer: caseOwnerOf(c) || DEFAULT_LEGAL_OFFICER }
           : {},
+        toHolder === "lawyer" ? lawyerHolder(c) : {},
+        renameL10 ? l10Fields(c) : {},
         target,
       );
     });
@@ -4841,60 +5089,59 @@
     PENDING_GROUP_REVIEW: ["ผอ.กลุ่ม ตรวจความเห็น", "group"],
     PENDING_DIRECTOR_APPROVAL: ["ผอ.กอง ตรวจความเห็น", "director"],
     PENDING_DISPATCH: ["ธุรการ ออกเลขส่ง", "admin"],
-    PENDING_DEPUTY_SG: ["ผู้บริหาร ลงนาม", "exec"],
+    PENDING_DEPUTY_SG: ["ผู้บริหาร เสนอคณะกรรมการ ป.ป.ท.", "exec"],
     FINAL_DISPATCHED: ["ลงนามแล้ว", "admin"],
     PENDING_OFFICER_FINAL_DOC: ["นิติกร ทำหนังสือตามมติ", "doer"],
     PENDING_GROUP_FINAL_REVIEW: ["ผอ.กลุ่ม ตรวจหนังสือ", "group"],
     PENDING_DIRECTOR_FINAL_REVIEW: ["ผอ.กอง ตรวจหนังสือ", "director"],
     PENDING_FINAL_DISPATCH_ROUND2: ["ธุรการ ออกเลขส่ง", "admin"],
-    SUBMITTED_TO_EXEC_ROUND2: ["ผู้บริหาร ลงนาม", "exec"],
-    PENDING_ADMIN_SIGNED_RECEIVE: ["ธุรการ ตรวจรับหนังสือ", "admin"],
+    SUBMITTED_TO_EXEC_ROUND2: ["ผู้บริหาร เสนอประธานกรรมการ ป.ป.ท.", "exec"],
     PENDING_OFFICER_EXTERNAL_DISPATCH: ["นิติกร ส่งหนังสือ", "doer"],
-    PENDING_ADMIN_OAG_VERDICT_INTAKE: ["ธุรการ รับผล อสส.", "admin"],
-    PENDING_DIRECTOR_OAG_VERDICT_REVIEW: ["ผอ.กอง ตรวจผล อสส.", "director"],
+    DISPATCHED_TO_PROSECUTOR: ["ธุรการ รอผลจากอัยการ", "admin"],
+    PENDING_ADMIN_OAG_VERDICT_INTAKE: ["ธุรการ รับคำสั่ง/คำวินิจฉัย", "admin"],
+    PENDING_DIRECTOR_OAG_VERDICT_REVIEW: ["ผอ.กอง มอบหมาย ผอ.กลุ่ม", "director"],
     PENDING_GROUP_OAG_VERDICT_REVIEW: ["ผอ.กลุ่ม มอบหมายนิติกร", "group"],
     PENDING_OFFICER_FINAL_NOTIFICATION: ["นิติกร บันทึกผล อสส.", "doer"],
+    PENDING_OFFICER_INQUIRY_LETTER: ["นิติกร ร่างหนังสือไต่สวนเพิ่มเติม", "doer"],
+    PENDING_GROUP_INQUIRY_REVIEW: ["ผอ.กลุ่ม ตรวจหนังสือไต่สวนเพิ่มเติม", "group"],
+    PENDING_DIRECTOR_INQUIRY_SIGN: ["ผอ.กอง ลงนามหนังสือไต่สวนเพิ่มเติม", "director"],
+    PENDING_INQUIRY_DISPATCH: ["ธุรการ ออกเลขส่งหนังสือไต่สวนเพิ่มเติม", "admin"],
+    PENDING_CASE_OWNER_INQUIRY: ["ผู้รับผิดชอบสำนวน ไต่สวนเพิ่มเติม", "doer"],
     COMPLETED_OAG_RESOLVED: ["คดีถึงที่สุดแล้ว", "done"],
     /* ---- 10.2 ---- */
     L2_PENDING_DIRECTOR_ASSIGN: ["ผอ.กอง สั่งการ", "director"],
-    L2_PENDING_GROUP_ASSIGN: ["ผอ.กลุ่ม ตรวจประเด็น", "group"],
     L2_PENDING_SECRETARIAT_OPINION: ["เลขาฯ ทำรายงาน", "doer"],
-    L2_PENDING_SUBCOMMITTEE: ["เลขาฯ บันทึกมติ+ผลมติเลขา", "doer"],
+    L2_PENDING_SUBCOMMITTEE: ["เลขาฯ บันทึกมติและผลมติ", "doer"],
     L2_PENDING_DIRLEGAL_OPINION: ["ผอ.กอง ให้ความเห็น", "director"],
     L2_PENDING_DISPATCH: ["ธุรการ ออกเลขส่ง", "admin"],
     L2_PENDING_SECGEN_OPINION: ["เลขาธิการ ลงนาม", "exec"],
     L2_PENDING_DEPUTY_SG_OPINION: ["รองเลขาธิการ ลงนาม", "exec"],
-    L2_SECGEN_RESOLVED: ["เลขาธิการ ตอบกลับแล้ว", "admin"],
-    L2_DEPUTY_SG_RESOLVED: ["รองเลขาธิการ ตอบกลับแล้ว", "admin"],
-    L2_PENDING_NOTICE_DRAFT: ["เลขาฯ ร่างหนังสือแจ้ง", "doer"],
-    L2_PENDING_NOTICE_GROUPDIR_REVIEW: ["ผอ.กลุ่ม ตรวจหนังสือแจ้ง", "group"],
+    L2_SECGEN_RESOLVED: ["เลขาฯ ตรวจสถานะคดี", "doer"],
+    L2_PENDING_NOTICE_DRAFT: ["เลขาฯ ทำหนังสือแจ้งมติ", "doer"],
     L2_PENDING_NOTICE_SIGN: ["ผอ.กอง ลงนามหนังสือแจ้ง", "director"],
     L2_PENDING_NOTICE_DISPATCH: ["ธุรการ ส่งหนังสือแจ้ง", "admin"],
-    L2_CASE_CLOSED_NOTICE_SENT: ["สิ้นสุด — แจ้งกอง/สำนักแล้ว", "done"],
+    L2_PENDING_UNIT_NOTIFY: ["ธุรการสำนัก/กอง แจ้งผู้ยื่นคำขอ", "admin"],
+    L2_CASE_CLOSED_NOTICE_SENT: ["สิ้นสุด — แจ้งผลแล้ว", "done"],
     L2_CASE_CLOSED_DISCLOSE_ASSIGNED: ["สิ้นสุด — ส่งกองเจ้าของสำนวน", "done"],
     L2_CASE_CLOSED_DENY_ASSIGNED: ["สิ้นสุด — ส่งกองเจ้าของสำนวน", "done"],
-    L2_PENDING_DENY_MEMO: ["เลขาฯ ทำบันทึกไม่อนุญาต", "doer"],
-    L2_PENDING_DENY_PROPOSE: ["ผอ.กอง เสนอเลขาธิการ", "director"],
-    L2_PENDING_DENY_DISPATCH_COMMITTEE: ["ธุรการ ออกเลขส่ง", "admin"],
-    L2_PENDING_CLOSE_MEMO: ["เลขาฯ ทำบันทึก (คดีเสร็จ)", "doer"],
-    L2_PENDING_CLOSE_PROPOSE: ["ผอ.กอง เสนอเลขาธิการ", "director"],
-    L2_PENDING_CLOSE_DISPATCH_COMMITTEE: ["ธุรการ ออกเลขส่ง", "admin"],
-    L2_PENDING_COMMITTEE_MEMO_DRAFT: ["เลขาฯ ทำบันทึกเสนอเลขาธิการ", "doer"],
-    L2_PENDING_COMMITTEE_DIRECTOR_OPINION: ["ผอ.กอง ให้ความเห็น", "director"],
-    L2_PENDING_COMMITTEE_DIRECTOR_OPINION_APPROVED: ["ผอ.กอง ให้ความเห็น", "director"],
+    L2_PENDING_COMMITTEE_MEMO_DRAFT: ["เลขาฯ ทำเรื่องเสนอคณะกรรมการ ป.ป.ท.", "doer"],
+    L2_PENDING_COMMITTEE_DIRECTOR_OPINION: ["ผอ.กลุ่ม ตรวจร่างหนังสือ", "group"],
+    L2_PENDING_COMMITTEE_DIRECTOR_OPINION_APPROVED: ["ผอ.กอง พิจารณาลงนาม", "director"],
     L2_PENDING_COMMITTEE_DISPATCH: ["ธุรการ ออกเลขส่ง", "admin"],
-    L2_READY_FOR_BOARD_ROUND2: ["รอมติบอร์ด (รอบ 2)", "committee"],
-    L2_BOARD_RESOLVED_ROUND2: ["ธุรการ รับมติบอร์ด", "admin"],
+    L2_READY_FOR_BOARD_ROUND2: ["รอมติคณะกรรมการ ป.ป.ท.", "committee"],
+    L2_BOARD_RESOLVED_ROUND2: ["เลขาฯ บันทึกมติคณะกรรมการ ป.ป.ท.", "doer"],
     /* ---- 10.2 อุทธรณ์ ---- */
     L2_PENDING_APPEAL_INTAKE: ["ธุรการ กบค. รับอุทธรณ์", "admin"],
-    L2_PENDING_APPEAL_INTAKE_DISTRICT: ["เขต รับอุทธรณ์", "admin"],
-    L2_PENDING_CASE_OWNER_APPEAL_OPINION: ["นิติกร ทำความเห็นอุทธรณ์", "doer"],
+    L2_PENDING_APPEAL_INTAKE_DISTRICT: ["หน่วยงานในสังกัด รับอุทธรณ์", "admin"],
+    L2_PENDING_CASE_OWNER_APPEAL_OPINION: ["ผู้รับผิดชอบสำนวน ตรวจอุทธรณ์", "doer"],
+    L2_PENDING_APPEAL_SECRETARIAT_RECEIVE: ["เลขาฯ อนุฯ อุทธรณ์ รับเรื่อง", "doer"],
     L2_PENDING_APPEAL_RULING: ["อนุฯ อุทธรณ์ วินิจฉัย", "committee"],
-    L2_PENDING_APPEAL_MEMO: ["เลขาฯ อนุฯ ทำบันทึกเสนอบอร์ด", "doer"],
-    L2_PENDING_BUREAU_DIRECTOR_BOARD_PROPOSE: ["ผอ.กบค. เสนอบอร์ด", "director"],
-    L2_APPEAL_SUBMITTED_TO_BOARD: ["รอมติบอร์ด", "committee"],
+    L2_PENDING_APPEAL_MEMO: ["เลขาฯ อนุฯ ทำบันทึกเสนอคณะกรรมการ ป.ป.ท.", "doer"],
+    L2_PENDING_BUREAU_DIRECTOR_BOARD_PROPOSE: ["ผอ.กบค. พิจารณาลงนาม", "director"],
+    L2_PENDING_APPEAL_DISPATCH: ["เลขาฯ อนุฯ อุทธรณ์ ออกเลขส่ง", "doer"],
+    L2_APPEAL_SUBMITTED_TO_BOARD: ["รอมติคณะกรรมการ ป.ป.ท.", "committee"],
     L2_PENDING_APPEAL_NOTICE_DRAFT: ["เลขาฯ ติดตามคดี ทำหนังสือแจ้ง", "doer"],
-    L2_PENDING_APPEAL_CASE_OWNER_NOTIFY: ["นิติกร แจ้งผู้อุทธรณ์", "doer"],
+    L2_PENDING_APPEAL_CASE_OWNER_NOTIFY: ["ผู้รับผิดชอบสำนวน แจ้งผู้อุทธรณ์", "doer"],
     L2_APPEAL_CASE_CLOSED_NOTIFIED: ["สิ้นสุด — แจ้งผู้อุทธรณ์แล้ว", "done"],
   };
   /* รหัสเดียวกันใช้ทั้งเรื่องเข้าใหม่และ "พิจารณาผลมติ" — แยกจากข้อความเดิมที่หน้าเขียนมา */
@@ -4904,7 +5151,8 @@
   };
 
   function withShortStatus(c) {
-    const entry = c && SHORT_STATUS[c.statusCode];
+    const exec = activeExecRoute(c);
+    const entry = exec ? EXEC_STAGE_STATUS[exec.stage] : c && SHORT_STATUS[c.statusCode];
     if (!entry) return c;
     const old = String(c.status || "");
     let text = entry[0];
@@ -4934,6 +5182,77 @@
     });
   }
 
+  /* 2026-12-25 เส้นทางผ่านธุรการผู้บริหาร — ผังให้ธุรการผู้บริหารรับเรื่องและเลือกผู้เสนอก่อนทุกจุด
+     รหัสสถานะหลักไม่เปลี่ยน ความคืบหน้าย่อยเก็บที่ case.execRoute = { point, stage, resume, ... }
+     (หน้าจอและการบันทึกแต่ละขั้น: assets/ecmis-exec-route.js) */
+  const EXEC_POINT_BY_STATUS = {
+    PENDING_DEPUTY_SG: "OPINION_TO_BOARD",
+    SUBMITTED_TO_EXEC_ROUND2: "LETTER_TO_CHAIR",
+    L2_PENDING_DEPUTY_SG_OPINION: "DISCLOSURE_TO_SECGEN",
+    L2_READY_FOR_BOARD_ROUND2: "DISCLOSURE_TO_BOARD",
+    L2_APPEAL_SUBMITTED_TO_BOARD: "APPEAL_TO_BOARD",
+    L3_READY_FOR_BOARD: "COURT_TO_BOARD",
+    L9_PROPOSED_TO_BOARD: "VERDICT_TO_BOARD",
+  };
+  /* สองจุดนี้สำนวนเดิมที่ยังไม่มี execRoute ก็ต้องเริ่มที่ธุรการผู้บริหาร
+     จุดอื่นถือว่าสำนวนเดิมเสนอไปแล้ว (กำลังรอมติหรือรอความเห็น) */
+  const EXEC_POINTS_WITHOUT_HISTORY = ["OPINION_TO_BOARD", "LETTER_TO_CHAIR"];
+  const EXEC_STAGE_STATUS = {
+    RECEIVE: ["ธุรการผู้บริหาร รับเรื่อง", "admin"],
+    PROPOSE: ["ผู้บริหาร เสนอเรื่อง", "exec"],
+    APPROVE: ["เลขาธิการ ให้ความเห็นชอบ", "exec"],
+    CHAIR_SIGN: ["ธุรการผู้บริหาร บันทึกการลงนาม", "admin"],
+  };
+
+  function activeExecRoute(c) {
+    const r = c && c.execRoute;
+    return r && r.stage !== "DONE" && r.point === EXEC_POINT_BY_STATUS[c.statusCode] ? r : null;
+  }
+
+  /* previousStatus = สถานะที่บันทึกไว้ก่อนหน้า (undefined = สำนวนที่เพิ่งเข้าระบบ) */
+  function withExecRoute(c, previousStatus) {
+    const point = c && EXEC_POINT_BY_STATUS[c.statusCode];
+    if (!point) return c;
+    const hasEntered = previousStatus !== undefined && previousStatus !== c.statusCode;
+    const hasRoute = !!c.execRoute && c.execRoute.point === point;
+    const needsStart = !hasRoute && EXEC_POINTS_WITHOUT_HISTORY.indexOf(point) >= 0;
+    if (!hasEntered && !needsStart) return c;
+    return Object.assign({}, c, {
+      execRoute: {
+        point: point,
+        stage: "RECEIVE",
+        resume: {
+          status: c.status,
+          statusBadge: c.statusBadge,
+          assignedRole: c.assignedRole,
+          officer: c.officer,
+        },
+      },
+      assignedRole: "exec_admin",
+      officer: EXEC_ADMIN_NAME,
+    });
+  }
+
+  function savedStatusById() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return new Map(saved.map((c) => [c.id, c.statusCode]));
+    } catch (e) {
+      console.warn("Failed to read saved statuses", e);
+      return new Map();
+    }
+  }
+
+  function applyExecRoute(cases) {
+    let changed = false;
+    const next = cases.map((c) => {
+      const n = withExecRoute(c, c && c.statusCode);
+      if (n !== c) changed = true;
+      return n;
+    });
+    return { cases: next, changed: changed };
+  }
+
   function applyShortStatus(cases) {
     let changed = false;
     const next = cases.map((c) => {
@@ -4944,6 +5263,41 @@
     return { cases: next, changed: changed };
   }
 
+  /* 2026-12-24 ผู้รับผิดชอบสำนวน (caseOwner) แยกจากผู้ถืองานปัจจุบัน (officer ถูกเขียนทับทุกขั้น)
+     สำนวนตัวอย่างที่เลยขั้นมอบหมายแล้วแต่อยู่ที่ ผอ./ธุรการ เติมชื่อนิติกรผู้รับผิดชอบให้ที่นี่ */
+  const SEED_CASE_OWNERS = {
+    "คดี-100004/2569": "นางสาวนิติพร มีไพฑูรย์ (นิติกรชำนาญการ)",
+    "คดี-100007/2569": "นายปติคุณ อู่ตะเภา (นิติกรชำนาญการ)",
+    "คดี-100011/2569": "นางสาวนิติพร มีไพฑูรย์ (นิติกรชำนาญการ)",
+    "คดี-100012/2569": "นายปติคุณ อู่ตะเภา (นิติกรชำนาญการ)",
+  };
+  function fillSeedCaseOwners(cases) {
+    let changed = false;
+    const next = cases.map((c) => {
+      const owner = c && !caseOwnerOf(c) && SEED_CASE_OWNERS[c.id];
+      if (!owner) return c;
+      changed = true;
+      return Object.assign({}, c, { caseOwner: owner });
+    });
+    return { cases: next, changed: changed };
+  }
+
+  /* นิติกรผู้รับผิดชอบสำนวน — งานอยู่ที่นิติกรคนใด คนนั้นคือผู้รับผิดชอบ;
+     งานอยู่ที่ผู้อื่น ใช้ชื่อที่บันทึกตอนมอบหมายครั้งล่าสุด; ยังไม่มอบหมาย = "" */
+  function caseOwnerOf(c) {
+    if (!c) return "";
+    if (ASSIGNED_ONLY_ROLES.indexOf(c.assignedRole) >= 0 && c.officer) return c.officer;
+    const past = Array.isArray(c.assignedLawyers) ? c.assignedLawyers : [];
+    return (
+      c.caseOwner ||
+      c.assignedOfficer ||
+      c.l8GroupAssignTarget ||
+      c.l3GroupAssignTarget ||
+      past[past.length - 1] ||
+      ""
+    );
+  }
+
   function loadCases() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -4951,8 +5305,10 @@
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed) && parsed.length > 0) {
           const m = migrateRemovedDirectorSteps(parsed);
-          const s = applyShortStatus(m.cases);
-          if (m.changed || s.changed) saveCases(s.cases);
+          const o = fillSeedCaseOwners(m.cases);
+          const x = applyExecRoute(o.cases);
+          const s = applyShortStatus(x.cases);
+          if (m.changed || o.changed || x.changed || s.changed) saveCases(s.cases);
           return s.cases;
         }
       }
@@ -4960,8 +5316,12 @@
       console.warn("Failed to parse cases from localStorage", e);
     }
     const seeded = applyShortStatus(
-      migrateRemovedDirectorSteps(
-        migrateUserCasesFromOlderVersions(INITIAL_CASES),
+      applyExecRoute(
+        fillSeedCaseOwners(
+          migrateRemovedDirectorSteps(
+            migrateUserCasesFromOlderVersions(INITIAL_CASES),
+          ).cases,
+        ).cases,
       ).cases,
     ).cases;
     saveCases(seeded);
@@ -4996,10 +5356,15 @@
 
   function saveCases(cases) {
     try {
+      const before = savedStatusById();
       localStorage.setItem(
         STORAGE_KEY,
         JSON.stringify(
-          (cases || []).map((c) => withShortStatus(withAssignedLawyers(c))),
+          (cases || []).map((c) =>
+            withShortStatus(
+              withExecRoute(withAssignedLawyers(c), c ? before.get(c.id) : undefined),
+            ),
+          ),
         ),
       );
     } catch (e) {
@@ -5063,6 +5428,42 @@
     };
   }
 
+  /* 10.1 ส่งกลับหนังสือความเห็น (หน้า 14 / 15) → นิติกรผู้ร่าง หน้า 13 (2026-12-24)
+     ล้างผลตรวจรอบก่อน ให้ ผอ.กลุ่มงาน และ ผอ.กอง ตรวจใหม่ทั้งคู่หลังแก้; ร่างเดิมของนิติกรคงไว้ */
+  function returnFinalDocToOfficer(id, by, reason) {
+    const toStatusCode = "PENDING_OFFICER_FINAL_DOC";
+    const cases = loadCases();
+    const item = cases.find((c) => c.id === id);
+    if (!item) return item;
+    const holder =
+      !item.officer || NON_OFFICER_HOLDER.test(item.officer)
+        ? caseOwnerOf(item) || DEFAULT_LEGAL_OFFICER
+        : item.officer;
+    const returned = Object.assign(
+      {},
+      item,
+      {
+        statusCode: toStatusCode,
+        status: "นิติกรแก้ไขหนังสือความเห็น (ส่งกลับแก้ไข)",
+        statusBadge: "bg-warning text-dark",
+        assignedRole: "legal_officer",
+        workflowStep: 10,
+        officer: holder,
+        groupDirectorFinalReviewAction: null,
+        groupDirectorFinalReviewNotes: "",
+        groupDirectorFinalReviewSignature: null,
+        groupDirectorFinalReviewedDate: null,
+        legalDirectorFinalReviewAction: null,
+        legalDirectorFinalReviewNotes: "",
+        legalDirectorFinalReviewSignature: null,
+        legalDirectorFinalReviewedDate: null,
+      },
+      sendBackPatch(by, reason, toStatusCode),
+    );
+    saveCases(cases.map((c) => (c.id === id ? returned : c)));
+    return returned;
+  }
+
   function sendBackNoticeEl(doc, info) {
     const note = doc.createElement("div");
     note.className = "ecmis-sendback-notice";
@@ -5108,6 +5509,7 @@
     sendBackPatch,
     fullName,
     formatDisplayDate,
+    caseOwnerOf,
     getCases: loadCases,
     saveCases,
     migrateRemovedDirectorSteps,
@@ -5642,7 +6044,7 @@
       "case_bureau_investigator",
     ],
     VERDICT_ONLY_ROLES: ["case_bureau_investigator"],
-    LEGAL_VIEW_ROLES: ["admin_legal", "dir_legal", "group_director", "case_group_director", "legal_officer", "deputy_sg", "secgen"],
+    LEGAL_VIEW_ROLES: ["admin_legal", "dir_legal", "group_director", "case_group_director", "legal_officer", "assist_sg", "deputy_sg", "secgen"],
     isLegalViewRole(roleId) {
       const r = (Activity10.ALERT_ROLE_ALIASES || {})[roleId] || roleId;
       return Activity10.LEGAL_VIEW_ROLES.indexOf(r) >= 0;
@@ -5682,6 +6084,12 @@
       return c.assignedRole === role && !c.officer;
     },
     /* คืนรายการสำนวนที่บทบาทนี้เห็น หรือ null ถ้าบทบาทนี้ยังใช้ตรรกะเดิมของหน้ารายการงาน */
+    /* เส้นทางผ่านธุรการผู้บริหารที่ยังไม่จบ ({ point, stage, ... }) — ไม่มี = null */
+    EXEC_POINT_BY_STATUS,
+    execRouteOf(c) {
+      return activeExecRoute(c);
+    },
+
     visibleCasesFor(cases, roleId, userName) {
       const list = cases || [];
       if (Activity10.seesAllCases(roleId)) return list.slice();
@@ -6378,6 +6786,16 @@
         if (y > 2500) y -= 543;
         return isoOf(new Date(y, parseInt(m[2], 10) - 1, parseInt(m[3], 10) + n));
       };
+      /* นับวันทำการ (จันทร์–ศุกร์) — ยังไม่ตัดวันหยุดราชการ */
+      const addWorkingDaysISO = (iso, days) => {
+        let date = iso;
+        for (let rest = days; rest > 0 && date; ) {
+          date = addDaysISO(date, 1);
+          const weekday = new Date(date + "T00:00:00").getDay();
+          if (weekday !== 0 && weekday !== 6) rest -= 1;
+        }
+        return date;
+      };
       const left = (iso) => Activity10.prescriptionDaysLeft(iso, base);
       const whenText = (d) =>
         d < 0 ? "เกินกำหนด " + Math.abs(d) + " วัน" : d === 0 ? "ครบกำหนดวันนี้" : "เหลือ " + d + " วัน";
@@ -6443,13 +6861,13 @@
           );
         }
 
-        /* 10.2.2 อุทธรณ์: แจ้งผู้อุทธรณ์ภายใน 3 วัน / ความเห็นเจ้าของสำนวนภายใน 10 วัน นับจากวันที่รับ */
+        /* อุทธรณ์: แจ้งรับอุทธรณ์ภายใน 3 วันทำการ / ตรวจอุทธรณ์ภายใน 10 วันทำการ นับจากวันที่รับ */
         if (c.statusCode === "L2_PENDING_CASE_OWNER_APPEAL_OPINION" && c.l2AppealReceiveDate) {
           [
-            ["notify", 3, "กำหนดแจ้งผู้อุทธรณ์"],
-            ["opinion", 10, "กำหนดทำความเห็นเจ้าของสำนวน"],
+            ["notify", 3, "กำหนดแจ้งรับอุทธรณ์"],
+            ["opinion", 10, "กำหนดตรวจอุทธรณ์"],
           ].forEach((x) => {
-            const d = left(addDaysISO(c.l2AppealReceiveDate, x[1]));
+            const d = left(addWorkingDaysISO(c.l2AppealReceiveDate, x[1]));
             if (d === null) return;
             push(c, "appeal", d <= 2 ? "danger" : d <= 7 ? "warning" : null, x[2] + " · " + whenText(d), "คำอุทธรณ์ " + label, d, x[0]);
           });
@@ -6832,6 +7250,7 @@
         item.statusBadge = "bg-warning text-dark";
         item.assignedRole = "legal_officer";
         item.officer = officerName || "นายณัฐพล บัวทุม (นิติกรชำนาญการพิเศษ)";
+        item.caseOwner = item.officer;
         item.workflowStep = 5;
         item.directAssignedByDirector = true;
         item.directorNotes = notes || "";
@@ -6853,6 +7272,7 @@
         item.statusBadge = "bg-warning text-dark";
         item.assignedRole = "legal_officer";
         item.officer = officerName || "นายณัฐพล บัวทุม (นิติกรชำนาญการพิเศษ)";
+        item.caseOwner = item.officer;
         item.workflowStep = 5;
         item.groupDirectorNotes = notes || "";
         item.officerDeadline = deadlineDate || item.dueDate;
@@ -6921,6 +7341,7 @@
           item.groupDirectorReturnNotes =
             notes || "ขอให้ตรวจสอบข้อเท็จจริงเพิ่มเติม";
           item.groupDirectorReturnedDate = formatDisplayDate(new Date());
+          Object.assign(item, sendBackPatch("ผอ.กลุ่มงานความเห็นแย้ง", item.groupDirectorReturnNotes, "DRAFTING_OPINION"));
           /* ล้างร่องรอยการเห็นชอบครั้งก่อน มิฉะนั้นสำนวนจะค้าง: หน้าอนุมัติจะถือว่า
              "อนุมัติไปแล้ว" จากวันที่ที่ยังค้างอยู่ จึงซ่อนปุ่มอนุมัติ ขณะที่การจ่ายงาน
              ถูกส่งกลับไปที่นิติกรแล้ว ผู้อนุมัติขั้นถัดไปจึงไม่เห็นสำนวนเช่นกัน */
@@ -6942,20 +7363,20 @@
       if (item) {
         if (decision === "APPROVE" || decision === true) {
           item.statusCode = "PENDING_DISPATCH";
-          item.status = "ธุรการออกเลขส่งและส่งต่อผู้บริหาร";
+          item.status = "ธุรการออกเลขส่งและเสนอคณะกรรมการ ป.ป.ท.";
           item.statusBadge = "bg-primary text-white";
           item.assignedRole = "admin_legal";
           item.workflowStep = 8;
           item.legalDirectorEndorsement =
-            "เห็นชอบตามความเห็นที่เสนอ และมอบหมายธุรการส่งเสนอผู้บริหาร";
+            "เห็นชอบตามความเห็นที่เสนอ และมอบหมายธุรการเสนอคณะกรรมการ ป.ป.ท.";
           item.legalDirectorApprovalNotes =
             notes || "ได้ตรวจพิจารณาแล้ว เห็นชอบตามร่างความเห็นแย้ง";
           item.legalDirectorForwardTarget =
-            forwardTarget || "นายสุรพงษ์ วัฒนา (รองเลขาธิการ ป.ป.ท.)";
+            forwardTarget || "คณะกรรมการ ป.ป.ท.";
           item.legalDirectorApprovedDate = formatDisplayDate(new Date());
           item.directorFinalOpinion = notes || item.legalDirectorApprovalNotes;
           item.directorApprovedDate = item.legalDirectorApprovedDate;
-          item.forwardTarget = forwardTarget || "deputy_sg";
+          item.forwardTarget = forwardTarget || "คณะกรรมการ ป.ป.ท.";
         } else {
           item.statusCode = "DRAFTING_OPINION";
           item.status = "นิติกรกำลังจัดทำความเห็น (ผอ.กอง ส่งกลับแก้ไข)";
@@ -6964,6 +7385,7 @@
           item.workflowStep = 5;
           item.directorReturnNotes = notes || "แก้ไขข้อกฎหมายเพิ่มเติม";
           item.directorReturnedDate = formatDisplayDate(new Date());
+          Object.assign(item, sendBackPatch("ผอ.กองกฎหมาย", item.directorReturnNotes, "DRAFTING_OPINION"));
           /* ล้างร่องรอยการเห็นชอบครั้งก่อน มิฉะนั้นสำนวนจะค้าง: หน้าอนุมัติจะถือว่า
              "อนุมัติไปแล้ว" จากวันที่ที่ยังค้างอยู่ จึงซ่อนปุ่มอนุมัติ ขณะที่การจ่ายงาน
              ถูกส่งกลับไปที่นิติกรแล้ว ผู้อนุมัติขั้นถัดไปจึงไม่เห็นสำนวนเช่นกัน */
@@ -6984,7 +7406,7 @@
       const item = cases.find((c) => c.id === id);
       if (item) {
         item.statusCode = "PENDING_DEPUTY_SG";
-        item.status = "เสนอผู้บริหารลงนามหนังสือความเห็น";
+        item.status = "เสนอความเห็นต่อคณะกรรมการ ป.ป.ท.";
         item.statusBadge = "bg-primary text-white";
         item.assignedRole = "deputy_sg";
         item.workflowStep = 9;
@@ -6994,7 +7416,7 @@
         item.adminDispatchOfficer =
           "นางกานดา รักษ์ธรรม (เจ้าหน้าที่ธุรการชำนาญงาน)";
         item.adminDispatchTarget =
-          target || "นายสุรพงษ์ วัฒนา (รองเลขาธิการ ป.ป.ท.)";
+          target || "คณะกรรมการ ป.ป.ท.";
         item.adminDispatchNotes = notes || "";
         item.adminDispatchedDate = formatDisplayDate(new Date());
         saveCases(cases);
@@ -7150,7 +7572,11 @@
     },
 
     // S12: ผอ.กลุ่มงานความเห็นแย้ง ตรวจหนังสือความเห็น เสนอ ผอ.กองกฎหมาย
+    // reviewData.decision "RETURN" = ส่งกลับนิติกรผู้ร่าง (หน้า 13)
     submitGroupDirectorFinalReview(id, reviewData) {
+      if (reviewData && reviewData.decision === "RETURN") {
+        return returnFinalDocToOfficer(id, "ผอ.กลุ่มงานความเห็นแย้ง", reviewData.notes);
+      }
       const cases = loadCases();
       const item = cases.find((c) => c.id === id);
       if (item) {
@@ -7172,12 +7598,16 @@
     },
 
     // S13: ผอ.กองกฎหมาย ตรวจสอบหนังสือ มอบหมาย ธุรการกองกฎหมายออกเลขส่งรอบ 2
+    // reviewData.decision "RETURN" = ส่งกลับนิติกรผู้ร่าง (หน้า 13)
     submitLegalDirectorFinalReview(id, reviewData) {
+      if (reviewData && reviewData.decision === "RETURN") {
+        return returnFinalDocToOfficer(id, "ผอ.กองกฎหมาย", reviewData.notes);
+      }
       const cases = loadCases();
       const item = cases.find((c) => c.id === id);
       if (item) {
         item.statusCode = "PENDING_FINAL_DISPATCH_ROUND2";
-        item.status = "ธุรการออกเลขส่งเสนอผู้บริหาร";
+        item.status = "ธุรการออกเลขส่งเสนอประธานกรรมการ ป.ป.ท.";
         item.statusBadge = "bg-info text-dark";
         item.assignedRole = "admin_legal";
         item.workflowStep = 13;
@@ -7199,7 +7629,7 @@
       const item = cases.find((c) => c.id === id);
       if (item) {
         item.statusCode = "SUBMITTED_TO_EXEC_ROUND2";
-        item.status = "เสนอผู้บริหารลงนามหนังสือความเห็น";
+        item.status = "เสนอประธานกรรมการ ป.ป.ท. ลงนามหนังสือความเห็น";
         item.statusBadge = "bg-success text-white";
         item.assignedRole = "deputy_sg";
         item.workflowStep = 14;
@@ -7217,7 +7647,8 @@
 
     // S15: ธุรการกองกฎหมาย ตรวจสอบเลขหนังสือส่งภายนอก & ลายมือชื่อประธาน และส่งต่อนิติกร
 
-    signExecutiveDocRound1(id, signedNotes) {
+    /* ผู้เสนอ = ผู้บริหารที่ธุรการผู้บริหารเลือก (ไม่ส่งมา = รองเลขาธิการ) */
+    signExecutiveDocRound1(id, signedNotes, proposedBy) {
       const cases = loadCases();
       const item = cases.find((c) => c.id === id);
       if (item) {
@@ -7229,9 +7660,10 @@
         item.assignedRole = "legal_officer";
         item.workflowStep = 12;
         if (!item.officer || NON_OFFICER_HOLDER.test(item.officer)) {
-          item.officer = DEFAULT_LEGAL_OFFICER;
+          item.officer = caseOwnerOf(item) || DEFAULT_LEGAL_OFFICER;
         }
         item.signedBy =
+          proposedBy ||
           "นายสุรพงษ์ วัฒนา (รองเลขาธิการ ป.ป.ท. ปฏิบัติราชการแทนเลขาธิการ ป.ป.ท.)";
         item.signedDate = formatDisplayDate(new Date());
         /* P12: ลงนามเสนอ คกก. ป.ป.ท. เท่านั้น — ไม่เขียนผลมติตายตัว (ครั้งที่ประชุม/มติ/ข้อสั่งการ)
@@ -7239,29 +7671,34 @@
            เคสตัวอย่างที่มีมติอยู่แล้วคงค่าเดิม */
         item.executiveSignNotesRound1 =
           signedNotes ||
-          "ลงนามเรียบร้อยแล้ว ส่งคืนกองกฎหมายเพื่อดำเนินการตามมติ";
+          "เสนอคณะกรรมการ ป.ป.ท. แล้ว ส่งคืนกองกฎหมายเพื่อดำเนินการตามมติ";
         saveCases(cases);
       }
       return item;
     },
 
-    signExecutiveDocRound2(id, signedNotes) {
+    /* signed = { dispatchNo, dispatchDate, signedDate, file } ที่ธุรการผู้บริหารบันทึกหลังประธานลงนาม */
+    signExecutiveDocRound2(id, signedNotes, signed) {
       const cases = loadCases();
       const item = cases.find((c) => c.id === id);
       if (item) {
-        item.statusCode = "PENDING_ADMIN_SIGNED_RECEIVE";
-        item.status = "ผู้บริหารลงนามแล้ว (รอธุรการตรวจรับ)";
-        item.statusBadge = "bg-warning text-dark";
-        item.assignedRole = "admin_legal";
-        item.workflowStep = 17;
-        item.signedPresidentName =
-          "นายสุรพงษ์ วัฒนา (รองเลขาธิการ ป.ป.ท. ปฏิบัติราชการแทนเลขาธิการ ป.ป.ท.)";
-        item.signedExecutiveDate = formatDisplayDate(new Date());
+        /* 2026-12-25 ตัดหน้า 17 — ธุรการผู้บริหารออกเลขส่งเอง แล้วส่งนิติกรผู้รับผิดชอบสำนวน (หน้า 18) */
+        item.officer = caseOwnerOf(item) || DEFAULT_LEGAL_OFFICER;
+        item.statusCode = "PENDING_OFFICER_EXTERNAL_DISPATCH";
+        item.status = "นิติกรส่งหนังสือที่ลงนามแล้ว";
+        item.statusBadge = "bg-primary text-white";
+        item.assignedRole = "legal_officer";
+        item.workflowStep = 18;
+        const s = signed || {};
+        item.signedPresidentName = "นายวิชัย ยุติธรรม (ประธานกรรมการ ป.ป.ท.)";
+        item.signedExecutiveDate = s.signedDate || formatDisplayDate(new Date());
+        if (s.dispatchNo) item.externalDispatchNo = s.dispatchNo;
+        if (s.dispatchDate) item.externalDispatchDate = s.dispatchDate;
         item.signedDocFile =
-          "หนังสือความเห็นแย้ง_ฉบับลงนามสมบูรณ์_ปปท0014_1245.pdf";
+          s.file || "หนังสือความเห็นแย้ง_ฉบับลงนามสมบูรณ์_ปป0002_1245.pdf";
         item.executiveSignNotesRound2 =
           signedNotes ||
-          "ลงนามเรียบร้อยแล้ว ส่งคืนกองกฎหมายเพื่อออกเลขส่งภายนอกและดำเนินการต่อไป";
+          "ประธานกรรมการ ป.ป.ท. ลงนามและออกเลขส่งแล้ว ส่งนิติกรผู้รับผิดชอบสำนวนดำเนินการต่อไป";
         saveCases(cases);
       }
       return item;
@@ -7278,16 +7715,16 @@
         item.workflowStep = 15;
         if (verifyData) {
           item.externalDispatchNo =
-            verifyData.externalDispatchNo || "ที่ ปปท 0014/1245";
+            verifyData.externalDispatchNo || "ที่ ปป 0002/1245";
           item.externalDispatchDate =
             verifyData.externalDispatchDate ||
             new Date().toISOString().split("T")[0];
           item.signedPresidentName =
             verifyData.signedPresidentName ||
-            "นายสุรพงษ์ วัฒนา (รองเลขาธิการ ป.ป.ท. ปฏิบัติราชการแทนเลขาธิการ ป.ป.ท.)";
+            "นายวิชัย ยุติธรรม (ประธานกรรมการ ป.ป.ท.)";
           item.signedDocFile =
             verifyData.signedDocFile ||
-            "หนังสือความเห็นแย้ง_ฉบับลงนามสมบูรณ์_ปปท0014_1245.pdf";
+            "หนังสือความเห็นแย้ง_ฉบับลงนามสมบูรณ์_ปป0002_1245.pdf";
           item.adminVerificationNotes = verifyData.notes || "";
         }
         item.adminVerifiedDate = formatDisplayDate(new Date());
@@ -7370,9 +7807,12 @@
           allEms && item.emsTrackingNo
             ? `จัดส่งครบทุกหน่วยงานแล้ว (EMS ${item.emsTrackingNo})`
             : `จัดส่งครบทุกหน่วยงานแล้ว (${progress.total} หน่วยงาน)`;
-        item.statusBadge = "bg-success text-white";
-        item.assignedRole = "legal_officer";
-        item.workflowStep = 16;
+        item.statusBadge = "bg-secondary text-white";
+        /* 2026-12-25 ส่งหนังสือแล้วยังไม่จบเรื่อง ทั้งเห็นชอบและเห็นแย้ง — ธุรการรอรับคำสั่งหรือคำวินิจฉัย (หน้า 19) */
+        item.caseOwner = caseOwnerOf(item);
+        item.assignedRole = "admin_legal";
+        item.officer = ADMIN;
+        item.workflowStep = 18;
         item.officerDispatchedDate = formatDisplayDate(new Date());
       } else {
         item.statusCode = "PENDING_OFFICER_EXTERNAL_DISPATCH";
@@ -7391,7 +7831,8 @@
       const item = cases.find((c) => c.id === id);
       if (item) {
         item.statusCode = "PENDING_DIRECTOR_OAG_VERDICT_REVIEW";
-        item.status = "เสนอ ผอ.กอง ตรวจสอบคำวินิจฉัย อสส.";
+        item.caseOwner = caseOwnerOf(item);
+        item.status = "เสนอ ผอ.กอง มอบหมาย ผอ.กลุ่มงาน";
         item.statusBadge = "bg-warning text-dark";
         item.assignedRole = "dir_legal";
         item.workflowStep = 20;
@@ -7410,10 +7851,16 @@
           item.oagVerdictCaseTypeNo = verdictData.oagVerdictCaseTypeNo || "";
           item.oagVerdictCaseTypeName =
             verdictData.oagVerdictCaseTypeName || "";
-          item.oagVerdictDecision =
-            verdictData.oagVerdictDecision || "PROSECUTE"; // 'PROSECUTE' | 'NON_PROSECUTE'
-          item.oagVerdictDecisionText =
-            verdictData.oagVerdictDecisionText ||
+          /* oagOrderType = "ADDITIONAL_INQUIRY" คือคำสั่งไต่สวนเพิ่มเติม (หน้า 23–27) ยังไม่มีผลชี้ขาด */
+          const isInquiryOrder = verdictData.oagOrderType === "ADDITIONAL_INQUIRY";
+          item.oagOrderType = isInquiryOrder ? "ADDITIONAL_INQUIRY" : "VERDICT";
+          item.oagReceiveNo = verdictData.oagReceiveNo || item.oagReceiveNo || "";
+          item.oagVerdictDecision = isInquiryOrder
+            ? ""
+            : verdictData.oagVerdictDecision || "PROSECUTE"; // 'PROSECUTE' | 'NON_PROSECUTE'
+          item.oagVerdictDecisionText = isInquiryOrder
+            ? "คำสั่งไต่สวนเพิ่มเติม"
+            : verdictData.oagVerdictDecisionText ||
             (item.oagVerdictDecision === "PROSECUTE"
               ? "อสส. ชี้ขาดให้ฟ้องคดีตามความเห็นแย้งของ ป.ป.ท."
               : "อสส. ชี้ขาดไม่ฟ้อง/ยุติคดีตามคำสั่งเดิมของอัยการ");
@@ -7462,20 +7909,29 @@
       const cases = loadCases();
       const item = cases.find((c) => c.id === id);
       if (item) {
-        item.statusCode = "PENDING_OFFICER_FINAL_NOTIFICATION";
-        item.status = "รอนิติกรบันทึกผล และ แจ้งกองบริหารคดี";
+        const isInquiryOrder = item.oagOrderType === "ADDITIONAL_INQUIRY";
+        item.statusCode = isInquiryOrder
+          ? "PENDING_OFFICER_INQUIRY_LETTER"
+          : "PENDING_OFFICER_FINAL_NOTIFICATION";
+        item.status = isInquiryOrder
+          ? "รอนิติกรร่างหนังสือไต่สวนเพิ่มเติม"
+          : "รอนิติกรบันทึกผลคำวินิจฉัยชี้ขาด";
         item.statusBadge = "bg-primary text-white";
+        item.workflowStep = isInquiryOrder ? 23 : 22;
+        if (isInquiryOrder) {
+          item.inquiry = { round: (item.inquiryRounds || []).length + 1 };
+        }
+        const owner = caseOwnerOf(item) || DEFAULT_LEGAL_OFFICER;
         item.assignedRole = "legal_officer";
-        item.workflowStep = 22;
+        item.officer = (groupData && groupData.assignedOfficer) || owner;
         if (groupData) {
           item.groupDirectorOagVerdictNotes =
             groupData.groupDirectorOagVerdictNotes || "";
           item.groupDirectorOagVerdictReviewDate =
             groupData.groupDirectorOagVerdictReviewDate ||
             new Date().toISOString().split("T")[0];
-          item.assignedOfficer =
-            groupData.assignedOfficer ||
-            "นายณัฐพล บัวทุม (นิติกรชำนาญการพิเศษ)";
+          item.assignedOfficer = item.officer;
+          item.caseOwner = item.officer;
         }
         item.groupDirectorOagVerdictReviewedDate = formatDisplayDate(
           new Date(),
@@ -7499,12 +7955,15 @@
         if (notifyData) {
           item.officerCaseClosedNotes = notifyData.officerCaseClosedNotes || "";
           item.caseClosedNotifyDocNo =
-            notifyData.caseClosedNotifyDocNo || "ที่ ปปท 0014/น.1420";
+            notifyData.caseClosedNotifyDocNo || "ปป 0002/1420";
           item.caseClosedNotifyDate =
             notifyData.caseClosedNotifyDate ||
             new Date().toISOString().split("T")[0];
           item.caseClosedNotifyTarget =
             notifyData.caseClosedNotifyTarget || "กองบริหารคดี (กบค.)";
+          /* ผังให้แจ้งทั้งกองบริหารคดีและผู้รับผิดชอบสำนวนไต่สวน */
+          item.caseClosedNotifyCaseOwner =
+            notifyData.caseClosedNotifyCaseOwner || "นายสมชาย ใจซื่อ (ผู้รับผิดชอบสำนวนไต่สวน)";
           item.caseClosedNotifyFile =
             notifyData.caseClosedNotifyFile ||
             "หนังสือแจ้งผลคำวินิจฉัยชี้ขาด_ถึงกองบริหารคดี.pdf";
@@ -7522,6 +7981,8 @@
     },
 
     resetData() {
+      /* ล้างของเดิมก่อน ไม่ให้สถานะที่เดินไปแล้วถูกนับว่าเพิ่งเข้าขั้นเสนอผู้บริหาร */
+      localStorage.removeItem(STORAGE_KEY);
       saveCases(INITIAL_CASES);
       return INITIAL_CASES;
     },

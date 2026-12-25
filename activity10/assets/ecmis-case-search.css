@@ -44,18 +44,6 @@
   background: var(--bg-card);
   padding: 14px 16px;
 }
-.intake-preview-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  color: var(--text-title);
-  margin-bottom: 10px;
-}
-.intake-preview-no {
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  color: #1e3a8a;
-}
 .intake-preview-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -74,7 +62,6 @@
   word-break: break-word;
 }
 .intake-preview-grid .is-wide { grid-column: 1 / -1; }
-.intake-preview .complaint-intake-group { margin-top: 12px; }
 .intake-preview-actions {
   display: flex;
   justify-content: flex-end;
@@ -84,12 +71,6 @@
   border-top: 1px solid var(--border-color);
 }
 /* รายการเอกสารในสำนวน (แผงรายละเอียด และการ์ดสำนวนที่เลือก) */
-.intake-files-title {
-  font-weight: 700;
-  color: var(--text-title);
-  font-size: 0.88em;
-  margin: 14px 0 8px;
-}
 .intake-file-row {
   display: flex;
   align-items: center;
@@ -184,6 +165,54 @@
   border-bottom: 1px solid var(--border-color);
   border-radius: 8px 8px 0 0;
 }
+/* ส่วนพับได้ในแผงค้นหา: ผลการค้นหา · ตัวกรอง · รายละเอียดสำนวน · เอกสาร (ECMISCaseSearch.foldHtml) */
+.cs-results {
+  padding: 10px 12px;
+  background: var(--bg-body);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+.cs-results-hint {
+  margin-top: 6px;
+  font-size: 0.8em;
+  color: #64748b;
+}
+.cs-fold > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+  border-radius: 6px;
+  font-size: 0.9em;
+  font-weight: 700;
+  color: var(--text-title);
+  cursor: pointer;
+  list-style: none;
+}
+.cs-fold > summary::-webkit-details-marker { display: none; }
+.cs-fold > summary:hover { background: rgba(37, 99, 235, 0.07); }
+.cs-fold > summary:focus-visible {
+  outline: 2px solid #1e3a8a;
+  outline-offset: 1px;
+}
+.cs-fold > summary .acc-chevron {
+  margin-left: auto;
+  font-size: 0.85em;
+  color: #64748b;
+  transition: transform 0.15s;
+}
+.cs-fold[open] > summary .acc-chevron { transform: rotate(180deg); }
+.cs-fold-count {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1e3a8a;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+.cs-fold-body { padding: 8px 4px 4px; }
+.cs-fold .cs-fold { margin-top: 10px; border-top: 1px solid var(--border-color); padding-top: 6px; }
+.intake-preview > .cs-fold { margin-top: 0; border-top: 0; padding-top: 0; }
 .intake-search-acc-body { padding: 14px 16px 4px; }
 .intake-search-optional {
   font-weight: 400;
@@ -196,12 +225,6 @@
   border-radius: 8px;
   padding: 14px 16px;
   margin-top: 10px;
-}
-.case-search-filter-title {
-  font-size: 0.82em;
-  font-weight: 700;
-  color: var(--text-title);
-  margin-bottom: 10px;
 }
 .case-search-filter-actions {
   display: flex;

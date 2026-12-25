@@ -313,7 +313,7 @@
       host.innerHTML =
         '<div class="ws-signed">' + head +
         '<span class="badge ws-badge-signed"><i class="fa-solid fa-pen-nib me-1"></i>ฉบับลงนามจริง</span></div>' +
-        '<div class="form-group"><label>ไฟล์สแกนฉบับลงนามจริง <span style="font-weight:400;color:#64748b">(แนบโดยนิติกรที่ 10-3-13)</span></label>' +
+        '<div class="form-group"><label>ไฟล์สแกนฉบับลงนามจริง <span style="font-weight:400;color:#64748b">(แนบโดยนิติกร)</span></label>' +
         '<div id="' + scanId + '"></div></div></div>';
       if (global.ECMIS103) ECMIS103.renderAttachments(scanId, [scan]);
       return;
@@ -358,8 +358,8 @@
     return String(full || "").replace(/^(นาย|นางสาว|นาง)/, "").split(" ")[0] || "";
   }
 
-  function liveParts(caseObj, docKey) {
-    const saved = (caseObj && caseObj.l3LiveDocs && caseObj.l3LiveDocs[docKey]) || null;
+  function liveParts(caseObj, docKey, sample) {
+    const saved = (caseObj && caseObj.l3LiveDocs && caseObj.l3LiveDocs[docKey]) || sample || null;
     if (!saved) return null;
     const fields = saved.fields || {};
     const editors = saved.editors || {};
@@ -378,7 +378,8 @@
     return { short: short, initials: initials };
   }
 
-  function buildPrintModels(caseObj) {
+  /* opts.sample = true → คำชี้แจงคัดค้านที่ไม่มีร่างในระบบ แสดงตามแบบจากข้อมูลสำนวน */
+  function buildPrintModels(caseObj, opts) {
     const D = global.ECMIS103Docs;
     if (!D || !caseObj) return null;
     const ci = ctrlInitials(caseObj);
@@ -388,7 +389,7 @@
       out.coverLetter = D.letter({
         isCopy: L.val("l_copyMark") === "สำเนา",
         urgency: L.val("l_urgency"),
-        docNo: caseObj.l3AnswerExternalDocNo || "ปป 0003/",
+        docNo: caseObj.l3AnswerExternalDocNo || "ปป 0001/",
         address: L.val("l_address"),
         docDate: D.thaiLongDate(L.val("l_docDate")),
         subject: L.val("l_subject"),
@@ -438,7 +439,8 @@
       });
     }
     /* สายคัดค้านทุเลา (เคสลูก -B) — เอกสารสดจาก 10-3b-01 เก็บที่ l3LiveDocs.stayObjection */
-    const S = liveParts(caseObj, "stayObjection");
+    const base = opts && opts.sample && global.ECMISAnswerDefaults;
+    const S = liveParts(caseObj, "stayObjection", base ? base.stayObjection(caseObj) : null);
     if (S && D.stayObjectionModel) {
       out.stayObjection = D.stayObjectionModel(S.val, S.html, caseObj);
     }
@@ -492,12 +494,12 @@
       { docKey: "coverLetter", label: "หนังสือขอให้แก้ต่างถึงอธิบดีอัยการ (หนังสือนำส่ง)", fileName: "หนังสือนำส่ง " + black },
       { docKey: "answer", label: "คำให้การ (ค.๓)", fileName: "คำให้การ " + black },
     ];
-    const models = buildPrintModels(caseObj);
+    const models = buildPrintModels(caseObj, o);
     const hasAny = models && docs.some(function (d) { return models[d.docKey]; });
     if (!hasAny) {
       host.innerHTML =
         '<div class="l3-note l3-note-warn"><i class="fa-solid fa-triangle-exclamation"></i>' +
-        "<div>ไม่พบเอกสารสดที่นิติกรเสนอในสำนวนนี้ (สำนวนเดิมแนบเป็นไฟล์) — กรุณาพิมพ์จากไฟล์ร่างที่แนบไว้</div></div>";
+        "<div>ไม่พบร่างเอกสารที่นิติกรเสนอในสำนวนนี้ (สำนวนเดิมแนบเป็นไฟล์) — กรุณาพิมพ์จากไฟล์ร่างที่แนบไว้</div></div>";
       return;
     }
     /* แท็บต่อฉบับ (แบบเดียวกับแท็บ "เอกสารที่นิติกรเสนอ") — วาดพรีวิวเมื่อเปิดแท็บ เพราะแท็บที่ซ่อนวัดขนาดหน้าไม่ได้ */

@@ -17,11 +17,12 @@
       href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css?v=20260904_1" />
-    <link rel="stylesheet" href="assets/ecmis-case-search.css?v=20261014_3" />
+    <link rel="stylesheet" href="assets/ecmis-case-search.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <style>
       body {
@@ -496,7 +497,7 @@
         </div>
 
         <!-- Form Card -->
-        <div class="form-card">
+        <div class="form-card pf-flat">
           <div class="form-card-header">
             <i class="fa-solid fa-file-pen" aria-hidden="true"></i>
             <span>แบบฟอร์มรับเรื่อง (ธุรการกองกฎหมาย)</span>
@@ -530,11 +531,10 @@
                     class="form-control"
                     onchange="toggleProsecutorCaseTypeDiv()"
                   >
-                    <!-- สามหมวดแรกเข้าสายงาน 10.1 เหมือนกัน (value เดียวกัน) ต่างกันที่ชื่อหมวด
-                         ที่บันทึกลงสำนวน (categoryName = ข้อความของตัวเลือกโดยตัดรหัส "10.x " หน้าชื่อออก) -->
+                    <!-- สองหมวดแรกเข้าสายงาน 10.1 เหมือนกัน (value เดียวกัน) ต่างกันที่ชื่อหมวด
+                         ที่บันทึกลงสำนวน (categoryName = ข้อความของตัวเลือก) -->
                     <option value="10.1">คดีศาลยุติธรรม</option>
-                    <option value="10.1">คดีอาญาทุจริต</option>
-                    <option value="10.1">คดีประพฤติมิชอบ</option>
+                    <option value="10.1">คดีอาญาทุจริตและคดีประพฤติมิชอบ</option>
                     <option value="10.2.1">การขอเปิดเผยข้อมูลข่าวสาร</option>
                     <option value="10.3">คดีปกครอง</option>
                   </select>
@@ -565,7 +565,7 @@
             >
               <div style="color: #1e3a8a">
                 <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-                เลือกสำนวนเดิมแล้ว ระบบเติมช่องที่มีป้าย <b>เติมจากสำนวนเดิม</b> ให้ (แก้ไขได้)
+                เมื่อเลือกสำนวนเดิม ระบบจะนำข้อมูลลงในช่องที่ระบุว่า <b>ข้อมูลจากสำนวนเดิม</b> โดยสามารถแก้ไขได้
               </div>
             </div>
             <div id="intakeSearchHost"></div>
@@ -586,7 +586,7 @@
                   <label
                     >เลขสำนวนเรื่องที่
                     <span class="autofill-tag" id="tag_caseIdAutofill"
-                      ><i class="fa-solid fa-link"></i>เติมจากสำนวนเดิม</span
+                      ><i class="fa-solid fa-link"></i>ข้อมูลจากสำนวนเดิม</span
                     ></label
                   >
                   <input
@@ -637,7 +637,7 @@
                     type="text"
                     id="f_complainant"
                     class="form-control"
-                    placeholder="ค้นหาสำนวนเพื่อเติมอัตโนมัติ หรือพิมพ์เอง"
+                    placeholder="ค้นหาสำนวนเพื่อนำเข้าข้อมูล หรือระบุข้อมูล"
                   />
                 </div>
                 <div class="form-group">
@@ -646,19 +646,20 @@
                     type="text"
                     id="f_accused"
                     class="form-control"
-                    placeholder="ค้นหาสำนวนเพื่อเติมอัตโนมัติ หรือพิมพ์เอง"
+                    placeholder="ค้นหาสำนวนเพื่อนำเข้าข้อมูล หรือระบุข้อมูล"
                   />
                 </div>
               </div>
               <!-- เอกสารจากสำนวนเดิม (อ่านอย่างเดียว) — เติมโดย renderSelectedCaseFiles() และบันทึกลงเคสใหม่เป็น paccFiles -->
               <div id="selectedCaseFilesBox" class="d-none" style="margin-bottom: 12px">
-                <div class="intake-files-title" style="margin-top: 0">
-                  <i class="fa-solid fa-paperclip me-1"></i>เอกสารจากสำนวนเดิม
-                  <span class="autofill-tag"
-                    ><i class="fa-solid fa-link"></i>เติมจากสำนวนเดิม</span
-                  >
-                </div>
-                <div id="selectedCaseFiles"></div>
+                <details class="cs-fold" open>
+                  <summary>
+                    <span>เอกสารจากสำนวนเดิม</span>
+                    <span class="autofill-tag">ข้อมูลจากสำนวนเดิม</span>
+                    <i class="fa-solid fa-chevron-down acc-chevron" aria-hidden="true"></i>
+                  </summary>
+                  <div class="cs-fold-body" id="selectedCaseFiles"></div>
+                </details>
               </div>
               <!-- ข้อมูลต้นทางจากการรับเรื่องร้องเรียน (ศรร./กองบริหารคดี) — แสดงเฉพาะสำนวนที่มี complaintIntake
                    พับไว้ก่อน กดหัวข้อเพื่อดู; อ่านอย่างเดียว เติมโดย renderComplaintIntake() -->
@@ -666,7 +667,7 @@
                 <summary>
                   <i class="fa-solid fa-inbox me-1"></i>ข้อมูลจากการรับเรื่องร้องเรียน
                   (ศรร. / กองบริหารคดี)
-                  <span class="complaint-intake-hint">กดเพื่อแสดง/ซ่อน</span>
+                  <span class="complaint-intake-hint">เลือกเพื่อแสดงหรือซ่อน</span>
                 </summary>
                 <div id="complaintIntakeBody"></div>
               </details>
@@ -905,7 +906,7 @@
                 <label
                   ><span style="display: inline-flex; gap: 6px; align-items: center"
                     ><span id="lbl_source">หน่วยงานอัยการต้นทาง</span>
-                    <span class="autofill-tag"><i class="fa-solid fa-link"></i>เติมจากสำนวนเดิม</span></span
+                    <span class="autofill-tag"><i class="fa-solid fa-link"></i>ข้อมูลจากสำนวนเดิม</span></span
                   ></label
                 >
                 <textarea
@@ -964,7 +965,7 @@
                 <div class="form-group" id="grp_crimDefendants">
                   <label
                     >ผู้ถูกฟ้องคดี
-                    <span class="autofill-tag" title="เติมเฉพาะเมื่อยังว่าง"><i class="fa-solid fa-link"></i>เติมจากสำนวนเดิม</span></label
+                    <span class="autofill-tag" title="เติมเฉพาะเมื่อยังว่าง"><i class="fa-solid fa-link"></i>ข้อมูลจากสำนวนเดิม</span></label
                   >
                   <div id="crimDefendantList"></div>
                   <button
@@ -1127,7 +1128,7 @@
                       class="btn-mic"
                       id="btnMicDisclosureTitle"
                       onclick="toggleSpeechToText('in_disclosureTitle', this)"
-                      title="คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)"
+                      title="บันทึกข้อความด้วยเสียง"
                     >
                       <i class="fa-solid fa-microphone"></i></button></span
                 ></label>
@@ -1151,7 +1152,7 @@
                       class="btn-mic"
                       id="btnMicRequestedInfo"
                       onclick="toggleSpeechToText('in_requestedInfo', this)"
-                      title="คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)"
+                      title="บันทึกข้อความด้วยเสียง"
                     >
                       <i class="fa-solid fa-microphone"></i></button></span
                 ></label>
@@ -1171,7 +1172,7 @@
                 <div class="form-group">
                   <label
                     >เลขสำนวนคดีที่เกี่ยวข้อง
-                    <span class="l2-optional">(ไม่บังคับ, นิติกรกรอกภายหลังได้)</span></label
+                    <span class="l2-optional">(ไม่บังคับ นิติกรสามารถระบุในภายหลังได้)</span></label
                   >
                   <input
                     type="text"
@@ -1413,10 +1414,7 @@
                   <select
                     id="in_courtName"
                     class="form-control"
-                    onchange="
-                      toggleCourtNameOtherInput();
-                      updateLivePreview();
-                    "
+                    onchange="updateLivePreview()"
                   >
                     <option value="ศาลปกครองสูงสุด" selected>
                       ศาลปกครองสูงสุด
@@ -1448,29 +1446,8 @@
                     </option>
                     <option value="ศาลปกครองภูเก็ต">ศาลปกครองภูเก็ต</option>
                     <option value="ศาลปกครองยะลา">ศาลปกครองยะลา</option>
-                    <option value="OTHER">อื่นๆ</option>
                   </select>
-                  <div
-                    id="div_courtNameOther"
-                    style="display: none; margin-top: 8px"
-                  >
-                    <label
-                      style="
-                        font-size: 0.82em;
-                        color: var(--text-title);
-                        margin-bottom: 4px;
-                      "
-                      >ระบุชื่อศาล (อื่นๆ)
-                      <span style="color: #dc2626">*</span></label
-                    >
-                    <input
-                      type="text"
-                      id="in_courtNameOtherText"
-                      class="form-control"
-                      placeholder="โปรดระบุชื่อศาล..."
-                      oninput="updateLivePreview()"
-                    />
-                  </div>
+                  <div class="helper-text">หากไม่พบชื่อศาล โปรดแจ้งผู้ดูแลระบบเพื่อเพิ่มข้อมูล</div>
                 </div>
               </div>
 
@@ -1627,6 +1604,9 @@
                 </div>
               </div>
 
+              <!-- ผัง: ลงนามมอบหมายกองกฎหมายก่อนธุรการออกเลขรับ (ecmis-10-3-intake.js) -->
+              <div id="assignSignHost"></div>
+
               <div class="form-grid-2">
                 <!-- ช่องปีงบประมาณถูกตัดออก 2026-10-21 — ระบบคำนวณ fiscalYear จากวันที่รับเรื่องตอนบันทึก (TOR 10.3.1.2) -->
                 <div class="form-group">
@@ -1692,7 +1672,7 @@
               <div class="form-group" id="grp_causeOfSuit">
                 <label
                   >มูลเหตุแห่งการฟ้องคดี
-                  <span class="autofill-tag"><i class="fa-solid fa-link"></i>เติมจากสำนวนเดิม</span></label
+                  <span class="autofill-tag"><i class="fa-solid fa-link"></i>ข้อมูลจากสำนวนเดิม</span></label
                 >
                 <textarea
                   id="in_causeOfSuit"
@@ -1818,13 +1798,13 @@
                 ><span
                   >ชื่อเรื่องกล่าวหา / สำนวนคดี
                  
-                  <span class="autofill-tag"><i class="fa-solid fa-link"></i>เติมจากสำนวนเดิม</span>
+                  <span class="autofill-tag"><i class="fa-solid fa-link"></i>ข้อมูลจากสำนวนเดิม</span>
                   <button
                     type="button"
                     class="btn-mic"
                     id="btnMicTitle"
                     onclick="toggleSpeechToText('in_title', this)"
-                    title="คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)"
+                    title="บันทึกข้อความด้วยเสียง"
                   >
                     <i class="fa-solid fa-microphone"></i></button></span
               ></label>
@@ -1855,7 +1835,7 @@
                     class="btn-mic"
                     id="btnMicSummary"
                     onclick="toggleSpeechToText('in_summary', this)"
-                    title="คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)"
+                    title="บันทึกข้อความด้วยเสียง"
                   >
                     <i class="fa-solid fa-microphone"></i></button></span
               ></label>
@@ -1886,7 +1866,7 @@
                     class="btn-mic"
                     id="btnMicOpinion"
                     onclick="toggleSpeechToText('in_legalOpinion', this)"
-                    title="คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)"
+                    title="บันทึกข้อความด้วยเสียง"
                   >
                     <i class="fa-solid fa-microphone"></i></button></span
               ></label>
@@ -1982,6 +1962,7 @@
                       class="form-control font-monospace"
                       placeholder="เช่น 0014/2569"
                       value="0014/2569"
+                      data-doc-file="receive"
                       style="font-weight: 700; color: #1e3a8a; flex: 1; min-width: 0"
                     />
                     <button
@@ -2033,7 +2014,7 @@
               class="btn btn-primary"
               onclick="submitReceiveAndForward()"
             >
-              <i class="fa-solid fa-paper-plane me-1"></i> บันทึก และ เสนอ
+              <i class="fa-solid fa-paper-plane me-1"></i> บันทึกและเสนอ
               ผอ.กองกฎหมาย
             </button>
           </div>
@@ -2042,19 +2023,23 @@
     </div>
 
     <!-- Scripts -->
-    <script src="assets/ecmis-th-datepicker.js?v=20261014_3"></script>
+    <script src="assets/ecmis-th-datepicker.js?v=20261225_16"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-case-search.js?v=20261022_legacy"></script>
-    <script src="assets/ecmis-offense-basis.js?v=20260904_2"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-2.js?v=20261022_docno"></script>
-    <script src="assets/ecmis-export.js?v=20261018_1"></script>
-    <script src="assets/ecmis-court-prosecutor-lists.js?v=20261022_1"></script>
-    <script src="assets/ecmis-prosecutor-source.js?v=20261022_1"></script>
-    <script src="assets/ecmis-intake-accordion.js?v=20261021_2"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-case-search.js?v=20261225_16"></script>
+    <script src="assets/ecmis-offense-basis.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-2.js?v=20261225_memo"></script>
+    <script src="assets/ecmis-export.js?v=20261225_16"></script>
+    <script src="assets/ecmis-court-prosecutor-lists.js?v=20261225_16"></script>
+    <script src="assets/ecmis-prosecutor-source.js?v=20261225_16"></script>
+    <script src="assets/ecmis-intake-accordion.js?v=20261225_16"></script>
+    <script src="assets/ecmis-doc-file.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-intake.js?v=20261225_16"></script>
+    <script src="assets/ecmis-original-doc.js?v=20261225_16"></script>
     <script>
       document.addEventListener("DOMContentLoaded", function () {
         const roleId = ECMIS.currentRoleId
@@ -2074,7 +2059,8 @@
         }
 
         // Set default today date
-        const todayStr = new Date().toISOString().split("T")[0];
+        /* วันที่ตามเวลาท้องถิ่น — toISOString() เป็น UTC ช่วงเที่ยงคืนถึง 7 โมงจะได้วันก่อนหน้า */
+        const todayStr = new Date().toLocaleDateString("sv-SE");
         const physicalDocDateEl = document.getElementById("in_physicalDocDate");
         if (physicalDocDateEl) physicalDocDateEl.value = todayStr;
         const requestReceivedDateEl = document.getElementById(
@@ -2180,21 +2166,6 @@
           if (select.value === "OTHER") {
             otherDiv.style.display = "block";
             const input = document.getElementById("in_requesterTypeOtherText");
-            if (input) input.focus();
-          } else {
-            otherDiv.style.display = "none";
-          }
-        }
-      }
-
-      /* "อื่นๆ" ในช่องศาล (เฉพาะบล็อกคดีปกครอง) */
-      function toggleCourtNameOtherInput() {
-        const select = document.getElementById("in_courtName");
-        const otherDiv = document.getElementById("div_courtNameOther");
-        if (select && otherDiv) {
-          if (select.value === "OTHER") {
-            otherDiv.style.display = "block";
-            const input = document.getElementById("in_courtNameOtherText");
             if (input) input.focus();
           } else {
             otherDiv.style.display = "none";
@@ -2398,15 +2369,18 @@
       /* บรรทัดแนะนำใต้หมวดหมู่งานกฎหมาย: กิจกรรม 10.x และกลุ่มงานที่รับเรื่องต่อ
          (ต้องตรงกับ routing ใน submitBoardIntakeForm: 10.1/10.2 → กลุ่มงานความเห็นแย้ง, 10.3 → กลุ่มงานคดี) */
       const CATEGORY_GUIDE = {
-        "10.1": { activity: "กิจกรรม 10.1 ความเห็นพนักงานอัยการ (คดีอาญา)", group: "กลุ่มงานความเห็นแย้ง" },
-        "10.2.1": { activity: "กิจกรรม 10.2 การขอเปิดเผยข้อมูลข่าวสาร", group: "กลุ่มงานความเห็นแย้ง" },
-        "10.3": { activity: "กิจกรรม 10.3 คดีปกครอง", group: "กลุ่มงานคดี" },
+        "10.1": { activity: "ความเห็นพนักงานอัยการ (คดีอาญา)", folder: "แฟ้มทะเบียนรับ (สำนวนคดี) กกม. ทะเบียนรับ", group: "กลุ่มงานความเห็นแย้ง" },
+        "10.2.1": { activity: "คำขอเปิดเผยข้อมูลข่าวสาร", folder: "แฟ้มทะเบียนรับ (ลับ) กกม. ทะเบียนรับ", group: "กลุ่มงานความเห็นแย้ง" },
+        "10.3": { activity: "คดีปกครอง", folder: "แฟ้มทะเบียนรับ (สำนวนคดี) กกม. ทะเบียนรับ", group: "กลุ่มงานคดี" },
       };
       function updateCategoryGuide() {
         const box = document.getElementById("categoryGuide");
         const cat = document.getElementById("in_category");
         if (!box || !cat) return;
         const g = CATEGORY_GUIDE[cat.value];
+        /* แฟ้มปลายทาง/ชื่อเอกสารตั้งต้นของเลขรับ ตามหมวดที่เลือก */
+        if (g)
+          ECMISDocFile.setDefaults("f_lawReceiveNo", { folder: g.folder, name: "หนังสือรับ " + g.activity });
         box.innerHTML = g
           ? "<b>" +
             g.activity +
@@ -2844,10 +2818,7 @@
         const courtLevel = val("in_courtName") === "ศาลปกครองสูงสุด" ? "SUPREME" : "FIRST";
 
         return {
-          courtName:
-            val("in_courtName") === "OTHER"
-              ? val("in_courtNameOtherText")
-              : val("in_courtName"),
+          courtName: val("in_courtName"),
           courtLevel: courtLevel,
           courtLevelName: Activity10.courtLevelName(courtLevel),
           intervenors: intervenors,
@@ -2870,6 +2841,7 @@
           courtSarabanNo: val("in_courtSarabanNo"),
           chairReceivedDate: val("in_chairReceivedDate"),
           chairReceiveNo: val("in_chairReceiveNo"),
+          ...ECMIS103Intake.values(),
           courtRemark: val("in_courtRemark"),
           receivingUnit: val("in_receivingUnit") || "กองกฎหมาย",
           attachmentFileNames: courtAttachedFiles.map((f) => f.name),
@@ -2909,21 +2881,7 @@
           }
         }
 
-        /* เลือก "อื่นๆ" ในช่องศาล ต้องระบุชื่อศาลด้วย */
-        const courtSel = document.getElementById("in_courtName");
-        if (courtSel && courtSel.value === "OTHER") {
-          const otherText = document.getElementById("in_courtNameOtherText");
-          if (!otherText || !otherText.value.trim()) {
-            Swal.fire({
-              icon: "warning",
-              title: "ข้อมูลไม่ครบถ้วน",
-              text: "กรุณาระบุชื่อศาล (อื่นๆ)",
-              confirmButtonColor: "#1e3a8a",
-            });
-            if (otherText) otherText.focus();
-            return false;
-          }
-        }
+        if (!ECMIS103Intake.validate()) return false;
 
         /* เลือก "อื่นๆ" ในช่องชื่อหมาย ต้องระบุชื่อหมายด้วย */
         const summonsSel = document.getElementById("in_summonsName");
@@ -3331,7 +3289,7 @@
           ECMISCaseSearch.mountPanel(host, {
             prefix: "intake",
             onSelect: (c) => selectIntakeCase(c.id),
-            hint: 'คลิกแถวเพื่อดูรายละเอียด แล้วกด "เลือกสำนวนนี้" เพื่อเติมข้อมูลลงฟอร์ม',
+            hint: 'เลือกแถวเพื่อแสดงรายละเอียด แล้วเลือก "เลือกสำนวนนี้" เพื่อนำข้อมูลลงแบบฟอร์ม',
           })
         );
       }
@@ -3399,7 +3357,7 @@
           intakeCatEl &&
           target.category &&
           (!intakeCatEl.value || intakeCatEl.value === "10.1") &&
-          /* หมวด 10.1 มีสามตัวเลือก value เดียวกัน — ตั้ง .value ซ้ำจะเด้งกลับไปตัวเลือกแรก
+          /* หมวด 10.1 มีสองตัวเลือก value เดียวกัน — ตั้ง .value ซ้ำจะเด้งกลับไปตัวเลือกแรก
              จึงไม่แตะเมื่อหมวดตรงกันอยู่แล้ว */
           intakeCatEl.value !== target.category &&
           Array.from(intakeCatEl.options).some((o) => o.value === target.category)
@@ -3486,7 +3444,7 @@
 
         Swal.fire({
           icon: "success",
-          title: "เลือกสำนวนคดีสำเร็จ!",
+          title: "เลือกสำนวนคดีเรียบร้อยแล้ว",
           text: `เชื่อมโยงและแสดงข้อมูลสำนวน ${ECMISCaseSearch.caseNo(target)} เรียบร้อยแล้ว`,
           timer: 1500,
           showConfirmButton: false,
@@ -3564,8 +3522,8 @@
           // Fallback simulation or modal if browser does not support SpeechRecognition
           Swal.fire({
             icon: "info",
-            title: "พิมพ์ด้วยเสียง (จำลอง Speech-to-Text)",
-            text: "เบราว์เซอร์นี้ยังไม่รองรับ Web Speech API โดยตรง คุณต้องการแทรกข้อความตัวอย่างจากการพูดหรือไม่",
+            title: "บันทึกข้อความด้วยเสียง (สาธิต)",
+            text: "เบราว์เซอร์นี้ไม่รองรับการบันทึกข้อความด้วยเสียง ท่านต้องการแทรกข้อความตัวอย่างหรือไม่",
             showCancelButton: true,
             confirmButtonText: "แทรกข้อความจากการพูด",
             cancelButtonText: "ยกเลิก",
@@ -3602,7 +3560,7 @@
             });
             toast.fire({
               icon: "info",
-              title: "กำลังฟังเสียงภาษาไทย... กรุณาพูดข้อความ",
+              title: "กำลังรับเสียงภาษาไทย กรุณาพูดข้อความ",
             });
           };
 
@@ -3637,7 +3595,7 @@
               Swal.fire({
                 icon: "warning",
                 title: "ไมโครโฟนถูกปิดกั้น",
-                text: "กรุณากดอนุญาตให้เบราว์เซอร์เข้าถึงไมโครโฟนเพื่อใช้งานฟังก์ชันนี้",
+                text: "กรุณาอนุญาตให้เบราว์เซอร์เข้าถึงไมโครโฟนเพื่อใช้งาน",
                 confirmButtonColor: "#1e3a8a",
               });
             }
@@ -3657,7 +3615,7 @@
       function startRecordingUI(btnEl) {
         if (btnEl) {
           btnEl.classList.add("recording");
-          btnEl.title = "กำลังฟังเสียง... คลิกเพื่อหยุด";
+          btnEl.title = "กำลังรับเสียง เลือกเพื่อหยุด";
           btnEl.innerHTML = '<i class="fa-solid fa-microphone-lines"></i>';
         }
       }
@@ -3667,7 +3625,7 @@
         activeRecognition = null;
         if (btnEl) {
           btnEl.classList.remove("recording");
-          btnEl.title = "คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)";
+          btnEl.title = "บันทึกข้อความด้วยเสียง";
           btnEl.innerHTML = '<i class="fa-solid fa-microphone"></i>';
         }
       }
@@ -3835,10 +3793,10 @@
 
         Swal.fire({
           icon: "question",
-          title: "ยืนยัน และ เสนอ ผอ.กองกฎหมาย",
+          title: "ยืนยันและเสนอ ผอ.กองกฎหมาย",
           text: "บันทึกรับเรื่องและส่งต่อ ผอ.กองกฎหมาย",
           showCancelButton: true,
-          confirmButtonText: "ยืนยัน และ เสนอ ผอ.กองกฎหมาย",
+          confirmButtonText: "ยืนยันและเสนอ ผอ.กองกฎหมาย",
           cancelButtonText: "ยกเลิก",
           confirmButtonColor: "#1e3a8a",
           cancelButtonColor: "#64748b",
@@ -3977,6 +3935,7 @@
             /* บันทึกผลคำพิพากษาที่กรอกในการ์ด (ถ้ามี) ลงสำนวนใหม่ — ครบ = บันทึก, ไม่ครบ = ร่าง */
             if (window.ECMISVerdictIntake) ECMISVerdictIntake.saveFor(newCase.id);
 
+            ECMISDocFile.commit("f_lawReceiveNo", newCase.id);
             Activity10.savePhysicalDocIntake(newCase.id, {
               centralSarabanNo: centralSarabanNo,
               physicalDocDate: physicalDocDate,

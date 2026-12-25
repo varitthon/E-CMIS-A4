@@ -1,0 +1,345 @@
+/* ECMIS — โครงหน้าขั้นตอนแบบเดียวกันทุกหน้า (2026-12-24) ใช้คู่กับ ecmis-page-frame.js
+   ทุกกฎอยู่ใต้ body.ecmis-frame เพื่อชนะ <style> ในหน้า และไม่กระทบหน้าที่ยังไม่ย้ายมาใช้ */
+
+body.ecmis-frame {
+  --pf-navy: #1e3a8a;
+  --pf-done: #16a34a;
+  --pf-muted: #64748b;
+  --pf-gap: 12px;
+  font-size: 15px;
+}
+body.ecmis-frame.dark-mode {
+  --pf-navy: #93c5fd;
+  --pf-muted: #cbd5e1;
+}
+
+body.ecmis-frame .content { padding: 16px 24px 32px; }
+
+/* ------------------------------------------------------------- แถบขั้นตอน */
+body.ecmis-frame .stepper-card {
+  padding: 14px 20px 12px;
+  margin-bottom: var(--pf-gap);
+  border-radius: 10px;
+  box-shadow: none;
+}
+body.ecmis-frame .stepper { align-items: flex-start; }
+body.ecmis-frame .stepper::before { top: 17px; }
+body.ecmis-frame .step-item { flex: 1; }
+body.ecmis-frame .step-circle {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 5px;
+  font-size: 0.88em;
+}
+body.ecmis-frame .step-item.completed .step-circle {
+  background: var(--pf-done);
+  border-color: var(--pf-done);
+  color: #fff;
+}
+body.ecmis-frame .step-item.active .step-circle {
+  background: #1e3a8a;
+  border-color: #1e3a8a;
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.16);
+}
+body.ecmis-frame .step-label { font-size: 0.8em; max-width: 150px; }
+
+/* ----------------------------------------------- ปุ่มขยาย/ย่อทั้งหมด + ปุ่มท้ายหน้า */
+.pf-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.pf-tools button,
+body.ecmis-frame .acc-tools button {
+  font: inherit;
+  font-size: 0.82em;
+  font-weight: 500;
+  padding: 4px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text-title);
+  cursor: pointer;
+}
+.pf-tools button:hover,
+body.ecmis-frame .acc-tools button:hover { border-color: var(--pf-navy); color: var(--pf-navy); }
+.pf-tools button:focus-visible,
+body.ecmis-frame .acc-tools button:focus-visible { outline: 2px solid var(--pf-navy); outline-offset: 2px; }
+
+body.ecmis-frame .form-actions.pf-actions,
+body.ecmis-frame .pf-flat > .form-actions {
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-card);
+}
+
+/* ------------------------------------------------- ส่วนพับได้: การ์ดด้านในไม่ซ้อนกรอบ */
+body.ecmis-frame .prev-step-body { padding: 0; }
+body.ecmis-frame .prev-step-body > .form-card,
+body.ecmis-frame .prev-step-body > div > .form-card,
+body.ecmis-frame .prev-step-body .l3-split-form > .form-card {
+  border: 0 !important;
+  border-radius: 0 0 10px 10px;
+  margin-bottom: 0;
+  box-shadow: none;
+}
+body.ecmis-frame .prev-step--nohead > .prev-step-body > div > .l3-split > .l3-split-form > .form-card > .form-card-header {
+  display: none;
+}
+/* หัวการ์ดที่มีปุ่ม: ชื่อ/ป้ายขึ้นไปอยู่บนหัวส่วนแล้ว เหลือเฉพาะปุ่มชิดขวา */
+body.ecmis-frame .prev-step--nohead .form-card > .form-card-header.pf-head-tools {
+  display: flex !important;
+  justify-content: flex-end;
+  padding: 10px 16px 0;
+  border: 0;
+  background: none !important;
+}
+body.ecmis-frame .prev-step--nohead .pf-head-tools > span,
+body.ecmis-frame .prev-step--nohead .pf-head-tools .badge { display: none !important; }
+body.ecmis-frame .pf-actions.pf-off { display: none; }
+/* เอกสารคู่ฟอร์มแบบเดิม (.l2-split) ใช้เส้นแบ่งเดียวกับ .l3-split--doc */
+body.ecmis-frame .l2-split .l2-doc-viewer { margin-bottom: 0; }
+body.ecmis-frame .prev-step-body .l3-split--doc { margin: 0; padding: var(--pf-gap); }
+body.ecmis-frame .prev-step-body .l3-split-form .form-card-body { padding: 4px 8px 4px 4px; }
+
+/* ข้อมูลเดิมที่พับไว้ในการ์ด (หน้า 20–22) — ลูกศรเดียว ระยะเท่าส่วนพับอื่น */
+body.ecmis-frame .record-accordion {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  margin: 0 0 var(--pf-gap);
+}
+body.ecmis-frame .record-accordion > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+body.ecmis-frame .record-accordion > summary::-webkit-details-marker { display: none; }
+
+/* ------------------------------------------------------------- ฟอร์ม */
+body.ecmis-frame .form-card-body { padding: 16px; }
+body.ecmis-frame .form-group { margin-bottom: var(--pf-gap); }
+body.ecmis-frame .form-group:last-child { margin-bottom: 0; }
+body.ecmis-frame .form-group label { justify-content: flex-start; gap: 6px; margin-bottom: 4px; }
+body.ecmis-frame .form-grid-2 { gap: var(--pf-gap) 16px; margin-bottom: var(--pf-gap); }
+body.ecmis-frame .form-grid-2 > .form-group { margin-bottom: 0; }
+
+
+/* ------------------------------------------- หน้ารับเรื่อง (02): ส่วนพับได้หน้าตาเดียวกัน */
+body.ecmis-frame .form-card.pf-flat {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+body.ecmis-frame .form-card.pf-flat > .form-card-header { padding: 0 0 8px; border: 0; background: none; }
+body.ecmis-frame .form-card.pf-flat > .form-card-body { padding: 0; }
+body.ecmis-frame .pf-flat .acc-section {
+  margin: 0 0 var(--pf-gap) !important;
+  border-left: 3px solid var(--pf-navy);
+  background: var(--bg-card);
+  box-shadow: none;
+}
+body.ecmis-frame .pf-flat .acc-section > [data-acc-head] {
+  padding: 11px 16px 11px 38px !important;
+  background: none;
+  font-weight: 600;
+}
+body.ecmis-frame .pf-flat .acc-section > [data-acc-head]:hover { background: var(--bg-body); }
+body.ecmis-frame .pf-flat .acc-section > [data-acc-head] .acc-chev { left: 16px; right: auto; }
+/* ทิศลูกศรเดียวกับ .prev-step: ชี้ลง = พับอยู่, ชี้ขึ้น = กางอยู่ */
+body.ecmis-frame .pf-flat [data-acc-head][aria-expanded="true"] .acc-chev { transform: translateY(-50%) rotate(180deg); }
+body.ecmis-frame .pf-flat [data-acc-head][aria-expanded="false"] .acc-chev { transform: translateY(-50%); }
+body.ecmis-frame .pf-flat .intake-category-bar {
+  padding: 12px 16px !important;
+  margin-bottom: var(--pf-gap) !important;
+  background: var(--bg-card) !important;
+}
+body.ecmis-frame .pf-flat .autofill-note { padding: 7px 12px !important; margin-bottom: 10px !important; }
+body.ecmis-frame .pf-flat .intake-search-acc { margin-bottom: 10px; }
+body.ecmis-frame .pf-flat .acc-section > [data-acc-head] > i:not(.acc-chev) { display: none; }
+body.ecmis-frame .pf-flat .acc-section > .acc-body { padding: 14px 16px; }
+body.ecmis-frame .pf-flat .acc-section--sub {
+  margin: 0 0 var(--pf-gap) !important;
+  border-left: 1px solid var(--border-color);
+}
+body.ecmis-frame .pf-flat .acc-section--sub > .acc-body { padding: 12px; }
+body.ecmis-frame .pf-flat .acc-section > .acc-body > :last-child { margin-bottom: 0; }
+
+/* ------------------------------------------------------- แฟ้ม/ชื่อเอกสารใต้ช่องเลข (ecmis-doc-file.js) */
+.df-box { margin-top: 6px; font-size: 0.86em; }
+.df-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.df-text { color: var(--text-main); overflow-wrap: anywhere; }
+.df-edit {
+  font: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #1d4ed8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+body.dark-mode .df-edit { color: #93c5fd; }
+.df-edit:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }
+.df-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-body);
+}
+.df-field { display: grid; gap: 3px; }
+.df-done { justify-self: end; }
+
+/* ------------------------------------------------------- ภาระงานก่อนมอบหมาย (ecmis-workload.js) */
+.wl-field { display: flex; gap: 8px; }
+.wl-field > select { flex: 1; min-width: 0; }
+.wl-open { white-space: nowrap; flex-shrink: 0; }
+.wl-line { margin-top: 6px; font-size: 0.86em; color: var(--text-main); }
+
+.wl-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(600px, 100vw);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 18px 20px 24px;
+  border: 0;
+  border-left: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 15px;
+  overflow-y: auto;
+}
+.wl-panel::backdrop { background: rgba(15, 23, 42, 0.45); }
+.wl-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.wl-title { font-size: 1.15em; color: var(--text-title); }
+.wl-close {
+  font: inherit;
+  padding: 5px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text-title);
+  cursor: pointer;
+}
+.wl-note { margin: 4px 0 14px; font-size: 0.86em; }
+.wl-body { display: grid; gap: 10px; }
+.wl-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: start; }
+.wl-pick { min-width: 104px; margin-top: 12px; }
+.wl-pick:disabled { opacity: 0.6; cursor: default; }
+.wl-person { border: 1px solid var(--border-color); border-radius: 10px; }
+.wl-person.is-picked { border-color: #1e3a8a; }
+.wl-person-head { padding: 12px 14px; cursor: pointer; border-radius: 10px; }
+.wl-person-head:hover { background: var(--bg-body); }
+.wl-who { display: inline-flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; }
+.wl-name { font-weight: 700; color: var(--text-title); }
+.wl-pos { font-size: 0.86em; }
+.wl-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.wl-stat { display: flex; flex-direction: column; }
+.wl-stat b { font-size: 1.3em; line-height: 1.25; color: var(--text-title); font-variant-numeric: tabular-nums; }
+.wl-stat span { font-size: 0.8em; }
+.wl-stat.is-soon b, .wl-due.is-soon { color: #b45309; }
+.wl-stat.is-over b, .wl-due.is-overdue { color: #b91c1c; }
+body.dark-mode .wl-stat.is-soon b, body.dark-mode .wl-due.is-soon { color: #fbbf24; }
+body.dark-mode .wl-stat.is-over b, body.dark-mode .wl-due.is-overdue { color: #fca5a5; }
+.wl-cases { list-style: none; border-top: 1px solid var(--border-color); }
+.wl-case { padding: 10px 14px; }
+.wl-case + .wl-case { border-top: 1px solid var(--border-color); }
+.wl-case-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+.wl-case-id { font-weight: 600; color: var(--text-title); }
+.wl-due { font-size: 0.86em; }
+.wl-case-title { margin-top: 2px; }
+.wl-case-step { font-size: 0.86em; color: var(--text-main); }
+.wl-empty { padding: 12px 14px; border-top: 1px solid var(--border-color); }
+
+@media (max-width: 640px) {
+  .wl-row { grid-template-columns: minmax(0, 1fr); }
+  .wl-pick { margin-top: 0; }
+  .wl-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.ecmis-frame .content { padding: 12px; }
+}
+@media print {
+  .pf-tools, .pf-actions, .df-edit, .wl-open { display: none !important; }
+}
+
+/* ------------------------------------------------------------- โหมดมืด
+   สีที่หน้าเขียนกำกับไว้ในแท็กเลือกมาสำหรับพื้นสว่าง — เปลี่ยนเป็นเฉดที่อ่านออกบนพื้นมืด
+   ป้ายที่มีพื้นอ่อนของตัวเองและกระดาษเอกสารคงสีเดิม */
+body.ecmis-frame.dark-mode .content :is(
+  [style*="color: #1e3a8a"], [style*="color:#1e3a8a"], [style*="color: #1e40af"], [style*="color:#1e40af"],
+  [style*="color: #2563eb"], [style*="color:#2563eb"], [style*="color: #1d4ed8"], [style*="color:#1d4ed8"]
+):not([style*="background: #"], [style*="background:#"], [type="radio"], [type="checkbox"], .l3p-page *, .l2-doc-page *) { color: var(--pf-navy) !important; }
+body.ecmis-frame.dark-mode .content :is(
+  [style*="color: #166534"], [style*="color:#166534"], [style*="color: #15803d"], [style*="color:#15803d"]
+):not([style*="background: #"], [style*="background:#"], [type="radio"], [type="checkbox"], .l3p-page *, .l2-doc-page *) { color: #86efac !important; }
+body.ecmis-frame.dark-mode .content :is(
+  [style*="color: #334155"], [style*="color:#334155"], [style*="color: #475569"], [style*="color:#475569"],
+  [style*="color: #64748b"], [style*="color:#64748b"]
+):not([style*="background: #"], [style*="background:#"], [type="radio"], [type="checkbox"], .l3p-page *, .l2-doc-page *) { color: var(--pf-muted) !important; }
+body.ecmis-frame.dark-mode .content :is(
+  [style*="color: #7c3aed"], [style*="color:#7c3aed"], [style*="color: #4f46e5"], [style*="color:#4f46e5"]
+):not([style*="background: #"], [style*="background:#"], [type="radio"], [type="checkbox"], .l3p-page *, .l2-doc-page *) { color: #c4b5fd !important; }
+body.ecmis-frame.dark-mode .content :is(
+  [style*="color: #dc2626"], [style*="color:#dc2626"], [style*="color: #b91c1c"], [style*="color:#b91c1c"]
+):not([style*="background: #"], [style*="background:#"], [type="radio"], [type="checkbox"], .l3p-page *, .l2-doc-page *) { color: #fca5a5 !important; }
+body.ecmis-frame.dark-mode .content :is(
+  [style*="color: #b45309"], [style*="color:#b45309"], [style*="color: #92400e"], [style*="color:#92400e"]
+):not([style*="background: #"], [style*="background:#"], [type="radio"], [type="checkbox"], .l3p-page *, .l2-doc-page *) { color: #fbbf24 !important; }
+body.ecmis-frame.dark-mode .content .prosecutor-list-note { color: #fbbf24 !important; }
+body.ecmis-frame.dark-mode .content .form-control.text-primary { color: var(--pf-navy) !important; }
+body.ecmis-frame.dark-mode .content .text-dark:not(.badge) { color: var(--text-primary) !important; }
+body.ecmis-frame.dark-mode .content :is(.dt-reason, .recipient-tab.active span:not(.rt-chip), .verdict-block-no) { color: var(--pf-navy); }
+body.ecmis-frame.dark-mode .content .attest-block-title { color: var(--text-primary); }
+body.ecmis-frame.dark-mode .content .verdict-outcome-hint.prosecute, body.ecmis-frame.dark-mode .content .verdict-outcome-hint.prosecute b { color: #86efac; }
+body.ecmis-frame.dark-mode .content .read-box:is([style*="background: #fff"], [style*="background:#fff"]) { background: var(--bg-body) !important; }
+body.ecmis-frame.dark-mode .content :is([style*="background: #eff6ff"], [style*="background:#eff6ff"]) { background: rgba(59, 130, 246, 0.14) !important; }
+body.ecmis-frame.dark-mode :is(.l3-doc-toolbar, .l2-doc-toolbar, .l2-doc-controlbar) { background: var(--bg-card); color: var(--text-primary); }
+body.ecmis-frame.dark-mode .content :is([style*="background: #f0fdf4"], [style*="background:#f0fdf4"], [style*="background-color: #f0fdf4"], [style*="#f0fdf4"][style*="background"]) { background: rgba(34, 197, 94, 0.12) !important; }
+body.ecmis-frame.dark-mode .content :is([style*="background: #fdf4ff"], [style*="background:#fdf4ff"]) { background: rgba(192, 132, 252, 0.14) !important; }
+body.ecmis-frame.dark-mode .content :is([style*="color: #166534"], [style*="color:#166534"]):is([style*="background: #f0fdf4"], [style*="background:#f0fdf4"]) { color: #86efac !important; }
+body.ecmis-frame.dark-mode .content .read-box { background: var(--bg-body); }
+body.ecmis-frame.dark-mode .content .l3-note:not(.l3-note-warn, .l3-note-info), body.ecmis-frame.dark-mode .content .l3-note:not(.l3-note-warn, .l3-note-info) * { color: #bfdbfe; }
+body.ecmis-frame.dark-mode .content a:not(.btn, [class]) { color: var(--pf-navy); }
+body.ecmis-frame.dark-mode .content :is([style*="color: #1e293b"], [style*="color:#1e293b"]):not(.l3p-page *, .l2-doc-page *) { color: var(--text-primary) !important; }
+body.ecmis-frame.dark-mode .content :is([style*="color: #86198f"], [style*="color:#86198f"]) { color: #f0abfc !important; }
+body.ecmis-frame.dark-mode .content .verify-item.verified { background: rgba(34, 197, 94, 0.12); }
+body.ecmis-frame.dark-mode .content div[style*="background: #fff;"]:not(.l3p-page *, .l2-doc-page *) { background: var(--bg-body) !important; }
+
+/* ขั้นที่ต้องรับ ส่ง หรือลงนามในเอกสารตัวจริง (ecmis-original-doc.js) */
+.original-doc-bar { display: grid; gap: 4px; margin: 0 0 12px; padding: 10px 14px; border: 1px solid #d9a441; border-radius: 8px; background: #fdf6e3; color: #5c3d06; font-size: 0.92em; }
+.original-doc-bar > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+.original-doc-bar strong { white-space: nowrap; }
+body.dark-mode .original-doc-bar { background: #33290f; border-color: #8a6a24; color: #f3dfae; }
+
+/* ตัวอย่างไฟล์ที่แนบ (ecmis-file-preview.js) */
+.fp-box { margin-top: 8px; border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; background: var(--bg-body); }
+.fp-box > summary { padding: 8px 12px; cursor: pointer; font-size: 0.88em; font-weight: 600; color: var(--text-title); overflow-wrap: anywhere; }
+.fp-paper { display: block; width: 100%; border: 0; border-top: 1px solid var(--border-color); background: #fff; }
+.fp-paper.is-pdf { height: 520px; }
+.fp-paper.is-image { height: auto; max-height: 520px; object-fit: contain; }
+.fp-note { padding: 10px 12px; border-top: 1px solid var(--border-color); font-size: 0.86em; color: var(--text-title); }
+
+/* เอกสารตัวอย่างของสำนวนที่ไม่มีร่างในระบบ (ecmis-answer-defaults.js) */
+.sample-doc-note { margin: 0 0 8px; padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-body); color: var(--text-title); font-size: 0.86em; }
+
+/* ------------------------------------------------- จอโทรศัพท์: ทุกส่วนอยู่ในความกว้างจอ */
+@media (max-width: 640px) {
+  body.ecmis-frame .stepper-card { overflow-x: auto; }
+  body.ecmis-frame .prev-step-tag { white-space: normal; }
+  body.ecmis-frame .form-actions { flex-wrap: wrap; gap: 8px; }
+  body.ecmis-frame .form-actions > div { flex-wrap: wrap; min-width: 0; }
+  body.ecmis-frame .form-actions .btn { max-width: 100%; white-space: normal; }
+}

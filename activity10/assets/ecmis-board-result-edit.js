@@ -222,7 +222,7 @@
 
   function mountEditable() {
     state.host.innerHTML = cardShell(
-      '<span class="badge" style="background:#dcfce7;color:#166534"><i class="fa-solid fa-pen me-1"></i>ส่งมาจากกิจกรรมที่ 7 · นิติกรแก้ไขได้</span>',
+      '<span class="badge" style="background:#dcfce7;color:#166534"><i class="fa-solid fa-pen me-1"></i>ส่งมาจากระบบมติคณะกรรมการ ป.ป.ท. · นิติกรแก้ไขได้</span>',
       '<div style="font-size:0.88em;color:#64748b;margin-bottom:12px">ผลมติที่ส่งมาจากการประชุมคณะกรรมการ ป.ป.ท. — ตรวจสอบและแก้ไขได้ก่อนจัดทำหนังสือตามมติ</div>' +
       '<div class="form-grid-2" id="boardResultGrid"></div>' +
       '<div id="boardResultBar" class="form-actions" style="display:none;justify-content:flex-end;gap:8px;margin-top:14px;align-items:center">' +

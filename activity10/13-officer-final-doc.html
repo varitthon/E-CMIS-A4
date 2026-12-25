@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>นิติกร จัดทำหนังสือความเห็นตามผลมติ | E-CMIS กิจกรรมที่ 10</title>
+    <title>นิติกร บันทึกผลมติและร่างหนังสือแจ้งผล | E-CMIS</title>
     <link rel="icon" type="image/png" href="pacc_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,10 +23,10 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261021_2" />
+    <link rel="stylesheet" href="assets/ecmis-shell.css?v=20261225_16" />
     <link rel="stylesheet" href="assets/ecmis-legacy.css?v=20261022_3" />
     <link rel="stylesheet" href="assets/ecmis-sidebar.css?v=20261014_12" />
-    <script src="assets/ecmis-sidebar.js?v=20261027_dash" defer></script>
+    <script src="assets/ecmis-sidebar.js?v=20261225_16" defer></script>
     <link rel="stylesheet" href="assets/ecmis-modal.css?v=20260904_1" />
 
     <style>
@@ -330,6 +330,9 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="assets/ecmis-10-3.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-10-3-paper.css?v=20261225_16" />
+    <link rel="stylesheet" href="assets/ecmis-page-frame.css?v=20261225_16" />
   </head>
   <body>
 
@@ -348,7 +351,7 @@
           <div class="breadcrumb">
             <span><i class="fa-solid fa-house" aria-hidden="true"></i> หน้าแรก</span> / <span>งานกฎหมายในทางคดี</span> /
             <span style="color: var(--text-title); font-weight: 600"
-              >นิติกร จัดทำหนังสือความเห็นตามผลมติ</span
+              >นิติกร บันทึกผลมติและร่างหนังสือแจ้งผล</span
             >
           </div>
         </div>
@@ -452,14 +455,14 @@
         </div>
 
         <!-- Card 1: Read-Only Case Details & Executive Resolution -->
-        <div class="form-card" data-prev-step="รายละเอียดสำนวนและผลมติจากผู้บริหาร">
+        <div class="form-card" data-prev-step="รายละเอียดสำนวนและมติคณะกรรมการ ป.ป.ท.">
           <div class="form-card-header">
             <span
               ><i class="fa-solid fa-file-invoice text-primary me-2"></i
-              >รายละเอียดสำนวนและผลมติจากผู้บริหาร</span
+              >รายละเอียดสำนวนและมติคณะกรรมการ ป.ป.ท.</span
             >
             <span class="badge" style="background: #fef3c7; color: #92400e"
-              ><i class="fa-solid fa-lock me-1"></i>ข้อมูลมติชี้ขาด</span
+              ><i class="fa-solid fa-lock me-1"></i>ข้อมูลมติ</span
             >
           </div>
           <div class="form-card-body">
@@ -576,7 +579,7 @@
                   style="font-weight: 700; color: #166534; font-size: 0.95em"
                 >
                   <i class="fa-solid fa-stamp me-2 text-success"></i
-                  >ผลมติคำวินิจฉัยของผู้บริหาร / คณะกรรมการ ป.ป.ท.
+                  >มติคณะกรรมการ ป.ป.ท.
                 </span>
                 <span class="badge" style="background: #dcfce7; color: #15803d"
                   ><i class="fa-solid fa-check me-1"></i>มีผลมติแล้ว</span
@@ -591,11 +594,10 @@
                       font-weight: 600;
                       display: block;
                     "
-                    >ผู้ลงนามผลมติ:</span
+                    >ผู้มีมติ:</span
                   >
                   <span style="font-weight: 600; color: #1e293b" id="f_signedBy"
-                    >นายสุรพงษ์ วัฒนา (รองเลขาธิการ ป.ป.ท.
-                    ปฏิบัติราชการแทนเลขาธิการ ป.ป.ท.)</span
+                    >คณะกรรมการ ป.ป.ท.</span
                   >
                 </div>
                 <div>
@@ -606,7 +608,7 @@
                       font-weight: 600;
                       display: block;
                     "
-                    >ผลการชี้ขาด:</span
+                    >ผลมติ:</span
                   >
                   <span
                     class="badge"
@@ -650,7 +652,7 @@
                     Swal.fire({
                       icon: 'info',
                       title: 'ไฟล์หนังสือผลมติ',
-                      text: 'เปิดไฟล์เอกสารคำสั่งชี้ขาดเรียบร้อยแล้ว',
+                      text: 'เปิดไฟล์มติเรียบร้อยแล้ว',
                       timer: 1500,
                       showConfirmButton: false,
                     })
@@ -753,7 +755,7 @@
                         "
                       >
                         <i class="fa-solid fa-triangle-exclamation me-1"></i>
-                        ทำหนังสือความเห็นแย้งมติอัยการ (เสนอ อสส. ชี้ขาด)
+                        ทำหนังสือความเห็นแย้งมติอัยการ (ส่งอัยการสูงสุดชี้ขาด)
                       </div>
                       <div style="font-size: 0.78em; color: #64748b">
                         (จัดทำหนังสือส่งถึงอัยการสูงสุด เพื่อพิจารณาชี้ขาดตาม
@@ -836,7 +838,7 @@
                       class="btn-mic"
                       id="btnMicSubject"
                       onclick="toggleSpeechToText('in_finalDocSubject', this)"
-                      title="คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)"
+                      title="บันทึกข้อความด้วยเสียง"
                     >
                       <i class="fa-solid fa-microphone"></i></button></span
                 ></label>
@@ -869,7 +871,7 @@
                       class="btn-mic"
                       id="btnMicSummary"
                       onclick="toggleSpeechToText('in_finalDocSummary', this)"
-                      title="คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)"
+                      title="บันทึกข้อความด้วยเสียง"
                     >
                       <i class="fa-solid fa-microphone"></i></button></span
                 ></label>
@@ -995,7 +997,7 @@
                 class="btn btn-primary"
                 onclick="submitOfficerFinalDocForm()"
               >
-                <i class="fa-solid fa-paper-plane me-1"></i>บันทึก และ เสนอ
+                <i class="fa-solid fa-paper-plane me-1"></i>บันทึกและเสนอ
                 ผอ.กลุ่มงานความเห็นแย้ง
               </button>
             </div>
@@ -1006,16 +1008,23 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-legacy-data.js?v=20261022_3"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-app.js?v=20261101_1"></script>
-    <script src="assets/ecmis-activity10.js?v=20261101_1"></script>
-    <script src="assets/ecmis-shell.js?v=20261102_1"></script>
-    <script src="assets/ecmis-10-1-extras.js?v=20261018_1"></script>
-    <script src="assets/ecmis-act7-bypass.js?v=20261030_2"></script>
-    <script src="assets/ecmis-board-result-edit.js?v=20261030_1"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-legacy-data.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-1-steps.js?v=20261225_16"></script>
+    <script src="assets/ecmis-page-frame.js?v=20261225_16"></script>
+    <script src="assets/ecmis-split.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-3-docs.js?v=20261225_16"></script>
+    <script src="assets/ecmis-step-doc-models.js?v=20261225_16"></script>
+    <script src="assets/ecmis-step-doc.js?v=20261225_16"></script>
+    <script src="assets/ecmis-file-preview.js?v=20261225_16"></script>
+    <script src="assets/ecmis-app.js?v=20261225_16"></script>
+    <script src="assets/ecmis-activity10.js?v=20261225_16"></script>
+    <script src="assets/ecmis-shell.js?v=20261225_16"></script>
+    <script src="assets/ecmis-10-1-extras.js?v=20261225_16"></script>
+    <script src="assets/ecmis-act7-bypass.js?v=20261225_16"></script>
+    <script src="assets/ecmis-board-result-edit.js?v=20261225_16"></script>
 
     <script>
            let currentCase = null;
@@ -1129,7 +1138,7 @@
              setElText(
                "f_signedBy",
                currentCase.signedBy ||
-                 "นายสุรพงษ์ วัฒนา (รองเลขาธิการ ป.ป.ท. ปฏิบัติราชการแทนเลขาธิการ ป.ป.ท.)",
+                 "คณะกรรมการ ป.ป.ท.",
              );
              setElText(
                "f_signedOrder",
@@ -1187,7 +1196,7 @@
       </div>
       </div>
       <div class="form-actions">
-      <a href="01-work-inbox.html" class="btn btn-secondary">กลับหน้าคิวงาน</a>
+      <a href="01-work-inbox.html" class="btn btn-secondary">กลับหน้ารายการงาน</a>
       </div>
       </div>
       `;
@@ -1317,7 +1326,7 @@
 
              Swal.fire({
                icon: "question",
-               title: "ยืนยันเสนอร่างหนังสือให้ ผอ.กลุ่มงาน ตรวจสอบ?",
+               title: "ยืนยันเสนอร่างหนังสือให้ ผอ.กลุ่มงาน ตรวจสอบ",
                html: `
       <div class="emd-summary">
       <p><strong>ความเห็น:</strong> ${opinionType}</p>
@@ -1353,7 +1362,7 @@
 
                    Swal.fire({
                      icon: "success",
-                     title: "เสนอร่างหนังสือสำเร็จ!",
+                     title: "เสนอร่างหนังสือเรียบร้อยแล้ว",
                      text: "ส่งต่อให้ ผอ.กลุ่มงานความเห็นแย้ง ตรวจสอบเรียบร้อยแล้ว",
                      timer: 1600,
                      showConfirmButton: false,
@@ -1369,13 +1378,13 @@
            function startRecordingUI(btnEl) {
              if (!btnEl) return;
              btnEl.classList.add("recording");
-             btnEl.title = "กำลังฟังเสียง... (คลิกอีกครั้งเพื่อหยุด)";
+             btnEl.title = "กำลังรับเสียง เลือกอีกครั้งเพื่อหยุด";
            }
 
            function stopRecordingUI(btnEl) {
              if (!btnEl) return;
              btnEl.classList.remove("recording");
-             btnEl.title = "คลิกเพื่อพูด (พิมพ์ด้วยเสียง Speech-to-Text)";
+             btnEl.title = "บันทึกข้อความด้วยเสียง";
              isRecording = false;
            }
 
@@ -1399,8 +1408,8 @@
              if (!SpeechRecognition) {
                Swal.fire({
                  icon: "info",
-                 title: "พิมพ์ด้วยเสียง",
-                 text: "เบราว์เซอร์นี้ยังไม่รองรับ Web Speech API โดยตรง กรุณาใช้งานผ่าน Google Chrome หรือ Microsoft Edge",
+                 title: "บันทึกข้อความด้วยเสียง",
+                 text: "เบราว์เซอร์นี้ไม่รองรับการบันทึกข้อความด้วยเสียง กรุณาใช้งานผ่าน Google Chrome หรือ Microsoft Edge",
                  confirmButtonColor: "#1e3a8a",
                });
                return;
@@ -1426,7 +1435,7 @@
                  });
                  toast.fire({
                    icon: "info",
-                   title: "กำลังฟังเสียงภาษาไทย... กรุณาพูดข้อความ",
+                   title: "กำลังรับเสียงภาษาไทย กรุณาพูดข้อความ",
                  });
                };
 
@@ -1483,8 +1492,8 @@
              if (badge) {
                badge.innerHTML =
                  mode === "hand"
-                   ? '<i class="fa-solid fa-check me-1"></i> เซ็นมือ'
-                   : '<i class="fa-solid fa-check me-1"></i> ลายเซ็นดิจิทัล';
+                   ? '<i class="fa-solid fa-check me-1"></i> ลงลายมือชื่อ'
+                   : '<i class="fa-solid fa-check me-1"></i> ลายมือชื่อดิจิทัล';
              }
              if (boxCanvas)
                boxCanvas.classList.toggle("is-visible", mode === "hand");
@@ -1599,7 +1608,7 @@
       <div class="text-muted emd-fs-sm">เลือกได้เพียง 1 วิธีต่อการอนุมัติหนึ่งครั้ง</div>
       </div>
       <div id="swal-sig-mode-badge" class="badge rounded-pill bg-light text-primary border px-2 py-1 emd-fs-sm">
-      <i class="fa-solid fa-check me-1"></i> เซ็นมือ
+      <i class="fa-solid fa-check me-1"></i> ลงลายมือชื่อ
       </div>
       </div>
       <div class="row g-3 mb-3">
@@ -1609,8 +1618,8 @@
       <i class="fa-solid fa-pen fa-lg"></i>
       </div>
       <div>
-      <div class="fw-bold text-dark emd-sig-card-title">1. เซ็นมือ</div>
-      <div class="text-muted emd-sig-card-desc">ใช้เมาส์หรือทัชแพดลากลายเซ็น</div>
+      <div class="fw-bold text-dark emd-sig-card-title">1. ลงลายมือชื่อ</div>
+      <div class="text-muted emd-sig-card-desc">ใช้เมาส์หรือแผ่นสัมผัสเขียนลายมือชื่อ</div>
       </div>
       </div>
       </div>
@@ -1620,8 +1629,8 @@
       <i class="fa-solid fa-shield-halved fa-lg"></i>
       </div>
       <div>
-      <div class="fw-bold text-dark emd-sig-card-title">2. ลายเซ็นดิจิทัล</div>
-      <div class="text-muted emd-sig-card-desc">ประทับลายเซ็นอัตโนมัติด้วยใบรับรองอิเล็กทรอนิกส์ที่มีอยู่</div>
+      <div class="fw-bold text-dark emd-sig-card-title">2. ลายมือชื่อดิจิทัล</div>
+      <div class="text-muted emd-sig-card-desc">ประทับลายมือชื่ออัตโนมัติด้วยใบรับรองอิเล็กทรอนิกส์ที่มีอยู่</div>
       </div>
       </div>
       </div>
@@ -1629,11 +1638,11 @@
       <div id="swal-box-canvas" class="border rounded-3 p-3 mb-3 bg-white emd-sig-panel is-visible">
       <div class="d-flex align-items-center justify-content-between mb-2">
       <div>
-      <div class="fw-bold emd-sig-label">เซ็นชื่อในกรอบด้านล่าง</div>
-      <div class="text-muted emd-fs-sm">กดเมาส์ค้างแล้วลาก หรือใช้นิ้วบนอุปกรณ์ระบบสัมผัส</div>
+      <div class="fw-bold emd-sig-label">ลงลายมือชื่อในกรอบด้านล่าง</div>
+      <div class="text-muted emd-fs-sm">กดเมาส์ค้างและลากเพื่อเขียน หรือใช้นิ้วบนอุปกรณ์ระบบสัมผัส</div>
       </div>
       <button type="button" class="btn btn-sm btn-outline-secondary border px-2 py-1 rounded-2" id="swal-sig-clear" class="emd-fs-sm">
-      <i class="fa-solid fa-eraser me-1"></i> ล้างลายเซ็น
+      <i class="fa-solid fa-eraser me-1"></i> ล้างลายมือชื่อ
       </button>
       </div>
       <div class="sig-canvas-wrapper emd-sig-pad">
@@ -1646,7 +1655,7 @@
       <strong>Certificate: ${certId}</strong>
       </div>
       <div>ผู้ถือใบรับรอง: <strong>${signerFull}</strong></div>
-      <div class="mt-1 text-success emd-fs-sm">ระบบจะประทับลายเซ็นอิเล็กทรอนิกส์ลงในเอกสารโดยอัตโนมัติ</div>
+      <div class="mt-1 text-success emd-fs-sm">ระบบจะประทับลายมือชื่ออิเล็กทรอนิกส์ลงในเอกสารโดยอัตโนมัติ</div>
       </div>
       </div>
       `,

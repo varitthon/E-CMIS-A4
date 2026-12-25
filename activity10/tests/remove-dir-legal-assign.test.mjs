@@ -48,15 +48,18 @@ const REMOVED_PAGES = [
 ];
 
 console.log("ROUTES — ขั้นก่อนหน้าส่งตรงถึงผู้รับงานถัดไป");
-t("10.2: ธุรการรับเรื่อง → 10-2-01 ผอ.กองกฎหมาย → 10-2-02 ผอ.กลุ่มงาน", () => {
+t("10.2: ธุรการรับเรื่อง → 10-2-01 ผอ.กองกฎหมาย → 10-2-03 ฝ่ายเลขานุการฯ (ตัด 10-2-02)", () => {
   assert.equal(A2.stepByCode("LAW0037").statusCode, "L2_PENDING_DIRECTOR_ASSIGN");
   assert.equal(A2.ROUTES.L2_PENDING_DIRECTOR_ASSIGN, "10-2-01-legal-director-assign.html");
-  assert.equal(A2.stepByCode("LAW0038").statusCode, "L2_PENDING_GROUP_ASSIGN");
-  assert.equal(A2.ROUTES.L2_PENDING_GROUP_ASSIGN, "10-2-02-group-director-assign.html");
+  assert.equal(A2.stepByCode("LAW0038").statusCode, "L2_PENDING_SECRETARIAT_OPINION");
+  assert.equal(A2.ROUTES.L2_PENDING_SECRETARIAT_OPINION, "10-2-03-secretariat-opinion.html");
+  assert.equal(A2.ROUTES.L2_PENDING_GROUP_ASSIGN, undefined);
 });
-t("10.2: 10-2-33 ธุรการรับเรื่อง → 10-2-07 ฝ่ายเลขานุการฯ", () => {
-  assert.equal(A2.stepByCode("L2-ADMIN-PRECOMMENT").statusCode, "L2_PENDING_SECRETARIAT_DRAFT");
-  assert.equal(A2.ROUTES.L2_PENDING_SECRETARIAT_DRAFT, "10-2-07-secretariat-resolution-doc.html");
+t("10.2: ตัด 10-2-33 และ 10-2-07 (2026-11-01) — เลขานุการฯ บันทึกมติที่ 10-2-06 แล้วไป 10-2-08", () => {
+  assert.equal(A2.stepByCode("L2-ADMIN-PRECOMMENT"), null);
+  assert.equal(A2.ROUTES.L2_PENDING_SECRETARIAT_DRAFT, undefined);
+  assert.equal(A2.ROUTES.L2_PENDING_SUBCOMMITTEE, "10-2-06-subcommittee-resolution.html");
+  assert.equal(A2.ROUTES.L2_PENDING_DIRLEGAL_OPINION, "10-2-08-legal-director-propose.html");
 });
 /* เรื่องเข้าใหม่ (ธุรการรับ) → ผอ.กองกฎหมาย มอบหมาย → ผอ.กลุ่มงานคดี */
 const COURT_INTAKE = [
@@ -91,21 +94,19 @@ COURT.forEach(([code, status, page, nextRole = "case_group_director"]) => {
     assert.equal(A3.ROUTES[status], page);
   });
 });
-t("10.3v แพ้คดี: v06 → 10-3v-18 ตรง (ตัด 10-3v-16) + เคสค้างเก่า L8_PENDING_GROUP_ASSIGN1", () => {
+t("คำพิพากษาเพิกถอน: ผอ.กองมอบหมายนิติกรที่ v06 → 10-3v-19 ตรง (ตัด 10-3v-16/18)", () => {
   const b = A3.VERDICT_BRANCHES.APPEAL_CONSIDER;
-  assert.equal(b.statusCode, "L3V_TO_APPEAL_CONSIDER");
-  assert.equal(b.nextRole, "case_group_director");
-  assert.equal(A3.ROUTES.L3V_TO_APPEAL_CONSIDER, "10-3v-18-group-director-assign1.html");
-  assert.equal(A3.ROUTES.L8_PENDING_GROUP_ASSIGN1, "10-3v-18-group-director-assign1.html");
+  assert.equal(b.statusCode, "L8_PENDING_LAWYER_REGISTER");
+  assert.equal(b.nextRole, "case_legal_officer");
+  assert.ok(!Object.values(A3.ROUTES).includes("10-3v-18-group-director-assign1.html"));
   assert.ok(!Object.values(A3.ROUTES).includes("10-3v-16-legal-admin-appeal-consider-intake.html"));
   assert.equal(A3.ROUTES.L8_PENDING_LAWYER_REGISTER, "10-3v-19-lawyer-register.html");
 });
-t("ส่งกลับ 1 ขั้นในสายคำพิพากษา: LAWYER → 10-3v-04, GROUP → 10-3v-05", () => {
+t("ส่งกลับในสายคำพิพากษา: กลับนิติกรผู้ร่าง 10-3v-04 เท่านั้น", () => {
   const sb = A3.VERDICT_SENDBACK;
   assert.equal(A3.ROUTES[sb.LAWYER.statusCode], "10-3v-04-lawyer-verdict-analysis.html");
   assert.equal(sb.LAWYER.assignedRole, "case_legal_officer");
-  assert.equal(A3.ROUTES[sb.GROUP.statusCode], "10-3v-05-group-director-approve.html");
-  assert.equal(sb.GROUP.assignedRole, "case_group_director");
+  assert.deepEqual(Object.keys(sb), ["LAWYER"]);
 });
 t("ไม่มีหน้า ผอ.กองที่ตัดออกเหลือใน ROUTES ของ 10.2 / 10.3", () => {
   const pages = Object.values(A2.ROUTES).concat(Object.values(A3.ROUTES));
@@ -142,11 +143,12 @@ t("forwardToGroupDirector (หน้า 04) → PENDING_GROUP_DIRECTOR", () => {
   assert.equal(after.assignedRole, "group_director");
   assert.equal(after.directorNotes, "ข้อสั่งการ");
 });
-t("submitLegalAdminResolutionIntake (10.1) → PENDING_GROUP_RESOLUTION", () => {
+t("10.1 ตัดหน้า 10 และ 12 (2026-10-30): ผู้บริหารลงนามแล้วเข้าคิวนิติกรหน้า 13", () => {
+  assert.equal(A.submitLegalAdminResolutionIntake, undefined);
   const c = A.addCase({ title: "ทดสอบมติ" });
-  const after = A.submitLegalAdminResolutionIntake(c.id, "หมายเหตุ");
-  assert.equal(after.statusCode, "PENDING_GROUP_RESOLUTION");
-  assert.equal(after.assignedRole, "group_director");
+  const after = A.signExecutiveDocRound1(c.id);
+  assert.equal(after.statusCode, "PENDING_OFFICER_FINAL_DOC");
+  assert.equal(after.assignedRole, "legal_officer");
 });
 
 console.log("ผอ.กองมอบหมายนิติกรโดยตรง (ข้ามขั้น ผอ.กลุ่มงานมอบหมาย) — 2026-10-21");
@@ -197,10 +199,9 @@ t("sendBackPatch เก็บผู้ส่งกลับ เหตุผล �
   assert.ok(p.lastSendBack.at);
 });
 [
-  [A2, "L2_PENDING_SECRETARIAT_DRAFT", "10-2-07-secretariat-resolution-doc.html"],
-  [A2, "L2_PENDING_NOTICE_GROUPDIR_REVIEW", "10-2-37-group-director-notice-review.html"],
-  [A2, "L2_PENDING_DENY_MEMO", "10-2-15-secretariat-deny-memo.html"],
-  [A2, "L2_PENDING_CLOSE_MEMO", "10-2-22-secretariat-close-memo.html"],
+  [A2, "L2_PENDING_SUBCOMMITTEE", "10-2-06-subcommittee-resolution.html"],
+  [A2, "L2_PENDING_COMMITTEE_MEMO_DRAFT", "10-2-25-secretariat-committee-memo-draft.html"],
+  [A2, "L2_PENDING_APPEAL_MEMO", "10-2-appeal-07-secretariat-memo.html"],
   [A2, "L2_PENDING_NOTICE_DRAFT", "10-2-11-secretariat-disclose-partial-notice-draft.html"],
   [A3, "L3_PENDING_GROUP_APPROVE", "10-3-07-group-director-approve.html"],
   [A3, "L8_PENDING_LAWYER_REGISTER", "10-3v-19-lawyer-register.html"],
@@ -225,11 +226,11 @@ t("ย้ายทุกสถานะเดิมไปสถานะให�
   const { cases, changed } = A.migrateRemovedDirectorSteps(input);
   assert.equal(changed, true);
   const by = Object.fromEntries(cases.map((c) => [c.id, c]));
-  assert.equal(by.a.statusCode, "PENDING_GROUP_RESOLUTION");
-  assert.equal(by.a.assignedRole, "group_director");
-  assert.equal(by.b.statusCode, "PENDING_GROUP_RESOLUTION");
+  assert.equal(by.a.statusCode, "PENDING_OFFICER_FINAL_DOC");
+  assert.equal(by.a.assignedRole, "legal_officer");
+  assert.equal(by.b.statusCode, "PENDING_OFFICER_FINAL_DOC");
   assert.equal(by.c.statusCode, "L3_PENDING_LAWYER_EXTENSION");
-  assert.equal(by.d.statusCode, "L2_PENDING_SECRETARIAT_DRAFT");
+  assert.equal(by.d.statusCode, "L2_PENDING_SUBCOMMITTEE");
   assert.equal(by.d.assignedRole, "sub_secretariat");
   assert.equal(by.e.statusCode, "L7_PENDING_GROUP_ASSIGN");
   assert.equal(by.e.assignedRole, "case_group_director");
